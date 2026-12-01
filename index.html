@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="header">
@@ -138,10 +138,23 @@
     <div id="drawer-body" class="drawer-body"></div>
   </aside>
 
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Full screen photo viewer">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close full screen photo">&times;</button>
+    <button type="button" id="lightbox-prev" class="lightbox-arrow lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+    </div>
+    <button type="button" id="lightbox-next" class="lightbox-arrow lightbox-next" aria-label="Next photo">&#8250;</button>
+    <div class="lightbox-bar">
+      <span id="lightbox-caption" class="lightbox-caption"></span>
+      <span id="lightbox-count" class="lightbox-count"></span>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

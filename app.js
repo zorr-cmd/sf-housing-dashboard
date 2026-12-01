@@ -2,6 +2,7 @@
 
 const STORAGE_SAVED = "sf_housing_starred_v1";
 const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
+const SHARED_STATE_URL = "https://textdb.dev/api/data/sfh_shared_35326e6c765ce93bc828a66a";
 
 const state = {
   meta: {},
@@ -27,10 +28,13 @@ const state = {
   activeId: null,
   drawerId: null,
   drawerPhotoIdx: 0,
+  lightboxOpen: false,
 };
 
 let map = null;
 let markersLayer = null;
+let beaconLayer = null;
+let beaconMarker = null;
 const markersById = new Map();
 let activeClusterEl = null;
 let activeCardEl = null;
@@ -39,6 +43,7 @@ let suppressMapTimer = null;
 let lastHoverX = -1;
 let lastHoverY = -1;
 let searchTimer = null;
+let sharedSyncInFlight = false;
 
 function prefersReducedMotion() {
   return typeof window !== "undefined" &&
@@ -59,6 +64,109 @@ function saveSet(key, setObj) {
   try {
     localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
   } catch {}
+}
+
+function setsEqual(a, b) {
+  if (a.size !== b.size) return false;
+  for (const v of a) {
+    if (!b.has(v)) return false;
+  }
+  return true;
+}
+
+async function fetchRemoteSharedState() {
+  const res = await fetch(`${SHARED_STATE_URL}?t=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const txt = (await res.text()).trim();
+  if (!txt) return { saved: [], hidden: [], updated_at: 0 };
+  const data = JSON.parse(txt);
+  return {
+    saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string") : [],
+    hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string") : [],
+    updated_at: Number(data.updated_at) || 0,
+  };
+}
+
+async function pullSharedState(isInitial = false) {
+  if (sharedSyncInFlight) return;
+  try {
+    const remote = await fetchRemoteSharedState();
+    const remoteSaved = new Set(remote.saved);
+    const remoteHidden = new Set(remote.hidden);
+
+    // On first sync, if remote is empty and local already had stars, seed remote cleanly
+    if (isInitial && remoteSaved.size === 0 && remoteHidden.size === 0 && (state.saved.size > 0 || state.hidden.size > 0)) {
+      await pushSharedSnapshot(state.saved, state.hidden);
+      return;
+    }
+
+    const changed = !setsEqual(state.saved, remoteSaved) || !setsEqual(state.hidden, remoteHidden);
+    if (changed) {
+      state.saved = remoteSaved;
+      state.hidden = remoteHidden;
+      saveSet(STORAGE_SAVED, state.saved);
+      saveSet(STORAGE_HIDDEN, state.hidden);
+      if (state.listings.length) {
+        applyFilters(false);
+        if (state.drawerId) updateDrawerHeaderButtons();
+      }
+    }
+  } catch {
+    // Offline or transient failure: localStorage remains source of truth until next poll
+  }
+}
+
+async function pushSharedSnapshot(savedSet, hiddenSet) {
+  const payload = JSON.stringify({
+    saved: Array.from(savedSet),
+    hidden: Array.from(hiddenSet),
+    updated_at: Date.now(),
+  });
+  await fetch(SHARED_STATE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: payload,
+  });
+}
+
+async function mutateSharedState(field, id, shouldAdd) {
+  sharedSyncInFlight = true;
+  try {
+    let remote;
+    try {
+      remote = await fetchRemoteSharedState();
+    } catch {
+      remote = { saved: Array.from(state.saved), hidden: Array.from(state.hidden) };
+    }
+    const nextSaved = new Set(remote.saved);
+    const nextHidden = new Set(remote.hidden);
+    if (field === "saved") {
+      if (shouldAdd) {
+        nextSaved.add(id);
+        nextHidden.delete(id);
+      } else {
+        nextSaved.delete(id);
+      }
+    } else if (field === "hidden") {
+      if (shouldAdd) {
+        nextHidden.add(id);
+        nextSaved.delete(id);
+      } else {
+        nextHidden.delete(id);
+      }
+    }
+    await pushSharedSnapshot(nextSaved, nextHidden);
+    state.saved = nextSaved;
+    state.hidden = nextHidden;
+    saveSet(STORAGE_SAVED, state.saved);
+    saveSet(STORAGE_HIDDEN, state.hidden);
+    applyFilters(false);
+    if (state.drawerId) updateDrawerHeaderButtons();
+  } catch {
+    // Keep optimistic local state if offline
+  } finally {
+    sharedSyncInFlight = false;
+  }
 }
 
 function esc(val) {
@@ -211,6 +319,7 @@ function initMap() {
     markersLayer = L.layerGroup();
   }
   markersLayer.addTo(map);
+  beaconLayer = L.layerGroup().addTo(map);
 
   map.on("moveend", () => {
     if (state.filterByMap && !suppressMapFilter) applyFilters(false);
@@ -634,14 +743,44 @@ function renderMarkers(refit = false) {
   syncActivePin();
 }
 
+function showMapBeacon(id) {
+  if (!beaconLayer) return;
+  beaconLayer.clearLayers();
+  beaconMarker = null;
+  if (!id) return;
+  const entry = markersById.get(id);
+  if (!entry) return;
+  const ll = entry.marker.getLatLng();
+  const icon = L.divIcon({
+    className: "sf-beacon-wrap",
+    html: `<div class="sf-beacon">${fmtPinPrice(entry.item.price)}</div>`,
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+  });
+  beaconMarker = L.marker(ll, {
+    icon,
+    interactive: false,
+    keyboard: false,
+    zIndexOffset: 2500,
+  });
+  beaconMarker.addTo(beaconLayer);
+}
+
 function syncActivePin() {
   if (activeClusterEl) {
     activeClusterEl.classList.remove("is-active");
     activeClusterEl = null;
   }
-  if (!state.activeId || !markersById.has(state.activeId)) return;
+  const targetId = state.activeId || state.drawerId;
+  if (!targetId || !markersById.has(targetId)) {
+    showMapBeacon(null);
+    return;
+  }
 
-  const entry = markersById.get(state.activeId);
+  // Always show crisp unclustered beacon at exact street coordinates so user sees location even inside clusters
+  showMapBeacon(targetId);
+
+  const entry = markersById.get(targetId);
   const pinEl = entry.marker.getElement()?.querySelector(".sf-pin");
   if (pinEl) {
     pinEl.classList.add("is-active");
@@ -952,8 +1091,9 @@ function renderDrawer() {
   const galleryHtml =
     idx >= 0
       ? `<div class="gallery-main">
-           <img id="drawer-main-img" src="${esc(photos[idx])}" alt="${esc(shortAddress(item.address))}" referrerpolicy="no-referrer" decoding="async" data-img-id="${esc(item.id)}" data-img-idx="${idx}" />
+           <img id="drawer-main-img" src="${esc(photos[idx])}" alt="${esc(shortAddress(item.address))}" referrerpolicy="no-referrer" decoding="async" data-img-id="${esc(item.id)}" data-img-idx="${idx}" title="Click to view full screen" />
            <div class="photo-empty hidden">Photo unavailable</div>
+           <button type="button" class="gallery-expand" id="d-expand" aria-label="View full screen">Full screen</button>
            ${workingCount > 1 ? `<button type="button" class="photo-arrow photo-prev" id="d-prev" aria-label="Previous photo">&#8249;</button><button type="button" class="photo-arrow photo-next" id="d-next" aria-label="Next photo">&#8250;</button>` : ""}
            <span class="gallery-count">${workingPos + 1} / ${workingCount}</span>
          </div>
@@ -985,10 +1125,66 @@ function renderDrawer() {
   `;
 }
 
+function updateDrawerHeaderButtons() {
+  const item = state.listingById.get(state.drawerId);
+  if (!item) return;
+  const isSaved = state.saved.has(item.id);
+  const isHidden = state.hidden.has(item.id);
+  const starBtn = document.getElementById("drawer-star");
+  if (starBtn) {
+    starBtn.textContent = isSaved ? "Saved" : "Save";
+    starBtn.setAttribute("aria-pressed", String(isSaved));
+  }
+  const hideBtn = document.getElementById("drawer-hide");
+  if (hideBtn) hideBtn.textContent = isHidden ? "Restore" : "Hide";
+}
+
+function renderLightbox() {
+  const item = state.listingById.get(state.drawerId);
+  const lb = document.getElementById("lightbox");
+  if (!item || !lb) return;
+  const photos = getPhotos(item);
+  const failed = state.failedPhotos.get(item.id);
+  const workingIndices = photos.map((_, i) => i).filter((i) => !failed || !failed.has(i));
+  const idx = findNextWorkingPhotoIdx(item, state.drawerPhotoIdx, 1);
+  if (idx < 0) {
+    closeLightbox();
+    return;
+  }
+  state.drawerPhotoIdx = idx;
+  const img = document.getElementById("lightbox-img");
+  img.classList.remove("is-zoomed");
+  img.src = photos[idx];
+  img.alt = shortAddress(item.address) || item.title || "";
+  const pos = Math.max(0, workingIndices.indexOf(idx));
+  document.getElementById("lightbox-caption").textContent = `${fmtPrice(item.price)} · ${shortAddress(item.address) || item.title}`;
+  document.getElementById("lightbox-count").textContent = `${pos + 1} / ${workingIndices.length}`;
+  const hasMulti = workingIndices.length > 1;
+  document.getElementById("lightbox-prev").classList.toggle("hidden", !hasMulti);
+  document.getElementById("lightbox-next").classList.toggle("hidden", !hasMulti);
+}
+
+function openLightbox() {
+  if (!state.drawerId) return;
+  state.lightboxOpen = true;
+  renderLightbox();
+  document.getElementById("lightbox").classList.remove("hidden");
+}
+
+function closeLightbox() {
+  state.lightboxOpen = false;
+  const lb = document.getElementById("lightbox");
+  if (lb) lb.classList.add("hidden");
+  const img = document.getElementById("lightbox-img");
+  if (img) img.classList.remove("is-zoomed");
+}
+
 function closeDrawer() {
+  closeLightbox();
   state.drawerId = null;
   document.getElementById("drawer-backdrop").classList.add("hidden");
   document.getElementById("detail-drawer").classList.add("hidden");
+  highlightListing(null, false);
 }
 
 function closeFiltersPopover() {
@@ -1003,33 +1199,38 @@ function closeFiltersPopover() {
 }
 
 function toggleSave(id) {
-  if (state.saved.has(id)) {
-    state.saved.delete(id);
-    showToast("Removed from saved");
-  } else {
+  const willAdd = !state.saved.has(id);
+  if (willAdd) {
     state.saved.add(id);
     state.hidden.delete(id);
     saveSet(STORAGE_HIDDEN, state.hidden);
-    showToast("Saved apartment");
+    showToast("Saved for both of you");
+  } else {
+    state.saved.delete(id);
+    showToast("Removed from saved");
   }
   saveSet(STORAGE_SAVED, state.saved);
   applyFilters(false);
-  if (state.drawerId === id) renderDrawer();
+  if (state.drawerId === id) updateDrawerHeaderButtons();
+  mutateSharedState("saved", id, willAdd);
 }
 
 function toggleHide(id) {
-  if (state.hidden.has(id)) {
-    state.hidden.delete(id);
-    showToast("Restored apartment");
-  } else {
+  const willHide = !state.hidden.has(id);
+  if (willHide) {
     state.hidden.add(id);
     state.saved.delete(id);
     saveSet(STORAGE_SAVED, state.saved);
-    showToast("Hidden");
+    showToast("Hidden for both of you");
     if (state.drawerId === id) closeDrawer();
+  } else {
+    state.hidden.delete(id);
+    showToast("Restored apartment");
   }
   saveSet(STORAGE_HIDDEN, state.hidden);
   applyFilters(false);
+  if (state.drawerId === id) updateDrawerHeaderButtons();
+  mutateSharedState("hidden", id, willHide);
 }
 
 function setView(view) {
@@ -1220,6 +1421,14 @@ function bindEvents() {
     }
   });
 
+  grid.addEventListener("pointerleave", () => {
+    if (state.drawerId) {
+      highlightListing(state.drawerId, false);
+    } else if (state.activeId) {
+      highlightListing(null, false);
+    }
+  });
+
   // Map popup -> open drawer
   mapEl.addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
@@ -1241,13 +1450,41 @@ function bindEvents() {
       stepDrawerPhoto(-1);
     } else if (e.target.id === "d-next") {
       stepDrawerPhoto(1);
+    } else if (e.target.id === "drawer-main-img" || e.target.id === "d-expand") {
+      openLightbox();
     } else if (e.target.dataset.thumb !== undefined) {
       updateDrawerPhoto(Number(e.target.dataset.thumb));
     }
   });
 
+  // Fullscreen lightbox interactions
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  document.getElementById("lightbox-prev").addEventListener("click", (e) => {
+    e.stopPropagation();
+    stepDrawerPhoto(-1);
+    renderLightbox();
+  });
+  document.getElementById("lightbox-next").addEventListener("click", (e) => {
+    e.stopPropagation();
+    stepDrawerPhoto(1);
+    renderLightbox();
+  });
+  document.getElementById("lightbox-img").addEventListener("click", (e) => {
+    e.stopPropagation();
+    e.target.classList.toggle("is-zoomed");
+  });
+  document.getElementById("lightbox").addEventListener("click", (e) => {
+    if (e.target.id === "lightbox" || e.target.classList.contains("lightbox-stage")) {
+      closeLightbox();
+    }
+  });
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (state.lightboxOpen) {
+        closeLightbox();
+        return;
+      }
       if (state.drawerId) closeDrawer();
       closeFiltersPopover();
       return;
@@ -1255,10 +1492,20 @@ function bindEvents() {
     if (!state.drawerId) return;
     if (e.key === "ArrowLeft") {
       stepDrawerPhoto(-1);
+      if (state.lightboxOpen) renderLightbox();
     } else if (e.key === "ArrowRight") {
       stepDrawerPhoto(1);
+      if (state.lightboxOpen) renderLightbox();
     }
   });
+
+  window.addEventListener("focus", () => pullSharedState(false));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) pullSharedState(false);
+  });
+  setInterval(() => {
+    if (!document.hidden) pullSharedState(false);
+  }, 20000);
 }
 
 async function boot() {
@@ -1281,6 +1528,7 @@ async function boot() {
     });
     populateFilterOptions();
     applyFilters(true);
+    pullSharedState(true);
   } catch (err) {
     document.getElementById("result-summary").textContent = "Could not load listings";
     document.getElementById("cards-grid").innerHTML =
