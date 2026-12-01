@@ -1,10 +1,10 @@
-/* SF Housing Hunt - Interactive Map & Photo Aggregator */
+/* SF Housing - Photo-first aggregator with synced Leaflet map */
 
-const STORAGE_STARRED = "sf_housing_starred_v1";
-const STORAGE_DISMISSED = "sf_housing_dismissed_v1";
+const STORAGE_SAVED = "sf_housing_starred_v1";
+const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
 
 const state = {
-  data: null,
+  meta: {},
   listings: [],
   filtered: [],
   search: "",
@@ -13,13 +13,15 @@ const state = {
   tier: "all",
   sort: "score",
   view: "split",
-  chips: new Set(),
+  savedOnly: false,
+  flags: new Set(),
   filterByMap: false,
-  starred: new Set(loadJson(STORAGE_STARRED, [])),
-  dismissed: new Set(loadJson(STORAGE_DISMISSED, [])),
-  carouselIndex: new Map(),
+  saved: new Set(loadJson(STORAGE_SAVED, [])),
+  hidden: new Set(loadJson(STORAGE_HIDDEN, [])),
+  photoIdx: new Map(),
   activeId: null,
-  lightbox: { listing: null, idx: 0 },
+  drawerId: null,
+  drawerPhotoIdx: 0,
 };
 
 let map = null;
@@ -50,15 +52,21 @@ function esc(val) {
     .replace(/'/g, "&#39;");
 }
 
-function formatPrice(p) {
+function fmtPrice(p) {
   const n = Number(p);
   return Number.isFinite(n) && n > 0 ? `$${n.toLocaleString()}` : "Unlisted";
 }
 
-function formatShortPrice(p) {
+function fmtPinPrice(p) {
   const n = Number(p);
   if (!Number.isFinite(n) || n <= 0) return "?";
-  return `$${(n / 1000).toFixed(1)}k`;
+  return `$${n.toLocaleString()}`;
+}
+
+function shortAddress(addr) {
+  return String(addr || "")
+    .replace(/,?\s*San Francisco,?\s*CA\s*\d{0,5}/i, "")
+    .trim();
 }
 
 function showToast(msg) {
@@ -66,74 +74,91 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+  showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
 }
 
 function initMap() {
   map = L.map("map", {
-    center: [37.769, -122.433],
+    center: [37.770, -122.437],
     zoom: 13,
     zoomControl: true,
+    preferCanvas: false,
   });
 
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 19,
-  }).addTo(map);
+  });
+
+  let tileErrors = 0;
+  let switchedToFallback = false;
+  osm.on("tileerror", () => {
+    tileErrors += 1;
+    if (tileErrors >= 4 && !switchedToFallback) {
+      switchedToFallback = true;
+      map.removeLayer(osm);
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        { attribution: "Tiles &copy; Esri", maxZoom: 19 }
+      ).addTo(map);
+    }
+  });
+  osm.addTo(map);
 
   markersLayer = L.layerGroup().addTo(map);
 
   map.on("moveend", () => {
-    if (state.filterByMap) {
-      applyFilters(false);
-    }
+    if (state.filterByMap) applyFilters(false);
   });
+
+  const mapEl = document.getElementById("map");
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => {
+      if (map) map.invalidateSize(false);
+    }).observe(mapEl);
+  }
 }
 
-function hasFeature(listing, kind) {
-  const blob = [
-    listing.laundry,
-    listing.rent_control,
-    listing.parking,
-    listing.wfh_fit,
-    listing.light_and_character,
-    listing.why_ranked_here,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-
-  if (kind === "in_unit_laundry") {
-    return /in[\s\-]?unit/.test((listing.laundry || "").toLowerCase());
-  }
-  if (kind === "rent_control") {
-    const rc = (listing.rent_control || "").toLowerCase();
-    return rc.includes("yes") || rc.includes("pre-1979") || rc.includes("likely");
-  }
-  if (kind === "parking") {
-    const pk = (listing.parking || "").toLowerCase();
-    return pk.includes("included") || pk.includes("garage") || pk.includes("dedicated") || pk.includes("available");
-  }
-  return blob.includes(kind);
+function checkFeature(item, flag) {
+  if (flag === "in_unit_laundry") return /in[\s\-]?unit/i.test(item.laundry || "");
+  if (flag === "rent_control") return /yes|pre-1979|likely/i.test(item.rent_control || "");
+  if (flag === "parking") return /included|garage|dedicated|available/i.test(item.parking || "");
+  return false;
 }
 
-function matchesBeds(listing, target) {
+function matchesBeds(item, target) {
   if (target === "all") return true;
-  const b = String(listing.beds || "").toLowerCase();
+  const b = String(item.beds || "").toLowerCase();
   if (target === "1") return b.startsWith("1") || b.includes("1-2");
   if (target === "2") return b.startsWith("2") || b.includes("1-2");
   return true;
 }
 
+function conciseCardNote(item) {
+  const parts = [];
+  if (item.status === "PRICE_DROP" && item.price_drop_amount) {
+    parts.push(`Price drop -$${Number(item.price_drop_amount).toLocaleString()}`);
+  }
+  if (/in[\s\-]?unit/i.test(item.laundry || "")) parts.push("In-unit W/D");
+  if (/garage|included|available/i.test(item.parking || "")) parts.push("Parking avail");
+  if (/walk-in|closet/i.test(`${item.wfh_fit || ""} ${item.why_ranked_here || ""}`)) parts.push("Big closets");
+  if (/top floor|bright|hardwood/i.test(item.light_and_character || "")) parts.push("Bright, hardwood");
+  if (parts.length === 0) {
+    if (item.neighborhood_tier === "Tier 1") parts.push("Top neighborhood");
+    else if (item.neighborhood_tier) parts.push(item.neighborhood_tier);
+  }
+  return parts.slice(0, 2).join(" · ");
+}
+
 function applyFilters(refitMap = false) {
   const q = state.search.trim().toLowerCase();
   const bounds = state.filterByMap && map ? map.getBounds() : null;
+  const showHidden = state.flags.has("show_dismissed");
 
   const out = state.listings.filter((item) => {
     const id = item.id;
-    const isDismissed = state.dismissed.has(id);
-    const showDismissed = state.chips.has("show_dismissed");
-    if (isDismissed && !showDismissed) return false;
+    if (state.hidden.has(id) && !showHidden) return false;
+    if (state.savedOnly && !state.saved.has(id)) return false;
 
     if (item.price && Number(item.price) > state.maxPrice) return false;
     if (!matchesBeds(item, state.beds)) return false;
@@ -141,26 +166,21 @@ function applyFilters(refitMap = false) {
     if (state.tier === "Tier 1" && item.neighborhood_tier !== "Tier 1") return false;
     if (state.tier === "Tier 2" && !["Tier 1", "Tier 2"].includes(item.neighborhood_tier)) return false;
 
-    if (state.chips.has("new_today") && !item.is_new_today) return false;
-    if (state.chips.has("price_drop") && item.status !== "PRICE_DROP") return false;
-    if (state.chips.has("under_5000") && (!item.price || Number(item.price) >= 5000)) return false;
-    if (state.chips.has("under_4500") && (!item.price || Number(item.price) >= 4500)) return false;
-    if (state.chips.has("in_unit_laundry") && !hasFeature(item, "in_unit_laundry")) return false;
-    if (state.chips.has("rent_control") && !hasFeature(item, "rent_control")) return false;
-    if (state.chips.has("parking") && !hasFeature(item, "parking")) return false;
-    if (state.chips.has("starred") && !state.starred.has(id)) return false;
+    if (state.flags.has("new_today") && !item.is_new_today) return false;
+    if (state.flags.has("price_drop") && item.status !== "PRICE_DROP") return false;
+    if (state.flags.has("in_unit_laundry") && !checkFeature(item, "in_unit_laundry")) return false;
+    if (state.flags.has("rent_control") && !checkFeature(item, "rent_control")) return false;
+    if (state.flags.has("parking") && !checkFeature(item, "parking")) return false;
 
     if (q) {
       const hay = [
-        item.title,
         item.address,
         item.neighborhood,
-        item.why_ranked_here,
-        item.watchouts,
+        item.title,
         item.laundry,
+        item.parking,
         item.wfh_fit,
-        item.light_and_character,
-        (item.urls || []).map((u) => u.source).join(" "),
+        item.why_ranked_here,
       ]
         .filter(Boolean)
         .join(" ")
@@ -168,51 +188,57 @@ function applyFilters(refitMap = false) {
       if (!hay.includes(q)) return false;
     }
 
-    if (bounds && item.lat && item.lng) {
-      if (!bounds.contains([item.lat, item.lng])) return false;
+    if (bounds && item.lat && item.lng && !bounds.contains([item.lat, item.lng])) {
+      return false;
     }
 
     return true;
   });
 
   out.sort((a, b) => {
-    if (state.sort === "price_asc") {
-      return (Number(a.price) || 99999) - (Number(b.price) || 99999);
-    }
+    if (state.sort === "price_asc") return (Number(a.price) || 99999) - (Number(b.price) || 99999);
     if (state.sort === "newest") {
-      const da = String(a.first_seen || a.date || "");
-      const db = String(b.first_seen || b.date || "");
-      if (db !== da) return db.localeCompare(da);
-      return (Number(b.score) || 0) - (Number(a.score) || 0);
+      const d = String(b.first_seen || "").localeCompare(String(a.first_seen || ""));
+      return d !== 0 ? d : (Number(b.score) || 0) - (Number(a.score) || 0);
     }
-    if (state.sort === "sqft_desc") {
-      return (Number(b.sqft) || 0) - (Number(a.sqft) || 0);
-    }
-    // Default: best match (score desc, then price asc)
+    if (state.sort === "sqft_desc") return (Number(b.sqft) || 0) - (Number(a.sqft) || 0);
     const sd = (Number(b.score) || 0) - (Number(a.score) || 0);
     return sd !== 0 ? sd : (Number(a.price) || 99999) - (Number(b.price) || 99999);
   });
 
   state.filtered = out;
-  updateCounts();
+  updateHeaderCounts();
   renderCards();
   renderMarkers(refitMap);
 }
 
-function updateCounts() {
-  document.getElementById("starred-count").textContent = String(state.starred.size);
-  document.getElementById("dismissed-count").textContent = String(state.dismissed.size);
-  const total = state.listings.length;
-  const shown = state.filtered.length;
-  document.getElementById("result-count").textContent =
-    shown === total ? `${shown} listings` : `Showing ${shown} of ${total}`;
+function updateHeaderCounts() {
+  const savedCount = state.saved.size;
+  const savedBadge = document.getElementById("starred-count");
+  savedBadge.textContent = savedCount ? `(${savedCount})` : "";
+  savedBadge.classList.toggle("hidden", savedCount === 0);
+
+  document.getElementById("dismissed-count").textContent = String(state.hidden.size);
+  document.getElementById("copy-starred-btn").classList.toggle("hidden", savedCount === 0);
+
+  let extraFilters = state.flags.size;
+  if (state.tier !== "all") extraFilters += 1;
+  if (state.sort !== "score") extraFilters += 1;
+  const fc = document.getElementById("filters-count");
+  fc.textContent = extraFilters ? `(${extraFilters})` : "";
+  fc.classList.toggle("hidden", extraFilters === 0);
+  document.getElementById("filters-btn").classList.toggle("has-active", extraFilters > 0);
+
+  const updated = state.meta.updated_date ? ` · Updated ${state.meta.updated_date}` : "";
+  document.getElementById("result-summary").textContent =
+    `${state.filtered.length} apartment${state.filtered.length === 1 ? "" : "s"}${updated}`;
 }
 
 function renderCards() {
   const grid = document.getElementById("cards-grid");
   const empty = document.getElementById("empty-state");
 
-  if (state.filtered.length === 0) {
+  if (!state.filtered.length) {
     grid.innerHTML = "";
     empty.classList.remove("hidden");
     return;
@@ -223,115 +249,56 @@ function renderCards() {
     .map((item, idx) => {
       const id = item.id;
       const photos = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
-      const photoIdx = state.carouselIndex.get(id) || 0;
-      const safeIdx = photos.length ? photoIdx % photos.length : 0;
-      const isStarred = state.starred.has(id);
-      const isDismissed = state.dismissed.has(id);
-      const tierCls =
-        item.neighborhood_tier === "Tier 1"
-          ? "tier-1"
-          : item.neighborhood_tier === "Tier 2"
-          ? "tier-2"
-          : "tier-3";
+      const curIdx = photos.length ? (state.photoIdx.get(id) || 0) % photos.length : 0;
+      const isSaved = state.saved.has(id);
+      const isHidden = state.hidden.has(id);
+      const primaryLink = item.urls && item.urls[0] ? item.urls[0] : null;
 
       const specs = [
         item.beds ? `${esc(item.beds)} bd` : null,
         item.baths ? `${esc(item.baths)} ba` : null,
-        item.sqft ? `${Number(item.sqft).toLocaleString()} sq ft` : null,
+        item.sqft ? `${Number(item.sqft).toLocaleString()} sf` : null,
       ]
         .filter(Boolean)
         .join(" · ");
 
-      const pills = [];
-      if (item.laundry && !/verify/i.test(item.laundry)) {
-        const good = /in[\s\-]?unit/i.test(item.laundry);
-        pills.push(`<span class="fpill ${good ? "fpill-good" : ""}">${esc(item.laundry)}</span>`);
-      }
-      if (item.rent_control && !/verify/i.test(item.rent_control)) {
-        const good = /yes|pre-1979|likely/i.test(item.rent_control);
-        pills.push(`<span class="fpill ${good ? "fpill-good" : ""}">RC: ${esc(item.rent_control)}</span>`);
-      }
-      if (item.parking && !/verify/i.test(item.parking)) {
-        const good = /included|garage|dedicated/i.test(item.parking);
-        pills.push(`<span class="fpill ${good ? "fpill-good" : ""}">${esc(item.parking)}</span>`);
-      }
-      if (item.wfh_fit && !/verify/i.test(item.wfh_fit)) {
-        pills.push(`<span class="fpill">${esc(item.wfh_fit)}</span>`);
-      }
-
+      const loadingAttr = idx < 8 ? "eager" : "lazy";
       const photoHtml = photos.length
-        ? `<img src="${esc(photos[safeIdx])}" alt="${esc(item.title || item.address)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-           <div class="carousel-fallback hidden"><span>Photo unavailable</span><small>${esc(item.neighborhood || "San Francisco")}</small></div>`
-        : `<div class="carousel-fallback"><span>Open listing to view photos</span><small>${esc(item.neighborhood || "San Francisco")}</small></div>`;
+        ? `<img src="${esc(photos[curIdx])}" alt="${esc(shortAddress(item.address))}" loading="${loadingAttr}" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+           <div class="photo-empty hidden">Photo unavailable</div>`
+        : `<div class="photo-empty">No photos</div>`;
 
-      const navHtml =
+      const dotsCount = Math.min(photos.length, 5);
+      const dotsHtml =
         photos.length > 1
-          ? `<button type="button" class="carousel-btn carousel-prev" data-action="prev" data-id="${esc(id)}" aria-label="Previous photo">&#8249;</button>
-             <button type="button" class="carousel-btn carousel-next" data-action="next" data-id="${esc(id)}" aria-label="Next photo">&#8250;</button>
-             <span class="photo-count">${safeIdx + 1} / ${photos.length}</span>`
-          : photos.length === 1
-          ? `<span class="photo-count">1 photo</span>`
+          ? `<button type="button" class="photo-arrow photo-prev" data-action="prev" data-id="${esc(id)}" aria-label="Previous photo">&#8249;</button>
+             <button type="button" class="photo-arrow photo-next" data-action="next" data-id="${esc(id)}" aria-label="Next photo">&#8250;</button>
+             <div class="photo-dots">${Array.from({ length: dotsCount }, (_, i) => `<span class="photo-dot ${i === (curIdx % dotsCount) ? "active" : ""}"></span>`).join("")}</div>`
           : "";
 
-      const statusBadge =
-        item.status === "PRICE_DROP" && item.price_drop_amount
-          ? `<span class="badge badge-drop">-$${Number(item.price_drop_amount).toLocaleString()}</span>`
-          : item.is_new_today
-          ? `<span class="badge badge-new">NEW</span>`
-          : "";
-
-      const linksHtml = (item.urls || [])
-        .filter((u) => u && u.url)
-        .map(
-          (u) =>
-            `<a class="source-link" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">${esc(u.source || "Listing")} &#8599;</a>`
-        )
-        .join("");
+      const note = conciseCardNote(item);
 
       return `
-        <article class="card ${state.activeId === id ? "highlighted" : ""} ${isDismissed ? "dismissed" : ""}" data-id="${esc(id)}">
-          <div class="carousel" data-action="lightbox" data-id="${esc(id)}">
+        <article class="card ${state.activeId === id ? "is-selected" : ""} ${isHidden ? "is-hidden-item" : ""}" data-id="${esc(id)}">
+          <div class="photo-frame">
             ${photoHtml}
-            ${navHtml}
-            <div class="card-badges">
-              <span class="badge badge-score">#${idx + 1} · ${esc(item.score)}/100</span>
-              ${statusBadge}
-            </div>
-            <div class="card-actions-overlay">
-              <button type="button" class="icon-btn ${isStarred ? "starred" : ""}" data-action="star" data-id="${esc(id)}" title="${isStarred ? "Unstar" : "Star favorite"}" aria-label="Star listing">
-                ${isStarred ? "&#9733;" : "&#9734;"}
-              </button>
-              <button type="button" class="icon-btn ${isDismissed ? "dismissed-btn" : ""}" data-action="dismiss" data-id="${esc(id)}" title="${isDismissed ? "Restore" : "Dismiss listing"}" aria-label="Dismiss listing">
-                &times;
-              </button>
+            ${dotsHtml}
+            <div class="card-tools">
+              <button type="button" class="tool-icon ${isSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-label="${isSaved ? "Unsave" : "Save"}" title="${isSaved ? "Unsave" : "Save"}">${isSaved ? "&#9733;" : "&#9734;"}</button>
+              <button type="button" class="tool-icon" data-action="hide" data-id="${esc(id)}" aria-label="${isHidden ? "Restore" : "Hide"}" title="${isHidden ? "Restore" : "Hide"}">&times;</button>
             </div>
           </div>
-
-          <div class="card-body">
-            <div class="price-row">
-              <div><span class="price-main">${formatPrice(item.price)}</span><span class="price-unit">/mo</span></div>
-              <div class="specs-inline">${specs}</div>
+          <div class="card-info">
+            <div class="card-line-1">
+              <span class="card-price">${fmtPrice(item.price)}</span>
+              <span class="card-specs">${specs}</span>
             </div>
-
-            <div class="title-row">
-              <button type="button" class="address-btn" data-action="locate" data-id="${esc(id)}">${esc(item.address || item.title)}</button>
+            <div class="card-line-2">
+              ${esc(shortAddress(item.address) || item.title)} <span class="card-hood">· ${esc(item.neighborhood || "SF")}</span>
             </div>
-
-            <div class="hood-row">
-              <span class="tier-tag ${tierCls}">${esc(item.neighborhood_tier || "SF")}</span>
-              <span>${esc(item.neighborhood || "San Francisco")}</span>
-              ${item.first_seen ? `<span>&middot; Found ${esc(item.first_seen)}</span>` : ""}
-            </div>
-
-            ${pills.length ? `<div class="feature-pills">${pills.join("")}</div>` : ""}
-
-            ${item.why_ranked_here ? `<p class="summary-text">${esc(item.why_ranked_here)}</p>` : ""}
-
-            ${item.watchouts ? `<div class="watchout-box"><strong>Watchout</strong> ${esc(item.watchouts)}</div>` : ""}
-
-            <div class="card-footer">
-              <div class="source-links">${linksHtml}</div>
-              ${item.lat && item.lng ? `<button type="button" class="locate-btn" data-action="locate" data-id="${esc(id)}">Map</button>` : ""}
+            <div class="card-line-3">
+              <span class="card-note">${esc(note)}</span>
+              ${primaryLink ? `<a class="card-ext-link" href="${esc(primaryLink.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.source)} &#8599;</a>` : ""}
             </div>
           </div>
         </article>
@@ -340,52 +307,67 @@ function renderCards() {
     .join("");
 }
 
-function createPinIcon(item, isActive) {
-  const tierCls =
-    item.neighborhood_tier === "Tier 1"
-      ? "t1"
-      : item.neighborhood_tier === "Tier 2"
-      ? "t2"
-      : "t3";
-  const starCls = state.starred.has(item.id) ? "starred-pin" : "";
-  const actCls = isActive ? "active-pin" : "";
-  return L.divIcon({
-    className: "",
-    html: `<div class="price-pin ${tierCls} ${starCls} ${actCls}">${formatShortPrice(item.price)}</div>`,
-    iconSize: [52, 24],
-    iconAnchor: [26, 12],
-  });
-}
-
 function renderMarkers(refit = false) {
   if (!map || !markersLayer) return;
   markersLayer.clearLayers();
   markersById.clear();
 
   const coords = [];
+  const used = new Map();
+
   state.filtered.forEach((item) => {
     if (!item.lat || !item.lng) return;
-    const pos = [Number(item.lat), Number(item.lng)];
-    coords.push(pos);
+    let lat = Number(item.lat);
+    let lng = Number(item.lng);
+    // Slightly separate identical coordinates so overlapping SF addresses stay clickable
+    const cell = `${lat.toFixed(4)},${lng.toFixed(4)}`;
+    const count = used.get(cell) || 0;
+    if (count > 0) {
+      const angle = count * 1.4;
+      lat += Math.cos(angle) * 0.00035;
+      lng += Math.sin(angle) * 0.00035;
+    }
+    used.set(cell, count + 1);
+    coords.push([lat, lng]);
 
-    const marker = L.marker(pos, {
-      icon: createPinIcon(item, state.activeId === item.id),
-      zIndexOffset: state.activeId === item.id ? 900 : item.neighborhood_tier === "Tier 1" ? 300 : 100,
+    const tierCls = item.neighborhood_tier === "Tier 1" ? "tier-1" : "tier-2";
+    const savedCls = state.saved.has(item.id) ? "is-saved" : "";
+    const activeCls = state.activeId === item.id ? "is-active" : "";
+
+    const icon = L.divIcon({
+      className: "sf-pin-wrap",
+      html: `<div class="sf-pin ${tierCls} ${savedCls} ${activeCls}">${fmtPinPrice(item.price)}</div>`,
+      iconSize: [64, 26],
+      iconAnchor: [32, 13],
     });
 
-    const firstImg = item.images && item.images.length ? item.images[0] : "";
-    const firstUrl = item.urls && item.urls.length ? item.urls[0].url : "";
+    const marker = L.marker([lat, lng], {
+      icon,
+      zIndexOffset: state.activeId === item.id ? 1000 : item.neighborhood_tier === "Tier 1" ? 200 : 50,
+    });
+
+    const img = item.images && item.images.length ? item.images[0] : "";
+    const link = item.urls && item.urls[0] ? item.urls[0] : null;
     const popupHtml = `
-      <div class="popup-card">
-        ${firstImg ? `<img src="${esc(firstImg)}" referrerpolicy="no-referrer" alt="" />` : ""}
-        <div class="popup-price">${formatPrice(item.price)}/mo &middot; ${esc(item.score)}/100</div>
-        <div class="popup-addr">${esc(item.address || item.title)}</div>
-        <div class="popup-meta">${esc(item.neighborhood || "")} &middot; ${esc(item.beds || "?")}bd / ${esc(item.baths || "?")}ba${item.sqft ? " · " + item.sqft + " sq ft" : ""}</div>
-        ${firstUrl ? `<a class="popup-link" href="${esc(firstUrl)}" target="_blank" rel="noopener noreferrer">Open Listing &#8599;</a>` : ""}
+      <div class="popup-box" data-open-drawer="${esc(item.id)}">
+        ${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" alt="" />` : ""}
+        <div class="popup-text">
+          <div class="popup-price">${fmtPrice(item.price)} · ${esc(item.beds || "?")} bd</div>
+          <div class="popup-addr">${esc(shortAddress(item.address) || item.title)}</div>
+          <div class="popup-links">
+            <button type="button" data-open-drawer="${esc(item.id)}">Photos &amp; notes</button>
+            ${link ? `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.source)} &#8599;</a>` : ""}
+          </div>
+        </div>
       </div>
     `;
-    marker.bindPopup(popupHtml, { maxWidth: 250 });
-    marker.on("click", () => selectListing(item.id, true));
+
+    marker.bindPopup(popupHtml, { closeButton: true, maxWidth: 250 });
+
+    // Never call setIcon() inside click handler - toggle class in place so popup stays open!
+    marker.on("click", () => {
+      highlightListing(item.id, true);
+    });
 
     marker.addTo(markersLayer);
     markersById.set(item.id, { marker, item });
@@ -396,95 +378,167 @@ function renderMarkers(refit = false) {
   }
 }
 
-function setActivePin(id) {
+function highlightListing(id, scrollCard = false) {
   if (state.activeId && markersById.has(state.activeId)) {
-    const prev = markersById.get(state.activeId);
-    prev.marker.setIcon(createPinIcon(prev.item, false));
-    prev.marker.setZIndexOffset(prev.item.neighborhood_tier === "Tier 1" ? 300 : 100);
+    const prevEntry = markersById.get(state.activeId);
+    const prevPin = prevEntry.marker.getElement()?.querySelector(".sf-pin");
+    if (prevPin) prevPin.classList.remove("is-active");
+    prevEntry.marker.setZIndexOffset(prevEntry.item.neighborhood_tier === "Tier 1" ? 200 : 50);
   }
   state.activeId = id;
   if (id && markersById.has(id)) {
-    const cur = markersById.get(id);
-    cur.marker.setIcon(createPinIcon(cur.item, true));
-    cur.marker.setZIndexOffset(1000);
+    const curEntry = markersById.get(id);
+    const curPin = curEntry.marker.getElement()?.querySelector(".sf-pin");
+    if (curPin) curPin.classList.add("is-active");
+    curEntry.marker.setZIndexOffset(1000);
   }
-}
 
-function selectListing(id, scrollCard = false) {
-  setActivePin(id);
-  document.querySelectorAll(".card.highlighted").forEach((el) => el.classList.remove("highlighted"));
-  const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
-  if (card) {
-    card.classList.add("highlighted");
-    if (scrollCard) {
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.querySelectorAll(".card.is-selected").forEach((el) => el.classList.remove("is-selected"));
+  if (id) {
+    const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    if (card) {
+      card.classList.add("is-selected");
+      if (scrollCard) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
 }
 
-function locateOnMap(id) {
-  const entry = markersById.get(id);
-  if (!entry || !map) return;
-  if (state.view === "list") {
-    setView("split");
-  }
-  selectListing(id, false);
-  map.setView(entry.marker.getLatLng(), Math.max(map.getZoom(), 15), { animate: true });
-  entry.marker.openPopup();
-}
-
-function stepCarousel(id, delta) {
+function stepCardPhoto(id, delta) {
   const item = state.listings.find((l) => l.id === id);
   if (!item || !item.images || item.images.length <= 1) return;
-  const cur = state.carouselIndex.get(id) || 0;
+  const cur = state.photoIdx.get(id) || 0;
   const next = (cur + delta + item.images.length) % item.images.length;
-  state.carouselIndex.set(id, next);
+  state.photoIdx.set(id, next);
 
   const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
   if (!card) return;
-  const img = card.querySelector(".carousel img");
-  const counter = card.querySelector(".photo-count");
+  const img = card.querySelector(".photo-frame img");
   if (img) {
     img.style.display = "block";
     img.src = item.images[next];
-    const fb = card.querySelector(".carousel-fallback");
+    const fb = card.querySelector(".photo-empty");
     if (fb) fb.classList.add("hidden");
   }
-  if (counter) counter.textContent = `${next + 1} / ${item.images.length}`;
+  const dots = card.querySelectorAll(".photo-dot");
+  if (dots.length) {
+    const activeDot = next % dots.length;
+    dots.forEach((d, i) => d.classList.toggle("active", i === activeDot));
+  }
 }
 
-function openLightbox(id) {
+function openDrawer(id) {
   const item = state.listings.find((l) => l.id === id);
-  if (!item || !item.images || item.images.length === 0) return;
-  state.lightbox.listing = item;
-  state.lightbox.idx = state.carouselIndex.get(id) || 0;
-  renderLightbox();
-  document.getElementById("lightbox").classList.remove("hidden");
+  if (!item) return;
+  state.drawerId = id;
+  state.drawerPhotoIdx = state.photoIdx.get(id) || 0;
+  highlightListing(id, false);
+  renderDrawer();
+  document.getElementById("drawer-backdrop").classList.remove("hidden");
+  document.getElementById("detail-drawer").classList.remove("hidden");
+
+  // Pan map subtly to listing without hijacking zoom
+  const entry = markersById.get(id);
+  if (entry && map && state.view === "split") {
+    map.panTo(entry.marker.getLatLng(), { animate: true });
+  }
 }
 
-function renderLightbox() {
-  const { listing, idx } = state.lightbox;
-  if (!listing) return;
-  const photos = listing.images;
-  const safeIdx = ((idx % photos.length) + photos.length) % photos.length;
-  state.lightbox.idx = safeIdx;
+function renderDrawer() {
+  const item = state.listings.find((l) => l.id === state.drawerId);
+  if (!item) return;
 
-  document.getElementById("lb-img").src = photos[safeIdx];
-  document.getElementById("lb-title").textContent = `${listing.address || listing.title} - ${formatPrice(listing.price)}/mo`;
-  document.getElementById("lb-counter").textContent = `${safeIdx + 1} / ${photos.length}`;
+  const isSaved = state.saved.has(item.id);
+  const isHidden = state.hidden.has(item.id);
+  const starBtn = document.getElementById("drawer-star");
+  starBtn.textContent = isSaved ? "Saved" : "Save";
+  starBtn.setAttribute("aria-pressed", String(isSaved));
+  document.getElementById("drawer-hide").textContent = isHidden ? "Restore" : "Hide";
 
-  const thumbs = document.getElementById("lb-thumbs");
-  thumbs.innerHTML = photos
-    .map(
-      (src, i) =>
-        `<img class="lb-thumb ${i === safeIdx ? "active" : ""}" src="${esc(src)}" data-idx="${i}" referrerpolicy="no-referrer" alt="" />`
+  const photos = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
+  const idx = photos.length ? ((state.drawerPhotoIdx % photos.length) + photos.length) % photos.length : 0;
+  state.drawerPhotoIdx = idx;
+
+  const specs = [
+    item.beds ? `${esc(item.beds)} bd` : null,
+    item.baths ? `${esc(item.baths)} ba` : null,
+    item.sqft ? `${Number(item.sqft).toLocaleString()} sq ft` : null,
+    item.neighborhood || null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const links = (item.urls || []).filter((u) => u && u.url);
+  const linksHtml = links
+    .map((u, i) =>
+      `<a class="${i === 0 ? "drawer-primary-link" : "drawer-secondary-link"}" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">Open on ${esc(u.source)} &#8599;</a>`
     )
     .join("");
+
+  const facts = [
+    ["Laundry", item.laundry],
+    ["Rent control", item.rent_control],
+    ["Parking", item.parking],
+    ["Layout", item.wfh_fit],
+  ].filter(([, v]) => v && !/^verify/i.test(String(v)));
+
+  const galleryHtml = photos.length
+    ? `<div class="gallery-main">
+         <img id="drawer-main-img" src="${esc(photos[idx])}" alt="${esc(shortAddress(item.address))}" referrerpolicy="no-referrer" />
+         ${photos.length > 1 ? `<button type="button" class="photo-arrow photo-prev" id="d-prev" aria-label="Previous photo">&#8249;</button><button type="button" class="photo-arrow photo-next" id="d-next" aria-label="Next photo">&#8250;</button>` : ""}
+         <span class="gallery-count">${idx + 1} / ${photos.length}</span>
+       </div>
+       ${photos.length > 1 ? `<div class="gallery-strip">${photos.map((p, i) => `<img class="gallery-thumb ${i === idx ? "active" : ""}" src="${esc(p)}" data-thumb="${i}" referrerpolicy="no-referrer" alt="" />`).join("")}</div>` : ""}`
+    : "";
+
+  document.getElementById("drawer-body").innerHTML = `
+    ${galleryHtml}
+    <div class="drawer-price-row">
+      <span class="drawer-price">${fmtPrice(item.price)}/mo</span>
+      <span class="drawer-score">Match ${esc(item.score)}/100</span>
+    </div>
+    <h2 class="drawer-address">${esc(shortAddress(item.address) || item.title)}</h2>
+    <p class="drawer-sub">${specs}</p>
+    <div class="drawer-cta-row">${linksHtml}</div>
+    ${item.why_ranked_here ? `<div class="drawer-section"><h2>Summary</h2><p>${esc(item.why_ranked_here)}</p></div>` : ""}
+    ${item.watchouts ? `<div class="drawer-section"><h2>Watchout</h2><p>${esc(item.watchouts)}</p></div>` : ""}
+    ${facts.length ? `<div class="drawer-section"><h2>Details</h2><ul class="facts-list">${facts.map(([k, v]) => `<li><span class="fact-k">${esc(k)}</span><span class="fact-v">${esc(v)}</span></li>`).join("")}</ul></div>` : ""}
+  `;
 }
 
-function closeLightbox() {
-  document.getElementById("lightbox").classList.add("hidden");
-  state.lightbox.listing = null;
+function closeDrawer() {
+  state.drawerId = null;
+  document.getElementById("drawer-backdrop").classList.add("hidden");
+  document.getElementById("detail-drawer").classList.add("hidden");
+}
+
+function toggleSave(id) {
+  if (state.saved.has(id)) {
+    state.saved.delete(id);
+    showToast("Removed from saved");
+  } else {
+    state.saved.add(id);
+    state.hidden.delete(id);
+    saveSet(STORAGE_HIDDEN, state.hidden);
+    showToast("Saved apartment");
+  }
+  saveSet(STORAGE_SAVED, state.saved);
+  applyFilters(false);
+  if (state.drawerId === id) renderDrawer();
+}
+
+function toggleHide(id) {
+  if (state.hidden.has(id)) {
+    state.hidden.delete(id);
+    showToast("Restored apartment");
+  } else {
+    state.hidden.add(id);
+    state.saved.delete(id);
+    saveSet(STORAGE_SAVED, state.saved);
+    showToast("Hidden");
+    if (state.drawerId === id) closeDrawer();
+  }
+  saveSet(STORAGE_HIDDEN, state.hidden);
+  applyFilters(false);
 }
 
 function setView(view) {
@@ -492,31 +546,32 @@ function setView(view) {
   const ws = document.getElementById("workspace");
   ws.classList.remove("view-split", "view-list", "view-map");
   ws.classList.add(`view-${view}`);
-  document.querySelectorAll("#view-toggle .seg-btn").forEach((b) => {
+  document.querySelectorAll("#view-toggle .seg-item").forEach((b) => {
     b.classList.toggle("active", b.dataset.view === view);
   });
   if (map && view !== "list") {
-    setTimeout(() => map.invalidateSize(), 120);
+    setTimeout(() => map.invalidateSize(false), 100);
   }
 }
 
-function resetAllFilters() {
+function resetFilters() {
   state.search = "";
   state.maxPrice = 5500;
   state.beds = "all";
   state.tier = "all";
   state.sort = "score";
-  state.chips.clear();
+  state.savedOnly = false;
+  state.flags.clear();
   state.filterByMap = false;
 
   document.getElementById("search-input").value = "";
-  document.getElementById("price-slider").value = "5500";
-  document.getElementById("price-label").textContent = "$5,500";
+  document.getElementById("price-select").value = "5500";
   document.getElementById("tier-select").value = "all";
   document.getElementById("sort-select").value = "score";
   document.getElementById("map-bounds-checkbox").checked = false;
-  document.querySelectorAll("#beds-filter .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.beds === "all"));
-  document.querySelectorAll("#quick-chips .chip").forEach((c) => c.classList.remove("active"));
+  document.getElementById("starred-btn").setAttribute("aria-pressed", "false");
+  document.querySelectorAll("#beds-filter .seg-item").forEach((b) => b.classList.toggle("active", b.dataset.beds === "all"));
+  document.querySelectorAll('#filters-popover input[type="checkbox"]').forEach((c) => { c.checked = false; });
 
   applyFilters(true);
 }
@@ -527,168 +582,156 @@ function bindEvents() {
     applyFilters(false);
   });
 
-  document.getElementById("price-slider").addEventListener("input", (e) => {
+  document.getElementById("price-select").addEventListener("change", (e) => {
     state.maxPrice = Number(e.target.value);
-    document.getElementById("price-label").textContent = `$${state.maxPrice.toLocaleString()}`;
     applyFilters(false);
   });
 
   document.getElementById("beds-filter").addEventListener("click", (e) => {
-    const btn = e.target.closest(".seg-btn");
+    const btn = e.target.closest(".seg-item");
     if (!btn) return;
     state.beds = btn.dataset.beds;
-    document.querySelectorAll("#beds-filter .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("#beds-filter .seg-item").forEach((b) => b.classList.toggle("active", b === btn));
     applyFilters(false);
+  });
+
+  document.getElementById("view-toggle").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-item");
+    if (!btn) return;
+    setView(btn.dataset.view);
+  });
+
+  // Filters popover
+  const filtersBtn = document.getElementById("filters-btn");
+  const popover = document.getElementById("filters-popover");
+  filtersBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = popover.classList.toggle("hidden") === false;
+    filtersBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.getElementById("close-filters-btn").addEventListener("click", () => {
+    popover.classList.add("hidden");
+    filtersBtn.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("click", (e) => {
+    if (!popover.classList.contains("hidden") && !popover.contains(e.target) && e.target !== filtersBtn) {
+      popover.classList.add("hidden");
+      filtersBtn.setAttribute("aria-expanded", "false");
+    }
   });
 
   document.getElementById("tier-select").addEventListener("change", (e) => {
     state.tier = e.target.value;
     applyFilters(false);
   });
-
   document.getElementById("sort-select").addEventListener("change", (e) => {
     state.sort = e.target.value;
     applyFilters(false);
   });
-
-  document.getElementById("view-toggle").addEventListener("click", (e) => {
-    const btn = e.target.closest(".seg-btn");
-    if (!btn) return;
-    setView(btn.dataset.view);
-  });
-
-  document.getElementById("quick-chips").addEventListener("click", (e) => {
-    const chip = e.target.closest(".chip");
-    if (!chip) return;
-    const key = chip.dataset.chip;
-    if (state.chips.has(key)) {
-      state.chips.delete(key);
-      chip.classList.remove("active");
-    } else {
-      state.chips.add(key);
-      chip.classList.add("active");
-    }
+  popover.addEventListener("change", (e) => {
+    const cb = e.target.closest('input[data-filter]');
+    if (!cb) return;
+    if (cb.checked) state.flags.add(cb.dataset.filter);
+    else state.flags.delete(cb.dataset.filter);
     applyFilters(false);
   });
+
+  document.getElementById("starred-btn").addEventListener("click", () => {
+    state.savedOnly = !state.savedOnly;
+    document.getElementById("starred-btn").setAttribute("aria-pressed", String(state.savedOnly));
+    applyFilters(false);
+  });
+
+  document.getElementById("reset-filters-btn").addEventListener("click", resetFilters);
+  document.getElementById("empty-reset-btn").addEventListener("click", resetFilters);
 
   document.getElementById("map-bounds-checkbox").addEventListener("change", (e) => {
     state.filterByMap = e.target.checked;
     applyFilters(false);
   });
-
   document.getElementById("fit-bounds-btn").addEventListener("click", () => {
     state.filterByMap = false;
     document.getElementById("map-bounds-checkbox").checked = false;
     applyFilters(true);
   });
 
-  document.getElementById("reset-filters-btn").addEventListener("click", resetAllFilters);
-  document.getElementById("empty-reset-btn").addEventListener("click", resetAllFilters);
-
   document.getElementById("copy-starred-btn").addEventListener("click", async () => {
-    const favs = state.listings.filter((l) => state.starred.has(l.id));
-    if (!favs.length) {
-      showToast("No starred listings yet");
-      return;
-    }
-    const text = favs
-      .map((l) => {
-        const link = l.urls && l.urls[0] ? l.urls[0].url : "";
-        return `${l.address || l.title} (${formatPrice(l.price)}/mo, ${l.beds || "?"}bd, ${l.neighborhood}) - ${link}`;
-      })
+    const items = state.listings.filter((l) => state.saved.has(l.id));
+    if (!items.length) return;
+    const text = items
+      .map((l) => `${shortAddress(l.address)} (${fmtPrice(l.price)}, ${l.neighborhood}) - ${l.urls?.[0]?.url || ""}`)
       .join("\n");
     try {
       await navigator.clipboard.writeText(text);
-      showToast(`Copied ${favs.length} starred listing${favs.length > 1 ? "s" : ""}`);
+      showToast(`Copied ${items.length} saved link${items.length === 1 ? "" : "s"}`);
     } catch {
-      showToast("Clipboard permission denied");
+      showToast("Clipboard unavailable");
     }
   });
 
-  // Delegated card interactions
+  // Card clicks & hover sync
   const grid = document.getElementById("cards-grid");
   grid.addEventListener("click", (e) => {
-    const target = e.target.closest("[data-action]");
-    if (!target) return;
-    const action = target.dataset.action;
-    const id = target.dataset.id;
-
-    if (action === "prev") {
+    if (e.target.closest("[data-stop]")) return;
+    const btn = e.target.closest("[data-action]");
+    if (btn) {
       e.stopPropagation();
-      stepCarousel(id, -1);
-    } else if (action === "next") {
-      e.stopPropagation();
-      stepCarousel(id, 1);
-    } else if (action === "star") {
-      e.stopPropagation();
-      if (state.starred.has(id)) {
-        state.starred.delete(id);
-        showToast("Removed star");
-      } else {
-        state.starred.add(id);
-        state.dismissed.delete(id);
-        saveSet(STORAGE_DISMISSED, state.dismissed);
-        showToast("Starred favorite");
-      }
-      saveSet(STORAGE_STARRED, state.starred);
-      applyFilters(false);
-    } else if (action === "dismiss") {
-      e.stopPropagation();
-      if (state.dismissed.has(id)) {
-        state.dismissed.delete(id);
-        showToast("Restored listing");
-      } else {
-        state.dismissed.add(id);
-        state.starred.delete(id);
-        saveSet(STORAGE_STARRED, state.starred);
-        showToast("Dismissed listing");
-      }
-      saveSet(STORAGE_DISMISSED, state.dismissed);
-      applyFilters(false);
-    } else if (action === "locate") {
-      e.stopPropagation();
-      locateOnMap(id);
-    } else if (action === "lightbox") {
-      openLightbox(id);
+      const { action, id } = btn.dataset;
+      if (action === "prev") stepCardPhoto(id, -1);
+      else if (action === "next") stepCardPhoto(id, 1);
+      else if (action === "save") toggleSave(id);
+      else if (action === "hide") toggleHide(id);
+      return;
     }
+    const card = e.target.closest(".card[data-id]");
+    if (card) openDrawer(card.dataset.id);
   });
 
   grid.addEventListener("mouseover", (e) => {
     const card = e.target.closest(".card[data-id]");
     if (card && card.dataset.id !== state.activeId) {
-      setActivePin(card.dataset.id);
+      highlightListing(card.dataset.id, false);
     }
   });
 
-  // Lightbox controls
-  document.getElementById("lb-close").addEventListener("click", closeLightbox);
-  document.getElementById("lb-prev").addEventListener("click", () => {
-    state.lightbox.idx -= 1;
-    renderLightbox();
+  // Map popup -> open drawer
+  document.getElementById("map").addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    const trigger = e.target.closest("[data-open-drawer]");
+    if (trigger) openDrawer(trigger.dataset.openDrawer);
   });
-  document.getElementById("lb-next").addEventListener("click", () => {
-    state.lightbox.idx += 1;
-    renderLightbox();
+
+  // Drawer interactions
+  document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+  document.getElementById("drawer-star").addEventListener("click", () => {
+    if (state.drawerId) toggleSave(state.drawerId);
   });
-  document.getElementById("lb-thumbs").addEventListener("click", (e) => {
-    const t = e.target.closest(".lb-thumb");
-    if (!t) return;
-    state.lightbox.idx = Number(t.dataset.idx);
-    renderLightbox();
+  document.getElementById("drawer-hide").addEventListener("click", () => {
+    if (state.drawerId) toggleHide(state.drawerId);
   });
-  document.getElementById("lightbox").addEventListener("click", (e) => {
-    if (e.target.id === "lightbox") closeLightbox();
+  document.getElementById("drawer-body").addEventListener("click", (e) => {
+    if (e.target.id === "d-prev") {
+      state.drawerPhotoIdx -= 1;
+      renderDrawer();
+    } else if (e.target.id === "d-next") {
+      state.drawerPhotoIdx += 1;
+      renderDrawer();
+    } else if (e.target.dataset.thumb !== undefined) {
+      state.drawerPhotoIdx = Number(e.target.dataset.thumb);
+      renderDrawer();
+    }
   });
   document.addEventListener("keydown", (e) => {
-    if (!state.lightbox.listing) return;
-    if (e.key === "Escape") closeLightbox();
+    if (!state.drawerId) return;
+    if (e.key === "Escape") closeDrawer();
     if (e.key === "ArrowLeft") {
-      state.lightbox.idx -= 1;
-      renderLightbox();
+      state.drawerPhotoIdx -= 1;
+      renderDrawer();
     }
     if (e.key === "ArrowRight") {
-      state.lightbox.idx += 1;
-      renderLightbox();
+      state.drawerPhotoIdx += 1;
+      renderDrawer();
     }
   });
 }
@@ -701,27 +744,16 @@ async function boot() {
     const res = await fetch(`data/listings.json?t=${Date.now()}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const payload = await res.json();
-    state.data = payload;
+    state.meta = payload;
     state.listings = (payload.listings || []).map((item, i) => ({
       ...item,
       id: item.dedup_key || item.id || `listing_${i}`,
     }));
-
-    const meta = document.getElementById("freshness-meta");
-    const updated = payload.updated_date || payload.date || "Today";
-    const sources = payload.sources_scanned || 41;
-    meta.textContent = `Updated ${updated} · ${sources} SF sources`;
-
-    if (payload.headline) {
-      const banner = document.getElementById("headline-banner");
-      banner.innerHTML = `<div><strong>Latest scan (${esc(updated)})</strong> ${esc(payload.headline)}</div>`;
-      banner.classList.remove("hidden");
-    }
-
     applyFilters(true);
   } catch (err) {
-    document.getElementById("freshness-meta").textContent = "Failed to load listings";
-    document.getElementById("cards-grid").innerHTML = `<div class="empty-state"><h2>Could not load listings data</h2><p>${esc(err.message)}</p></div>`;
+    document.getElementById("result-summary").textContent = "Could not load listings";
+    document.getElementById("cards-grid").innerHTML =
+      `<div class="empty-state"><p class="empty-title">${esc(err.message)}</p></div>`;
   }
 }
 
