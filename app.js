@@ -16,6 +16,7 @@ const state = {
   source: "all",
   sort: "score",
   view: "split",
+  newOnly: true,
   savedOnly: false,
   flags: new Set(),
   filterByMap: false,
@@ -322,6 +323,14 @@ function populateFilterOptions() {
   }
 }
 
+function isFromLatestScan(item) {
+  if (!item) return false;
+  if (item.is_new_today) return true;
+  if (item.status === "PRICE_DROP") return true;
+  if (state.meta && state.meta.updated_date && item.first_seen === state.meta.updated_date) return true;
+  return false;
+}
+
 function applyFilters(refitMap = false) {
   const q = state.search.trim().toLowerCase();
   const bounds = state.filterByMap && map ? map.getBounds() : null;
@@ -331,6 +340,7 @@ function applyFilters(refitMap = false) {
     const id = item.id;
     if (state.hidden.has(id) && !showHidden) return false;
     if (state.savedOnly && !state.saved.has(id)) return false;
+    if (state.newOnly && !state.savedOnly && !isFromLatestScan(item)) return false;
 
     if (item.price && Number(item.price) > state.maxPrice) return false;
     if (!matchesBeds(item, state.beds)) return false;
@@ -345,7 +355,6 @@ function applyFilters(refitMap = false) {
       return false;
     }
 
-    if (state.flags.has("new_today") && !item.is_new_today) return false;
     if (state.flags.has("price_drop") && item.status !== "PRICE_DROP") return false;
     if (state.flags.has("in_unit_laundry") && !checkFeature(item, "in_unit_laundry")) return false;
     if (state.flags.has("rent_control") && !checkFeature(item, "rent_control")) return false;
@@ -393,6 +402,19 @@ function applyFilters(refitMap = false) {
 }
 
 function updateHeaderCounts() {
+  const activeNewCount = state.listings.filter(
+    (item) => !state.hidden.has(item.id) && isFromLatestScan(item)
+  ).length;
+  const newOnlyBtn = document.getElementById("new-only-btn");
+  const newOnlyBadge = document.getElementById("new-only-count");
+  if (newOnlyBtn) {
+    newOnlyBtn.setAttribute("aria-pressed", String(state.newOnly && !state.savedOnly));
+  }
+  if (newOnlyBadge) {
+    newOnlyBadge.textContent = activeNewCount ? `(${activeNewCount})` : "";
+    newOnlyBadge.classList.toggle("hidden", activeNewCount === 0);
+  }
+
   const savedCount = state.saved.size;
   const savedBadge = document.getElementById("starred-count");
   savedBadge.textContent = savedCount ? `(${savedCount})` : "";
@@ -411,9 +433,15 @@ function updateHeaderCounts() {
   fc.classList.toggle("hidden", extraFilters === 0);
   document.getElementById("filters-btn").classList.toggle("has-active", extraFilters > 0);
 
+  const totalVisible = state.listings.filter((item) => !state.hidden.has(item.id)).length;
   const updated = state.meta.updated_date ? ` · Updated ${state.meta.updated_date}` : "";
-  document.getElementById("result-summary").textContent =
-    `${state.filtered.length} apartment${state.filtered.length === 1 ? "" : "s"}${updated}`;
+  if (state.newOnly && !state.savedOnly) {
+    document.getElementById("result-summary").textContent =
+      `${state.filtered.length} new from last scan (${totalVisible} total)${updated}`;
+  } else {
+    document.getElementById("result-summary").textContent =
+      `${state.filtered.length} apartment${state.filtered.length === 1 ? "" : "s"}${updated}`;
+  }
 }
 
 function renderCards() {
@@ -423,6 +451,17 @@ function renderCards() {
 
   if (!state.filtered.length) {
     grid.innerHTML = "";
+    const emptyTitle = empty.querySelector(".empty-title");
+    const emptyBtn = document.getElementById("empty-reset-btn");
+    if (emptyTitle && emptyBtn) {
+      if (state.newOnly && !state.savedOnly && state.listings.length > 0) {
+        emptyTitle.textContent = "No new apartments match from the last scan.";
+        emptyBtn.textContent = `Show all ${state.listings.length} apartments`;
+      } else {
+        emptyTitle.textContent = "No apartments match these filters.";
+        emptyBtn.textContent = "Reset filters";
+      }
+    }
     empty.classList.remove("hidden");
     return;
   }
@@ -1014,6 +1053,7 @@ function resetFilters() {
   state.neighborhood = "all";
   state.source = "all";
   state.sort = "score";
+  state.newOnly = false;
   state.savedOnly = false;
   state.flags.clear();
   state.filterByMap = false;
@@ -1025,6 +1065,7 @@ function resetFilters() {
   document.getElementById("source-select").value = "all";
   document.getElementById("sort-select").value = "score";
   document.getElementById("map-bounds-checkbox").checked = false;
+  document.getElementById("new-only-btn").setAttribute("aria-pressed", "false");
   document.getElementById("starred-btn").setAttribute("aria-pressed", "false");
   document.querySelectorAll("#beds-filter .seg-item").forEach((b) => b.classList.toggle("active", b.dataset.beds === "all"));
   document.querySelectorAll('#filters-popover input[type="checkbox"]').forEach((c) => { c.checked = false; });
@@ -1095,6 +1136,14 @@ function bindEvents() {
     if (cb.checked) state.flags.add(cb.dataset.filter);
     else state.flags.delete(cb.dataset.filter);
     applyFilters(false);
+  });
+
+  document.getElementById("new-only-btn").addEventListener("click", () => {
+    state.savedOnly = false;
+    document.getElementById("starred-btn").setAttribute("aria-pressed", "false");
+    state.newOnly = !state.newOnly;
+    document.getElementById("new-only-btn").setAttribute("aria-pressed", String(state.newOnly));
+    applyFilters(true);
   });
 
   document.getElementById("starred-btn").addEventListener("click", () => {
