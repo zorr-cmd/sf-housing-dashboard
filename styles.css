@@ -732,6 +732,10 @@ button, input, select {
   height: 100%;
 }
 
+#map .leaflet-tile-pane {
+  filter: saturate(0.72) contrast(0.95) brightness(1.03);
+}
+
 .map-floating-controls {
   position: absolute;
   top: 12px;
