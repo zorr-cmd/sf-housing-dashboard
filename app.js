@@ -139,14 +139,13 @@ function conciseCardNote(item) {
   if (item.status === "PRICE_DROP" && item.price_drop_amount) {
     parts.push(`Price drop -$${Number(item.price_drop_amount).toLocaleString()}`);
   }
+  const blob = `${item.wfh_fit || ""} ${item.why_ranked_here || ""} ${item.light_and_character || ""}`;
   if (/in[\s\-]?unit/i.test(item.laundry || "")) parts.push("In-unit W/D");
   if (/garage|included|available/i.test(item.parking || "")) parts.push("Parking avail");
-  if (/walk-in|closet/i.test(`${item.wfh_fit || ""} ${item.why_ranked_here || ""}`)) parts.push("Big closets");
-  if (/top floor|bright|hardwood/i.test(item.light_and_character || "")) parts.push("Bright, hardwood");
-  if (parts.length === 0) {
-    if (item.neighborhood_tier === "Tier 1") parts.push("Top neighborhood");
-    else if (item.neighborhood_tier) parts.push(item.neighborhood_tier);
-  }
+  if (/walk-in|closet/i.test(blob)) parts.push("Big closets");
+  if (/top floor|bright|sunlit|hardwood/i.test(blob)) parts.push("Bright, hardwood");
+  if (parts.length < 2 && /yes|pre-1979|likely/i.test(item.rent_control || "")) parts.push("Rent controlled");
+  if (parts.length === 0 && /on-site|shared|building/i.test(item.laundry || "")) parts.push("On-site laundry");
   return parts.slice(0, 2).join(" · ");
 }
 
