@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="header">
@@ -51,6 +52,18 @@
             </select>
           </div>
           <div class="pop-row">
+            <label for="neighborhood-select">Neighborhood</label>
+            <select id="neighborhood-select" class="pop-select">
+              <option value="all">All neighborhoods</option>
+            </select>
+          </div>
+          <div class="pop-row">
+            <label for="source-select">Source</label>
+            <select id="source-select" class="pop-select">
+              <option value="all">All sources</option>
+            </select>
+          </div>
+          <div class="pop-row">
             <label for="sort-select">Sort by</label>
             <select id="sort-select" class="pop-select">
               <option value="score">Best match</option>
@@ -65,7 +78,7 @@
           <label class="pop-check"><input type="checkbox" data-filter="in_unit_laundry" /> In-unit laundry</label>
           <label class="pop-check"><input type="checkbox" data-filter="rent_control" /> Rent controlled</label>
           <label class="pop-check"><input type="checkbox" data-filter="parking" /> Parking available</label>
-          <label class="pop-check"><input type="checkbox" data-filter="show_dismissed" /> Show hidden (<span id="dismissed-count">0</span>)</label>
+          <label class="pop-check"><input type="checkbox" data-filter="show_dismissed" /><span>Show hidden (<span id="dismissed-count">0</span>)</span></label>
           <div class="pop-footer">
             <button type="button" id="reset-filters-btn" class="text-btn">Clear all</button>
             <button type="button" id="close-filters-btn" class="solid-btn">Done</button>
@@ -125,6 +138,7 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="app.js?v=3"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

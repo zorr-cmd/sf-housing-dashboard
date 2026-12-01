@@ -1,4 +1,4 @@
-/* SF Housing - Photo-first aggregator with synced Leaflet map */
+/* SF Housing - Photo-first aggregator with clustered Leaflet map */
 
 const STORAGE_SAVED = "sf_housing_starred_v1";
 const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
@@ -6,11 +6,14 @@ const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
 const state = {
   meta: {},
   listings: [],
+  listingById: new Map(),
   filtered: [],
   search: "",
   maxPrice: 5500,
   beds: "all",
   tier: "all",
+  neighborhood: "all",
+  source: "all",
   sort: "score",
   view: "split",
   savedOnly: false,
@@ -19,6 +22,7 @@ const state = {
   saved: new Set(loadJson(STORAGE_SAVED, [])),
   hidden: new Set(loadJson(STORAGE_HIDDEN, [])),
   photoIdx: new Map(),
+  failedPhotos: new Map(),
   activeId: null,
   drawerId: null,
   drawerPhotoIdx: 0,
@@ -27,6 +31,19 @@ const state = {
 let map = null;
 let markersLayer = null;
 const markersById = new Map();
+let activeClusterEl = null;
+let activeCardEl = null;
+let suppressMapFilter = false;
+let suppressMapTimer = null;
+let lastHoverX = -1;
+let lastHoverY = -1;
+let searchTimer = null;
+
+function prefersReducedMotion() {
+  return typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 function loadJson(key, fallback) {
   try {
@@ -69,6 +86,55 @@ function shortAddress(addr) {
     .trim();
 }
 
+function getPhotos(item) {
+  return item && Array.isArray(item.images) ? item.images.filter(Boolean) : [];
+}
+
+function getFailedSet(id) {
+  let set = state.failedPhotos.get(id);
+  if (!set) {
+    set = new Set();
+    state.failedPhotos.set(id, set);
+  }
+  return set;
+}
+
+function findNextWorkingPhotoIdx(item, startIdx, step = 1, extraTried = null) {
+  const photos = getPhotos(item);
+  const len = photos.length;
+  if (!len) return -1;
+  const failed = state.failedPhotos.get(item.id);
+  for (let offset = 0; offset < len; offset += 1) {
+    const candidate = (((startIdx + offset * step) % len) + len) % len;
+    if (failed && failed.has(candidate)) continue;
+    if (extraTried && extraTried.has(candidate)) continue;
+    return candidate;
+  }
+  return -1;
+}
+
+function getListingSources(item) {
+  const sources = [];
+  const seen = new Set();
+  if (item && Array.isArray(item.urls)) {
+    item.urls.forEach((u) => {
+      const s = u && u.source ? String(u.source).trim() : "";
+      if (s && !seen.has(s)) {
+        seen.add(s);
+        sources.push(s);
+      }
+    });
+  }
+  if (item && item.source) {
+    const s = String(item.source).trim();
+    if (s && !seen.has(s)) {
+      seen.add(s);
+      sources.push(s);
+    }
+  }
+  return sources;
+}
+
 function showToast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
@@ -77,9 +143,28 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
 }
 
+function createClusterIcon(cluster) {
+  const count = cluster.getChildCount();
+  const children = cluster.getAllChildMarkers();
+  const hasSaved = children.some((m) => m.options && m.options._isSaved);
+  const hasTier1 = children.some((m) => m.options && m.options._isTier1);
+  const size = count >= 20 ? 38 : count >= 10 ? 34 : 30;
+  const cls = hasSaved
+    ? "sf-cluster is-saved"
+    : hasTier1
+      ? "sf-cluster tier-1"
+      : "sf-cluster tier-2";
+  return L.divIcon({
+    html: `<div class="${cls}" style="width:${size}px;height:${size}px">${count}</div>`,
+    className: "sf-cluster-wrap",
+    iconSize: L.point(size, size),
+    iconAnchor: L.point(size / 2, size / 2),
+  });
+}
+
 function initMap() {
   map = L.map("map", {
-    center: [37.770, -122.437],
+    center: [37.77, -122.437],
     zoom: 13,
     zoomControl: true,
     preferCanvas: false,
@@ -108,11 +193,28 @@ function initMap() {
   });
   primaryTiles.addTo(map);
 
-  markersLayer = L.layerGroup().addTo(map);
+  if (typeof L.markerClusterGroup === "function") {
+    markersLayer = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      maxClusterRadius: 42,
+      spiderfyOnMaxZoom: true,
+      disableClusteringAtZoom: 16,
+      spiderfyDistanceMultiplier: 1.35,
+      animate: !prefersReducedMotion(),
+      iconCreateFunction: createClusterIcon,
+    });
+    markersLayer.on("animationend", syncActivePin);
+    markersLayer.on("spiderfied", syncActivePin);
+    markersLayer.on("unspiderfied", syncActivePin);
+  } else {
+    markersLayer = L.layerGroup();
+  }
+  markersLayer.addTo(map);
 
   map.on("moveend", () => {
-    if (state.filterByMap) applyFilters(false);
+    if (state.filterByMap && !suppressMapFilter) applyFilters(false);
   });
+  map.on("zoomend", syncActivePin);
 
   const mapEl = document.getElementById("map");
   if (typeof ResizeObserver !== "undefined") {
@@ -152,6 +254,59 @@ function conciseCardNote(item) {
   return parts.slice(0, 2).join(" · ");
 }
 
+function populateFilterOptions() {
+  const hoodCounts = new Map();
+  const sourceCounts = new Map();
+
+  state.listings.forEach((item) => {
+    const hood = String(item.neighborhood || "").trim();
+    if (hood) hoodCounts.set(hood, (hoodCounts.get(hood) || 0) + 1);
+
+    getListingSources(item).forEach((src) => {
+      sourceCounts.set(src, (sourceCounts.get(src) || 0) + 1);
+    });
+  });
+
+  const sortedHoods = Array.from(hoodCounts.entries()).sort((a, b) =>
+    b[1] !== a[1] ? b[1] - a[1] : a[0].localeCompare(b[0])
+  );
+  const sortedSources = Array.from(sourceCounts.entries()).sort((a, b) =>
+    b[1] !== a[1] ? b[1] - a[1] : a[0].localeCompare(b[0])
+  );
+
+  const hoodSelect = document.getElementById("neighborhood-select");
+  if (hoodSelect) {
+    const prev = state.neighborhood;
+    hoodSelect.innerHTML =
+      `<option value="all">All neighborhoods</option>` +
+      sortedHoods
+        .map(([name, count]) => `<option value="${esc(name)}">${esc(name)} (${count})</option>`)
+        .join("");
+    if (prev !== "all" && hoodCounts.has(prev)) {
+      hoodSelect.value = prev;
+    } else {
+      state.neighborhood = "all";
+      hoodSelect.value = "all";
+    }
+  }
+
+  const sourceSelect = document.getElementById("source-select");
+  if (sourceSelect) {
+    const prev = state.source;
+    sourceSelect.innerHTML =
+      `<option value="all">All sources</option>` +
+      sortedSources
+        .map(([name, count]) => `<option value="${esc(name)}">${esc(name)} (${count})</option>`)
+        .join("");
+    if (prev !== "all" && sourceCounts.has(prev)) {
+      sourceSelect.value = prev;
+    } else {
+      state.source = "all";
+      sourceSelect.value = "all";
+    }
+  }
+}
+
 function applyFilters(refitMap = false) {
   const q = state.search.trim().toLowerCase();
   const bounds = state.filterByMap && map ? map.getBounds() : null;
@@ -168,6 +323,13 @@ function applyFilters(refitMap = false) {
     if (state.tier === "Tier 1" && item.neighborhood_tier !== "Tier 1") return false;
     if (state.tier === "Tier 2" && !["Tier 1", "Tier 2"].includes(item.neighborhood_tier)) return false;
 
+    if (state.neighborhood !== "all" && String(item.neighborhood || "").trim() !== state.neighborhood) {
+      return false;
+    }
+    if (state.source !== "all" && !getListingSources(item).includes(state.source)) {
+      return false;
+    }
+
     if (state.flags.has("new_today") && !item.is_new_today) return false;
     if (state.flags.has("price_drop") && item.status !== "PRICE_DROP") return false;
     if (state.flags.has("in_unit_laundry") && !checkFeature(item, "in_unit_laundry")) return false;
@@ -183,6 +345,7 @@ function applyFilters(refitMap = false) {
         item.parking,
         item.wfh_fit,
         item.why_ranked_here,
+        ...getListingSources(item),
       ]
         .filter(Boolean)
         .join(" ")
@@ -225,6 +388,8 @@ function updateHeaderCounts() {
 
   let extraFilters = state.flags.size;
   if (state.tier !== "all") extraFilters += 1;
+  if (state.neighborhood !== "all") extraFilters += 1;
+  if (state.source !== "all") extraFilters += 1;
   if (state.sort !== "score") extraFilters += 1;
   const fc = document.getElementById("filters-count");
   fc.textContent = extraFilters ? `(${extraFilters})` : "";
@@ -239,6 +404,7 @@ function updateHeaderCounts() {
 function renderCards() {
   const grid = document.getElementById("cards-grid");
   const empty = document.getElementById("empty-state");
+  activeCardEl = null;
 
   if (!state.filtered.length) {
     grid.innerHTML = "";
@@ -247,93 +413,111 @@ function renderCards() {
   }
   empty.classList.add("hidden");
 
-  grid.innerHTML = state.filtered
-    .map((item, idx) => {
-      const id = item.id;
-      const photos = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
-      const curIdx = photos.length ? (state.photoIdx.get(id) || 0) % photos.length : 0;
-      const isSaved = state.saved.has(id);
-      const isHidden = state.hidden.has(id);
-      const primaryLink = item.urls && item.urls[0] ? item.urls[0] : null;
+  const htmlParts = new Array(state.filtered.length);
+  for (let idx = 0; idx < state.filtered.length; idx += 1) {
+    const item = state.filtered[idx];
+    const id = item.id;
+    const photos = getPhotos(item);
+    const preferredIdx = photos.length ? (state.photoIdx.get(id) || 0) % photos.length : 0;
+    const curIdx = findNextWorkingPhotoIdx(item, preferredIdx, 1);
+    if (curIdx >= 0) state.photoIdx.set(id, curIdx);
 
-      const specs = [
-        item.beds ? `${esc(item.beds)} bd` : null,
-        item.baths ? `${esc(item.baths)} ba` : null,
-        item.sqft ? `${Number(item.sqft).toLocaleString()} sf` : null,
-      ]
-        .filter(Boolean)
-        .join(" · ");
+    const isSaved = state.saved.has(id);
+    const isHidden = state.hidden.has(id);
+    const primaryLink = item.urls && item.urls[0] ? item.urls[0] : null;
 
-      const loadingAttr = idx < 8 ? "eager" : "lazy";
-      const photoHtml = photos.length
-        ? `<img src="${esc(photos[curIdx])}" alt="${esc(shortAddress(item.address))}" loading="${loadingAttr}" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+    const specs = [
+      item.beds ? `${esc(item.beds)} bd` : null,
+      item.baths ? `${esc(item.baths)} ba` : null,
+      item.sqft ? `${Number(item.sqft).toLocaleString()} sf` : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+
+    const loadingAttr = idx < 8 ? 'loading="eager"' : 'loading="lazy"';
+    const priorityAttr = idx < 4 ? ' fetchpriority="high"' : "";
+    const photoHtml =
+      curIdx >= 0
+        ? `<img src="${esc(photos[curIdx])}" alt="${esc(shortAddress(item.address))}" ${loadingAttr}${priorityAttr} decoding="async" referrerpolicy="no-referrer" data-card-img="1" data-img-id="${esc(id)}" data-img-idx="${curIdx}" />
            <div class="photo-empty hidden">Photo unavailable</div>`
-        : `<div class="photo-empty">No photos</div>`;
+        : `<div class="photo-empty">${photos.length ? "Photo unavailable" : "No photos"}</div>`;
 
-      const dotsCount = Math.min(photos.length, 5);
-      const dotsHtml =
-        photos.length > 1
-          ? `<button type="button" class="photo-arrow photo-prev" data-action="prev" data-id="${esc(id)}" aria-label="Previous photo">&#8249;</button>
-             <button type="button" class="photo-arrow photo-next" data-action="next" data-id="${esc(id)}" aria-label="Next photo">&#8250;</button>
-             <div class="photo-dots">${Array.from({ length: dotsCount }, (_, i) => `<span class="photo-dot ${i === (curIdx % dotsCount) ? "active" : ""}"></span>`).join("")}</div>`
-          : "";
+    const failed = state.failedPhotos.get(id);
+    const workingCount = photos.length - (failed ? failed.size : 0);
+    const dotsCount = Math.min(Math.max(workingCount, 0), 5);
+    const dotsHtml =
+      curIdx >= 0 && workingCount > 1
+        ? `<button type="button" class="photo-arrow photo-prev" data-action="prev" data-id="${esc(id)}" aria-label="Previous photo">&#8249;</button>
+           <button type="button" class="photo-arrow photo-next" data-action="next" data-id="${esc(id)}" aria-label="Next photo">&#8250;</button>
+           <div class="photo-dots">${Array.from({ length: dotsCount }, (_, i) => `<span class="photo-dot ${i === (curIdx % dotsCount) ? "active" : ""}"></span>`).join("")}</div>`
+        : "";
 
-      const note = conciseCardNote(item);
+    const note = conciseCardNote(item);
 
-      return `
-        <article class="card ${state.activeId === id ? "is-selected" : ""} ${isHidden ? "is-hidden-item" : ""}" data-id="${esc(id)}">
-          <div class="photo-frame">
-            ${photoHtml}
-            ${dotsHtml}
-            <div class="card-tools">
-              <button type="button" class="tool-icon ${isSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-label="${isSaved ? "Unsave" : "Save"}" title="${isSaved ? "Unsave" : "Save"}">${isSaved ? "&#9733;" : "&#9734;"}</button>
-              <button type="button" class="tool-icon" data-action="hide" data-id="${esc(id)}" aria-label="${isHidden ? "Restore" : "Hide"}" title="${isHidden ? "Restore" : "Hide"}">&times;</button>
-            </div>
+    htmlParts[idx] = `
+      <article class="card ${state.activeId === id ? "is-selected" : ""} ${isHidden ? "is-hidden-item" : ""}" data-id="${esc(id)}">
+        <div class="photo-frame">
+          ${photoHtml}
+          ${dotsHtml}
+          <div class="card-tools">
+            <button type="button" class="tool-icon ${isSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-label="${isSaved ? "Unsave" : "Save"}" title="${isSaved ? "Unsave" : "Save"}">${isSaved ? "&#9733;" : "&#9734;"}</button>
+            <button type="button" class="tool-icon" data-action="hide" data-id="${esc(id)}" aria-label="${isHidden ? "Restore" : "Hide"}" title="${isHidden ? "Restore" : "Hide"}">&times;</button>
           </div>
-          <div class="card-info">
-            <div class="card-line-1">
-              <span class="card-price">${fmtPrice(item.price)}</span>
-              <span class="card-specs">${specs}</span>
-            </div>
-            <div class="card-line-2">
-              ${esc(shortAddress(item.address) || item.title)} <span class="card-hood">· ${esc(item.neighborhood || "SF")}</span>
-            </div>
-            <div class="card-line-3">
-              <span class="card-note">${esc(note)}</span>
-              ${primaryLink ? `<a class="card-ext-link" href="${esc(primaryLink.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.source)} &#8599;</a>` : ""}
-            </div>
+        </div>
+        <div class="card-info">
+          <div class="card-line-1">
+            <span class="card-price">${fmtPrice(item.price)}</span>
+            <span class="card-specs">${specs}</span>
           </div>
-        </article>
-      `;
-    })
-    .join("");
+          <div class="card-line-2">
+            ${esc(shortAddress(item.address) || item.title)} <span class="card-hood">· ${esc(item.neighborhood || "SF")}</span>
+          </div>
+          <div class="card-line-3">
+            <span class="card-note">${esc(note)}</span>
+            ${primaryLink ? `<a class="card-ext-link" href="${esc(primaryLink.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.source)} &#8599;</a>` : ""}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  grid.innerHTML = htmlParts.join("");
+  if (state.activeId) {
+    activeCardEl = grid.querySelector(`.card[data-id="${CSS.escape(state.activeId)}"]`);
+  }
 }
 
 function renderMarkers(refit = false) {
   if (!map || !markersLayer) return;
   markersLayer.clearLayers();
   markersById.clear();
+  activeClusterEl = null;
 
   const coords = [];
   const used = new Map();
+  const batch = [];
 
   state.filtered.forEach((item) => {
     if (!item.lat || !item.lng) return;
     let lat = Number(item.lat);
     let lng = Number(item.lng);
-    // Slightly separate identical coordinates so overlapping SF addresses stay clickable
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+    // Slightly separate identical coordinates so stacked units stay clickable at max zoom
     const cell = `${lat.toFixed(4)},${lng.toFixed(4)}`;
     const count = used.get(cell) || 0;
     if (count > 0) {
       const angle = count * 1.4;
-      lat += Math.cos(angle) * 0.00035;
-      lng += Math.sin(angle) * 0.00035;
+      lat += Math.cos(angle) * 0.00018;
+      lng += Math.sin(angle) * 0.00018;
     }
     used.set(cell, count + 1);
     coords.push([lat, lng]);
 
-    const tierCls = item.neighborhood_tier === "Tier 1" ? "tier-1" : "tier-2";
-    const savedCls = state.saved.has(item.id) ? "is-saved" : "";
+    const isTier1 = item.neighborhood_tier === "Tier 1";
+    const isSaved = state.saved.has(item.id);
+    const tierCls = isTier1 ? "tier-1" : "tier-2";
+    const savedCls = isSaved ? "is-saved" : "";
     const activeCls = state.activeId === item.id ? "is-active" : "";
 
     const icon = L.divIcon({
@@ -345,14 +529,18 @@ function renderMarkers(refit = false) {
 
     const marker = L.marker([lat, lng], {
       icon,
-      zIndexOffset: state.activeId === item.id ? 1000 : item.neighborhood_tier === "Tier 1" ? 200 : 50,
+      zIndexOffset: state.activeId === item.id ? 1000 : isTier1 ? 200 : 50,
+      _isTier1: isTier1,
+      _isSaved: isSaved,
     });
 
-    const img = item.images && item.images.length ? item.images[0] : "";
+    const photos = getPhotos(item);
+    const firstPhotoIdx = findNextWorkingPhotoIdx(item, state.photoIdx.get(item.id) || 0, 1);
+    const img = firstPhotoIdx >= 0 ? photos[firstPhotoIdx] : "";
     const link = item.urls && item.urls[0] ? item.urls[0] : null;
     const popupHtml = `
       <div class="popup-box" data-open-drawer="${esc(item.id)}">
-        ${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" alt="" />` : ""}
+        ${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" decoding="async" alt="" data-popup-img="1" data-img-id="${esc(item.id)}" data-img-idx="${firstPhotoIdx}" />` : ""}
         <div class="popup-text">
           <div class="popup-price">${fmtPrice(item.price)} · ${esc(item.beds || "?")} bd</div>
           <div class="popup-addr">${esc(shortAddress(item.address) || item.title)}</div>
@@ -364,52 +552,221 @@ function renderMarkers(refit = false) {
       </div>
     `;
 
-    marker.bindPopup(popupHtml, { closeButton: true, maxWidth: 250 });
+    marker.bindPopup(popupHtml, {
+      closeButton: true,
+      maxWidth: 250,
+      autoPanPaddingTopLeft: [56, 56],
+      autoPanPaddingBottomRight: [20, 20],
+    });
 
-    // Never call setIcon() inside click handler - toggle class in place so popup stays open!
+    // Never call setIcon() inside click handler - toggle class in place so popup stays open
     marker.on("click", () => {
       highlightListing(item.id, true);
     });
 
-    marker.addTo(markersLayer);
+    batch.push(marker);
     markersById.set(item.id, { marker, item });
   });
+
+  if (typeof markersLayer.addLayers === "function") {
+    markersLayer.addLayers(batch);
+  } else {
+    batch.forEach((m) => m.addTo(markersLayer));
+  }
 
   if (refit && coords.length > 0 && !state.filterByMap) {
     map.fitBounds(coords, { padding: [36, 36], maxZoom: 15 });
   }
+  syncActivePin();
+}
+
+function syncActivePin() {
+  if (activeClusterEl) {
+    activeClusterEl.classList.remove("is-active");
+    activeClusterEl = null;
+  }
+  if (!state.activeId || !markersById.has(state.activeId)) return;
+
+  const entry = markersById.get(state.activeId);
+  const pinEl = entry.marker.getElement()?.querySelector(".sf-pin");
+  if (pinEl) {
+    pinEl.classList.add("is-active");
+    entry.marker.setZIndexOffset(1000);
+    return;
+  }
+
+  if (markersLayer && typeof markersLayer.getVisibleParent === "function") {
+    const parent = markersLayer.getVisibleParent(entry.marker);
+    if (parent && parent !== entry.marker) {
+      const clusterEl = parent.getElement()?.querySelector(".sf-cluster");
+      if (clusterEl) {
+        clusterEl.classList.add("is-active");
+        activeClusterEl = clusterEl;
+      }
+    }
+  }
 }
 
 function highlightListing(id, scrollCard = false) {
-  if (state.activeId && markersById.has(state.activeId)) {
+  if (state.activeId && state.activeId !== id && markersById.has(state.activeId)) {
     const prevEntry = markersById.get(state.activeId);
     const prevPin = prevEntry.marker.getElement()?.querySelector(".sf-pin");
     if (prevPin) prevPin.classList.remove("is-active");
     prevEntry.marker.setZIndexOffset(prevEntry.item.neighborhood_tier === "Tier 1" ? 200 : 50);
   }
   state.activeId = id;
-  if (id && markersById.has(id)) {
-    const curEntry = markersById.get(id);
-    const curPin = curEntry.marker.getElement()?.querySelector(".sf-pin");
-    if (curPin) curPin.classList.add("is-active");
-    curEntry.marker.setZIndexOffset(1000);
-  }
+  syncActivePin();
 
-  document.querySelectorAll(".card.is-selected").forEach((el) => el.classList.remove("is-selected"));
+  if (activeCardEl && activeCardEl.dataset.id !== id) {
+    activeCardEl.classList.remove("is-selected");
+    activeCardEl = null;
+  }
   if (id) {
-    const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    const card = activeCardEl || document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
     if (card) {
       card.classList.add("is-selected");
-      if (scrollCard) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      activeCardEl = card;
+      if (scrollCard) {
+        const img = card.querySelector("img[loading='lazy']");
+        if (img) img.loading = "eager";
+        card.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "center",
+        });
+      }
+    }
+  }
+}
+
+function runWithSuppressedMapFilter(fn) {
+  suppressMapFilter = true;
+  clearTimeout(suppressMapTimer);
+  try {
+    fn();
+  } finally {
+    suppressMapTimer = setTimeout(() => {
+      suppressMapFilter = false;
+    }, 600);
+  }
+}
+
+function focusMarker(id) {
+  const entry = markersById.get(id);
+  if (!entry || !map || state.view === "list") return;
+
+  const animate = !prefersReducedMotion();
+
+  if (markersLayer && typeof markersLayer.getVisibleParent === "function" && typeof markersLayer.zoomToShowLayer === "function") {
+    const parent = markersLayer.getVisibleParent(entry.marker);
+    if (parent && parent !== entry.marker) {
+      runWithSuppressedMapFilter(() => {
+        markersLayer.zoomToShowLayer(entry.marker, () => {
+          syncActivePin();
+        });
+      });
+      return;
+    }
+  }
+
+  runWithSuppressedMapFilter(() => {
+    map.panTo(entry.marker.getLatLng(), { animate });
+  });
+  syncActivePin();
+}
+
+function handleBrokenImage(img) {
+  const id = img.dataset.imgId;
+  const item = state.listingById.get(id);
+  if (!item) return;
+
+  const photos = getPhotos(item);
+  const failedIdx = Number(img.dataset.imgIdx);
+  if (!img._triedIdx) img._triedIdx = new Set();
+
+  if (Number.isInteger(failedIdx) && failedIdx >= 0) {
+    img._triedIdx.add(failedIdx);
+    getFailedSet(id).add(failedIdx);
+  }
+
+  // Thumbnail in drawer: just hide broken thumbnail
+  if (img.classList.contains("gallery-thumb")) {
+    img.classList.add("hidden");
+    return;
+  }
+
+  const nextIdx = findNextWorkingPhotoIdx(item, (Number.isInteger(failedIdx) ? failedIdx : 0) + 1, 1, img._triedIdx);
+
+  if (img.dataset.cardImg) {
+    const card = img.closest(".card");
+    if (nextIdx >= 0) {
+      state.photoIdx.set(id, nextIdx);
+      img.dataset.imgIdx = String(nextIdx);
+      img.src = photos[nextIdx];
+      if (card) {
+        const dots = card.querySelectorAll(".photo-dot");
+        if (dots.length) {
+          const activeDot = nextIdx % dots.length;
+          dots.forEach((d, i) => d.classList.toggle("active", i === activeDot));
+        }
+      }
+    } else {
+      img.style.display = "none";
+      if (card) {
+        const fb = card.querySelector(".photo-empty");
+        if (fb) fb.classList.remove("hidden");
+        card.querySelectorAll(".photo-arrow, .photo-dots").forEach((el) => el.classList.add("hidden"));
+      }
+    }
+    return;
+  }
+
+  if (img.dataset.popupImg) {
+    if (nextIdx >= 0) {
+      img.dataset.imgIdx = String(nextIdx);
+      img.src = photos[nextIdx];
+    } else {
+      img.style.display = "none";
+    }
+    return;
+  }
+
+  if (img.id === "drawer-main-img") {
+    if (nextIdx >= 0) {
+      state.drawerPhotoIdx = nextIdx;
+      state.photoIdx.set(id, nextIdx);
+      img.dataset.imgIdx = String(nextIdx);
+      img.src = photos[nextIdx];
+      const failed = state.failedPhotos.get(id);
+      const workingIndices = photos.map((_, i) => i).filter((i) => !failed || !failed.has(i));
+      const pos = Math.max(0, workingIndices.indexOf(nextIdx));
+      const countEl = document.querySelector("#drawer-body .gallery-count");
+      if (countEl) countEl.textContent = `${pos + 1} / ${workingIndices.length}`;
+      document.querySelectorAll("#drawer-body .gallery-thumb").forEach((t) => {
+        const ti = Number(t.dataset.thumb);
+        if (failed && failed.has(ti)) t.classList.add("hidden");
+        t.classList.toggle("active", ti === nextIdx);
+      });
+    } else {
+      img.style.display = "none";
+      const wrap = img.closest(".gallery-main");
+      if (wrap) {
+        const fb = wrap.querySelector(".photo-empty");
+        if (fb) fb.classList.remove("hidden");
+        wrap.querySelectorAll(".photo-arrow, .gallery-count").forEach((el) => el.classList.add("hidden"));
+      }
     }
   }
 }
 
 function stepCardPhoto(id, delta) {
-  const item = state.listings.find((l) => l.id === id);
-  if (!item || !item.images || item.images.length <= 1) return;
+  const item = state.listingById.get(id);
+  const photos = getPhotos(item);
+  if (!item || photos.length <= 1) return;
+
   const cur = state.photoIdx.get(id) || 0;
-  const next = (cur + delta + item.images.length) % item.images.length;
+  const step = delta >= 0 ? 1 : -1;
+  const next = findNextWorkingPhotoIdx(item, cur + step, step);
+  if (next < 0) return;
   state.photoIdx.set(id, next);
 
   const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
@@ -417,7 +774,8 @@ function stepCardPhoto(id, delta) {
   const img = card.querySelector(".photo-frame img");
   if (img) {
     img.style.display = "block";
-    img.src = item.images[next];
+    img.dataset.imgIdx = String(next);
+    img.src = photos[next];
     const fb = card.querySelector(".photo-empty");
     if (fb) fb.classList.add("hidden");
   }
@@ -428,25 +786,34 @@ function stepCardPhoto(id, delta) {
   }
 }
 
+function stepDrawerPhoto(delta) {
+  const item = state.listingById.get(state.drawerId);
+  const photos = getPhotos(item);
+  if (!item || photos.length <= 1) return;
+  const step = delta >= 0 ? 1 : -1;
+  const next = findNextWorkingPhotoIdx(item, state.drawerPhotoIdx + step, step);
+  if (next >= 0) {
+    state.drawerPhotoIdx = next;
+    renderDrawer();
+  }
+}
+
 function openDrawer(id) {
-  const item = state.listings.find((l) => l.id === id);
+  const item = state.listingById.get(id);
   if (!item) return;
   state.drawerId = id;
-  state.drawerPhotoIdx = state.photoIdx.get(id) || 0;
+  const preferred = state.photoIdx.get(id) || 0;
+  const safeIdx = findNextWorkingPhotoIdx(item, preferred, 1);
+  state.drawerPhotoIdx = safeIdx >= 0 ? safeIdx : 0;
   highlightListing(id, false);
   renderDrawer();
   document.getElementById("drawer-backdrop").classList.remove("hidden");
   document.getElementById("detail-drawer").classList.remove("hidden");
-
-  // Pan map subtly to listing without hijacking zoom
-  const entry = markersById.get(id);
-  if (entry && map && state.view === "split") {
-    map.panTo(entry.marker.getLatLng(), { animate: true });
-  }
+  focusMarker(id);
 }
 
 function renderDrawer() {
-  const item = state.listings.find((l) => l.id === state.drawerId);
+  const item = state.listingById.get(state.drawerId);
   if (!item) return;
 
   const isSaved = state.saved.has(item.id);
@@ -456,9 +823,10 @@ function renderDrawer() {
   starBtn.setAttribute("aria-pressed", String(isSaved));
   document.getElementById("drawer-hide").textContent = isHidden ? "Restore" : "Hide";
 
-  const photos = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
-  const idx = photos.length ? ((state.drawerPhotoIdx % photos.length) + photos.length) % photos.length : 0;
-  state.drawerPhotoIdx = idx;
+  const photos = getPhotos(item);
+  const failed = state.failedPhotos.get(item.id);
+  const idx = findNextWorkingPhotoIdx(item, state.drawerPhotoIdx, 1);
+  if (idx >= 0) state.drawerPhotoIdx = idx;
 
   const specs = [
     item.beds ? `${esc(item.beds)} bd` : null,
@@ -483,14 +851,29 @@ function renderDrawer() {
     ["Layout", item.wfh_fit],
   ].filter(([, v]) => v && !/^verify/i.test(String(v)));
 
-  const galleryHtml = photos.length
-    ? `<div class="gallery-main">
-         <img id="drawer-main-img" src="${esc(photos[idx])}" alt="${esc(shortAddress(item.address))}" referrerpolicy="no-referrer" />
-         ${photos.length > 1 ? `<button type="button" class="photo-arrow photo-prev" id="d-prev" aria-label="Previous photo">&#8249;</button><button type="button" class="photo-arrow photo-next" id="d-next" aria-label="Next photo">&#8250;</button>` : ""}
-         <span class="gallery-count">${idx + 1} / ${photos.length}</span>
-       </div>
-       ${photos.length > 1 ? `<div class="gallery-strip">${photos.map((p, i) => `<img class="gallery-thumb ${i === idx ? "active" : ""}" src="${esc(p)}" data-thumb="${i}" referrerpolicy="no-referrer" alt="" />`).join("")}</div>` : ""}`
-    : "";
+  const workingIndices = photos.map((_, i) => i).filter((i) => !failed || !failed.has(i));
+  const workingCount = workingIndices.length;
+  const workingPos = Math.max(0, workingIndices.indexOf(idx));
+  const galleryHtml =
+    idx >= 0
+      ? `<div class="gallery-main">
+           <img id="drawer-main-img" src="${esc(photos[idx])}" alt="${esc(shortAddress(item.address))}" referrerpolicy="no-referrer" decoding="async" data-img-id="${esc(item.id)}" data-img-idx="${idx}" />
+           <div class="photo-empty hidden">Photo unavailable</div>
+           ${workingCount > 1 ? `<button type="button" class="photo-arrow photo-prev" id="d-prev" aria-label="Previous photo">&#8249;</button><button type="button" class="photo-arrow photo-next" id="d-next" aria-label="Next photo">&#8250;</button>` : ""}
+           <span class="gallery-count">${workingPos + 1} / ${workingCount}</span>
+         </div>
+         ${
+           workingCount > 1
+             ? `<div class="gallery-strip">${photos
+                 .map((p, i) =>
+                   failed && failed.has(i)
+                     ? ""
+                     : `<img class="gallery-thumb ${i === idx ? "active" : ""}" src="${esc(p)}" data-thumb="${i}" data-img-id="${esc(item.id)}" data-img-idx="${i}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" />`
+                 )
+                 .join("")}</div>`
+             : ""
+         }`
+      : "";
 
   document.getElementById("drawer-body").innerHTML = `
     ${galleryHtml}
@@ -511,6 +894,17 @@ function closeDrawer() {
   state.drawerId = null;
   document.getElementById("drawer-backdrop").classList.add("hidden");
   document.getElementById("detail-drawer").classList.add("hidden");
+}
+
+function closeFiltersPopover() {
+  const popover = document.getElementById("filters-popover");
+  const filtersBtn = document.getElementById("filters-btn");
+  if (popover && !popover.classList.contains("hidden")) {
+    popover.classList.add("hidden");
+    if (filtersBtn) filtersBtn.setAttribute("aria-expanded", "false");
+    return true;
+  }
+  return false;
 }
 
 function toggleSave(id) {
@@ -561,6 +955,8 @@ function resetFilters() {
   state.maxPrice = 5500;
   state.beds = "all";
   state.tier = "all";
+  state.neighborhood = "all";
+  state.source = "all";
   state.sort = "score";
   state.savedOnly = false;
   state.flags.clear();
@@ -569,6 +965,8 @@ function resetFilters() {
   document.getElementById("search-input").value = "";
   document.getElementById("price-select").value = "5500";
   document.getElementById("tier-select").value = "all";
+  document.getElementById("neighborhood-select").value = "all";
+  document.getElementById("source-select").value = "all";
   document.getElementById("sort-select").value = "score";
   document.getElementById("map-bounds-checkbox").checked = false;
   document.getElementById("starred-btn").setAttribute("aria-pressed", "false");
@@ -581,7 +979,8 @@ function resetFilters() {
 function bindEvents() {
   document.getElementById("search-input").addEventListener("input", (e) => {
     state.search = e.target.value;
-    applyFilters(false);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => applyFilters(false), 80);
   });
 
   document.getElementById("price-select").addEventListener("change", (e) => {
@@ -611,19 +1010,23 @@ function bindEvents() {
     const open = popover.classList.toggle("hidden") === false;
     filtersBtn.setAttribute("aria-expanded", String(open));
   });
-  document.getElementById("close-filters-btn").addEventListener("click", () => {
-    popover.classList.add("hidden");
-    filtersBtn.setAttribute("aria-expanded", "false");
-  });
+  document.getElementById("close-filters-btn").addEventListener("click", closeFiltersPopover);
   document.addEventListener("click", (e) => {
     if (!popover.classList.contains("hidden") && !popover.contains(e.target) && e.target !== filtersBtn) {
-      popover.classList.add("hidden");
-      filtersBtn.setAttribute("aria-expanded", "false");
+      closeFiltersPopover();
     }
   });
 
   document.getElementById("tier-select").addEventListener("change", (e) => {
     state.tier = e.target.value;
+    applyFilters(false);
+  });
+  document.getElementById("neighborhood-select").addEventListener("change", (e) => {
+    state.neighborhood = e.target.value;
+    applyFilters(false);
+  });
+  document.getElementById("source-select").addEventListener("change", (e) => {
+    state.source = e.target.value;
     applyFilters(false);
   });
   document.getElementById("sort-select").addEventListener("change", (e) => {
@@ -671,8 +1074,21 @@ function bindEvents() {
     }
   });
 
-  // Card clicks & hover sync
+  // Broken image auto-advance (capture phase since img error does not bubble)
+  const onImgError = (e) => {
+    const target = e.target;
+    if (target && target.tagName === "IMG" && target.dataset.imgId) {
+      handleBrokenImage(target);
+    }
+  };
   const grid = document.getElementById("cards-grid");
+  const drawerBody = document.getElementById("drawer-body");
+  const mapEl = document.getElementById("map");
+  grid.addEventListener("error", onImgError, true);
+  drawerBody.addEventListener("error", onImgError, true);
+  mapEl.addEventListener("error", onImgError, true);
+
+  // Card clicks & hover sync
   grid.addEventListener("click", (e) => {
     if (e.target.closest("[data-stop]")) return;
     const btn = e.target.closest("[data-action]");
@@ -689,7 +1105,10 @@ function bindEvents() {
     if (card) openDrawer(card.dataset.id);
   });
 
-  grid.addEventListener("mouseover", (e) => {
+  grid.addEventListener("pointermove", (e) => {
+    if (e.clientX === lastHoverX && e.clientY === lastHoverY) return;
+    lastHoverX = e.clientX;
+    lastHoverY = e.clientY;
     const card = e.target.closest(".card[data-id]");
     if (card && card.dataset.id !== state.activeId) {
       highlightListing(card.dataset.id, false);
@@ -697,7 +1116,7 @@ function bindEvents() {
   });
 
   // Map popup -> open drawer
-  document.getElementById("map").addEventListener("click", (e) => {
+  mapEl.addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
     const trigger = e.target.closest("[data-open-drawer]");
     if (trigger) openDrawer(trigger.dataset.openDrawer);
@@ -712,28 +1131,28 @@ function bindEvents() {
   document.getElementById("drawer-hide").addEventListener("click", () => {
     if (state.drawerId) toggleHide(state.drawerId);
   });
-  document.getElementById("drawer-body").addEventListener("click", (e) => {
+  drawerBody.addEventListener("click", (e) => {
     if (e.target.id === "d-prev") {
-      state.drawerPhotoIdx -= 1;
-      renderDrawer();
+      stepDrawerPhoto(-1);
     } else if (e.target.id === "d-next") {
-      state.drawerPhotoIdx += 1;
-      renderDrawer();
+      stepDrawerPhoto(1);
     } else if (e.target.dataset.thumb !== undefined) {
       state.drawerPhotoIdx = Number(e.target.dataset.thumb);
       renderDrawer();
     }
   });
+
   document.addEventListener("keydown", (e) => {
-    if (!state.drawerId) return;
-    if (e.key === "Escape") closeDrawer();
-    if (e.key === "ArrowLeft") {
-      state.drawerPhotoIdx -= 1;
-      renderDrawer();
+    if (e.key === "Escape") {
+      if (state.drawerId) closeDrawer();
+      closeFiltersPopover();
+      return;
     }
-    if (e.key === "ArrowRight") {
-      state.drawerPhotoIdx += 1;
-      renderDrawer();
+    if (!state.drawerId) return;
+    if (e.key === "ArrowLeft") {
+      stepDrawerPhoto(-1);
+    } else if (e.key === "ArrowRight") {
+      stepDrawerPhoto(1);
     }
   });
 }
@@ -747,10 +1166,16 @@ async function boot() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const payload = await res.json();
     state.meta = payload;
-    state.listings = (payload.listings || []).map((item, i) => ({
-      ...item,
-      id: item.dedup_key || item.id || `listing_${i}`,
-    }));
+    state.listingById.clear();
+    state.listings = (payload.listings || []).map((item, i) => {
+      const normalized = {
+        ...item,
+        id: item.dedup_key || item.id || `listing_${i}`,
+      };
+      state.listingById.set(normalized.id, normalized);
+      return normalized;
+    });
+    populateFilterOptions();
     applyFilters(true);
   } catch (err) {
     document.getElementById("result-summary").textContent = "Could not load listings";
