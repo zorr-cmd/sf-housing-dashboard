@@ -85,25 +85,28 @@ function initMap() {
     preferCanvas: false,
   });
 
-  const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    maxZoom: 19,
-  });
+  const primaryTiles = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+      attribution: "Tiles &copy; Esri",
+      maxZoom: 19,
+    }
+  );
 
   let tileErrors = 0;
   let switchedToFallback = false;
-  osm.on("tileerror", () => {
+  primaryTiles.on("tileerror", () => {
     tileErrors += 1;
     if (tileErrors >= 4 && !switchedToFallback) {
       switchedToFallback = true;
-      map.removeLayer(osm);
-      L.tileLayer(
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-        { attribution: "Tiles &copy; Esri", maxZoom: 19 }
-      ).addTo(map);
+      map.removeLayer(primaryTiles);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19,
+      }).addTo(map);
     }
   });
-  osm.addTo(map);
+  primaryTiles.addTo(map);
 
   markersLayer = L.layerGroup().addTo(map);
 
