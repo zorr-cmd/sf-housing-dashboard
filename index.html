@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>SF Housing Hunt - Interactive Map &amp; Daily Aggregator</title>
+  <meta name="description" content="Daily stack-ranked San Francisco apartment aggregator across 41 sources with interactive map, photo galleries, and price-drop tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>SF Housing Hunt</h1>
+      </div>
+      <span id="freshness-meta" class="meta-pill">Loading latest scan...</span>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M9 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm4.5-1.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input id="search-input" type="search" placeholder="Search street, neighborhood, laundry, closets..." autocomplete="off" />
+      </div>
+
+      <div class="price-control" title="Maximum monthly rent">
+        <label for="price-slider">Max <strong id="price-label">$5,500</strong></label>
+        <input id="price-slider" type="range" min="3000" max="5500" step="100" value="5500" />
+      </div>
+
+      <div class="segmented" role="group" aria-label="Bedrooms filter" id="beds-filter">
+        <button type="button" class="seg-btn active" data-beds="all">All</button>
+        <button type="button" class="seg-btn" data-beds="1">1BR</button>
+        <button type="button" class="seg-btn" data-beds="2">2BR</button>
+      </div>
+
+      <select id="tier-select" class="select-input" aria-label="Neighborhood tier">
+        <option value="all">All Tiers</option>
+        <option value="Tier 1">Tier 1 Only</option>
+        <option value="Tier 2">Tier 1 &amp; 2</option>
+      </select>
+
+      <select id="sort-select" class="select-input" aria-label="Sort listings">
+        <option value="score">Best Match</option>
+        <option value="price_asc">Lowest Price</option>
+        <option value="newest">Newest First</option>
+        <option value="sqft_desc">Largest Sq Ft</option>
+      </select>
+
+      <div class="segmented view-toggle" role="group" aria-label="View mode" id="view-toggle">
+        <button type="button" class="seg-btn active" data-view="split">Split</button>
+        <button type="button" class="seg-btn" data-view="list">List</button>
+        <button type="button" class="seg-btn" data-view="map">Map</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="filterbar" aria-label="Quick filters">
+    <div class="chips" id="quick-chips">
+      <button type="button" class="chip" data-chip="new_today">New Today</button>
+      <button type="button" class="chip" data-chip="price_drop">Price Drops</button>
+      <button type="button" class="chip" data-chip="under_5000">Under $5k</button>
+      <button type="button" class="chip" data-chip="under_4500">Under $4.5k</button>
+      <button type="button" class="chip" data-chip="in_unit_laundry">In-Unit W/D</button>
+      <button type="button" class="chip" data-chip="rent_control">Rent Control</button>
+      <button type="button" class="chip" data-chip="parking">Parking</button>
+      <button type="button" class="chip" data-chip="starred">Starred (<span id="starred-count">0</span>)</button>
+      <button type="button" class="chip" data-chip="show_dismissed">Dismissed (<span id="dismissed-count">0</span>)</button>
+    </div>
+
+    <div class="filterbar-right">
+      <span id="result-count" class="result-count">0 listings</span>
+      <button type="button" id="copy-starred-btn" class="ghost-btn" title="Copy starred listings to clipboard">Copy Starred</button>
+      <button type="button" id="reset-filters-btn" class="ghost-btn">Reset</button>
+    </div>
+  </section>
+
+  <main id="workspace" class="workspace view-split">
+    <section class="list-pane" aria-label="Apartment listings">
+      <div id="headline-banner" class="headline-banner hidden"></div>
+      <div id="cards-grid" class="cards-grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <h2>No listings match these filters</h2>
+        <p>Try raising the max price, clearing a quick filter, or resetting the map area.</p>
+        <button type="button" id="empty-reset-btn" class="primary-btn">Reset all filters</button>
+      </div>
+    </section>
+
+    <aside class="map-pane" aria-label="Interactive San Francisco map">
+      <div id="map"></div>
+      <div class="map-floating-controls">
+        <label class="map-bounds-toggle">
+          <input type="checkbox" id="map-bounds-checkbox" />
+          <span>Filter as map moves</span>
+        </label>
+        <button type="button" id="fit-bounds-btn" class="map-btn">Fit All Pins</button>
+      </div>
+      <div class="map-legend" aria-label="Map legend">
+        <span><i class="dot dot-t1"></i>Tier 1</span>
+        <span><i class="dot dot-t2"></i>Tier 2</span>
+        <span><i class="dot dot-t3"></i>Tier 3</span>
+        <span><i class="dot dot-star"></i>Starred</span>
+      </div>
+    </aside>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo gallery">
+    <button type="button" id="lb-close" class="lb-close" aria-label="Close gallery">&times;</button>
+    <button type="button" id="lb-prev" class="lb-nav lb-prev" aria-label="Previous photo">&#8249;</button>
+    <div class="lb-stage">
+      <img id="lb-img" alt="Apartment photo" referrerpolicy="no-referrer" />
+      <div class="lb-caption">
+        <span id="lb-title"></span>
+        <span id="lb-counter"></span>
+      </div>
+      <div id="lb-thumbs" class="lb-thumbs"></div>
+    </div>
+    <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
