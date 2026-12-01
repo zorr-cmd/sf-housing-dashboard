@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-11-30",
-  "updated_at": "2026-12-01T05:28:29.519714+00:00",
+  "updated_at": "2026-12-01T05:30:09.172855+00:00",
   "headline": "20 photo-verified SF listings across 41 sources, led by a top-floor $3,995 1-2BR with in-unit laundry across from Golden Gate Park, three sub-$5k NoPa/Duboce 2BRs, and direct Rentals in SF & Craigslist gems.",
   "sources_scanned": 41,
   "sources_with_hits": 20,
@@ -357,8 +357,8 @@
       ],
       "dedup_key": "url:https://craigslist.org/view/d/san-francisco-great-br-1ba-quiet-bright/u3A6w3hF6XeiZBj4tTVmXY",
       "id": "url:https://craigslist.org/view/d/san-francisco-great-br-1ba-quiet-bright/u3A6w3hF6XeiZBj4tTVmXY",
-      "lat": 37.772,
-      "lng": -122.435,
+      "lat": 37.785,
+      "lng": -122.4565,
       "first_seen": "2026-11-30",
       "last_seen": "2026-11-30",
       "is_new_today": true
