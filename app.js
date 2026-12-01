@@ -198,7 +198,7 @@ function initMap() {
       showCoverageOnHover: false,
       maxClusterRadius: 42,
       spiderfyOnMaxZoom: true,
-      disableClusteringAtZoom: 16,
+      disableClusteringAtZoom: 17,
       spiderfyDistanceMultiplier: 1.35,
       animate: !prefersReducedMotion(),
       iconCreateFunction: createClusterIcon,
@@ -226,8 +226,23 @@ function initMap() {
 
 function checkFeature(item, flag) {
   if (flag === "in_unit_laundry") return /in[\s\-]?unit/i.test(item.laundry || "");
-  if (flag === "rent_control") return /yes|pre-1979|likely/i.test(item.rent_control || "");
-  if (flag === "parking") return /included|garage|dedicated|available/i.test(item.parking || "");
+  if (flag === "rent_control") {
+    const s = String(item.rent_control || "").trim();
+    if (!s) return false;
+    if (/(?:exempt|costa[\s\-]?hawkins|\bno\b|\bnot\b|\bnone\b|post[\s\-]?1979|unlikely)/i.test(s)) {
+      return false;
+    }
+    if (/^verify\b/i.test(s)) return false;
+    return /(?:yes|pre[\s\-]?1979|likely|rent[\s\-]?controlled|rent ordinance)/i.test(s);
+  }
+  if (flag === "parking") {
+    const s = String(item.parking || "").trim();
+    if (!s) return false;
+    if (/(?:no parking|\bnone\b|street(?: parking)? only|not available|unavailable)/i.test(s)) {
+      return false;
+    }
+    return /(?:included|garage|carport|dedicated|available|assigned|off[\s\-]?street|spot)/i.test(s);
+  }
   return false;
 }
 
@@ -245,11 +260,11 @@ function conciseCardNote(item) {
     parts.push(`Price drop -$${Number(item.price_drop_amount).toLocaleString()}`);
   }
   const blob = `${item.wfh_fit || ""} ${item.why_ranked_here || ""} ${item.light_and_character || ""}`;
-  if (/in[\s\-]?unit/i.test(item.laundry || "")) parts.push("In-unit W/D");
-  if (/garage|included|available/i.test(item.parking || "")) parts.push("Parking avail");
+  if (checkFeature(item, "in_unit_laundry")) parts.push("In-unit W/D");
+  if (checkFeature(item, "parking")) parts.push("Parking avail");
   if (/walk-in|closet/i.test(blob)) parts.push("Big closets");
   if (/top floor|bright|sunlit|hardwood/i.test(blob)) parts.push("Bright, hardwood");
-  if (parts.length < 2 && /yes|pre-1979|likely/i.test(item.rent_control || "")) parts.push("Rent controlled");
+  if (parts.length < 2 && checkFeature(item, "rent_control")) parts.push("Rent controlled");
   if (parts.length === 0 && /on-site|shared|building/i.test(item.laundry || "")) parts.push("On-site laundry");
   return parts.slice(0, 2).join(" · ");
 }
@@ -555,7 +570,7 @@ function renderMarkers(refit = false) {
     marker.bindPopup(popupHtml, {
       closeButton: true,
       maxWidth: 250,
-      autoPanPaddingTopLeft: [56, 56],
+      autoPanPaddingTopLeft: [56, 68],
       autoPanPaddingBottomRight: [20, 20],
     });
 
@@ -786,6 +801,48 @@ function stepCardPhoto(id, delta) {
   }
 }
 
+function updateDrawerPhoto(nextIdx) {
+  const item = state.listingById.get(state.drawerId);
+  const photos = getPhotos(item);
+  if (!item || !photos.length || nextIdx < 0 || nextIdx >= photos.length) return;
+
+  state.drawerPhotoIdx = nextIdx;
+  const img = document.getElementById("drawer-main-img");
+  if (!img) {
+    renderDrawer();
+    return;
+  }
+
+  img.style.display = "block";
+  img.dataset.imgIdx = String(nextIdx);
+  img.src = photos[nextIdx];
+  const wrap = img.closest(".gallery-main");
+  if (wrap) {
+    const fb = wrap.querySelector(".photo-empty");
+    if (fb) fb.classList.add("hidden");
+  }
+
+  const failed = state.failedPhotos.get(item.id);
+  const workingIndices = photos.map((_, i) => i).filter((i) => !failed || !failed.has(i));
+  const pos = Math.max(0, workingIndices.indexOf(nextIdx));
+  const countEl = document.querySelector("#drawer-body .gallery-count");
+  if (countEl) countEl.textContent = `${pos + 1} / ${workingIndices.length}`;
+
+  let activeThumb = null;
+  document.querySelectorAll("#drawer-body .gallery-thumb").forEach((t) => {
+    const isMatch = Number(t.dataset.thumb) === nextIdx;
+    t.classList.toggle("active", isMatch);
+    if (isMatch) activeThumb = t;
+  });
+  if (activeThumb) {
+    activeThumb.scrollIntoView({
+      inline: "nearest",
+      block: "nearest",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  }
+}
+
 function stepDrawerPhoto(delta) {
   const item = state.listingById.get(state.drawerId);
   const photos = getPhotos(item);
@@ -793,8 +850,7 @@ function stepDrawerPhoto(delta) {
   const step = delta >= 0 ? 1 : -1;
   const next = findNextWorkingPhotoIdx(item, state.drawerPhotoIdx + step, step);
   if (next >= 0) {
-    state.drawerPhotoIdx = next;
-    renderDrawer();
+    updateDrawerPhoto(next);
   }
 }
 
@@ -1137,8 +1193,7 @@ function bindEvents() {
     } else if (e.target.id === "d-next") {
       stepDrawerPhoto(1);
     } else if (e.target.dataset.thumb !== undefined) {
-      state.drawerPhotoIdx = Number(e.target.dataset.thumb);
-      renderDrawer();
+      updateDrawerPhoto(Number(e.target.dataset.thumb));
     }
   });
 
