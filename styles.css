@@ -645,12 +645,21 @@ button, input, select {
   background: var(--pin-tier2);
 }
 
+.sf-pin.is-viewed {
+  background: #e2e5ea;
+  color: #4b5563;
+  border-color: #ffffff;
+  box-shadow: 0 1px 4px rgba(17, 19, 21, 0.16);
+}
+
 .sf-pin.is-saved {
   background: var(--pin-saved);
+  color: #ffffff;
 }
 
 .sf-pin.is-active {
   background: #111315;
+  color: #ffffff;
   transform: scale(1.18);
 }
 
@@ -676,13 +685,20 @@ button, input, select {
   background: var(--pin-tier2);
 }
 
+.sf-cluster.is-viewed {
+  background: #d1d5db;
+  color: #374151;
+}
+
 .sf-cluster.is-saved {
   background: var(--pin-saved);
+  color: #ffffff;
 }
 
 .sf-cluster:hover,
 .sf-cluster.is-active {
   background: var(--ink);
+  color: #ffffff;
   transform: scale(1.12);
   box-shadow: 0 4px 12px rgba(17, 19, 21, 0.34);
 }

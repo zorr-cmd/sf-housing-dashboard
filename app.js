@@ -2,6 +2,7 @@
 
 const STORAGE_SAVED = "sf_housing_starred_v1";
 const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
+const STORAGE_VIEWED = "sf_housing_viewed_v1";
 const SHARED_STATE_URL = "https://textdb.dev/api/data/sfh_shared_35326e6c765ce93bc828a66a";
 
 const state = {
@@ -23,6 +24,7 @@ const state = {
   filterByMap: false,
   saved: new Set(loadJson(STORAGE_SAVED, [])),
   hidden: new Set(loadJson(STORAGE_HIDDEN, [])),
+  viewed: new Set(loadJson(STORAGE_VIEWED, [])),
   photoIdx: new Map(),
   failedPhotos: new Map(),
   activeId: null,
@@ -186,6 +188,7 @@ function fmtPrice(p) {
 function fmtPinPrice(p) {
   const n = Number(p);
   if (!Number.isFinite(n) || n <= 0) return "?";
+  if (n >= 1000) return `$${(n / 1000).toFixed(1)}K`;
   return `$${n.toLocaleString()}`;
 }
 
@@ -256,13 +259,17 @@ function createClusterIcon(cluster) {
   const count = cluster.getChildCount();
   const children = cluster.getAllChildMarkers();
   const hasSaved = children.some((m) => m.options && m.options._isSaved);
+  const allViewed = children.length > 0 && children.every((m) => m.options && m.options._isViewed);
+  const hasUnviewedTier1 = children.some((m) => m.options && m.options._isTier1 && !m.options._isViewed);
   const hasTier1 = children.some((m) => m.options && m.options._isTier1);
   const size = count >= 20 ? 38 : count >= 10 ? 34 : 30;
   const cls = hasSaved
     ? "sf-cluster is-saved"
-    : hasTier1
-      ? "sf-cluster tier-1"
-      : "sf-cluster tier-2";
+    : allViewed
+      ? "sf-cluster is-viewed"
+      : (hasUnviewedTier1 || hasTier1)
+        ? "sf-cluster tier-1"
+        : "sf-cluster tier-2";
   return L.divIcon({
     html: `<div class="${cls}" style="width:${size}px;height:${size}px">${count}</div>`,
     className: "sf-cluster-wrap",
@@ -679,22 +686,25 @@ function renderMarkers(refit = false) {
 
     const isTier1 = item.neighborhood_tier === "Tier 1";
     const isSaved = state.saved.has(item.id);
+    const isViewed = state.viewed.has(item.id);
     const tierCls = isTier1 ? "tier-1" : "tier-2";
     const savedCls = isSaved ? "is-saved" : "";
+    const viewedCls = isViewed ? "is-viewed" : "";
     const activeCls = state.activeId === item.id ? "is-active" : "";
 
     const icon = L.divIcon({
       className: "sf-pin-wrap",
-      html: `<div class="sf-pin ${tierCls} ${savedCls} ${activeCls}">${fmtPinPrice(item.price)}</div>`,
-      iconSize: [64, 26],
-      iconAnchor: [32, 13],
+      html: `<div class="sf-pin ${tierCls} ${savedCls} ${viewedCls} ${activeCls}">${fmtPinPrice(item.price)}</div>`,
+      iconSize: [54, 26],
+      iconAnchor: [27, 13],
     });
 
     const marker = L.marker([lat, lng], {
       icon,
-      zIndexOffset: state.activeId === item.id ? 1000 : isTier1 ? 200 : 50,
+      zIndexOffset: state.activeId === item.id ? 1000 : isSaved ? 300 : isViewed ? 10 : isTier1 ? 200 : 50,
       _isTier1: isTier1,
       _isSaved: isSaved,
+      _isViewed: isViewed,
     });
 
     const photos = getPhotos(item);
@@ -724,6 +734,7 @@ function renderMarkers(refit = false) {
 
     // Never call setIcon() inside click handler - toggle class in place so popup stays open
     marker.on("click", () => {
+      markViewed(item.id);
       highlightListing(item.id, true);
     });
 
@@ -800,12 +811,37 @@ function syncActivePin() {
   }
 }
 
+function markViewed(id) {
+  if (!id || state.viewed.has(id)) return;
+  state.viewed.add(id);
+  saveSet(STORAGE_VIEWED, state.viewed);
+  const entry = markersById.get(id);
+  if (entry) {
+    entry.marker.options._isViewed = true;
+    const isTier1 = entry.item.neighborhood_tier === "Tier 1";
+    const isSaved = state.saved.has(id);
+    const tierCls = isTier1 ? "tier-1" : "tier-2";
+    const savedCls = isSaved ? "is-saved" : "";
+    const activeCls = state.activeId === id ? "is-active" : "";
+    if (entry.marker.options.icon && entry.marker.options.icon.options) {
+      entry.marker.options.icon.options.html = `<div class="sf-pin ${tierCls} ${savedCls} is-viewed ${activeCls}">${fmtPinPrice(entry.item.price)}</div>`;
+    }
+    const pinEl = entry.marker.getElement()?.querySelector(".sf-pin");
+    if (pinEl) {
+      pinEl.classList.add("is-viewed");
+    } else if (markersLayer && typeof markersLayer.refreshClusters === "function") {
+      markersLayer.refreshClusters(entry.marker);
+    }
+  }
+}
+
 function highlightListing(id, scrollCard = false) {
   if (state.activeId && state.activeId !== id && markersById.has(state.activeId)) {
     const prevEntry = markersById.get(state.activeId);
     const prevPin = prevEntry.marker.getElement()?.querySelector(".sf-pin");
     if (prevPin) prevPin.classList.remove("is-active");
-    prevEntry.marker.setZIndexOffset(prevEntry.item.neighborhood_tier === "Tier 1" ? 200 : 50);
+    const prevOpts = prevEntry.marker.options || {};
+    prevEntry.marker.setZIndexOffset(prevOpts._isSaved ? 300 : prevOpts._isViewed ? 10 : prevOpts._isTier1 ? 200 : 50);
   }
   state.activeId = id;
   syncActivePin();
@@ -1035,6 +1071,7 @@ function stepDrawerPhoto(delta) {
 function openDrawer(id) {
   const item = state.listingById.get(id);
   if (!item) return;
+  markViewed(id);
   state.drawerId = id;
   const preferred = state.photoIdx.get(id) || 0;
   const safeIdx = findNextWorkingPhotoIdx(item, preferred, 1);
