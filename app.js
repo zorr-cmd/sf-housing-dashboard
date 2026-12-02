@@ -376,6 +376,9 @@ function conciseCardNote(item) {
   if (item.status === "PRICE_DROP" && item.price_drop_amount) {
     parts.push(`Price drop -$${Number(item.price_drop_amount).toLocaleString()}`);
   }
+  if (item.move_in_date) {
+    parts.push(`Avail ${item.move_in_date}`);
+  }
   const blob = `${item.wfh_fit || ""} ${item.why_ranked_here || ""} ${item.light_and_character || ""}`;
   if (checkFeature(item, "in_unit_laundry")) parts.push("In-unit W/D");
   if (checkFeature(item, "parking")) parts.push("Parking avail");
@@ -1116,6 +1119,7 @@ function renderDrawer() {
     .join("");
 
   const facts = [
+    ["Move-in", item.move_in_date],
     ["Laundry", item.laundry],
     ["Rent control", item.rent_control],
     ["Parking", item.parking],
