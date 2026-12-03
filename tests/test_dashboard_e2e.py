@@ -1444,6 +1444,38 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         )
         self.assert_clean_runtime()
 
+    def test_14_05_card_photo_dots_show_all_photos_without_5_cap(self):
+        photos_18 = [f"https://example.com/photo-{i}.jpg" for i in range(18)]
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "many-photos",
+                    "score": 92,
+                    "title": "18-photo test unit",
+                    "address": "100 Main St, San Francisco, CA 94114",
+                    "price": 4200,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.76,
+                    "lng": -122.43,
+                    "images": photos_18,
+                }
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        card = page.locator(".card[data-id='many-photos']")
+        dots = card.locator(".photo-dot")
+        self.assertEqual(dots.count(), 18)
+        self.assertTrue("is-dense" in (card.locator(".photo-dots").get_attribute("class") or ""))
+        self.assertEqual(card.locator(".photo-dot.active").get_attribute("data-photo-idx"), "0")
+        # Step 6 times (past the old 5-dot cap) and verify active dot is index 6, not wrapped to 1
+        next_btn = card.locator(".photo-next")
+        for _ in range(6):
+            next_btn.click(force=True)
+        self.assertEqual(card.locator(".photo-dot.active").get_attribute("data-photo-idx"), "6")
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

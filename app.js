@@ -868,13 +868,16 @@ function renderCards() {
         : `<div class="photo-empty">${photos.length ? "Photo unavailable" : "No photos"}</div>`;
 
     const failed = state.failedPhotos.get(id);
-    const workingCount = photos.length - (failed ? failed.size : 0);
-    const dotsCount = Math.min(Math.max(workingCount, 0), 5);
+    const workingIndices = [];
+    for (let i = 0; i < photos.length; i += 1) {
+      if (!failed || !failed.has(i)) workingIndices.push(i);
+    }
+    const workingCount = workingIndices.length;
     const dotsHtml =
       curIdx >= 0 && workingCount > 1
         ? `<button type="button" class="photo-arrow photo-prev" data-action="prev" data-id="${esc(id)}" aria-label="Previous photo">&#8249;</button>
            <button type="button" class="photo-arrow photo-next" data-action="next" data-id="${esc(id)}" aria-label="Next photo">&#8250;</button>
-           <div class="photo-dots">${Array.from({ length: dotsCount }, (_, i) => `<span class="photo-dot ${i === (curIdx % dotsCount) ? "active" : ""}"></span>`).join("")}</div>`
+           <div class="photo-dots${workingCount > 14 ? " is-dense" : ""}">${workingIndices.map((photoI) => `<span class="photo-dot ${photoI === curIdx ? "active" : ""}" data-photo-idx="${photoI}"></span>`).join("")}</div>`
         : "";
 
     const note = conciseCardNote(item);
@@ -1206,10 +1209,15 @@ function handleBrokenImage(img) {
       img.dataset.imgIdx = String(nextIdx);
       img.src = photos[nextIdx];
       if (card) {
+        const failedDot = card.querySelector(`.photo-dot[data-photo-idx="${failedIdx}"]`);
+        if (failedDot) failedDot.remove();
         const dots = card.querySelectorAll(".photo-dot");
-        if (dots.length) {
-          const activeDot = nextIdx % dots.length;
-          dots.forEach((d, i) => d.classList.toggle("active", i === activeDot));
+        const dotsWrap = card.querySelector(".photo-dots");
+        if (dotsWrap) dotsWrap.classList.toggle("is-dense", dots.length > 14);
+        if (dots.length <= 1) {
+          card.querySelectorAll(".photo-arrow, .photo-dots").forEach((el) => el.classList.add("hidden"));
+        } else {
+          dots.forEach((d) => d.classList.toggle("active", Number(d.dataset.photoIdx) === nextIdx));
         }
       }
     } else {
@@ -1305,8 +1313,7 @@ function stepCardPhoto(id, delta) {
   }
   const dots = card.querySelectorAll(".photo-dot");
   if (dots.length) {
-    const activeDot = next % dots.length;
-    dots.forEach((d, i) => d.classList.toggle("active", i === activeDot));
+    dots.forEach((d) => d.classList.toggle("active", Number(d.dataset.photoIdx) === next));
   }
 }
 
