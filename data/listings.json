@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-03",
-  "updated_at": "2026-12-03T19:41:58.291352+00:00",
+  "updated_at": "2026-12-03T19:46:29.188452+00:00",
   "headline": "",
   "sources_scanned": 107,
   "sources_with_hits": 0,
@@ -7682,7 +7682,23 @@
           "url": "https://www.realtor.com/rentals/details/540-Capp-St_San-Francisco_CA_94110_M90556-51972"
         }
       ],
-      "images": [],
+      "images": [
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f2743358187rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f3235931822rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f913742658rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f2933319398rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f552894435rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f105538689rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f319896202rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f3925655819rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f2259569300rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f391627007rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f1961117955rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f2770272959rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f4107589745rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f3333278111rd-w1280_h960.webp",
+        "https://ar.rdcpix.com/61a4e3363ac4c677d8b54bd1e3de6710c-f4137672697rd-w1280_h960.webp"
+      ],
       "dedup_key": "addr:540 capp st #305",
       "lat": 37.758196,
       "lng": -122.418233,
