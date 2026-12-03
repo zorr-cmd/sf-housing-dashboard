@@ -1,0 +1,423 @@
+{
+  "updated_date": "2026-12-03",
+  "updated_at": "2026-12-03T07:30:00+00:00",
+  "headline": "Synthetic E2E test fixture dataset (10 listings across Tier 1-4, New/Price Drop/Active, 1bd/2bd/1-2bd, XSS & missing-photo edge cases).",
+  "sources_scanned": 113,
+  "sources_with_hits": 110,
+  "new_today_count": 5,
+  "total_active_count": 10,
+  "listings": [
+    {
+      "id": "fix-t1-new-1bd",
+      "dedup_key": "fix-t1-new-1bd",
+      "rank": 1,
+      "score": 96,
+      "status": "NEW",
+      "is_new_today": true,
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-03",
+      "price": 4495,
+      "price_drop_amount": null,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 820,
+      "title": "Sunlit Edwardian 1BR in Pacific Heights",
+      "address": "2240 Jackson St #4, San Francisco, CA 94115",
+      "neighborhood": "Pacific Heights",
+      "neighborhood_tier": "Tier 1",
+      "move_in_date": "Now",
+      "all_in_note": "$4,495/mo; 12-month lease",
+      "why_ranked_here": "Top-floor curved bay windows, walk-in closet, and in-unit laundry half a block from Alta Plaza Park.",
+      "light_and_character": "Bright south-facing hardwood rooms",
+      "wfh_fit": "Dedicated alcove ideal for dual-monitor desk setup",
+      "laundry": "In-unit washer/dryer",
+      "rent_control": "Yes (pre-1979 SF Rent Ordinance)",
+      "parking": "1 parking space included",
+      "watchouts": "Top floor walk-up (3 flights)",
+      "source": "Tower Rents",
+      "urls": [
+        {
+          "source": "Tower Rents",
+          "url": "https://example.test/listings/fix-t1-new-1bd"
+        },
+        {
+          "source": "Craigslist",
+          "url": "https://example.test/cl/fix-t1-new-1bd"
+        }
+      ],
+      "images": [
+        "https://img.test/t1-1.jpg",
+        "https://img.test/t1-2.jpg",
+        "https://img.test/t1-3.jpg"
+      ],
+      "lat": 37.7925,
+      "lng": -122.4355
+    },
+    {
+      "id": "fix-t2-drop-2bd",
+      "dedup_key": "fix-t2-drop-2bd",
+      "rank": 2,
+      "score": 92,
+      "status": "PRICE_DROP",
+      "is_new_today": false,
+      "first_seen": "2026-11-29",
+      "last_seen": "2026-12-03",
+      "price": 4800,
+      "price_drop_amount": 300,
+      "beds": 2,
+      "baths": 1,
+      "sqft": 1120,
+      "title": "Remodeled 2BR Flat near Duboce Park",
+      "address": "419 Pierce St #2, San Francisco, CA 94117",
+      "neighborhood": "Lower Haight",
+      "neighborhood_tier": "Tier 2",
+      "move_in_date": "2026-12-15",
+      "all_in_note": "$4,800/mo after $300 reduction",
+      "why_ranked_here": "Price dropped $300/mo; two true bedrooms plus tandem garage parking.",
+      "light_and_character": "High ceilings and restored wainscoting",
+      "wfh_fit": "Second bedroom works cleanly as a quiet home office",
+      "laundry": "In-unit W/D",
+      "rent_control": "Likely pre-1979",
+      "parking": "2 parking spaces in garage",
+      "watchouts": "Muni bus stop across the street",
+      "source": "Craigslist",
+      "urls": [
+        {
+          "source": "Craigslist",
+          "url": "https://example.test/listings/fix-t2-drop-2bd"
+        }
+      ],
+      "images": [
+        "https://img.test/t2-1.jpg",
+        "https://img.test/t2-2.jpg",
+        "https://img.test/t2-3.jpg"
+      ],
+      "lat": 37.7722,
+      "lng": -122.4345
+    },
+    {
+      "id": "fix-t3-new-1bd-cheap",
+      "dedup_key": "fix-t3-new-1bd-cheap",
+      "rank": 3,
+      "score": 88,
+      "status": "NEW",
+      "is_new_today": true,
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-03",
+      "price": 3700,
+      "price_drop_amount": null,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 740,
+      "title": "Quiet Garden 1BR by Golden Gate Park",
+      "address": "1340 9th Ave #3, San Francisco, CA 94122",
+      "neighborhood": "Inner Sunset",
+      "neighborhood_tier": "Tier 3",
+      "move_in_date": "Now",
+      "all_in_note": "$3,700/mo; water and garbage included",
+      "why_ranked_here": "Strong value near 9th & Irving transit and park trails.",
+      "light_and_character": "East-facing windows overlooking shared garden",
+      "wfh_fit": "Dining nook accommodates full desk",
+      "laundry": "Shared laundry on-site",
+      "rent_control": "Yes (built 1924)",
+      "parking": "Street parking only",
+      "watchouts": "Foggy summer mornings",
+      "source": "Zillow",
+      "urls": [
+        {
+          "source": "Zillow",
+          "url": "https://example.test/listings/fix-t3-new-1bd-cheap"
+        }
+      ],
+      "images": [
+        "https://img.test/t3-1.jpg",
+        "https://img.test/t3-2.jpg"
+      ],
+      "lat": 37.7615,
+      "lng": -122.4660
+    },
+    {
+      "id": "fix-t4-new-2bd-high",
+      "dedup_key": "fix-t4-new-2bd-high",
+      "rank": 4,
+      "score": 84,
+      "status": "NEW",
+      "is_new_today": true,
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-03",
+      "price": 5000,
+      "price_drop_amount": null,
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1250,
+      "title": "Corner 2BR/2BA Condo in Mission Bay",
+      "address": "355 Berry St #512, San Francisco, CA 94158",
+      "neighborhood": "Mission Bay",
+      "neighborhood_tier": "Tier 4",
+      "move_in_date": "Jan 1",
+      "all_in_note": "$5,000/mo; HOA amenities included",
+      "why_ranked_here": "Spacious 1,250 sq ft modern layout with dedicated garage spot.",
+      "light_and_character": "Floor-to-ceiling windows with creek views",
+      "wfh_fit": "Split bedroom floorplan for two remote workers",
+      "laundry": "In-unit laundry",
+      "rent_control": "No (built 2019, Costa-Hawkins exempt)",
+      "parking": "Dedicated garage spot",
+      "watchouts": "Modern glass building, no rent control",
+      "source": "Apartments.com",
+      "urls": [
+        {
+          "source": "Apartments.com",
+          "url": "https://example.test/listings/fix-t4-new-2bd-high"
+        }
+      ],
+      "images": [
+        "https://img.test/t4-1.jpg",
+        "https://img.test/t4-2.jpg"
+      ],
+      "lat": 37.7712,
+      "lng": -122.3925
+    },
+    {
+      "id": "fix-t1-new-nophotos",
+      "dedup_key": "fix-t1-new-nophotos",
+      "rank": 5,
+      "score": 81,
+      "status": "NEW",
+      "is_new_today": true,
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-03",
+      "price": 3900,
+      "price_drop_amount": null,
+      "beds": 1,
+      "baths": 1,
+      "sqft": null,
+      "title": "Marina Classic 1BR Near Chestnut",
+      "address": "2150 Chestnut St #6, San Francisco, CA 94123",
+      "neighborhood": "Marina",
+      "neighborhood_tier": "Tier 1",
+      "move_in_date": "Now",
+      "all_in_note": "$3,900/mo",
+      "why_ranked_here": "Prime Chestnut St location without uploaded listing photos yet.",
+      "light_and_character": "Corner exposure",
+      "wfh_fit": "Living room corner desk space",
+      "laundry": "Shared on-site",
+      "rent_control": "Verify",
+      "parking": "No parking",
+      "watchouts": "Listing has no photos yet",
+      "source": "Craigslist",
+      "urls": [
+        {
+          "source": "Craigslist",
+          "url": "https://example.test/listings/fix-t1-new-nophotos"
+        }
+      ],
+      "images": [],
+      "lat": 37.8020,
+      "lng": -122.4440
+    },
+    {
+      "id": "fix-t1-new-xss",
+      "dedup_key": "fix-t1-new-xss",
+      "rank": 6,
+      "score": 79,
+      "status": "NEW",
+      "is_new_today": true,
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-03",
+      "price": 5400,
+      "price_drop_amount": null,
+      "beds": "1-2",
+      "baths": 1.5,
+      "sqft": 980,
+      "title": "Sunny Flat <script>window.__xss_hit=1;</script>",
+      "address": "1420 Taylor St <img src=x onerror=\"window.__xss_hit=2\">, San Francisco, CA 94108",
+      "neighborhood": "Russian Hill <svg onload=\"window.__xss_hit=3\">",
+      "neighborhood_tier": "Tier 1",
+      "move_in_date": "Now",
+      "all_in_note": "$5,400/mo",
+      "why_ranked_here": "Great light <script>window.__xss_hit=4</script>",
+      "light_and_character": "Bay views <b onmouseover=\"window.__xss_hit=6\">here</b>",
+      "wfh_fit": "Den fits desk <iframe src=\"javascript:window.__xss_hit=7\"></iframe>",
+      "laundry": "In-unit W/D",
+      "rent_control": "Yes (1912 Edwardian)",
+      "parking": "1 parking space",
+      "watchouts": "Steep hill <img src=x onerror=window.__xss_hit=5>",
+      "source": "Zillow <script>window.__xss_hit=8</script>",
+      "urls": [
+        {
+          "source": "Zillow <script>window.__xss_hit=8</script>",
+          "url": "https://example.test/listings/fix-t1-new-xss"
+        }
+      ],
+      "images": [
+        "https://img.test/xss-1.jpg",
+        "https://img.test/xss-2.jpg"
+      ],
+      "lat": 37.7955,
+      "lng": -122.4125
+    },
+    {
+      "id": "fix-t2-active-2bd",
+      "dedup_key": "fix-t2-active-2bd",
+      "rank": 7,
+      "score": 90,
+      "status": "ACTIVE",
+      "is_new_today": false,
+      "first_seen": "2026-11-25",
+      "last_seen": "2026-12-03",
+      "price": 4200,
+      "price_drop_amount": null,
+      "beds": 2,
+      "baths": 1,
+      "sqft": 1050,
+      "title": "Hayes Valley Vintage 2BR",
+      "address": "312 Gough St #3, San Francisco, CA 94102",
+      "neighborhood": "Hayes Valley",
+      "neighborhood_tier": "Tier 2",
+      "move_in_date": "Now",
+      "all_in_note": "$4,200/mo",
+      "why_ranked_here": "Walkable to Patricia's Green and transit.",
+      "light_and_character": "Hardwood floors throughout",
+      "wfh_fit": "Second bedroom office",
+      "laundry": "Shared laundry",
+      "rent_control": "Yes (pre-1979)",
+      "parking": "Street parking",
+      "watchouts": "Active street noise on weekends",
+      "source": "Tower Rents",
+      "urls": [
+        {
+          "source": "Tower Rents",
+          "url": "https://example.test/listings/fix-t2-active-2bd"
+        }
+      ],
+      "images": [
+        "https://img.test/a1-1.jpg",
+        "https://img.test/a1-2.jpg"
+      ],
+      "lat": 37.7785,
+      "lng": -122.4215
+    },
+    {
+      "id": "fix-t3-active-1bd",
+      "dedup_key": "fix-t3-active-1bd",
+      "rank": 8,
+      "score": 86,
+      "status": "ACTIVE",
+      "is_new_today": false,
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-12-03",
+      "price": 3500,
+      "price_drop_amount": null,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 680,
+      "title": "Noe Valley Sunny 1BR",
+      "address": "4080 24th St #2, San Francisco, CA 94114",
+      "neighborhood": "Noe Valley",
+      "neighborhood_tier": "Tier 3",
+      "move_in_date": "2026-12-20",
+      "all_in_note": "$3,500/mo",
+      "why_ranked_here": "Warm microclimate with 2 tandem spaces.",
+      "light_and_character": "Skylight in kitchen",
+      "wfh_fit": "Quiet rear-facing unit",
+      "laundry": "In-unit washer/dryer",
+      "rent_control": "Yes",
+      "parking": "2 parking spaces",
+      "watchouts": "Compact kitchen",
+      "source": "Craigslist",
+      "urls": [
+        {
+          "source": "Craigslist",
+          "url": "https://example.test/listings/fix-t3-active-1bd"
+        }
+      ],
+      "images": [
+        "https://img.test/a2-1.jpg",
+        "https://img.test/a2-2.jpg"
+      ],
+      "lat": 37.7510,
+      "lng": -122.4335
+    },
+    {
+      "id": "fix-t4-active-2bd-nonrc",
+      "dedup_key": "fix-t4-active-2bd-nonrc",
+      "rank": 9,
+      "score": 75,
+      "status": "ACTIVE",
+      "is_new_today": false,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-12-03",
+      "price": 4600,
+      "price_drop_amount": null,
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1180,
+      "title": "SoMa Loft 2BR",
+      "address": "855 Folsom St #204, San Francisco, CA 94107",
+      "neighborhood": "SoMa",
+      "neighborhood_tier": "Tier 4",
+      "move_in_date": "Now",
+      "all_in_note": "$4,600/mo",
+      "why_ranked_here": "High-ceiling loft near Caltrain.",
+      "light_and_character": "Double-height industrial windows",
+      "wfh_fit": "Mezzanine office area",
+      "laundry": "In-unit W/D",
+      "rent_control": "Exempt (2016 construction)",
+      "parking": "1 parking space",
+      "watchouts": "No rent control",
+      "source": "Apartments.com",
+      "urls": [
+        {
+          "source": "Apartments.com",
+          "url": "https://example.test/listings/fix-t4-active-2bd-nonrc"
+        }
+      ],
+      "images": [
+        "https://img.test/a3-1.jpg",
+        "https://img.test/a3-2.jpg"
+      ],
+      "lat": 37.7815,
+      "lng": -122.4025
+    },
+    {
+      "id": "fix-t2-active-1bd-mid",
+      "dedup_key": "fix-t2-active-1bd-mid",
+      "rank": 10,
+      "score": 83,
+      "status": "ACTIVE",
+      "is_new_today": false,
+      "first_seen": "2026-11-22",
+      "last_seen": "2026-12-03",
+      "price": 4100,
+      "price_drop_amount": null,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 790,
+      "title": "Inner Richmond 1BR near Clement",
+      "address": "415 5th Ave #1, San Francisco, CA 94118",
+      "neighborhood": "Inner Richmond",
+      "neighborhood_tier": "Tier 2",
+      "move_in_date": "Now",
+      "all_in_note": "$4,100/mo",
+      "why_ranked_here": "Steps from Clement St restaurants and Presidio.",
+      "light_and_character": "Classic Edwardian trim",
+      "wfh_fit": "Sunroom fits desk",
+      "laundry": "Building coin-op",
+      "rent_control": "Yes (1910)",
+      "parking": "None",
+      "watchouts": "Ground-floor unit",
+      "source": "Zillow",
+      "urls": [
+        {
+          "source": "Zillow",
+          "url": "https://example.test/listings/fix-t2-active-1bd-mid"
+        }
+      ],
+      "images": [
+        "https://img.test/a4-1.jpg"
+      ],
+      "lat": 37.7805,
+      "lng": -122.4630
+    }
+  ]
+}

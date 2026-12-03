@@ -1,0 +1,1280 @@
+import functools
+import http.server
+import json
+import os
+import re
+import socketserver
+import struct
+import threading
+import time
+import unittest
+import urllib.request
+import zlib
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+DASHBOARD_DIR = Path("/usr/local/google/home/zorr/sf-housing-dashboard").resolve()
+FIXTURE_PATH = Path(__file__).resolve().parent / "fixtures_listings.json"
+REAL_LISTINGS_PATH = DASHBOARD_DIR / "data" / "listings.json"
+
+SHARED_STATE_HOST = "textdb.dev"
+REAL_SHARED_BUCKET = "sfh_shared_35326e6c765ce93bc828a66a"
+
+
+def _make_1x1_png():
+    sig = b"\x89PNG\r\n\x1a\n"
+
+    def chunk(tag, data):
+        return (
+            struct.pack(">I", len(data))
+            + tag
+            + data
+            + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+        )
+
+    ihdr = chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0))
+    idat = chunk(b"IDAT", zlib.compress(b"\x00\x00\x00\x00\xff"))
+    iend = chunk(b"IEND", b"")
+    return sig + ihdr + idat + iend
+
+
+# Valid 1x1 PNG for stubbed tiles and listing photos
+TINY_PNG = _make_1x1_png()
+
+UNPKG_ASSETS = {
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css": "text/css; charset=utf-8",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js": "application/javascript; charset=utf-8",
+    "https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css": "text/css; charset=utf-8",
+    "https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js": "application/javascript; charset=utf-8",
+}
+
+
+class QuietThreadingHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+
+def fetch_unpkg_cache():
+    cache = {}
+    for url, ctype in UNPKG_ASSETS.items():
+        req = urllib.request.Request(url, headers={"User-Agent": "sf-housing-e2e/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            if resp.status != 200:
+                raise RuntimeError(f"Failed to fetch {url}: HTTP {resp.status}")
+            cache[url] = (resp.read(), ctype)
+    return cache
+
+
+class TestSFHousingDashboardE2E(unittest.TestCase):
+    server = None
+    server_thread = None
+    base_url = None
+    playwright = None
+    browser = None
+    unpkg_cache = None
+    fixture_data = None
+    real_data = None
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fixture_data = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
+        cls.real_data = json.loads(REAL_LISTINGS_PATH.read_text(encoding="utf-8"))
+        cls.unpkg_cache = fetch_unpkg_cache()
+
+        handler = functools.partial(QuietHandler, directory=str(DASHBOARD_DIR))
+        cls.server = QuietThreadingHTTPServer(("127.0.0.1", 0), handler)
+        port = cls.server.server_address[1]
+        cls.base_url = f"http://127.0.0.1:{port}"
+        cls.server_thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.server_thread.start()
+
+        cls.playwright = sync_playwright().start()
+        cls.browser = cls.playwright.chromium.launch(headless=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        if cls.browser:
+            cls.browser.close()
+        if cls.playwright:
+            cls.playwright.stop()
+        if cls.server:
+            cls.server.shutdown()
+            cls.server.server_close()
+
+    def setUp(self):
+        self.textdb_state = {"saved": [], "hidden": [], "updated_at": 0}
+        self.textdb_gets = []
+        self.textdb_posts = []
+        self.textdb_status = 200
+        self.listings_override = json.dumps(self.fixture_data)
+        self.console_errors = []
+        self.page_errors = []
+        self.failed_local_requests = []
+        self.observed_textdb_requests = []
+        self.contexts = []
+
+    def tearDown(self):
+        intercepted_count = len(self.textdb_gets) + len(self.textdb_posts)
+        self.assertEqual(
+            len(self.observed_textdb_requests),
+            intercepted_count,
+            f"SAFETY VIOLATION: unintercepted textdb.dev requests! observed={self.observed_textdb_requests}, intercepted={intercepted_count}",
+        )
+        for ctx in self.contexts:
+            ctx.unroute_all(behavior="ignoreErrors")
+            ctx.close()
+
+    def new_page(self, viewport=None, grant_clipboard=False, initial_textdb=None, listings_payload=None, has_touch=False):
+        if initial_textdb is not None:
+            self.textdb_state = dict(initial_textdb)
+        if listings_payload is not None:
+            self.listings_override = (
+                listings_payload if isinstance(listings_payload, str) else json.dumps(listings_payload)
+            )
+
+        ctx_kwargs = {
+            "viewport": viewport or {"width": 1520, "height": 940},
+            "reduced_motion": "reduce",
+        }
+        if has_touch:
+            ctx_kwargs["has_touch"] = True
+        if grant_clipboard:
+            ctx_kwargs["permissions"] = ["clipboard-read", "clipboard-write"]
+
+        ctx = self.browser.new_context(**ctx_kwargs)
+        self.contexts.append(ctx)
+
+        def handle_route(route):
+            req = route.request
+            url = req.url
+
+            # 1. CRITICAL SAFETY GUARD: intercept EVERY request to textdb.dev in memory
+            if SHARED_STATE_HOST in url or REAL_SHARED_BUCKET in url:
+                if req.method == "POST":
+                    raw = req.post_data or "{}"
+                    try:
+                        parsed = json.loads(raw)
+                    except Exception:
+                        parsed = {"raw": raw}
+                    self.textdb_posts.append(parsed)
+                    if self.textdb_status == 200 and isinstance(parsed, dict):
+                        self.textdb_state = {
+                            "saved": list(parsed.get("saved", [])),
+                            "hidden": list(parsed.get("hidden", [])),
+                            "updated_at": parsed.get("updated_at", 0),
+                        }
+                        route.fulfill(
+                            status=200,
+                            content_type="text/plain; charset=utf-8",
+                            body="ok",
+                        )
+                    else:
+                        route.fulfill(status=self.textdb_status, content_type="text/plain", body="error")
+                else:
+                    self.textdb_gets.append(url)
+                    if self.textdb_status == 200:
+                        route.fulfill(
+                            status=200,
+                            content_type="text/plain; charset=utf-8",
+                            body=json.dumps(self.textdb_state),
+                        )
+                    else:
+                        route.fulfill(status=self.textdb_status, content_type="text/plain", body="error")
+                return
+
+            # 2. Local server routes (and optional listings.json fixture override)
+            if url.startswith(self.base_url):
+                path_no_qs = url.split("?", 1)[0]
+                if path_no_qs.endswith("/data/listings.json") and self.listings_override is not None:
+                    route.fulfill(
+                        status=200,
+                        content_type="application/json; charset=utf-8",
+                        body=self.listings_override,
+                    )
+                    return
+                route.continue_()
+                return
+
+            # 3. Cached unpkg Leaflet CSS/JS
+            if url in self.unpkg_cache:
+                body, ctype = self.unpkg_cache[url]
+                route.fulfill(
+                    status=200,
+                    content_type=ctype,
+                    headers={"Access-Control-Allow-Origin": "*"},
+                    body=body,
+                )
+                return
+
+            # 4. Stub Google Fonts
+            if "fonts.googleapis.com" in url:
+                route.fulfill(status=200, content_type="text/css; charset=utf-8", body="")
+                return
+            if "fonts.gstatic.com" in url:
+                route.fulfill(status=200, content_type="font/woff2", body=b"")
+                return
+
+            # 5. Explicit broken image URL for fallback tests
+            if "broken.test" in url:
+                route.fulfill(status=404, content_type="text/plain", body="not found")
+                return
+
+            # 6. Stub map tiles & external listing photos with 1x1 PNG
+            if any(
+                host in url
+                for host in (
+                    "arcgisonline.com",
+                    "tile.openstreetmap.org",
+                    "img.test",
+                    "images.cdn.appfolio.com",
+                    "zillowstatic.com",
+                    "cloudfront.net",
+                    "amazonaws.com",
+                    "googleusercontent.com",
+                    "apartments.com",
+                    "craigslist.org",
+                )
+            ) or re.search(r"\.(?:jpg|jpeg|png|webp|gif)(?:\?|$)", url, re.I):
+                route.fulfill(status=200, content_type="image/png", body=TINY_PNG)
+                return
+
+            # Fallback stub for any other external URL so zero external network traffic escapes
+            route.fulfill(status=200, content_type="image/png", body=TINY_PNG)
+
+        ctx.route("**/*", handle_route)
+
+        page = ctx.new_page()
+        page.set_default_timeout(5000)
+        self.active_page = page
+        page.on(
+            "console",
+            lambda msg: self.console_errors.append(msg.text) if msg.type == "error" else None,
+        )
+        page.on("pageerror", lambda err: self.page_errors.append(str(err)))
+        page.on(
+            "requestfailed",
+            lambda req: self.failed_local_requests.append((req.url, req.failure))
+            if req.url.startswith(self.base_url)
+            else None,
+        )
+        page.on(
+            "request",
+            lambda req: self.observed_textdb_requests.append((req.method, req.url))
+            if (SHARED_STATE_HOST in req.url or REAL_SHARED_BUCKET in req.url)
+            else None,
+        )
+
+        page.goto(f"{self.base_url}/index.html", wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        # Wait for initial pullSharedState GET to settle when status is 200
+        self.wait_until(lambda: len(self.textdb_gets) >= 1 or self.textdb_status != 200, timeout=3.0)
+        return page
+
+    def wait_until(self, predicate, timeout=5.0, interval=0.05):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            val = predicate()
+            if val:
+                return val
+            if getattr(self, "active_page", None) is not None:
+                self.active_page.wait_for_timeout(int(interval * 1000))
+            else:
+                time.sleep(interval)
+        return predicate()
+
+    def assert_clean_runtime(self):
+        self.assertEqual(self.console_errors, [], f"Console errors: {self.console_errors}")
+        self.assertEqual(self.page_errors, [], f"Uncaught page errors: {self.page_errors}")
+        self.assertEqual(self.failed_local_requests, [], f"Failed local requests: {self.failed_local_requests}")
+
+    def card_ids(self, page):
+        return page.eval_on_selector_all(".card[data-id]", "els => els.map(e => e.dataset.id)")
+
+    def pin_texts(self, page):
+        return page.eval_on_selector_all(".sf-pin", "els => els.map(e => e.textContent.trim())")
+
+    def toggle_new_only(self, page, desired_on: bool):
+        btn = page.locator("#new-only-btn")
+        pressed = btn.get_attribute("aria-pressed") == "true"
+        if pressed != desired_on:
+            btn.click()
+
+    # =========================================================================
+    # ITERATION 10: Core Render, Map Pins, $X.XK Formatting, Real-Data & Errors
+    # =========================================================================
+
+    def test_10_01_desktop_layout_clean_boot(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        self.assertTrue(page.locator("#workspace.view-split").is_visible())
+        self.assertTrue(page.locator(".feed-pane").is_visible())
+        self.assertTrue(page.locator(".map-pane").is_visible())
+        self.assertEqual(page.locator("#new-only-btn").get_attribute("aria-pressed"), "false")
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assertGreaterEqual(page.locator(".sf-pin").count(), 10)
+        self.assert_clean_runtime()
+
+    def test_10_02_mobile_layout_clean_boot(self):
+        page = self.new_page(viewport={"width": 390, "height": 844})
+        self.assertTrue(page.locator("#workspace.view-split").is_visible())
+        self.assertTrue(page.locator(".feed-pane").is_visible())
+        self.assertTrue(page.locator(".map-pane").is_visible())
+        self.assertEqual(page.locator(".card").count(), 10)
+        has_overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
+        self.assertFalse(has_overflow, "Mobile layout should not overflow horizontally")
+        self.assert_clean_runtime()
+
+    def test_10_03_pin_price_format_strict_k(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+        pins = self.pin_texts(page)
+        self.assertEqual(len(pins), 10)
+        for label in pins:
+            self.assertRegex(label, r"^\$\d+\.\dK$", f"Pin label '{label}' does not match $X.XK")
+            self.assertNotIn(",", label)
+        self.assertIn("$4.5K", pins)
+        self.assertIn("$3.7K", pins)
+        self.assertIn("$5.0K", pins)
+        self.assert_clean_runtime()
+
+    def test_10_04_pin_tier_classes_and_computed_styles(self):
+        page = self.new_page()
+        styles = page.evaluate(
+            """() => {
+              const out = {};
+              for (const t of ['tier-1', 'tier-2', 'tier-3', 'tier-4']) {
+                const el = document.querySelector(`.sf-pin.${t}`);
+                if (!el) continue;
+                const cs = getComputedStyle(el);
+                out[t] = { bg: cs.backgroundColor, color: cs.color, border: cs.borderColor };
+              }
+              return out;
+            }"""
+        )
+        self.assertEqual(set(styles.keys()), {"tier-1", "tier-2", "tier-3", "tier-4"})
+        bgs = {v["bg"] for v in styles.values()}
+        self.assertEqual(len(bgs), 4, f"Expected 4 distinct tier background colors, got {styles}")
+        self.assert_clean_runtime()
+
+    def test_10_05_header_meta_and_badge_counts(self):
+        page = self.new_page()
+        summary = page.locator("#result-summary").text_content().strip()
+        self.assertEqual(summary, "10 apartments · Updated 2026-12-03")
+        self.assertEqual(page.locator("#new-only-btn").get_attribute("aria-pressed"), "false")
+        self.assertEqual(page.locator("#new-only-count").text_content().strip(), "(6)")
+        self.assertTrue(page.locator("#new-only-count").is_visible())
+        self.assertTrue(page.locator("#starred-count").evaluate("el => el.classList.contains('hidden')"))
+        self.toggle_new_only(page, True)
+        self.assertEqual(
+            page.locator("#result-summary").text_content().strip(),
+            "6 new from last scan (10 total) · Updated 2026-12-03",
+        )
+        self.assert_clean_runtime()
+
+    def test_10_06_real_data_listings_json_smoke(self):
+        page = self.new_page(listings_payload=json.dumps(self.real_data))
+        expected_total = len(self.real_data["listings"])
+        self.assertEqual(expected_total, 113)
+
+        # Verify all real coordinates fall inside SF bounds
+        for item in self.real_data["listings"]:
+            lat, lng = float(item["lat"]), float(item["lng"])
+            self.assertTrue(37.70 <= lat <= 37.82, f"Out-of-bounds lat {lat} on {item.get('id')}")
+            self.assertTrue(-122.52 <= lng <= -122.35, f"Out-of-bounds lng {lng} on {item.get('id')}")
+
+        self.toggle_new_only(page, False)
+        page.wait_for_function(f"() => document.querySelectorAll('.card').length === {expected_total}")
+        self.assertEqual(page.locator(".card").count(), 113)
+
+        # Verify rendered pins format strictly as $X.XK (or '?') and cluster + pin counts account for 113
+        marker_totals = page.evaluate(
+            """() => {
+              const pins = Array.from(document.querySelectorAll('.sf-pin')).map(e => e.textContent.trim());
+              const clusters = Array.from(document.querySelectorAll('.sf-cluster')).map(e => Number(e.textContent.trim()));
+              return { pins, clusters };
+            }"""
+        )
+        for label in marker_totals["pins"]:
+            self.assertRegex(label, r"^(?:\$\d+\.\dK|\?)$", f"Bad real-data pin label: {label}")
+        self.assertEqual(len(marker_totals["pins"]) + sum(marker_totals["clusters"]), 113)
+        self.assert_clean_runtime()
+
+    def test_10_07_xss_payloads_escaped_everywhere(self):
+        page = self.new_page()
+        self.assertIsNone(page.evaluate("() => window.__xss_hit"))
+
+        xss_card = page.locator(".card[data-id='fix-t1-new-xss']")
+        self.assertEqual(xss_card.count(), 1)
+        # Ensure literal text appears escaped and no injected script/img/svg elements exist inside card-info
+        self.assertIn('<img src=x onerror="window.__xss_hit=2">', xss_card.locator(".card-line-2").text_content())
+        self.assertIn("<script>window.__xss_hit=8</script>", xss_card.locator(".card-ext-link").text_content())
+        self.assertEqual(xss_card.locator(".card-info script, .card-info img, .card-info svg").count(), 0)
+
+        # Open drawer and inspect escaped summary/watchout/source links
+        xss_card.click()
+        drawer = page.locator("#detail-drawer")
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+        self.assertIn("<script>window.__xss_hit=4</script>", drawer.text_content())
+        self.assertIn("<img src=x onerror=window.__xss_hit=5>", drawer.text_content())
+        self.assertEqual(drawer.locator("#drawer-body script, #drawer-body iframe, .drawer-section svg").count(), 0)
+        self.assertIsNone(page.evaluate("() => window.__xss_hit"))
+        self.assert_clean_runtime()
+
+    def test_10_07b_drawer_neighborhood_xss_escaped(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-xss']").click()
+        sub = page.locator("#drawer-body .drawer-sub")
+        self.assertEqual(page.locator("#drawer-body .drawer-sub svg").count(), 0)
+        self.assertIn('Russian Hill <svg onload="window.__xss_hit=3">', sub.text_content())
+        self.assertIsNone(page.evaluate("() => window.__xss_hit"))
+        self.assert_clean_runtime()
+
+    def test_10_08_degraded_empty_listings(self):
+        page = self.new_page(listings_payload={"updated_date": "2026-12-03", "listings": []})
+        self.assertEqual(page.locator(".card").count(), 0)
+        self.assertEqual(page.locator(".sf-pin").count(), 0)
+        self.assertFalse(page.locator("#empty-state").evaluate("el => el.classList.contains('hidden')"))
+        self.assertIn("No apartments match these filters.", page.locator(".empty-title").text_content())
+        self.assert_clean_runtime()
+
+    def test_10_09_degraded_missing_images_and_optional_fields(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "minimal-no-img",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2026-12-03",
+                    "score": 70,
+                    "title": "Minimal Studio Unit",
+                    "address": "100 Main St, San Francisco, CA 94105",
+                    "neighborhood": "SoMa",
+                    "neighborhood_tier": "Tier 4",
+                    "price": 3200,
+                    "beds": 1,
+                    "baths": 1,
+                    "images": [],
+                    "lat": 37.789,
+                    "lng": -122.394,
+                },
+                {
+                    "id": "broken-img-fallback",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2026-12-03",
+                    "score": 72,
+                    "title": "Broken Then Valid Photo",
+                    "address": "200 Main St, San Francisco, CA 94105",
+                    "neighborhood": "SoMa",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 3600,
+                    "beds": 1,
+                    "baths": 1,
+                    "images": ["https://broken.test/404.jpg", "https://img.test/valid.jpg"],
+                    "lat": 37.780,
+                    "lng": -122.410,
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        no_img_card = page.locator(".card[data-id='minimal-no-img']")
+        self.assertEqual(no_img_card.locator(".photo-empty").text_content().strip(), "No photos")
+        no_img_card.click()
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        page.locator("#drawer-close").click()
+
+        # Verify broken image auto-advances to the working second image
+        fallback_img = page.locator(".card[data-id='broken-img-fallback'] img[data-card-img]")
+        self.wait_until(lambda: fallback_img.get_attribute("src") == "https://img.test/valid.jpg", timeout=3.0)
+        self.assertEqual(fallback_img.get_attribute("src"), "https://img.test/valid.jpg")
+        self.assertEqual(self.page_errors, [])
+
+    def test_10_10_textdb_500_graceful_degradation(self):
+        self.textdb_status = 500
+        page = self.new_page()
+        self.assertEqual(page.locator(".card").count(), 10)
+        # Optimistic save still works locally even when textdb.dev returns 500
+        page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click()
+        self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
+        saved_ls = json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')"))
+        self.assertEqual(saved_ls, ["fix-t1-new-1bd"])
+        self.assertEqual(self.page_errors, [])
+
+    # =========================================================================
+    # ITERATION 11: Every Filter, Search, Map Bounds, View Mode & Sorting Path
+    # =========================================================================
+
+    def test_11_01_new_only_toggle_syncs_cards_and_pins(self):
+        page = self.new_page()
+        self.assertEqual(page.locator("#new-only-btn").get_attribute("aria-pressed"), "false")
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assertEqual(page.locator(".sf-pin").count(), 10)
+
+        page.locator("#new-only-btn").click()
+        self.assertEqual(page.locator("#new-only-btn").get_attribute("aria-pressed"), "true")
+        self.assertEqual(page.locator(".card").count(), 6)
+        self.assertEqual(page.locator(".sf-pin").count(), 6)
+
+        page.locator("#new-only-btn").click()
+        self.assertEqual(page.locator("#new-only-btn").get_attribute("aria-pressed"), "false")
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assertEqual(page.locator(".sf-pin").count(), 10)
+        self.assert_clean_runtime()
+
+    def test_11_02_price_dropdown_all_brackets(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+
+        expected_counts = {"5500": 10, "5000": 9, "4500": 6, "4000": 3}
+        for val, count in expected_counts.items():
+            page.locator("#price-select").select_option(val)
+            self.assertEqual(page.locator(".card").count(), count, f"Card count mismatch at maxPrice={val}")
+            self.assertEqual(page.locator(".sf-pin").count(), count, f"Pin count mismatch at maxPrice={val}")
+        self.assert_clean_runtime()
+
+    def test_11_03_bedroom_pills_any_1bd_2bd(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+
+        self.assertEqual(page.locator(".card").count(), 10)
+        page.locator("#beds-filter button[data-beds='1']").click()
+        self.assertEqual(page.locator(".card").count(), 6)
+        self.assertEqual(page.locator(".sf-pin").count(), 6)
+        self.assertIn("fix-t1-new-xss", self.card_ids(page))  # 1-2 bd matches 1 bd
+
+        page.locator("#beds-filter button[data-beds='2']").click()
+        self.assertEqual(page.locator(".card").count(), 5)
+        self.assertEqual(page.locator(".sf-pin").count(), 5)
+        self.assertIn("fix-t1-new-xss", self.card_ids(page))  # 1-2 bd matches 2 bd
+
+        page.locator("#beds-filter button[data-beds='all']").click()
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assert_clean_runtime()
+
+    def test_11_04_filters_popover_rent_control(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+
+        page.locator("#filters-btn").click()
+        page.locator("input[data-filter='rent_control']").check()
+        self.assertEqual(page.locator("#filters-count").text_content().strip(), "(1)")
+        ids = set(self.card_ids(page))
+        self.assertEqual(
+            ids,
+            {
+                "fix-t1-new-1bd",
+                "fix-t3-new-1bd-cheap",
+                "fix-t1-new-xss",
+                "fix-t2-active-2bd",
+                "fix-t3-active-1bd",
+                "fix-t2-active-1bd-mid",
+            },
+        )
+        self.assertNotIn("fix-t2-drop-2bd", ids)      # "Likely pre-1979" must not pass strict RC filter
+        self.assertNotIn("fix-t4-new-2bd-high", ids)
+        self.assertNotIn("fix-t1-new-nophotos", ids)  # "Verify" must not pass
+        self.assertNotIn("fix-t4-active-2bd-nonrc", ids)
+        self.assert_clean_runtime()
+
+    def test_11_05_filters_popover_in_unit_laundry(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+
+        page.locator("#filters-btn").click()
+        page.locator("input[data-filter='in_unit_laundry']").check()
+        ids = set(self.card_ids(page))
+        self.assertEqual(
+            ids,
+            {
+                "fix-t1-new-1bd",
+                "fix-t2-drop-2bd",
+                "fix-t4-new-2bd-high",
+                "fix-t1-new-xss",
+                "fix-t3-active-1bd",
+                "fix-t4-active-2bd-nonrc",
+            },
+        )
+        self.assertEqual(page.locator(".sf-pin").count(), 6)
+        self.assert_clean_runtime()
+
+    def test_11_06_filters_popover_parking_1_and_2_spaces(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+
+        page.locator("#filters-btn").click()
+        page.locator("input[data-filter='parking']").check()
+        ids = set(self.card_ids(page))
+        # Verifies FIX-015: both '1 parking space' and '2 parking spaces' match
+        self.assertIn("fix-t1-new-1bd", ids)       # 1 parking space included
+        self.assertIn("fix-t2-drop-2bd", ids)      # 2 parking spaces in garage
+        self.assertIn("fix-t3-active-1bd", ids)    # 2 parking spaces
+        self.assertIn("fix-t4-new-2bd-high", ids)  # Dedicated garage spot
+        self.assertNotIn("fix-t3-new-1bd-cheap", ids)  # Street parking only
+        self.assertNotIn("fix-t1-new-nophotos", ids)   # No parking
+        self.assertNotIn("fix-t2-active-1bd-mid", ids) # None
+        self.assertEqual(len(ids), 6)
+        self.assert_clean_runtime()
+
+    def test_11_07_filters_popover_price_drop_tier_neighborhood_source(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+
+        page.locator("#filters-btn").click()
+        page.locator("input[data-filter='price_drop']").check()
+        self.assertEqual(self.card_ids(page), ["fix-t2-drop-2bd"])
+        page.locator("input[data-filter='price_drop']").uncheck()
+
+        page.locator("#tier-select").select_option("Tier 1")
+        self.assertEqual(len(self.card_ids(page)), 3)
+        page.locator("#tier-select").select_option("Tier 2")
+        self.assertEqual(len(self.card_ids(page)), 6)
+        page.locator("#tier-select").select_option("all")
+
+        page.locator("#neighborhood-select").select_option("Inner Sunset")
+        self.assertEqual(self.card_ids(page), ["fix-t3-new-1bd-cheap"])
+        page.locator("#neighborhood-select").select_option("all")
+
+        page.locator("#source-select").select_option("Apartments.com")
+        self.assertEqual(set(self.card_ids(page)), {"fix-t4-new-2bd-high", "fix-t4-active-2bd-nonrc"})
+        self.assert_clean_runtime()
+
+    def test_11_08_filters_clear_all_resets_state(self):
+        page = self.new_page()
+        page.locator("#price-select").select_option("4500")
+        page.locator("#beds-filter button[data-beds='1']").click()
+        page.locator("#filters-btn").click()
+        page.locator("input[data-filter='parking']").check()
+        page.locator("#tier-select").select_option("Tier 1")
+        self.assertEqual(self.card_ids(page), ["fix-t1-new-1bd"])
+
+        page.locator("#reset-filters-btn").click()
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assertEqual(page.locator("#price-select").input_value(), "5500")
+        self.assertEqual(page.locator("#tier-select").input_value(), "all")
+        self.assertTrue(page.locator("#filters-count").evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
+    def test_11_09_search_street_neighborhood_case_insensitive_and_empty(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+
+        search = page.locator("#search-input")
+        search.fill("JACKSON")
+        page.wait_for_function("() => document.querySelectorAll('.card').length === 1")
+        self.assertEqual(self.card_ids(page), ["fix-t1-new-1bd"])
+
+        search.fill("lower haight")
+        page.wait_for_function("() => !!document.querySelector(\".card[data-id='fix-t2-drop-2bd']\") && document.querySelectorAll('.card').length === 1")
+        self.assertEqual(self.card_ids(page), ["fix-t2-drop-2bd"])
+
+        search.fill("no_such_street_xyz")
+        page.wait_for_function("() => document.querySelectorAll('.card').length === 0")
+        self.assertFalse(page.locator("#empty-state").evaluate("el => el.classList.contains('hidden')"))
+        self.assertIn("No apartments match these filters.", page.locator(".empty-title").text_content())
+
+        search.fill("")
+        page.wait_for_function("() => document.querySelectorAll('.card').length === 10")
+        self.assert_clean_runtime()
+
+    def test_11_10_view_switcher_split_list_map(self):
+        page = self.new_page()
+        ws = page.locator("#workspace")
+
+        page.locator("#view-toggle button[data-view='list']").click()
+        self.assertTrue(ws.evaluate("el => el.classList.contains('view-list')"))
+        self.assertFalse(page.locator(".map-pane").is_visible())
+        self.assertTrue(page.locator(".feed-pane").is_visible())
+
+        page.locator("#view-toggle button[data-view='map']").click()
+        self.assertTrue(ws.evaluate("el => el.classList.contains('view-map')"))
+        self.assertFalse(page.locator(".feed-pane").is_visible())
+        self.assertTrue(page.locator(".map-pane").is_visible())
+
+        page.locator("#view-toggle button[data-view='split']").click()
+        self.assertTrue(ws.evaluate("el => el.classList.contains('view-split')"))
+        self.assertTrue(page.locator(".feed-pane").is_visible())
+        self.assertTrue(page.locator(".map-pane").is_visible())
+        self.assert_clean_runtime()
+
+    def test_11_11_map_bounds_search_this_area_and_reset(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+        self.assertEqual(page.locator(".card").count(), 10)
+
+        page.locator("#map-bounds-checkbox").check()
+        # Zoom in twice on map center so outer neighborhoods fall outside viewport bounds
+        page.locator(".leaflet-control-zoom-in").click()
+        page.locator(".leaflet-control-zoom-in").click()
+        self.wait_until(lambda: page.locator(".card").count() < 10, timeout=3.0)
+        zoomed_count = page.locator(".card").count()
+        self.assertLess(zoomed_count, 10)
+        self.assertGreater(zoomed_count, 0)
+
+        page.locator("#fit-bounds-btn").click()
+        self.assertFalse(page.locator("#map-bounds-checkbox").is_checked())
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assert_clean_runtime()
+
+    def test_11_12_sorting_score_price_newest_sqft(self):
+        page = self.new_page()
+        self.toggle_new_only(page, False)
+        page.locator("#filters-btn").click()
+
+        # Score descending (default)
+        self.assertEqual(self.card_ids(page)[0], "fix-t1-new-1bd")  # score 96
+        self.assertEqual(self.card_ids(page)[-1], "fix-t4-active-2bd-nonrc")  # score 75
+
+        # Lowest price first
+        page.locator("#sort-select").select_option("price_asc")
+        ids_price = self.card_ids(page)
+        self.assertEqual(ids_price[0], "fix-t3-active-1bd")  # $3,500
+        self.assertEqual(ids_price[-1], "fix-t1-new-xss")    # $5,400
+
+        # Newest first_seen
+        page.locator("#sort-select").select_option("newest")
+        ids_newest = self.card_ids(page)
+        self.assertEqual(ids_newest[-1], "fix-t4-active-2bd-nonrc")  # 2026-11-18
+
+        # Largest sqft
+        page.locator("#sort-select").select_option("sqft_desc")
+        ids_sqft = self.card_ids(page)
+        self.assertEqual(ids_sqft[0], "fix-t4-new-2bd-high")   # 1250 sf
+        self.assertEqual(ids_sqft[-1], "fix-t1-new-nophotos")  # null sqft -> 0
+        self.assert_clean_runtime()
+
+    def test_11_13_show_hidden_checkbox_and_restore(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='hide']").click()
+        self.assertEqual(page.locator(".card").count(), 9)
+
+        page.locator("#filters-btn").click()
+        self.assertEqual(page.locator("#dismissed-count").text_content().strip(), "1")
+        page.locator("input[data-filter='show_dismissed']").check()
+        self.assertEqual(page.locator(".card").count(), 10)
+        hidden_card = page.locator(".card[data-id='fix-t1-new-1bd']")
+        self.assertTrue(hidden_card.evaluate("el => el.classList.contains('is-hidden-item')"))
+
+        # Restore unit via card button
+        hidden_card.locator("button[data-action='hide']").click()
+        self.assertFalse(hidden_card.evaluate("el => el.classList.contains('is-hidden-item')"))
+        self.assertEqual(page.locator("#dismissed-count").text_content().strip(), "0")
+        self.assert_clean_runtime()
+
+    def test_11_14_popover_close_via_done_escape_and_outside_click(self):
+        page = self.new_page()
+        popover = page.locator("#filters-popover")
+        btn = page.locator("#filters-btn")
+
+        btn.click()
+        self.assertFalse(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(btn.get_attribute("aria-expanded"), "true")
+        page.locator("#close-filters-btn").click()
+        self.assertTrue(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(btn.get_attribute("aria-expanded"), "false")
+
+        btn.click()
+        page.keyboard.press("Escape")
+        self.assertTrue(popover.evaluate("el => el.classList.contains('hidden')"))
+
+        btn.click()
+        page.locator(".wordmark").click()
+        self.assertTrue(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
+    # =========================================================================
+    # ITERATION 12: Viewed State, Save/Hide Sync, Drawer, Carousel, Lightbox
+    # =========================================================================
+
+    def test_12_01_viewed_state_card_click_and_reload_persistence(self):
+        page = self.new_page()
+        pin = page.locator(".sf-pin", has_text="$4.5K")
+        unviewed_bg = pin.evaluate("el => getComputedStyle(el).backgroundColor")
+        self.assertFalse(pin.evaluate("el => el.classList.contains('is-viewed')"))
+
+        # Click card -> opens drawer and marks unit viewed
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        self.assertTrue(pin.evaluate("el => el.classList.contains('is-viewed')"))
+        viewed_ls = json.loads(page.evaluate("() => localStorage.getItem('sf_housing_viewed_v1')"))
+        self.assertIn("fix-t1-new-1bd", viewed_ls)
+
+        # Close drawer so .is-active clears, revealing .is-viewed muted gray background
+        page.locator("#drawer-close").click()
+        self.wait_until(
+            lambda: pin.evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(226, 229, 234)",
+            timeout=2.0,
+        )
+        viewed_bg = pin.evaluate("el => getComputedStyle(el).backgroundColor")
+        self.assertNotEqual(unviewed_bg, viewed_bg)
+        self.assertEqual(viewed_bg, "rgb(226, 229, 234)")
+
+        # Full page reload -> viewed state and color persist
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.querySelectorAll('.sf-pin').length >= 6")
+        reloaded_pin = page.locator(".sf-pin", has_text="$4.5K")
+        self.assertTrue(reloaded_pin.evaluate("el => el.classList.contains('is-viewed')"))
+        self.assertEqual(reloaded_pin.evaluate("el => getComputedStyle(el).backgroundColor"), "rgb(226, 229, 234)")
+        self.assert_clean_runtime()
+
+    def test_12_02_viewed_state_map_pin_click(self):
+        page = self.new_page()
+        pin = page.locator(".sf-pin", has_text="$3.7K")
+        self.assertFalse(pin.evaluate("el => el.classList.contains('is-viewed')"))
+
+        pin.click()
+        self.assertTrue(pin.evaluate("el => el.classList.contains('is-viewed')"))
+        self.assertTrue(page.locator(".card[data-id='fix-t3-new-1bd-cheap']").evaluate("el => el.classList.contains('is-selected')"))
+        popup = page.locator(".leaflet-popup-content")
+        popup.wait_for(state="visible", timeout=3000)
+        self.assertTrue(popup.is_visible())
+        viewed_ls = json.loads(page.evaluate("() => localStorage.getItem('sf_housing_viewed_v1')"))
+        self.assertIn("fix-t3-new-1bd-cheap", viewed_ls)
+        self.assert_clean_runtime()
+
+    def test_12_03_save_star_syncs_textdb_and_persists_reload(self):
+        page = self.new_page()
+        save_btn = page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='save']")
+        save_btn.click()
+
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertEqual(len(self.textdb_posts), 1)
+        self.assertEqual(self.textdb_posts[0]["saved"], ["fix-t1-new-1bd"])
+        self.assertEqual(self.textdb_posts[0]["hidden"], [])
+        self.assertTrue(save_btn.evaluate("el => el.classList.contains('is-saved')"))
+        self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
+
+        # Filter to Saved only
+        page.locator("#starred-btn").click()
+        self.assertEqual(self.card_ids(page), ["fix-t1-new-1bd"])
+
+        # Reload page -> mocked textdb.dev returns saved unit and restores UI
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('starred-count').textContent.trim() === '(1)'")
+        self.assertTrue(
+            page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").evaluate(
+                "el => el.classList.contains('is-saved')"
+            )
+        )
+        self.assertTrue(page.locator(".sf-pin", has_text="$4.5K").evaluate("el => el.classList.contains('is-saved')"))
+        self.assert_clean_runtime()
+
+    def test_12_04_hide_button_removes_unit_and_syncs_textdb(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='hide']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+
+        self.assertEqual(self.textdb_posts[0]["hidden"], ["fix-t1-new-1bd"])
+        self.assertEqual(self.textdb_posts[0]["saved"], [])
+        self.assertNotIn("fix-t1-new-1bd", self.card_ids(page))
+        self.assertEqual(page.locator("#new-only-count").text_content().strip(), "(5)")
+
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.wait_until(lambda: "fix-t1-new-1bd" not in self.card_ids(page), timeout=3.0)
+        self.assertNotIn("fix-t1-new-1bd", self.card_ids(page))
+        self.assert_clean_runtime()
+
+    def test_12_05_copy_saved_links_clipboard(self):
+        page = self.new_page(grant_clipboard=True)
+        page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click()
+        page.locator(".card[data-id='fix-t2-drop-2bd'] button[data-action='save']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 2, timeout=3.0)
+
+        copy_btn = page.locator("#copy-starred-btn")
+        self.assertFalse(copy_btn.evaluate("el => el.classList.contains('hidden')"))
+        copy_btn.click()
+
+        self.wait_until(lambda: "Copied 2 saved links" in page.locator("#toast").text_content(), timeout=3.0)
+        clip_text = page.evaluate("() => navigator.clipboard.readText()")
+        self.assertIn("2240 Jackson St #4", clip_text)
+        self.assertIn("https://example.test/listings/fix-t1-new-1bd", clip_text)
+        self.assertIn("419 Pierce St #2", clip_text)
+        self.assertIn("https://example.test/listings/fix-t2-drop-2bd", clip_text)
+        self.assert_clean_runtime()
+
+    def test_12_06_drawer_opens_with_full_details_and_closes(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+
+        drawer = page.locator("#detail-drawer")
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(drawer.locator(".drawer-price").text_content().strip(), "$4,495/mo")
+        self.assertEqual(drawer.locator(".drawer-score").text_content().strip(), "Match 96/100")
+        self.assertIn("2240 Jackson St #4", drawer.locator(".drawer-address").text_content())
+        self.assertIn("1 bd · 1 ba · 820 sq ft · Pacific Heights", drawer.locator(".drawer-sub").text_content())
+        self.assertIn("Top-floor curved bay windows", drawer.text_content())
+        self.assertIn("Top floor walk-up (3 flights)", drawer.text_content())
+        self.assertIn("1 parking space included", drawer.text_content())
+        self.assertEqual(drawer.locator(".gallery-count").text_content().strip(), "1 / 3")
+
+        ext_link = drawer.locator(".drawer-primary-link")
+        self.assertEqual(ext_link.get_attribute("target"), "_blank")
+        self.assertEqual(ext_link.get_attribute("href"), "https://example.test/listings/fix-t1-new-1bd")
+
+        # Close with X button
+        page.locator("#drawer-close").click()
+        self.assertTrue(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        # Reopen and close with Escape
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+        page.keyboard.press("Escape")
+        self.assertTrue(drawer.evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
+    def test_12_07_drawer_save_and_hide_buttons_sync(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t2-drop-2bd']").click()
+
+        star_btn = page.locator("#drawer-star")
+        self.assertEqual(star_btn.text_content().strip(), "Save")
+        star_btn.click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertEqual(star_btn.text_content().strip(), "Saved")
+        self.assertEqual(star_btn.get_attribute("aria-pressed"), "true")
+        self.assertEqual(self.textdb_posts[-1]["saved"], ["fix-t2-drop-2bd"])
+
+        # Hide from drawer closes drawer and updates textdb
+        page.locator("#drawer-hide").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 2, timeout=3.0)
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(self.textdb_posts[-1]["hidden"], ["fix-t2-drop-2bd"])
+        self.assertEqual(self.textdb_posts[-1]["saved"], [])
+        self.assert_clean_runtime()
+
+    def test_12_08_drawer_gallery_carousel_next_prev_wrap_and_thumbs(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+
+        main_img = page.locator("#drawer-main-img")
+        count_el = page.locator("#drawer-body .gallery-count")
+        self.assertEqual(count_el.text_content().strip(), "1 / 3")
+        self.assertEqual(main_img.get_attribute("src"), "https://img.test/t1-1.jpg")
+
+        page.locator("#d-next").click()
+        self.assertEqual(count_el.text_content().strip(), "2 / 3")
+        self.assertEqual(main_img.get_attribute("src"), "https://img.test/t1-2.jpg")
+
+        page.locator("#d-next").click()
+        self.assertEqual(count_el.text_content().strip(), "3 / 3")
+        self.assertEqual(main_img.get_attribute("src"), "https://img.test/t1-3.jpg")
+
+        # Wrap forward 3 -> 1
+        page.locator("#d-next").click()
+        self.assertEqual(count_el.text_content().strip(), "1 / 3")
+        self.assertEqual(main_img.get_attribute("src"), "https://img.test/t1-1.jpg")
+
+        # Wrap backward 1 -> 3
+        page.locator("#d-prev").click()
+        self.assertEqual(count_el.text_content().strip(), "3 / 3")
+        self.assertEqual(main_img.get_attribute("src"), "https://img.test/t1-3.jpg")
+
+        # Click thumbnail index 1 (2nd photo)
+        page.locator("#drawer-body .gallery-thumb[data-thumb='1']").click()
+        self.assertEqual(count_el.text_content().strip(), "2 / 3")
+        self.assertEqual(main_img.get_attribute("src"), "https://img.test/t1-2.jpg")
+        self.assert_clean_runtime()
+
+    def test_12_09_card_inline_photo_carousel(self):
+        page = self.new_page()
+        card = page.locator(".card[data-id='fix-t1-new-1bd']")
+        img = card.locator("img[data-card-img]")
+        self.assertEqual(img.get_attribute("src"), "https://img.test/t1-1.jpg")
+
+        card.locator("button[data-action='next']").click(force=True)
+        self.assertEqual(img.get_attribute("src"), "https://img.test/t1-2.jpg")
+        self.assertTrue(card.locator(".photo-dot").nth(1).evaluate("el => el.classList.contains('active')"))
+        # Drawer must NOT have opened
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+
+        card.locator("button[data-action='prev']").click(force=True)
+        self.assertEqual(img.get_attribute("src"), "https://img.test/t1-1.jpg")
+        self.assert_clean_runtime()
+
+    def test_12_10_fullscreen_lightbox_navigation_zoom_and_escape(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+
+        page.locator("#d-expand").click()
+        lb = page.locator("#lightbox")
+        lb_img = page.locator("#lightbox-img")
+        lb_count = page.locator("#lightbox-count")
+        self.assertFalse(lb.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(lb_count.text_content().strip(), "1 / 3")
+        self.assertEqual(lb_img.get_attribute("src"), "https://img.test/t1-1.jpg")
+
+        page.keyboard.press("ArrowRight")
+        self.assertEqual(lb_count.text_content().strip(), "2 / 3")
+        self.assertEqual(lb_img.get_attribute("src"), "https://img.test/t1-2.jpg")
+
+        page.keyboard.press("ArrowLeft")
+        self.assertEqual(lb_count.text_content().strip(), "1 / 3")
+        self.assertEqual(lb_img.get_attribute("src"), "https://img.test/t1-1.jpg")
+
+        lb_img.click()
+        self.assertTrue(lb_img.evaluate("el => el.classList.contains('is-zoomed')"))
+
+        # First Escape closes lightbox only, leaving drawer open
+        page.keyboard.press("Escape")
+        self.assertTrue(lb.evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+
+        # Second Escape closes drawer
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
+    def test_12_11_hover_card_activates_map_beacon_and_pin(self):
+        page = self.new_page()
+        card = page.locator(".card[data-id='fix-t1-new-1bd']")
+        box = card.bounding_box()
+        self.assertIsNotNone(box)
+
+        # Move pointer across card to trigger grid pointermove listener
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        beacon = page.locator("#map .sf-beacon")
+        self.wait_until(lambda: beacon.count() == 1, timeout=2.0)
+        self.assertEqual(beacon.text_content().strip(), "$4.5K")
+        self.assertTrue(page.locator(".sf-pin", has_text="$4.5K").evaluate("el => el.classList.contains('is-active')"))
+
+        # Move pointer outside grid -> clears beacon
+        page.mouse.move(10, 10)
+        self.wait_until(lambda: beacon.count() == 0, timeout=2.0)
+        self.assertEqual(beacon.count(), 0)
+        self.assert_clean_runtime()
+
+    # =========================================================================
+    # ITERATION 13: Round 2 Fixes (legacy_ids, Zoom 20, textdb Sync, UX Polish)
+    # =========================================================================
+
+    def test_13_01_legacy_ids_saved_matching_and_untoggle(self):
+        legacy_key = "url:https://towerrents.appfolio.com/listings/detail/8232d4ab-1be3-45ee-86d7-66ba36fe59af"
+        canonical_key = "addr:20-24a cumberland st #24"
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": canonical_key,
+                    "dedup_key": canonical_key,
+                    "legacy_ids": [legacy_key],
+                    "status": "ACTIVE",
+                    "is_new_today": False,
+                    "first_seen": "2026-11-28",
+                    "score": 95,
+                    "title": "Mission Dolores 20-24A Cumberland St #24",
+                    "address": "20-24A Cumberland St #24, San Francisco, CA 94110",
+                    "neighborhood": "Mission Dolores",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4650,
+                    "beds": 2,
+                    "baths": 1,
+                    "images": ["https://img.test/cumberland.jpg"],
+                    "lat": 37.7585,
+                    "lng": -122.4265,
+                }
+            ],
+        }
+        page = self.new_page(
+            initial_textdb={"saved": [legacy_key], "hidden": [], "updated_at": 1000},
+            listings_payload=payload,
+        )
+
+        # Saved via legacy_id resolves seamlessly on card, pin, header badge, and Saved filter
+        self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
+        save_btn = page.locator(f".card[data-id='{canonical_key}'] button[data-action='save']")
+        self.assertTrue(save_btn.evaluate("el => el.classList.contains('is-saved')"))
+        self.assertTrue(page.locator(".sf-pin", has_text="$4.7K").evaluate("el => el.classList.contains('is-saved')"))
+
+        page.locator("#starred-btn").click()
+        self.assertEqual(self.card_ids(page), [canonical_key])
+
+        # Untoggling removes BOTH canonical_key and legacy_key cleanly from textdb.dev
+        save_btn.click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertEqual(self.textdb_posts[-1]["saved"], [])
+        self.assertTrue(page.locator("#starred-count").evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
+    def test_13_02_price_drop_pill_drawer_badge_verify_and_multi_url_chips(self):
+        page = self.new_page()
+        drop_card = page.locator(".card[data-id='fix-t2-drop-2bd']")
+        self.assertEqual(drop_card.locator(".price-drop-pill").text_content().strip(), "-$300")
+
+        # Multi-URL listing shows secondary link chip on card
+        t1_card = page.locator(".card[data-id='fix-t1-new-1bd']")
+        self.assertEqual(t1_card.locator(".card-ext-chip").count(), 1)
+        self.assertIn("Craigslist", t1_card.locator(".card-ext-chip").text_content())
+
+        # Drawer shows PRICE_DROP badge and all_in_note
+        drop_card.click()
+        drawer = page.locator("#detail-drawer")
+        self.assertEqual(drawer.locator(".price-drop-badge").text_content().strip(), "Price drop -$300")
+        self.assertIn("$4,800/mo after $300 reduction", drawer.text_content())
+        page.locator("#drawer-close").click()
+
+        # Drawer preserves Verify caution rows with subtle muted badge instead of stripping them
+        page.locator(".card[data-id='fix-t1-new-nophotos']").click()
+        self.assertIn("Rent control", drawer.text_content())
+        self.assertEqual(drawer.locator(".fact-badge-verify").text_content().strip(), "Verify")
+        self.assert_clean_runtime()
+
+    def test_13_03_zoom20_colocated_same_building_pins_no_overlap(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": f"950-franklin-{u}",
+                    "status": "ACTIVE",
+                    "score": 90 - i,
+                    "title": f"950 Franklin St #{u}",
+                    "address": f"950 Franklin St #{u}, San Francisco, CA 94109",
+                    "neighborhood": "Cathedral Hill",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 3800 + i * 200,
+                    "beds": 1,
+                    "baths": 1,
+                    "images": [f"https://img.test/f{i}.jpg"],
+                    "lat": 37.7840,
+                    "lng": -122.4230,
+                }
+                for i, u in enumerate(["301", "402", "505"])
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+
+        # At Zoom 17, co-located units group into a single building cluster badge (0 overlapping pins)
+        page.evaluate("() => map.setView([37.7840, -122.4230], 17, { animate: false })")
+        self.wait_until(lambda: page.locator(".sf-cluster").count() == 1, timeout=3.0)
+        self.assertEqual(page.locator(".sf-cluster").text_content().strip(), "3")
+        self.assertEqual(page.locator(".sf-pin").count(), 0)
+
+        # At Zoom 20, all 3 co-located pins uncluster and have zero bounding-box overlap
+        page.evaluate("() => map.setView([37.7840, -122.4230], 20, { animate: false })")
+        self.wait_until(lambda: page.locator(".sf-pin").count() == 3, timeout=3.0)
+        boxes = page.evaluate(
+            """() => Array.from(document.querySelectorAll('.sf-pin')).map(el => {
+                const r = el.getBoundingClientRect();
+                return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, text: el.textContent.trim() };
+            })"""
+        )
+        self.assertEqual(len(boxes), 3)
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, b = boxes[i], boxes[j]
+                ix = max(0, min(a["right"], b["right"]) - max(a["left"], b["left"]))
+                iy = max(0, min(a["bottom"], b["bottom"]) - max(a["top"], b["top"]))
+                self.assertEqual(ix * iy, 0, f"Overlapping Zoom 20 pins: {a} vs {b}")
+
+        # Verify every co-located pin at Zoom 20 is clickable
+        for price_label in ("$3.8K", "$4.0K", "$4.2K"):
+            page.locator(".sf-pin", has_text=price_label).click()
+            page.locator(".leaflet-popup-content").wait_for(state="visible", timeout=2000)
+            page.locator(".leaflet-popup-close-button").click()
+            page.locator(".leaflet-popup-content").wait_for(state="hidden", timeout=2000)
+        self.assert_clean_runtime()
+
+    def test_13_04_textdb_transient_get_failure_never_clobbers_and_serializes(self):
+        # Remote bucket already has Zach & Trileen's existing saved unit
+        self.textdb_status = 500
+        page = self.new_page(
+            initial_textdb={"saved": ["existing-saved-unit"], "hidden": [], "updated_at": 5000}
+        )
+
+        # While GET/POST returns 500, saving locally must NEVER issue a clobbering POST
+        page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click()
+        page.wait_for_timeout(300)
+        self.assertEqual(len(self.textdb_posts), 0)
+        self.assertEqual(self.textdb_state["saved"], ["existing-saved-unit"])
+        self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
+
+        # Recover textdb.dev to 200 and trigger focus sync -> merges pending op onto remote saved set
+        self.textdb_status = 200
+        page.evaluate("() => window.dispatchEvent(new Event('focus'))")
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertEqual(set(self.textdb_posts[-1]["saved"]), {"existing-saved-unit", "fix-t1-new-1bd"})
+
+        # Rapid 3-click save sequence serializes cleanly with zero lost updates
+        page.locator(".card[data-id='fix-t2-drop-2bd'] button[data-action='save']").click()
+        page.locator(".card[data-id='fix-t3-new-1bd-cheap'] button[data-action='save']").click()
+        page.locator(".card[data-id='fix-t2-active-2bd'] button[data-action='save']").click()
+        self.wait_until(lambda: len(self.textdb_state["saved"]) == 5, timeout=4.0)
+        self.assertEqual(
+            set(self.textdb_state["saved"]),
+            {
+                "existing-saved-unit",
+                "fix-t1-new-1bd",
+                "fix-t2-drop-2bd",
+                "fix-t3-new-1bd-cheap",
+                "fix-t2-active-2bd",
+            },
+        )
+        self.assertEqual(self.page_errors, [])
+        self.assertEqual(self.failed_local_requests, [])
+
+    def test_13_05_lightbox_broken_image_fallback_and_tablet_arrows(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "lb-fallback-unit",
+                    "status": "NEW",
+                    "score": 90,
+                    "title": "Lightbox Fallback Test",
+                    "address": "100 Market St, San Francisco, CA 94105",
+                    "neighborhood": "SoMa",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4000,
+                    "beds": 1,
+                    "baths": 1,
+                    "images": [
+                        "https://img.test/ok-1.jpg",
+                        "https://broken.test/lb-404.jpg",
+                        "https://img.test/ok-3.jpg",
+                    ],
+                    "lat": 37.789,
+                    "lng": -122.394,
+                }
+            ],
+        }
+        page = self.new_page(
+            viewport={"width": 1024, "height": 768},
+            has_touch=True,
+            listings_payload=payload,
+        )
+
+        # >860px touch tablet shows card photo arrows without requiring hover
+        card = page.locator(".card[data-id='lb-fallback-unit']")
+        prev_opacity = float(card.locator(".photo-prev").evaluate("el => getComputedStyle(el).opacity"))
+        self.assertGreater(prev_opacity, 0.5)
+
+        card.click()
+        page.locator("#d-expand").click()
+        lb_img = page.locator("#lightbox-img")
+        self.assertEqual(lb_img.get_attribute("src"), "https://img.test/ok-1.jpg")
+
+        # Next photo hits broken.test -> auto-advances smoothly to ok-3.jpg
+        page.locator("#lightbox-next").click()
+        self.wait_until(lambda: lb_img.get_attribute("src") == "https://img.test/ok-3.jpg", timeout=3.0)
+        self.assertEqual(lb_img.get_attribute("src"), "https://img.test/ok-3.jpg")
+        self.assertFalse(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(self.page_errors, [])
+
+    def test_13_06_desktop_drawer_backdrop_click_closes(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        drawer = page.locator("#detail-drawer")
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        # Click on the right-hand backdrop over the map area -> closes drawer on desktop
+        page.mouse.click(1350, 500)
+        self.assertTrue(drawer.evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

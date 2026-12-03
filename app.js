@@ -3,7 +3,29 @@
 const STORAGE_SAVED = "sf_housing_starred_v1";
 const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
 const STORAGE_VIEWED = "sf_housing_viewed_v1";
-const SHARED_STATE_URL = "https://textdb.dev/api/data/sfh_shared_35326e6c765ce93bc828a66a";
+const STORAGE_PENDING_OPS = "sf_housing_pending_ops_v1";
+const STORAGE_SHARED_BUCKET = "sf_housing_shared_bucket";
+const DEFAULT_SHARED_BUCKET = "sfh_shared_35326e6c765ce93bc828a66a";
+
+function resolveSharedStateUrl() {
+  let bucket = DEFAULT_SHARED_BUCKET;
+  try {
+    const hash = typeof window !== "undefined" ? String(window.location.hash || "") : "";
+    const m = hash.match(/(?:^|[#&])bucket=([a-zA-Z0-9_-]{8,128})/);
+    if (m) {
+      localStorage.setItem(STORAGE_SHARED_BUCKET, m[1]);
+      bucket = m[1];
+    } else {
+      const stored = localStorage.getItem(STORAGE_SHARED_BUCKET);
+      if (stored && /^[a-zA-Z0-9_-]{8,128}$/.test(stored)) {
+        bucket = stored;
+      }
+    }
+  } catch {}
+  return `https://textdb.dev/api/data/${bucket}`;
+}
+
+const SHARED_STATE_URL = resolveSharedStateUrl();
 
 const state = {
   meta: {},
@@ -18,7 +40,7 @@ const state = {
   source: "all",
   sort: "score",
   view: "split",
-  newOnly: true,
+  newOnly: false,
   savedOnly: false,
   flags: new Set(),
   filterByMap: false,
@@ -45,7 +67,63 @@ let suppressMapTimer = null;
 let lastHoverX = -1;
 let lastHoverY = -1;
 let searchTimer = null;
-let sharedSyncInFlight = false;
+let sharedWriteQueue = Promise.resolve();
+let sharedPendingOpsCount = 0;
+let pendingSyncOps = loadJson(STORAGE_PENDING_OPS, []);
+if (!Array.isArray(pendingSyncOps)) pendingSyncOps = [];
+
+function getItemKeys(item) {
+  if (!item) return [];
+  const keys = [];
+  const seen = new Set();
+  const push = (k) => {
+    if (typeof k === "string" && k && !seen.has(k)) {
+      seen.add(k);
+      keys.push(k);
+    }
+  };
+  push(item.id);
+  if (item.dedup_key && item.dedup_key !== item.id) push(item.dedup_key);
+  if (Array.isArray(item.legacy_ids)) item.legacy_ids.forEach(push);
+  return keys;
+}
+
+function hasItemInSet(setObj, item) {
+  if (!item || !setObj) return false;
+  if (setObj.has(item.id)) return true;
+  if (item.dedup_key && setObj.has(item.dedup_key)) return true;
+  if (Array.isArray(item.legacy_ids)) {
+    for (const lid of item.legacy_ids) {
+      if (typeof lid === "string" && setObj.has(lid)) return true;
+    }
+  }
+  return false;
+}
+
+function isSaved(item) {
+  return hasItemInSet(state.saved, item);
+}
+
+function isHidden(item) {
+  return hasItemInSet(state.hidden, item);
+}
+
+function isViewed(item) {
+  return hasItemInSet(state.viewed, item);
+}
+
+function countOrphanSavedIds() {
+  if (!state.saved.size || !state.listings.length) return 0;
+  const known = new Set();
+  for (const item of state.listings) {
+    for (const k of getItemKeys(item)) known.add(k);
+  }
+  let orphans = 0;
+  for (const id of state.saved) {
+    if (!known.has(id)) orphans += 1;
+  }
+  return orphans;
+}
 
 function prefersReducedMotion() {
   return typeof window !== "undefined" &&
@@ -76,6 +154,34 @@ function setsEqual(a, b) {
   return true;
 }
 
+function persistPendingSyncOps() {
+  try {
+    localStorage.setItem(STORAGE_PENDING_OPS, JSON.stringify(pendingSyncOps));
+  } catch {}
+}
+
+function applyPendingOpsToSets(savedSet, hiddenSet, ops) {
+  for (const op of ops) {
+    if (!op || !op.id) continue;
+    const keys = Array.isArray(op.keys) && op.keys.length ? op.keys : [op.id];
+    if (op.field === "saved") {
+      if (op.add) {
+        savedSet.add(op.id);
+        keys.forEach((k) => hiddenSet.delete(k));
+      } else {
+        keys.forEach((k) => savedSet.delete(k));
+      }
+    } else if (op.field === "hidden") {
+      if (op.add) {
+        hiddenSet.add(op.id);
+        keys.forEach((k) => savedSet.delete(k));
+      } else {
+        keys.forEach((k) => hiddenSet.delete(k));
+      }
+    }
+  }
+}
+
 async function fetchRemoteSharedState() {
   const res = await fetch(`${SHARED_STATE_URL}?t=${Date.now()}`, { cache: "no-store" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -89,15 +195,64 @@ async function fetchRemoteSharedState() {
   };
 }
 
+async function pushSharedSnapshot(savedSet, hiddenSet, maxRetries = 2) {
+  const payload = JSON.stringify({
+    saved: Array.from(savedSet),
+    hidden: Array.from(hiddenSet),
+    updated_at: Date.now(),
+  });
+  let lastErr = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    try {
+      const res = await fetch(SHARED_STATE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: payload,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxRetries) {
+        await new Promise((r) => setTimeout(r, 200 * (attempt + 1)));
+      }
+    }
+  }
+  throw lastErr || new Error("Failed to sync shared state");
+}
+
 async function pullSharedState(isInitial = false) {
-  if (sharedSyncInFlight) return;
+  if (sharedPendingOpsCount > 0) return;
   try {
     const remote = await fetchRemoteSharedState();
     const remoteSaved = new Set(remote.saved);
     const remoteHidden = new Set(remote.hidden);
 
-    // On first sync, if remote is empty and local already had stars, seed remote cleanly
-    if (isInitial && remoteSaved.size === 0 && remoteHidden.size === 0 && (state.saved.size > 0 || state.hidden.size > 0)) {
+    if (pendingSyncOps.length > 0) {
+      const opsSnapshot = pendingSyncOps.slice();
+      applyPendingOpsToSets(remoteSaved, remoteHidden, opsSnapshot);
+      await pushSharedSnapshot(remoteSaved, remoteHidden);
+      pendingSyncOps = pendingSyncOps.slice(opsSnapshot.length);
+      persistPendingSyncOps();
+      state.saved = remoteSaved;
+      state.hidden = remoteHidden;
+      saveSet(STORAGE_SAVED, state.saved);
+      saveSet(STORAGE_HIDDEN, state.hidden);
+      if (state.listings.length) {
+        applyFilters(false);
+        if (state.drawerId) updateDrawerHeaderButtons();
+      }
+      return;
+    }
+
+    // On first sync against a brand-new empty bucket (updated_at === 0), seed remote cleanly
+    if (
+      isInitial &&
+      remoteSaved.size === 0 &&
+      remoteHidden.size === 0 &&
+      (remote.updated_at || 0) === 0 &&
+      (state.saved.size > 0 || state.hidden.size > 0)
+    ) {
       await pushSharedSnapshot(state.saved, state.hidden);
       return;
     }
@@ -118,57 +273,57 @@ async function pullSharedState(isInitial = false) {
   }
 }
 
-async function pushSharedSnapshot(savedSet, hiddenSet) {
-  const payload = JSON.stringify({
-    saved: Array.from(savedSet),
-    hidden: Array.from(hiddenSet),
-    updated_at: Date.now(),
+function mutateSharedState(field, id, shouldAdd, keys = null) {
+  const itemKeys = Array.isArray(keys) && keys.length ? keys : [id];
+  pendingSyncOps.push({
+    field,
+    id,
+    keys: itemKeys,
+    add: Boolean(shouldAdd),
+    ts: Date.now(),
   });
-  await fetch(SHARED_STATE_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain" },
-    body: payload,
-  });
-}
+  persistPendingSyncOps();
+  sharedPendingOpsCount += 1;
 
-async function mutateSharedState(field, id, shouldAdd) {
-  sharedSyncInFlight = true;
-  try {
-    let remote;
-    try {
-      remote = await fetchRemoteSharedState();
-    } catch {
-      remote = { saved: Array.from(state.saved), hidden: Array.from(state.hidden) };
-    }
-    const nextSaved = new Set(remote.saved);
-    const nextHidden = new Set(remote.hidden);
-    if (field === "saved") {
-      if (shouldAdd) {
-        nextSaved.add(id);
-        nextHidden.delete(id);
-      } else {
-        nextSaved.delete(id);
+  sharedWriteQueue = sharedWriteQueue
+    .then(async () => {
+      let remote;
+      try {
+        remote = await fetchRemoteSharedState();
+      } catch {
+        // Never overwrite remote state when GET fails; keep pendingSyncOps for next successful GET
+        showToast("Offline - saved locally, will sync");
+        return;
       }
-    } else if (field === "hidden") {
-      if (shouldAdd) {
-        nextHidden.add(id);
-        nextSaved.delete(id);
+
+      const nextSaved = new Set(remote.saved);
+      const nextHidden = new Set(remote.hidden);
+      const opsSnapshot = pendingSyncOps.slice();
+      if (opsSnapshot.length > 0) {
+        applyPendingOpsToSets(nextSaved, nextHidden, opsSnapshot);
       } else {
-        nextHidden.delete(id);
+        applyPendingOpsToSets(nextSaved, nextHidden, [{ field, id, keys: itemKeys, add: Boolean(shouldAdd) }]);
       }
-    }
-    await pushSharedSnapshot(nextSaved, nextHidden);
-    state.saved = nextSaved;
-    state.hidden = nextHidden;
-    saveSet(STORAGE_SAVED, state.saved);
-    saveSet(STORAGE_HIDDEN, state.hidden);
-    applyFilters(false);
-    if (state.drawerId) updateDrawerHeaderButtons();
-  } catch {
-    // Keep optimistic local state if offline
-  } finally {
-    sharedSyncInFlight = false;
-  }
+
+      try {
+        await pushSharedSnapshot(nextSaved, nextHidden);
+        pendingSyncOps = pendingSyncOps.slice(opsSnapshot.length);
+        persistPendingSyncOps();
+        state.saved = nextSaved;
+        state.hidden = nextHidden;
+        saveSet(STORAGE_SAVED, state.saved);
+        saveSet(STORAGE_HIDDEN, state.hidden);
+        applyFilters(false);
+        if (state.drawerId) updateDrawerHeaderButtons();
+      } catch {
+        showToast("Sync error - saved locally, will retry");
+      }
+    })
+    .finally(() => {
+      sharedPendingOpsCount = Math.max(0, sharedPendingOpsCount - 1);
+    });
+
+  return sharedWriteQueue;
 }
 
 function esc(val) {
@@ -225,12 +380,37 @@ function findNextWorkingPhotoIdx(item, startIdx, step = 1, extraTried = null) {
   return -1;
 }
 
+function safeHref(url) {
+  const s = String(url || "").trim();
+  return /^https?:\/\//i.test(s) ? s : "#";
+}
+
+function normalizeSource(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^craigslist(?:\s+sf)?$/i.test(s)) return "Craigslist";
+  if (/^zillow(?:\s+sf)?$/i.test(s)) return "Zillow";
+  if (/^trulia(?:\s+sf)?$/i.test(s)) return "Trulia";
+  if (/^redfin(?:\s+sf)?$/i.test(s)) return "Redfin";
+  if (/^apartments\.com$/i.test(s)) return "Apartments.com";
+  if (/^hotpads$/i.test(s)) return "HotPads";
+  if (/^padmapper$/i.test(s)) return "PadMapper";
+  if (/^zumper$/i.test(s)) return "Zumper";
+  if (/^compass(?:\s+sf(?:\s+rentals)?)?$/i.test(s)) return "Compass";
+  if (/^corcoran(?:\s+sf(?:\s+rentals)?)?$/i.test(s)) return "Corcoran";
+  if (/^(?:sfaa\s+)?myintellirent(?:\s*\([^)]*\))?$/i.test(s)) return "MyIntellirent";
+  if (/^greystar\s*\([^)]*\)$/i.test(s)) return "Greystar";
+  if (/\(sightmap\)$/i.test(s)) return "SightMap";
+  if (/^meridian management(?:\s+group)?$/i.test(s)) return "Meridian Management";
+  return s;
+}
+
 function getListingSources(item) {
   const sources = [];
   const seen = new Set();
   if (item && Array.isArray(item.urls)) {
     item.urls.forEach((u) => {
-      const s = u && u.source ? String(u.source).trim() : "";
+      const s = normalizeSource(u && u.source ? u.source : "");
       if (s && !seen.has(s)) {
         seen.add(s);
         sources.push(s);
@@ -238,7 +418,7 @@ function getListingSources(item) {
     });
   }
   if (item && item.source) {
-    const s = String(item.source).trim();
+    const s = normalizeSource(item.source);
     if (s && !seen.has(s)) {
       seen.add(s);
       sources.push(s);
@@ -273,14 +453,27 @@ function createClusterIcon(cluster) {
   const bestTier = children.length > 0
     ? children.reduce((min, m) => Math.min(min, (m.options && m.options._tierNum) || (m.options && m.options._isTier1 ? 1 : 2)), 4)
     : 2;
+  let isSameBuilding = false;
+  if (children.length > 1) {
+    let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+    for (const m of children) {
+      const ll = m.getLatLng();
+      if (ll.lat < minLat) minLat = ll.lat;
+      if (ll.lat > maxLat) maxLat = ll.lat;
+      if (ll.lng < minLng) minLng = ll.lng;
+      if (ll.lng > maxLng) maxLng = ll.lng;
+    }
+    isSameBuilding = (maxLat - minLat) < 0.0005 && (maxLng - minLng) < 0.0005;
+  }
   const size = count >= 20 ? 38 : count >= 10 ? 34 : 30;
   const cls = hasSaved
     ? "sf-cluster is-saved"
     : allViewed
       ? "sf-cluster is-viewed"
       : `sf-cluster tier-${bestTier}`;
+  const buildingCls = isSameBuilding ? " is-building" : "";
   return L.divIcon({
-    html: `<div class="${cls}" style="width:${size}px;height:${size}px">${count}</div>`,
+    html: `<div class="${cls}${buildingCls}" style="width:${size}px;height:${size}px" title="${isSameBuilding ? `${count} units in same building` : `${count} listings`}">${count}</div>`,
     className: "sf-cluster-wrap",
     iconSize: L.point(size, size),
     iconAnchor: L.point(size / 2, size / 2),
@@ -291,6 +484,7 @@ function initMap() {
   map = L.map("map", {
     center: [37.77, -122.437],
     zoom: 13,
+    maxZoom: 20,
     zoomControl: true,
     preferCanvas: false,
   });
@@ -299,7 +493,8 @@ function initMap() {
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
     {
       attribution: "Tiles &copy; Esri",
-      maxZoom: 19,
+      maxNativeZoom: 19,
+      maxZoom: 20,
     }
   );
 
@@ -312,7 +507,8 @@ function initMap() {
       map.removeLayer(primaryTiles);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-        maxZoom: 19,
+        maxNativeZoom: 19,
+        maxZoom: 20,
       }).addTo(map);
     }
   });
@@ -321,10 +517,10 @@ function initMap() {
   if (typeof L.markerClusterGroup === "function") {
     markersLayer = L.markerClusterGroup({
       showCoverageOnHover: false,
-      maxClusterRadius: 42,
+      maxClusterRadius: (zoom) => (zoom >= 17 ? 56 : 42),
       spiderfyOnMaxZoom: true,
-      disableClusteringAtZoom: 17,
-      spiderfyDistanceMultiplier: 1.35,
+      disableClusteringAtZoom: 20,
+      spiderfyDistanceMultiplier: 1.8,
       animate: !prefersReducedMotion(),
       iconCreateFunction: createClusterIcon,
     });
@@ -355,16 +551,18 @@ function checkFeature(item, flag) {
   if (flag === "rent_control") {
     const s = String(item.rent_control || "").trim();
     if (!s) return false;
-    if (/(?:exempt|costa[\s\-]?hawkins|\bno\b|\bnot\b|\bnone\b|post[\s\-]?1979|unlikely)/i.test(s)) {
+    if (/(?:exempt|costa[\s\-]?hawkins|\bno\b|\bnot\b|\bnone\b|post[\s\-]?1979|unlikely|\bverify\b|\blikely\b|\bcheck\b|\bunknown\b|\bunclear\b)/i.test(s)) {
       return false;
     }
-    if (/^verify\b/i.test(s)) return false;
-    return /(?:yes|pre[\s\-]?1979|likely|rent[\s\-]?controlled|rent ordinance)/i.test(s);
+    return /^(?:yes|rent[\s\-]?controlled)\b/i.test(s);
   }
   if (flag === "parking") {
     const s = String(item.parking || "").trim();
     if (!s) return false;
     if (/(?:no parking|\bnone\b|street(?: parking)? only|not available|unavailable)/i.test(s)) {
+      return false;
+    }
+    if (/^(?:verify|check)\b|^street\s*\/\s*(?:verify|check)\b|check\s+building\s+garage\s+availability|^street\s+parking(?:\s*\([^)]*\))?$/i.test(s)) {
       return false;
     }
     return /(?:included|garage|carport|dedicated|available|assigned|off[\s\-]?street|spaces?|spot)/i.test(s);
@@ -465,9 +663,8 @@ function applyFilters(refitMap = false) {
   const showHidden = state.flags.has("show_dismissed");
 
   const out = state.listings.filter((item) => {
-    const id = item.id;
-    if (state.hidden.has(id) && !showHidden) return false;
-    if (state.savedOnly && !state.saved.has(id)) return false;
+    if (isHidden(item) && !showHidden) return false;
+    if (state.savedOnly && !isSaved(item)) return false;
     if (state.newOnly && !state.savedOnly && !isFromLatestScan(item)) return false;
 
     if (item.price && Number(item.price) > state.maxPrice) return false;
@@ -531,7 +728,7 @@ function applyFilters(refitMap = false) {
 
 function updateHeaderCounts() {
   const activeNewCount = state.listings.filter(
-    (item) => !state.hidden.has(item.id) && isFromLatestScan(item)
+    (item) => !isHidden(item) && isFromLatestScan(item)
   ).length;
   const newOnlyBtn = document.getElementById("new-only-btn");
   const newOnlyBadge = document.getElementById("new-only-count");
@@ -543,13 +740,21 @@ function updateHeaderCounts() {
     newOnlyBadge.classList.toggle("hidden", activeNewCount === 0);
   }
 
-  const savedCount = state.saved.size;
+  const activeSavedCount = state.listings.filter((item) => isSaved(item)).length;
+  const orphanSavedCount = countOrphanSavedIds();
+  const savedBtn = document.getElementById("starred-btn");
   const savedBadge = document.getElementById("starred-count");
-  savedBadge.textContent = savedCount ? `(${savedCount})` : "";
-  savedBadge.classList.toggle("hidden", savedCount === 0);
+  savedBadge.textContent = activeSavedCount ? `(${activeSavedCount})` : "";
+  savedBadge.classList.toggle("hidden", activeSavedCount === 0);
+  if (savedBtn) {
+    savedBtn.title = orphanSavedCount > 0
+      ? `${activeSavedCount} active saved (${orphanSavedCount} delisted)`
+      : "Show saved apartments";
+  }
 
-  document.getElementById("dismissed-count").textContent = String(state.hidden.size);
-  document.getElementById("copy-starred-btn").classList.toggle("hidden", savedCount === 0);
+  const activeHiddenCount = state.listings.filter((item) => isHidden(item)).length;
+  document.getElementById("dismissed-count").textContent = String(activeHiddenCount);
+  document.getElementById("copy-starred-btn").classList.toggle("hidden", activeSavedCount === 0);
 
   let extraFilters = state.flags.size;
   if (state.tier !== "all") extraFilters += 1;
@@ -561,7 +766,7 @@ function updateHeaderCounts() {
   fc.classList.toggle("hidden", extraFilters === 0);
   document.getElementById("filters-btn").classList.toggle("has-active", extraFilters > 0);
 
-  const totalVisible = state.listings.filter((item) => !state.hidden.has(item.id)).length;
+  const totalVisible = state.listings.filter((item) => !isHidden(item)).length;
   const updated = state.meta.updated_date ? ` · Updated ${state.meta.updated_date}` : "";
   if (state.newOnly && !state.savedOnly) {
     document.getElementById("result-summary").textContent =
@@ -604,9 +809,16 @@ function renderCards() {
     const curIdx = findNextWorkingPhotoIdx(item, preferredIdx, 1);
     if (curIdx >= 0) state.photoIdx.set(id, curIdx);
 
-    const isSaved = state.saved.has(id);
-    const isHidden = state.hidden.has(id);
-    const primaryLink = item.urls && item.urls[0] ? item.urls[0] : null;
+    const itemSaved = isSaved(item);
+    const itemHidden = isHidden(item);
+    const validLinks = (item.urls || []).filter((u) => u && u.url);
+    const primaryLink = validLinks[0] || null;
+    const extraLinks = validLinks.slice(1, 3);
+    const dropAmt = Number(item.price_drop_amount);
+    const hasPriceDrop = item.status === "PRICE_DROP" || (Number.isFinite(dropAmt) && dropAmt > 0);
+    const dropPillHtml = hasPriceDrop
+      ? `<span class="price-drop-pill">${Number.isFinite(dropAmt) && dropAmt > 0 ? `-$${dropAmt.toLocaleString()}` : "Price drop"}</span>`
+      : "";
 
     const specs = [
       item.beds ? `${esc(item.beds)} bd` : null,
@@ -635,20 +847,29 @@ function renderCards() {
         : "";
 
     const note = conciseCardNote(item);
+    const linksHtml = primaryLink || extraLinks.length
+      ? `<div class="card-links">
+           ${primaryLink ? `<a class="card-ext-link" href="${esc(safeHref(primaryLink.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.source)} &#8599;</a>` : ""}
+           ${extraLinks.map((u) => `<a class="card-ext-chip" href="${esc(safeHref(u.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(normalizeSource(u.source) || "Link")} &#8599;</a>`).join("")}
+         </div>`
+      : "";
 
     htmlParts[idx] = `
-      <article class="card ${state.activeId === id ? "is-selected" : ""} ${isHidden ? "is-hidden-item" : ""}" data-id="${esc(id)}">
+      <article class="card ${state.activeId === id ? "is-selected" : ""} ${itemHidden ? "is-hidden-item" : ""}" data-id="${esc(id)}">
         <div class="photo-frame">
           ${photoHtml}
           ${dotsHtml}
           <div class="card-tools">
-            <button type="button" class="tool-icon ${isSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-label="${isSaved ? "Unsave" : "Save"}" title="${isSaved ? "Unsave" : "Save"}">${isSaved ? "&#9733;" : "&#9734;"}</button>
-            <button type="button" class="tool-icon" data-action="hide" data-id="${esc(id)}" aria-label="${isHidden ? "Restore" : "Hide"}" title="${isHidden ? "Restore" : "Hide"}">&times;</button>
+            <button type="button" class="tool-icon ${itemSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-label="${itemSaved ? "Unsave" : "Save"}" title="${itemSaved ? "Unsave" : "Save"}">${itemSaved ? "&#9733;" : "&#9734;"}</button>
+            <button type="button" class="tool-icon" data-action="hide" data-id="${esc(id)}" aria-label="${itemHidden ? "Restore" : "Hide"}" title="${itemHidden ? "Restore" : "Hide"}">&times;</button>
           </div>
         </div>
         <div class="card-info">
           <div class="card-line-1">
-            <span class="card-price">${fmtPrice(item.price)}</span>
+            <span class="card-price-group">
+              <span class="card-price">${fmtPrice(item.price)}</span>
+              ${dropPillHtml}
+            </span>
             <span class="card-specs">${specs}</span>
           </div>
           <div class="card-line-2">
@@ -656,7 +877,7 @@ function renderCards() {
           </div>
           <div class="card-line-3">
             <span class="card-note">${esc(note)}</span>
-            ${primaryLink ? `<a class="card-ext-link" href="${esc(primaryLink.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.source)} &#8599;</a>` : ""}
+            ${linksHtml}
           </div>
         </div>
       </article>
@@ -685,24 +906,30 @@ function renderMarkers(refit = false) {
     let lng = Number(item.lng);
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
 
-    // Slightly separate identical coordinates so stacked units stay clickable at max zoom
-    const cell = `${lat.toFixed(4)},${lng.toFixed(4)}`;
+    // Separate co-located / same-building units so they cluster cleanly at <=19 and fan out without overlap at zoom 20
+    const cell = `${Math.round(lat / 0.00025)},${Math.round(lng / 0.00025)}`;
     const count = used.get(cell) || 0;
     if (count > 0) {
-      const angle = count * 1.4;
-      lat += Math.cos(angle) * 0.00018;
-      lng += Math.sin(angle) * 0.00018;
+      if (count <= 6) {
+        const angle = (count - 1) * (Math.PI / 3);
+        lat += Math.cos(angle) * 0.00012;
+        lng += Math.sin(angle) * 0.00012;
+      } else {
+        const angle = (count - 7) * 2.4;
+        lat += Math.cos(angle) * 0.00023;
+        lng += Math.sin(angle) * 0.00023;
+      }
     }
     used.set(cell, count + 1);
     coords.push([lat, lng]);
 
     const tierNum = getTierNum(item);
     const isTier1 = tierNum === 1;
-    const isSaved = state.saved.has(item.id);
-    const isViewed = state.viewed.has(item.id);
+    const itemSaved = isSaved(item);
+    const itemViewed = isViewed(item);
     const tierCls = `tier-${tierNum}`;
-    const savedCls = isSaved ? "is-saved" : "";
-    const viewedCls = isViewed ? "is-viewed" : "";
+    const savedCls = itemSaved ? "is-saved" : "";
+    const viewedCls = itemViewed ? "is-viewed" : "";
     const activeCls = state.activeId === item.id ? "is-active" : "";
 
     const icon = L.divIcon({
@@ -714,11 +941,11 @@ function renderMarkers(refit = false) {
 
     const marker = L.marker([lat, lng], {
       icon,
-      zIndexOffset: state.activeId === item.id ? 1000 : isSaved ? 300 : isViewed ? 10 : isTier1 ? 200 : tierNum === 2 ? 60 : tierNum === 3 ? 40 : 20,
+      zIndexOffset: state.activeId === item.id ? 1000 : itemSaved ? 300 : itemViewed ? 10 : isTier1 ? 200 : tierNum === 2 ? 60 : tierNum === 3 ? 40 : 20,
       _isTier1: isTier1,
       _tierNum: tierNum,
-      _isSaved: isSaved,
-      _isViewed: isViewed,
+      _isSaved: itemSaved,
+      _isViewed: itemViewed,
     });
 
     const photos = getPhotos(item);
@@ -733,7 +960,7 @@ function renderMarkers(refit = false) {
           <div class="popup-addr">${esc(shortAddress(item.address) || item.title)}</div>
           <div class="popup-links">
             <button type="button" data-open-drawer="${esc(item.id)}">Photos &amp; notes</button>
-            ${link ? `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.source)} &#8599;</a>` : ""}
+            ${link ? `<a href="${esc(safeHref(link.url))}" target="_blank" rel="noopener noreferrer">${esc(link.source)} &#8599;</a>` : ""}
           </div>
         </div>
       </div>
@@ -826,15 +1053,17 @@ function syncActivePin() {
 }
 
 function markViewed(id) {
-  if (!id || state.viewed.has(id)) return;
+  if (!id) return;
+  const item = state.listingById.get(id);
+  if (item ? isViewed(item) : state.viewed.has(id)) return;
   state.viewed.add(id);
   saveSet(STORAGE_VIEWED, state.viewed);
   const entry = markersById.get(id);
   if (entry) {
     entry.marker.options._isViewed = true;
-    const isSaved = state.saved.has(id);
+    const itemSaved = isSaved(entry.item);
     const tierCls = getTierClass(entry.item);
-    const savedCls = isSaved ? "is-saved" : "";
+    const savedCls = itemSaved ? "is-saved" : "";
     const activeCls = state.activeId === id ? "is-active" : "";
     if (entry.marker.options.icon && entry.marker.options.icon.options) {
       entry.marker.options.icon.options.html = `<div class="sf-pin ${tierCls} ${savedCls} is-viewed ${activeCls}">${fmtPinPrice(entry.item.price)}</div>`;
@@ -998,6 +1227,27 @@ function handleBrokenImage(img) {
         wrap.querySelectorAll(".photo-arrow, .gallery-count").forEach((el) => el.classList.add("hidden"));
       }
     }
+    return;
+  }
+
+  if (img.id === "lightbox-img") {
+    if (nextIdx >= 0) {
+      state.drawerPhotoIdx = nextIdx;
+      state.photoIdx.set(id, nextIdx);
+      img.dataset.imgIdx = String(nextIdx);
+      img.src = photos[nextIdx];
+      const failed = state.failedPhotos.get(id);
+      const workingIndices = photos.map((_, i) => i).filter((i) => !failed || !failed.has(i));
+      const pos = Math.max(0, workingIndices.indexOf(nextIdx));
+      const countEl = document.getElementById("lightbox-count");
+      if (countEl) countEl.textContent = `${pos + 1} / ${workingIndices.length}`;
+      const hasMulti = workingIndices.length > 1;
+      document.getElementById("lightbox-prev")?.classList.toggle("hidden", !hasMulti);
+      document.getElementById("lightbox-next")?.classList.toggle("hidden", !hasMulti);
+    } else {
+      closeLightbox();
+      showToast("Photos unavailable");
+    }
   }
 }
 
@@ -1101,12 +1351,12 @@ function renderDrawer() {
   const item = state.listingById.get(state.drawerId);
   if (!item) return;
 
-  const isSaved = state.saved.has(item.id);
-  const isHidden = state.hidden.has(item.id);
+  const itemSaved = isSaved(item);
+  const itemHidden = isHidden(item);
   const starBtn = document.getElementById("drawer-star");
-  starBtn.textContent = isSaved ? "Saved" : "Save";
-  starBtn.setAttribute("aria-pressed", String(isSaved));
-  document.getElementById("drawer-hide").textContent = isHidden ? "Restore" : "Hide";
+  starBtn.textContent = itemSaved ? "Saved" : "Save";
+  starBtn.setAttribute("aria-pressed", String(itemSaved));
+  document.getElementById("drawer-hide").textContent = itemHidden ? "Restore" : "Hide";
 
   const photos = getPhotos(item);
   const failed = state.failedPhotos.get(item.id);
@@ -1117,7 +1367,7 @@ function renderDrawer() {
     item.beds ? `${esc(item.beds)} bd` : null,
     item.baths ? `${esc(item.baths)} ba` : null,
     item.sqft ? `${Number(item.sqft).toLocaleString()} sq ft` : null,
-    item.neighborhood || null,
+    item.neighborhood ? esc(item.neighborhood) : null,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -1125,17 +1375,24 @@ function renderDrawer() {
   const links = (item.urls || []).filter((u) => u && u.url);
   const linksHtml = links
     .map((u, i) =>
-      `<a class="${i === 0 ? "drawer-primary-link" : "drawer-secondary-link"}" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">Open on ${esc(u.source)} &#8599;</a>`
+      `<a class="${i === 0 ? "drawer-primary-link" : "drawer-secondary-link"}" href="${esc(safeHref(u.url))}" target="_blank" rel="noopener noreferrer">Open on ${esc(u.source)} &#8599;</a>`
     )
     .join("");
 
+  const dropAmt = Number(item.price_drop_amount);
+  const hasPriceDrop = item.status === "PRICE_DROP" || (Number.isFinite(dropAmt) && dropAmt > 0);
+  const dropBadgeHtml = hasPriceDrop
+    ? `<span class="price-drop-badge">${Number.isFinite(dropAmt) && dropAmt > 0 ? `Price drop -$${dropAmt.toLocaleString()}` : "Price drop"}</span>`
+    : "";
+
   const facts = [
+    ["All-in cost", item.all_in_note],
     ["Move-in", item.move_in_date],
     ["Laundry", item.laundry],
     ["Rent control", item.rent_control],
     ["Parking", item.parking],
     ["Layout", item.wfh_fit],
-  ].filter(([, v]) => v && !/^verify/i.test(String(v)));
+  ].filter(([, v]) => v);
 
   const workingIndices = photos.map((_, i) => i).filter((i) => !failed || !failed.has(i));
   const workingCount = workingIndices.length;
@@ -1162,10 +1419,22 @@ function renderDrawer() {
          }`
       : "";
 
+  const factsHtml = facts.length
+    ? `<div class="drawer-section"><h2>Details</h2><ul class="facts-list">${facts
+        .map(([k, v]) => {
+          const isVerify = /^(?:verify|check)\b/i.test(String(v).trim());
+          return `<li><span class="fact-k">${esc(k)}</span><span class="fact-v">${esc(v)}${isVerify ? `<span class="fact-badge-verify">Verify</span>` : ""}</span></li>`;
+        })
+        .join("")}</ul></div>`
+    : "";
+
   document.getElementById("drawer-body").innerHTML = `
     ${galleryHtml}
     <div class="drawer-price-row">
-      <span class="drawer-price">${fmtPrice(item.price)}/mo</span>
+      <span class="drawer-price-group">
+        <span class="drawer-price">${fmtPrice(item.price)}/mo</span>
+        ${dropBadgeHtml}
+      </span>
       <span class="drawer-score">Match ${esc(item.score)}/100</span>
     </div>
     <h2 class="drawer-address">${esc(shortAddress(item.address) || item.title)}</h2>
@@ -1173,22 +1442,22 @@ function renderDrawer() {
     <div class="drawer-cta-row">${linksHtml}</div>
     ${item.why_ranked_here ? `<div class="drawer-section"><h2>Summary</h2><p>${esc(item.why_ranked_here)}</p></div>` : ""}
     ${item.watchouts ? `<div class="drawer-section"><h2>Watchout</h2><p>${esc(item.watchouts)}</p></div>` : ""}
-    ${facts.length ? `<div class="drawer-section"><h2>Details</h2><ul class="facts-list">${facts.map(([k, v]) => `<li><span class="fact-k">${esc(k)}</span><span class="fact-v">${esc(v)}</span></li>`).join("")}</ul></div>` : ""}
+    ${factsHtml}
   `;
 }
 
 function updateDrawerHeaderButtons() {
   const item = state.listingById.get(state.drawerId);
   if (!item) return;
-  const isSaved = state.saved.has(item.id);
-  const isHidden = state.hidden.has(item.id);
+  const itemSaved = isSaved(item);
+  const itemHidden = isHidden(item);
   const starBtn = document.getElementById("drawer-star");
   if (starBtn) {
-    starBtn.textContent = isSaved ? "Saved" : "Save";
-    starBtn.setAttribute("aria-pressed", String(isSaved));
+    starBtn.textContent = itemSaved ? "Saved" : "Save";
+    starBtn.setAttribute("aria-pressed", String(itemSaved));
   }
   const hideBtn = document.getElementById("drawer-hide");
-  if (hideBtn) hideBtn.textContent = isHidden ? "Restore" : "Hide";
+  if (hideBtn) hideBtn.textContent = itemHidden ? "Restore" : "Hide";
 }
 
 function renderLightbox() {
@@ -1206,6 +1475,8 @@ function renderLightbox() {
   state.drawerPhotoIdx = idx;
   const img = document.getElementById("lightbox-img");
   img.classList.remove("is-zoomed");
+  img.dataset.imgId = item.id;
+  img.dataset.imgIdx = String(idx);
   img.src = photos[idx];
   img.alt = shortAddress(item.address) || item.title || "";
   const pos = Math.max(0, workingIndices.indexOf(idx));
@@ -1251,38 +1522,42 @@ function closeFiltersPopover() {
 }
 
 function toggleSave(id) {
-  const willAdd = !state.saved.has(id);
+  const item = state.listingById.get(id);
+  const keys = item ? getItemKeys(item) : [id];
+  const willAdd = item ? !isSaved(item) : !state.saved.has(id);
   if (willAdd) {
     state.saved.add(id);
-    state.hidden.delete(id);
+    keys.forEach((k) => state.hidden.delete(k));
     saveSet(STORAGE_HIDDEN, state.hidden);
     showToast("Saved for both of you");
   } else {
-    state.saved.delete(id);
+    keys.forEach((k) => state.saved.delete(k));
     showToast("Removed from saved");
   }
   saveSet(STORAGE_SAVED, state.saved);
   applyFilters(false);
   if (state.drawerId === id) updateDrawerHeaderButtons();
-  mutateSharedState("saved", id, willAdd);
+  mutateSharedState("saved", id, willAdd, keys);
 }
 
 function toggleHide(id) {
-  const willHide = !state.hidden.has(id);
+  const item = state.listingById.get(id);
+  const keys = item ? getItemKeys(item) : [id];
+  const willHide = item ? !isHidden(item) : !state.hidden.has(id);
   if (willHide) {
     state.hidden.add(id);
-    state.saved.delete(id);
+    keys.forEach((k) => state.saved.delete(k));
     saveSet(STORAGE_SAVED, state.saved);
     showToast("Hidden for both of you");
     if (state.drawerId === id) closeDrawer();
   } else {
-    state.hidden.delete(id);
+    keys.forEach((k) => state.hidden.delete(k));
     showToast("Restored apartment");
   }
   saveSet(STORAGE_HIDDEN, state.hidden);
   applyFilters(false);
   if (state.drawerId === id) updateDrawerHeaderButtons();
-  mutateSharedState("hidden", id, willHide);
+  mutateSharedState("hidden", id, willHide, keys);
 }
 
 function setView(view) {
@@ -1419,7 +1694,7 @@ function bindEvents() {
   });
 
   document.getElementById("copy-starred-btn").addEventListener("click", async () => {
-    const items = state.listings.filter((l) => state.saved.has(l.id));
+    const items = state.listings.filter((l) => isSaved(l));
     if (!items.length) return;
     const text = items
       .map((l) => `${shortAddress(l.address)} (${fmtPrice(l.price)}, ${l.neighborhood}) - ${l.urls?.[0]?.url || ""}`)
@@ -1442,9 +1717,11 @@ function bindEvents() {
   const grid = document.getElementById("cards-grid");
   const drawerBody = document.getElementById("drawer-body");
   const mapEl = document.getElementById("map");
+  const lightboxEl = document.getElementById("lightbox");
   grid.addEventListener("error", onImgError, true);
   drawerBody.addEventListener("error", onImgError, true);
   mapEl.addEventListener("error", onImgError, true);
+  lightboxEl.addEventListener("error", onImgError, true);
 
   // Card clicks & hover sync
   grid.addEventListener("click", (e) => {
@@ -1571,9 +1848,15 @@ async function boot() {
     state.meta = payload;
     state.listingById.clear();
     state.listings = (payload.listings || []).map((item, i) => {
+      const canonicalId = item.dedup_key || item.id || `listing_${i}`;
+      const legacy = Array.isArray(item.legacy_ids) ? [...item.legacy_ids] : [];
+      if (item.id && item.id !== canonicalId && !legacy.includes(item.id)) {
+        legacy.push(item.id);
+      }
       const normalized = {
         ...item,
-        id: item.dedup_key || item.id || `listing_${i}`,
+        id: canonicalId,
+        legacy_ids: legacy,
       };
       state.listingById.set(normalized.id, normalized);
       return normalized;
