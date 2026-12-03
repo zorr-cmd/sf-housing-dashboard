@@ -41,6 +41,7 @@ const state = {
   sort: "score",
   view: "split",
   newOnly: false,
+  unseenOnly: false,
   savedOnly: false,
   flags: new Set(),
   filterByMap: false,
@@ -110,6 +111,10 @@ function isHidden(item) {
 
 function isViewed(item) {
   return hasItemInSet(state.viewed, item);
+}
+
+function isSeenOrInteracted(item) {
+  return isViewed(item) || isSaved(item) || isHidden(item);
 }
 
 function countOrphanSavedIds() {
@@ -684,6 +689,7 @@ function applyFilters(refitMap = false) {
     if (isHidden(item) && !showHidden) return false;
     if (state.savedOnly && !isSaved(item)) return false;
     if (state.newOnly && !state.savedOnly && !isFromLatestScan(item)) return false;
+    if (state.unseenOnly && !state.savedOnly && isSeenOrInteracted(item)) return false;
 
     if (item.price && Number(item.price) > state.maxPrice) return false;
     if (!matchesBeds(item, state.beds)) return false;
@@ -775,6 +781,19 @@ function updateHeaderCounts() {
     newOnlyBadge.classList.toggle("hidden", activeNewCount === 0);
   }
 
+  const activeUnseenCount = state.listings.filter(
+    (item) => !isSeenOrInteracted(item)
+  ).length;
+  const unseenOnlyBtn = document.getElementById("unseen-only-btn");
+  const unseenOnlyBadge = document.getElementById("unseen-only-count");
+  if (unseenOnlyBtn) {
+    unseenOnlyBtn.setAttribute("aria-pressed", String(state.unseenOnly && !state.savedOnly));
+  }
+  if (unseenOnlyBadge) {
+    unseenOnlyBadge.textContent = activeUnseenCount ? `(${activeUnseenCount})` : "";
+    unseenOnlyBadge.classList.toggle("hidden", activeUnseenCount === 0);
+  }
+
   const activeSavedCount = state.listings.filter((item) => isSaved(item)).length;
   const orphanSavedCount = countOrphanSavedIds();
   const savedBtn = document.getElementById("starred-btn");
@@ -803,9 +822,15 @@ function updateHeaderCounts() {
 
   const totalVisible = state.listings.filter((item) => !isHidden(item)).length;
   const updated = state.meta.updated_date ? ` · Updated ${state.meta.updated_date}` : "";
-  if (state.newOnly && !state.savedOnly) {
+  if (state.newOnly && state.unseenOnly && !state.savedOnly) {
+    document.getElementById("result-summary").textContent =
+      `${state.filtered.length} new & not seen (${totalVisible} total)${updated}`;
+  } else if (state.newOnly && !state.savedOnly) {
     document.getElementById("result-summary").textContent =
       `${state.filtered.length} new from last scan (${totalVisible} total)${updated}`;
+  } else if (state.unseenOnly && !state.savedOnly) {
+    document.getElementById("result-summary").textContent =
+      `${state.filtered.length} not seen (${totalVisible} total)${updated}`;
   } else {
     document.getElementById("result-summary").textContent =
       `${state.filtered.length} apartment${state.filtered.length === 1 ? "" : "s"}${updated}`;
@@ -1113,6 +1138,7 @@ function markViewed(id) {
       markersLayer.refreshClusters(entry.marker);
     }
   }
+  updateHeaderCounts();
 }
 
 function highlightListing(id, scrollCard = false) {
@@ -1663,6 +1689,7 @@ function resetFilters() {
   state.source = "all";
   state.sort = "score";
   state.newOnly = false;
+  state.unseenOnly = false;
   state.savedOnly = false;
   state.flags.clear();
   state.filterByMap = false;
@@ -1675,6 +1702,8 @@ function resetFilters() {
   document.getElementById("sort-select").value = "score";
   document.getElementById("map-bounds-checkbox").checked = false;
   document.getElementById("new-only-btn").setAttribute("aria-pressed", "false");
+  const resetUnseenBtn = document.getElementById("unseen-only-btn");
+  if (resetUnseenBtn) resetUnseenBtn.setAttribute("aria-pressed", "false");
   document.getElementById("starred-btn").setAttribute("aria-pressed", "false");
   document.querySelectorAll("#beds-filter .seg-item").forEach((b) => b.classList.toggle("active", b.dataset.beds === "all"));
   document.querySelectorAll('#filters-popover input[type="checkbox"]').forEach((c) => { c.checked = false; });
@@ -1755,6 +1784,14 @@ function bindEvents() {
     applyFilters(true);
   });
 
+  document.getElementById("unseen-only-btn").addEventListener("click", () => {
+    state.savedOnly = false;
+    document.getElementById("starred-btn").setAttribute("aria-pressed", "false");
+    state.unseenOnly = !state.unseenOnly;
+    document.getElementById("unseen-only-btn").setAttribute("aria-pressed", String(state.unseenOnly));
+    applyFilters(true);
+  });
+
   document.getElementById("starred-btn").addEventListener("click", () => {
     state.savedOnly = !state.savedOnly;
     document.getElementById("starred-btn").setAttribute("aria-pressed", String(state.savedOnly));
@@ -1806,15 +1843,29 @@ function bindEvents() {
 
   // Card clicks & hover sync
   grid.addEventListener("click", (e) => {
-    if (e.target.closest("[data-stop]")) return;
+    const stopEl = e.target.closest("[data-stop]");
+    if (stopEl) {
+      const stopCard = stopEl.closest(".card[data-id]");
+      if (stopCard) markViewed(stopCard.dataset.id);
+      return;
+    }
     const btn = e.target.closest("[data-action]");
     if (btn) {
       e.stopPropagation();
       const { action, id } = btn.dataset;
-      if (action === "prev") stepCardPhoto(id, -1);
-      else if (action === "next") stepCardPhoto(id, 1);
-      else if (action === "save") toggleSave(id);
-      else if (action === "hide") toggleHide(id);
+      if (action === "prev") {
+        markViewed(id);
+        stepCardPhoto(id, -1);
+      } else if (action === "next") {
+        markViewed(id);
+        stepCardPhoto(id, 1);
+      } else if (action === "save") {
+        markViewed(id);
+        toggleSave(id);
+      } else if (action === "hide") {
+        markViewed(id);
+        toggleHide(id);
+      }
       return;
     }
     const card = e.target.closest(".card[data-id]");

@@ -1490,6 +1490,54 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(zoom_after - zoom_before, 1)
         self.assert_clean_runtime()
 
+    def test_14_07_not_seen_filter_excludes_viewed_saved_and_interacted(self):
+        page = self.new_page()
+        unseen_btn = page.locator("#unseen-only-btn")
+        self.assertTrue(unseen_btn.is_visible())
+        # Initially 10 active fixtures; none viewed or saved yet
+        self.assertEqual(page.locator("#unseen-only-count").text_content(), "(10)")
+
+        ids = self.card_ids(page)
+        id_opened, id_photos, id_saved = ids[0], ids[1], ids[2]
+
+        # 1. Open drawer on first card -> marks viewed
+        page.locator(f".card[data-id='{id_opened}']").click()
+        page.locator("#drawer-close").click()
+        # 2. Step photo on second card -> marks viewed
+        next_btn = page.locator(f".card[data-id='{id_photos}'] .photo-next")
+        if next_btn.count():
+            next_btn.click(force=True)
+        else:
+            page.locator(f".card[data-id='{id_photos}']").click()
+            page.locator("#drawer-close").click()
+        # 3. Save third card -> marks saved + viewed
+        page.locator(f".card[data-id='{id_saved}'] .tool-icon[data-action='save']").click()
+
+        self.assertEqual(page.locator("#unseen-only-count").text_content(), "(7)")
+
+        # Toggle Not seen ON -> excludes all 3 interacted cards
+        unseen_btn.click()
+        self.assertEqual(unseen_btn.get_attribute("aria-pressed"), "true")
+        remaining = set(self.card_ids(page))
+        self.assertEqual(len(remaining), 7)
+        self.assertNotIn(id_opened, remaining)
+        self.assertNotIn(id_photos, remaining)
+        self.assertNotIn(id_saved, remaining)
+
+        # Clicking a remaining card while Not seen is ON keeps drawer open and ticks badge down
+        fourth_id = self.card_ids(page)[0]
+        page.locator(f".card[data-id='{fourth_id}']").click()
+        self.assertTrue(page.locator("#detail-drawer").is_visible())
+        self.assertEqual(page.locator("#unseen-only-count").text_content(), "(6)")
+        page.locator("#drawer-close").click()
+
+        # Clear all resets Not seen
+        page.locator("#filters-btn").click()
+        page.locator("#reset-filters-btn").click()
+        self.assertEqual(unseen_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
