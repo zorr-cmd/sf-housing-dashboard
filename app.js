@@ -567,6 +567,20 @@ function checkFeature(item, flag) {
     }
     return /(?:included|garage|carport|dedicated|available|assigned|off[\s\-]?street|spaces?|spot)/i.test(s);
   }
+  if (flag === "outdoor") {
+    const blob = [
+      item.title,
+      item.why_ranked_here,
+      item.light_and_character,
+      item.wfh_fit,
+      item.all_in_note,
+      Array.isArray(item.pros) ? item.pros.join(" ") : item.pros,
+      item.notes,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    return /\b(deck|patio|balcony|yard|backyard|garden|terrace|roof\s*deck|rooftop|courtyard|sun\s*room|solarium)\b/i.test(blob);
+  }
   return false;
 }
 
@@ -684,6 +698,7 @@ function applyFilters(refitMap = false) {
     if (state.flags.has("in_unit_laundry") && !checkFeature(item, "in_unit_laundry")) return false;
     if (state.flags.has("rent_control") && !checkFeature(item, "rent_control")) return false;
     if (state.flags.has("parking") && !checkFeature(item, "parking")) return false;
+    if (state.flags.has("outdoor") && !checkFeature(item, "outdoor")) return false;
 
     if (q) {
       const hay = [
@@ -716,6 +731,21 @@ function applyFilters(refitMap = false) {
       return d !== 0 ? d : (Number(b.score) || 0) - (Number(a.score) || 0);
     }
     if (state.sort === "sqft_desc") return (Number(b.sqft) || 0) - (Number(a.sqft) || 0);
+    if (state.sort === "ppsf_asc") {
+      const aPrice = Number(a.price);
+      const aSqft = Number(a.sqft);
+      const bPrice = Number(b.price);
+      const bSqft = Number(b.sqft);
+      const aValid = Number.isFinite(aPrice) && aPrice > 0 && Number.isFinite(aSqft) && aSqft > 0;
+      const bValid = Number.isFinite(bPrice) && bPrice > 0 && Number.isFinite(bSqft) && bSqft > 0;
+      if (aValid && bValid) {
+        const diff = aPrice / aSqft - bPrice / bSqft;
+        if (Math.abs(diff) > 1e-9) return diff;
+      } else if (aValid !== bValid) {
+        return aValid ? -1 : 1;
+      }
+      return (Number(b.score) || 0) - (Number(a.score) || 0);
+    }
     const sd = (Number(b.score) || 0) - (Number(a.score) || 0);
     return sd !== 0 ? sd : (Number(a.price) || 99999) - (Number(b.price) || 99999);
   });
@@ -724,6 +754,7 @@ function applyFilters(refitMap = false) {
   updateHeaderCounts();
   renderCards();
   renderMarkers(refitMap);
+  if (state.drawerId) updateDrawerNav();
 }
 
 function updateHeaderCounts() {
@@ -1332,6 +1363,38 @@ function stepDrawerPhoto(delta) {
   }
 }
 
+function updateDrawerNav() {
+  const posEl = document.getElementById("drawer-pos");
+  const prevBtn = document.getElementById("drawer-prev");
+  const nextBtn = document.getElementById("drawer-next");
+  if (!posEl || !prevBtn || !nextBtn) return;
+
+  const total = state.filtered.length;
+  const idx = state.drawerId ? state.filtered.findIndex((item) => item.id === state.drawerId) : -1;
+  if (idx >= 0) {
+    posEl.textContent = `${idx + 1} / ${total}`;
+    prevBtn.disabled = total <= 1 || idx <= 0;
+    nextBtn.disabled = total <= 1 || idx >= total - 1;
+  } else {
+    posEl.textContent = total ? `- / ${total}` : "";
+    prevBtn.disabled = total === 0;
+    nextBtn.disabled = total === 0;
+  }
+}
+
+function stepDrawerListing(delta) {
+  if (!state.drawerId || !state.filtered.length) return;
+  const idx = state.filtered.findIndex((item) => item.id === state.drawerId);
+  if (idx < 0) {
+    const fallbackIdx = delta >= 0 ? 0 : state.filtered.length - 1;
+    openDrawer(state.filtered[fallbackIdx].id);
+    return;
+  }
+  const nextIdx = idx + delta;
+  if (nextIdx < 0 || nextIdx >= state.filtered.length) return;
+  openDrawer(state.filtered[nextIdx].id);
+}
+
 function openDrawer(id) {
   const item = state.listingById.get(id);
   if (!item) return;
@@ -1342,6 +1405,8 @@ function openDrawer(id) {
   state.drawerPhotoIdx = safeIdx >= 0 ? safeIdx : 0;
   highlightListing(id, false);
   renderDrawer();
+  const drawerBody = document.getElementById("drawer-body");
+  if (drawerBody) drawerBody.scrollTop = 0;
   document.getElementById("drawer-backdrop").classList.remove("hidden");
   document.getElementById("detail-drawer").classList.remove("hidden");
   focusMarker(id);
@@ -1351,23 +1416,26 @@ function renderDrawer() {
   const item = state.listingById.get(state.drawerId);
   if (!item) return;
 
-  const itemSaved = isSaved(item);
-  const itemHidden = isHidden(item);
-  const starBtn = document.getElementById("drawer-star");
-  starBtn.textContent = itemSaved ? "Saved" : "Save";
-  starBtn.setAttribute("aria-pressed", String(itemSaved));
-  document.getElementById("drawer-hide").textContent = itemHidden ? "Restore" : "Hide";
+  updateDrawerHeaderButtons();
 
   const photos = getPhotos(item);
   const failed = state.failedPhotos.get(item.id);
   const idx = findNextWorkingPhotoIdx(item, state.drawerPhotoIdx, 1);
   if (idx >= 0) state.drawerPhotoIdx = idx;
 
+  const priceNum = Number(item.price);
+  const sqftNum = Number(item.sqft);
+  const ppsf =
+    Number.isFinite(priceNum) && priceNum > 0 && Number.isFinite(sqftNum) && sqftNum > 0
+      ? `$${(priceNum / sqftNum).toFixed(2)}/sf`
+      : null;
+
   const specs = [
     item.beds ? `${esc(item.beds)} bd` : null,
     item.baths ? `${esc(item.baths)} ba` : null,
-    item.sqft ? `${Number(item.sqft).toLocaleString()} sq ft` : null,
+    item.sqft ? `${sqftNum.toLocaleString()} sq ft` : null,
     item.neighborhood ? esc(item.neighborhood) : null,
+    ppsf,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -1443,6 +1511,7 @@ function renderDrawer() {
     ${item.why_ranked_here ? `<div class="drawer-section"><h2>Summary</h2><p>${esc(item.why_ranked_here)}</p></div>` : ""}
     ${item.watchouts ? `<div class="drawer-section"><h2>Watchout</h2><p>${esc(item.watchouts)}</p></div>` : ""}
     ${factsHtml}
+    <p class="drawer-kbd-hint">Keys: ← → photos · J/K next/prev · S save · H hide</p>
   `;
 }
 
@@ -1458,6 +1527,7 @@ function updateDrawerHeaderButtons() {
   }
   const hideBtn = document.getElementById("drawer-hide");
   if (hideBtn) hideBtn.textContent = itemHidden ? "Restore" : "Hide";
+  updateDrawerNav();
 }
 
 function renderLightbox() {
@@ -1767,6 +1837,8 @@ function bindEvents() {
 
   // Drawer interactions
   document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+  document.getElementById("drawer-prev").addEventListener("click", () => stepDrawerListing(-1));
+  document.getElementById("drawer-next").addEventListener("click", () => stepDrawerListing(1));
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
   document.getElementById("drawer-star").addEventListener("click", () => {
     if (state.drawerId) toggleSave(state.drawerId);
@@ -1819,12 +1891,53 @@ function bindEvents() {
       return;
     }
     if (!state.drawerId) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const active = document.activeElement;
+    if (
+      active &&
+      (active.tagName === "INPUT" ||
+        active.tagName === "SELECT" ||
+        active.tagName === "TEXTAREA" ||
+        active.isContentEditable)
+    ) {
+      return;
+    }
     if (e.key === "ArrowLeft") {
       stepDrawerPhoto(-1);
       if (state.lightboxOpen) renderLightbox();
-    } else if (e.key === "ArrowRight") {
+      return;
+    }
+    if (e.key === "ArrowRight") {
       stepDrawerPhoto(1);
       if (state.lightboxOpen) renderLightbox();
+      return;
+    }
+    if (state.lightboxOpen) return;
+    const k = e.key.toLowerCase();
+    if (k === "j" || e.key === "ArrowDown") {
+      e.preventDefault();
+      stepDrawerListing(1);
+    } else if (k === "k" || e.key === "ArrowUp") {
+      e.preventDefault();
+      stepDrawerListing(-1);
+    } else if (k === "s") {
+      e.preventDefault();
+      toggleSave(state.drawerId);
+    } else if (k === "h") {
+      e.preventDefault();
+      const prevId = state.drawerId;
+      const idx = state.filtered.findIndex((item) => item.id === prevId);
+      let nextId = null;
+      if (idx >= 0 && state.filtered.length > 1) {
+        nextId =
+          idx + 1 < state.filtered.length
+            ? state.filtered[idx + 1].id
+            : state.filtered[idx - 1].id;
+      }
+      toggleHide(prevId);
+      if (nextId && state.listingById.has(nextId) && state.filtered.some((item) => item.id === nextId)) {
+        openDrawer(nextId);
+      }
     }
   });
 

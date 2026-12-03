@@ -956,11 +956,36 @@ button, input, select {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+}
+
+.drawer-head-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.drawer-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drawer-pos {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 36px;
+  text-align: center;
 }
 
 .drawer-head-actions {
   display: flex;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .icon-circle {
@@ -976,11 +1001,23 @@ button, input, select {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 140ms var(--ease);
+  flex-shrink: 0;
+  transition: background-color 140ms var(--ease), opacity 140ms var(--ease);
 }
 
-.icon-circle:hover {
+.drawer-nav-btn {
+  width: 30px;
+  height: 30px;
+  font-size: var(--text-base);
+}
+
+.icon-circle:hover:not(:disabled) {
   background: var(--surface-subtle);
+}
+
+.icon-circle:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .drawer-body {
@@ -1355,6 +1392,17 @@ button, input, select {
   color: var(--ink);
 }
 
+.drawer-kbd-hint {
+  margin: 20px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .empty-state {
   padding: 64px 16px;
   text-align: center;
@@ -1404,6 +1452,25 @@ button, input, select {
     height: 100dvh;
     border-right: none;
     box-shadow: none;
+  }
+  .drawer-head {
+    padding: 0 12px;
+  }
+  .drawer-head-nav {
+    gap: 6px;
+  }
+  .drawer-nav-group {
+    gap: 4px;
+  }
+  .drawer-pos {
+    min-width: 0;
+    font-size: 0.75rem;
+  }
+  .drawer-head-actions {
+    gap: 6px;
+  }
+  .drawer-kbd-hint {
+    display: none;
   }
   .lightbox-stage {
     padding: 56px 14px 64px;
@@ -1482,6 +1549,9 @@ button, input, select {
 @media (hover: none), (pointer: coarse) {
   .photo-arrow {
     opacity: 0.92;
+  }
+  .drawer-kbd-hint {
+    display: none;
   }
 }
 

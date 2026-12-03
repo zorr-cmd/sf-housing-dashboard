@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header class="header">
@@ -74,6 +74,7 @@
               <option value="price_asc">Lowest price</option>
               <option value="newest">Newest</option>
               <option value="sqft_desc">Largest</option>
+              <option value="ppsf_asc">Best value ($/sf)</option>
             </select>
           </div>
           <div class="pop-divider"></div>
@@ -81,6 +82,7 @@
           <label class="pop-check"><input type="checkbox" data-filter="in_unit_laundry" /> In-unit laundry</label>
           <label class="pop-check"><input type="checkbox" data-filter="rent_control" /> Rent controlled</label>
           <label class="pop-check"><input type="checkbox" data-filter="parking" /> Parking available</label>
+          <label class="pop-check"><input type="checkbox" value="outdoor" data-filter="outdoor" /> Outdoor space</label>
           <label class="pop-check"><input type="checkbox" data-filter="show_dismissed" /><span>Show hidden (<span id="dismissed-count">0</span>)</span></label>
           <div class="pop-footer">
             <button type="button" id="reset-filters-btn" class="text-btn">Clear all</button>
@@ -129,7 +131,14 @@
   <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
   <aside id="detail-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-label="Listing details">
     <div class="drawer-head">
-      <button type="button" id="drawer-close" class="icon-circle" aria-label="Close details">&times;</button>
+      <div class="drawer-head-nav">
+        <button type="button" id="drawer-close" class="icon-circle" aria-label="Close details">&times;</button>
+        <div class="drawer-nav-group">
+          <button type="button" id="drawer-prev" class="icon-circle drawer-nav-btn" aria-label="Previous apartment">&#8249;</button>
+          <span id="drawer-pos" class="drawer-pos"></span>
+          <button type="button" id="drawer-next" class="icon-circle drawer-nav-btn" aria-label="Next apartment">&#8250;</button>
+        </div>
+      </div>
       <div class="drawer-head-actions">
         <button type="button" id="drawer-star" class="control-btn">Save</button>
         <button type="button" id="drawer-hide" class="control-btn">Hide</button>
@@ -155,6 +164,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin=""></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

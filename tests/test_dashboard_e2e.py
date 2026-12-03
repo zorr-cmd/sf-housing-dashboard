@@ -1275,6 +1275,175 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertTrue(drawer.evaluate("el => el.classList.contains('hidden')"))
         self.assert_clean_runtime()
 
+    # =========================================================================
+    # ITERATION 14 (UX v12): Drawer Prev/Next, Keyboard Triage, $/sf, Outdoor
+    # =========================================================================
+
+    def test_14_01_drawer_prev_next_buttons_and_position_counter(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        ids = self.card_ids(page)
+        self.assertEqual(len(ids), 10)
+
+        page.locator(f".card[data-id='{ids[0]}']").click()
+        drawer = page.locator("#detail-drawer")
+        prev_btn = page.locator("#drawer-prev")
+        next_btn = page.locator("#drawer-next")
+        pos_el = page.locator("#drawer-pos")
+
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(pos_el.text_content().strip(), "1 / 10")
+        self.assertTrue(prev_btn.is_disabled())
+        self.assertFalse(next_btn.is_disabled())
+
+        # Scroll drawer down, then step next -> resets scrollTop to 0 and updates position + active card
+        page.evaluate("() => { document.getElementById('drawer-body').scrollTop = 250; }")
+        next_btn.click()
+        self.assertEqual(pos_el.text_content().strip(), "2 / 10")
+        self.assertFalse(prev_btn.is_disabled())
+        self.assertEqual(page.evaluate("() => document.getElementById('drawer-body').scrollTop"), 0)
+        self.assertIn(ids[1], page.locator(".card.is-selected").get_attribute("data-id"))
+
+        # Step to last listing -> next becomes disabled
+        for _ in range(8):
+            next_btn.click()
+        self.assertEqual(pos_el.text_content().strip(), "10 / 10")
+        self.assertTrue(next_btn.is_disabled())
+        self.assertFalse(prev_btn.is_disabled())
+
+        prev_btn.click()
+        self.assertEqual(pos_el.text_content().strip(), "9 / 10")
+        self.assertFalse(next_btn.is_disabled())
+        self.assert_clean_runtime()
+
+        # Verify 390px mobile drawer header has no wrapping or horizontal overflow
+        mobile = self.new_page(viewport={"width": 390, "height": 844})
+        mobile.locator(f".card[data-id='{ids[0]}']").click()
+        self.assertEqual(mobile.locator("#drawer-pos").text_content().strip(), "1 / 10")
+        head_ok = mobile.evaluate(
+            """() => {
+              const h = document.querySelector('.drawer-head');
+              return h.scrollWidth <= h.clientWidth && document.documentElement.scrollWidth <= window.innerWidth;
+            }"""
+        )
+        self.assertTrue(head_ok, "Mobile drawer header must not overflow horizontally")
+        self.assert_clean_runtime()
+
+    def test_14_02_keyboard_triage_and_input_guard(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        ids = self.card_ids(page)
+
+        page.locator(f".card[data-id='{ids[0]}']").click()
+        self.assertTrue(page.locator(".drawer-kbd-hint").is_visible())
+        self.assertIn("J/K next/prev", page.locator(".drawer-kbd-hint").text_content())
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "1 / 10")
+
+        # J / ArrowDown step forward; K / ArrowUp step backward
+        page.keyboard.press("j")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "2 / 10")
+        page.keyboard.press("ArrowDown")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "3 / 10")
+        page.keyboard.press("k")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "2 / 10")
+        page.keyboard.press("ArrowUp")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "1 / 10")
+
+        # S toggles save on current listing
+        page.keyboard.press("s")
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertEqual(page.locator("#drawer-star").text_content().strip(), "Saved")
+        self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
+
+        # Modifier keys (Ctrl+K / Meta+S) and typing inside focused #search-input must NEVER trigger triage
+        page.keyboard.press("Control+k")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "1 / 10")
+
+        search = page.locator("#search-input")
+        search.focus()
+        page.keyboard.type("jks")
+        self.assertEqual(search.input_value(), "jks")
+        self.assertEqual(page.locator("#drawer-star").text_content().strip(), "Saved")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "1 / 10")
+        search.fill("")
+        page.evaluate("() => document.activeElement && document.activeElement.blur()")
+        page.wait_for_function("() => document.querySelectorAll('.card').length === 10")
+
+        # H hides current listing and advances to next listing cleanly
+        page.keyboard.press("h")
+        self.wait_until(lambda: len(self.textdb_posts) >= 2, timeout=3.0)
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "1 / 9")
+        self.assertNotIn(ids[0], self.card_ids(page))
+
+        # Jump to last listing and press H -> steps back to previous listing (8 / 8)
+        for _ in range(8):
+            page.keyboard.press("j")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "9 / 9")
+        page.keyboard.press("h")
+        self.wait_until(lambda: len(self.textdb_posts) >= 3, timeout=3.0)
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "8 / 8")
+        self.assert_clean_runtime()
+
+    def test_14_03_ppsf_asc_sort_and_drawer_spec(self):
+        page = self.new_page()
+        page.locator("#filters-btn").click()
+        page.locator("#sort-select").select_option("ppsf_asc")
+
+        ids_ppsf = self.card_ids(page)
+        # 4600/1180=$3.90/sf < 4200/1050=$4.00/sf (score 90) < 5000/1250=$4.00/sf (score 84) < ... < null sqft
+        self.assertEqual(ids_ppsf[0], "fix-t4-active-2bd-nonrc")
+        self.assertEqual(ids_ppsf[1], "fix-t2-active-2bd")
+        self.assertEqual(ids_ppsf[2], "fix-t4-new-2bd-high")
+        self.assertEqual(ids_ppsf[-1], "fix-t1-new-nophotos")
+
+        # Drawer specs line includes $/sf when price & sqft are valid
+        page.locator(".card[data-id='fix-t4-active-2bd-nonrc']").click()
+        sub_text = page.locator("#drawer-body .drawer-sub").text_content()
+        self.assertIn("1,180 sq ft", sub_text)
+        self.assertIn("$3.90/sf", sub_text)
+
+        # Missing sqft listing omits $/sf cleanly
+        page.locator("#drawer-close").click()
+        page.locator(".card[data-id='fix-t1-new-nophotos']").click()
+        no_sqft_sub = page.locator("#drawer-body .drawer-sub").text_content()
+        self.assertNotIn("/sf", no_sqft_sub)
+        self.assert_clean_runtime()
+
+    def test_14_04_outdoor_space_filter(self):
+        page = self.new_page()
+        page.locator("#filters-btn").click()
+        outdoor_cb = page.locator("input[data-filter='outdoor']")
+        outdoor_cb.check()
+
+        # In fixture data, fix-t3-new-1bd-cheap ("Garden") and fix-t2-active-1bd-mid ("Sunroom") match
+        self.assertEqual(set(self.card_ids(page)), {"fix-t3-new-1bd-cheap", "fix-t2-active-1bd-mid"})
+        self.assertEqual(page.locator(".sf-pin").count(), 2)
+        outdoor_cb.uncheck()
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assert_clean_runtime()
+
+        # Verify deck/patio/balcony/yard/terrace/courtyard keywords match on custom payload
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {"id": "out-deck", "score": 90, "title": "Unit with private deck", "price": 4000, "beds": 1, "baths": 1, "lat": 37.78, "lng": -122.42, "images": []},
+                {"id": "out-patio", "score": 89, "title": "Bright 1BR", "why_ranked_here": "Includes sunny patio", "price": 4000, "beds": 1, "baths": 1, "lat": 37.781, "lng": -122.421, "images": []},
+                {"id": "out-balcony", "score": 88, "title": "Modern flat", "light_and_character": "Walk-out balcony", "price": 4000, "beds": 1, "baths": 1, "lat": 37.782, "lng": -122.422, "images": []},
+                {"id": "out-yard", "score": 87, "title": "Cottage", "notes": "Shared backyard", "price": 4000, "beds": 1, "baths": 1, "lat": 37.783, "lng": -122.423, "images": []},
+                {"id": "out-terrace", "score": 86, "title": "Penthouse", "pros": ["Private terrace"], "price": 4000, "beds": 1, "baths": 1, "lat": 37.784, "lng": -122.424, "images": []},
+                {"id": "out-courtyard", "score": 85, "title": "Loft", "all_in_note": "Quiet courtyard access", "price": 4000, "beds": 1, "baths": 1, "lat": 37.785, "lng": -122.425, "images": []},
+                {"id": "no-outdoor", "score": 84, "title": "Interior studio", "why_ranked_here": "Near transit", "price": 3500, "beds": 1, "baths": 1, "lat": 37.786, "lng": -122.426, "images": []},
+            ],
+        }
+        p2 = self.new_page(listings_payload=payload)
+        p2.locator("#filters-btn").click()
+        p2.locator("input[data-filter='outdoor']").check()
+        self.assertEqual(
+            set(self.card_ids(p2)),
+            {"out-deck", "out-patio", "out-balcony", "out-yard", "out-terrace", "out-courtyard"},
+        )
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
