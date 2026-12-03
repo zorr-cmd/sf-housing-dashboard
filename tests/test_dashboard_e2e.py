@@ -1478,7 +1478,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
     def test_14_06_map_single_wheel_notch_zooms_by_one_level(self):
         page = self.new_page()
-        page.wait_for_selector("#map .leaflet-tile-pane")
+        page.wait_for_selector("#map .leaflet-control-zoom-in")
         box = page.locator("#map").bounding_box()
         self.assertIsNotNone(box)
         zoom_before = page.evaluate("() => map.getZoom()")
