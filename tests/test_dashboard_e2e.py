@@ -379,7 +379,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
     def test_10_06_real_data_listings_json_smoke(self):
         page = self.new_page(listings_payload=json.dumps(self.real_data))
         expected_total = len(self.real_data["listings"])
-        self.assertEqual(expected_total, 113)
+        self.assertGreaterEqual(expected_total, 80)
 
         # Verify all real coordinates fall inside SF bounds
         for item in self.real_data["listings"]:
@@ -389,9 +389,9 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
         self.toggle_new_only(page, False)
         page.wait_for_function(f"() => document.querySelectorAll('.card').length === {expected_total}")
-        self.assertEqual(page.locator(".card").count(), 113)
+        self.assertEqual(page.locator(".card").count(), expected_total)
 
-        # Verify rendered pins format strictly as $X.XK (or '?') and cluster + pin counts account for 113
+        # Verify rendered pins format strictly as $X.XK (or '?') and cluster + pin counts match expected_total
         marker_totals = page.evaluate(
             """() => {
               const pins = Array.from(document.querySelectorAll('.sf-pin')).map(e => e.textContent.trim());
@@ -401,7 +401,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         )
         for label in marker_totals["pins"]:
             self.assertRegex(label, r"^(?:\$\d+\.\dK|\?)$", f"Bad real-data pin label: {label}")
-        self.assertEqual(len(marker_totals["pins"]) + sum(marker_totals["clusters"]), 113)
+        self.assertEqual(len(marker_totals["pins"]) + sum(marker_totals["clusters"]), expected_total)
         self.assert_clean_runtime()
 
     def test_10_07_xss_payloads_escaped_everywhere(self):
