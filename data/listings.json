@@ -1,11 +1,11 @@
 {
   "updated_date": "2026-12-03",
-  "updated_at": "2026-12-03T16:31:39.473249+00:00",
+  "updated_at": "2026-12-03T17:22:46.327012+00:00",
   "headline": "",
   "sources_scanned": 106,
   "sources_with_hits": 0,
   "new_today_count": 37,
-  "total_active_count": 127,
+  "total_active_count": 126,
   "listings": [
     {
       "status": "NEW",
@@ -160,9 +160,27 @@
         }
       ],
       "images": [
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/461b232d-388c-4ef4-8777-f5bc7ed3467d/744Guerrero12+Bath3.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/5d7694f9-416b-4acc-9c18-6f1aa0bf110f/744Guerrero12+Bath1.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/7e00cb83-3932-406f-b63d-0d3ba33e2415/744Guerrero12+Bath5.jpg?format=1500w",
         "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/1d4214af-9493-4a32-9881-aee5479b892e/744Guerrero12+Kitch6.jpg",
         "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/2792b4c5-5c80-48a7-a6be-1cb6c878fa14/744Guerrero12+Kitch7.jpg",
-        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/10d50259-5524-48d0-8467-822d19073053/744Guerrero12+Laundry.jpg"
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/10d50259-5524-48d0-8467-822d19073053/744Guerrero12+Laundry.jpg",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/1791648456076-EWKL1VDQQ1P7VP7OGHZQ/unsplash-image-ehwWojSyaB8.jpg\",?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/39bcaf2f-9fe7-4308-be9c-c001053f15be/744Guererro3+Ext-AD.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/29865d05-1846-47d4-8db6-b236a8f5c5ef/744Guerrero12+BR1.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/e8269712-da27-49e8-8497-1e699e3e76bf/744Guerrero12+BR2.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/3c6fe54c-4464-4523-8a7f-6229ecc7162b/744Guerrero12+BR3.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/cc37d6ac-385f-491f-8d94-01e095281fce/744Guerrero12+Hall.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/6de87277-afff-45ea-a783-4289258e06d4/744Guerrero12+LR1.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/c8765e30-74da-4432-92d3-1adb2eff1189/744Guerrero12+LR2.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/916ded54-d01b-483d-9841-a9fcf929dfcf/744Guerrero12+LR3.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/c65c97c3-04d3-4fef-a4ca-98bebc437ca1/744Guerrero12+LR4.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/941eb7a4-f61b-46c8-a963-b82c603dc5e4/744Guerrero12+Window.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/a7b9332a-02f2-474b-bbde-ef23587f7e5e/744Guerrero12+Kitch5.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/89171ca9-328a-4f5a-8a6f-6b3910138950/744Guerrero12+Pantry.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/5b5f1bff-443c-465a-9c01-fbec2409e683/744Guerrero12+Kitch3.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/dff01ab1-f1a2-41be-8a4d-b43e2c658a7d/744Guerrero12+Kitch1.jpg?format=1500w"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -206,9 +224,20 @@
         }
       ],
       "images": [
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/8d1bbe5b-2a0f-458d-9f60-f9e778e14579/2361California8-bath.jpg?format=1500w",
         "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/00b23565-6cdb-4c62-a5ed-9597d5592c1c/2361California8-lr1.jpg",
         "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/0dbe8e4a-e773-4823-a8cf-b01cf6460264/southView.jpg",
-        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/2a5678c3-19ed-49cd-b7be-60edf4840a69/2361California8-br1.jpg"
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/2a5678c3-19ed-49cd-b7be-60edf4840a69/2361California8-br1.jpg",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/1764963964556-MS7UB4ZMETI8L75FHUX9/unsplash-image-HadloobmnQs.jpg\",?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/69a7b498-94de-426f-97be-385ebb53855e/2361California+Ext2.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/b2561fac-a1bb-4643-992c-a524ea9b169c/2361California8-br4.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/4e66e01c-99d8-4342-a4a8-2567e0a0e12b/2361California8-lr2.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/ca6d5eb9-109b-41fe-9578-7c146251a117/2361California8-lr3.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/6dbb237e-aa94-4c57-bd58-9c63f0d55903/2361California8-kitch2.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/bd18a461-276b-4287-bc90-4841ca52d81c/2361California8-kitch1.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/b03f6e5c-c3cb-4618-9cec-fa794efdbf0c/patio.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/0dbe8e4a-e773-4823-a8cf-b01cf6460264/southView.jpg?format=1500w",
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/8ed0154c-c466-4211-8262-ed77e8d40bfc/lobby_2024carpet.jpg?format=1500w"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -363,11 +392,17 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/9d59a7a5065bcbd8e0b9131ddbc683a3-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/e8581dfadb2e9b72661b864383f55fd5-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/4624c7e65fda21dd792fdd7dfa8b6d8c-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/419cb0fe66fd2446a3ffd209ffc5f00e-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/b469582bd5bfd304f6c906417b80e486-full.jpg"
+        "https://photos.zillowstatic.com/fp/9d59a7a5065bcbd8e0b9131ddbc683a3-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/b25e7c583b0a98b1ef405d90812678ed-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/848a9b81c678a6fae4f25c484d1f02c2-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/e8581dfadb2e9b72661b864383f55fd5-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f595d96f546a288d6656c4791cbad089-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/4624c7e65fda21dd792fdd7dfa8b6d8c-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/419cb0fe66fd2446a3ffd209ffc5f00e-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/b469582bd5bfd304f6c906417b80e486-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f8edf06054cb66e4c7c85f0d56735d7c-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/cc17813183fd24312f810d90563a3631-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/963f613dd9a7fb61f5471e876f25580b-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -530,7 +565,7 @@
       "light_and_character": "Spacious 700 sf 1BR in prime Duboce Triangle / Lower Haight Edwardian steps from Duboce Park",
       "wfh_fit": "Good WFH fit",
       "why_ranked_here": "Spacious 700 sf 1BR in prime Duboce Triangle / Lower Haight Edwardian steps from Duboce Park",
-      "watchouts": "",
+      "watchouts": "Managed by Mosser Living - verify base vs net-effective rent and utility fees",
       "all_in_note": "Verify utilities/fees on direct listing",
       "source": "ApartmentList (401 Steiner)",
       "urls": [
@@ -540,18 +575,15 @@
         }
       ],
       "images": [
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_1,f_auto,g_center,h_415,q_auto,w_640/390421ea1f4afa65a03089145fc935ec.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_1,f_auto,g_center,h_415,q_auto,w_640/30832cf56ef23d5c8890e5b7fb8ba8f5.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/7dc45c93cc41b92d4e8c499592515512.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/390421ea1f4afa65a03089145fc935ec.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/30832cf56ef23d5c8890e5b7fb8ba8f5.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/c9ae9b4bc38c2d38e43037327aae2a63.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/d729357ac2d15d7357de69e9a461d2cb.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/0082adb4d398710f97a5c4addc79b7aa.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/b00cae26477ef27997784d4bc6e22667.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/d4f8ec7c31f0d84ad953d83cf2cd17d0.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/0494b6aa504158a3210b8d1406e6822b.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_1,f_auto,g_center,h_415,q_auto,w_640/7dc45c93cc41b92d4e8c499592515512.jpg"
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/30832cf56ef23d5c8890e5b7fb8ba8f5.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/c9ae9b4bc38c2d38e43037327aae2a63.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/d729357ac2d15d7357de69e9a461d2cb.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/0082adb4d398710f97a5c4addc79b7aa.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/b00cae26477ef27997784d4bc6e22667.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/d4f8ec7c31f0d84ad953d83cf2cd17d0.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/0494b6aa504158a3210b8d1406e6822b.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/390421ea1f4afa65a03089145fc935ec.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/7dc45c93cc41b92d4e8c499592515512.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -836,15 +868,15 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/f92b51d6d12074750813100817208959-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/fced2641d2a79930999eba45a195cfd1-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/2cc2feb40d5d47b0a0c9847b74f2f68a-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/8d2c7ae949ae27b5c40e2e1ac9659d85-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/112a189dc6f2a7fe652ea299fb129aa3-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/bcba36969f649b6dfb01d4a7d302a0c4-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/c7e387b29404237a4915e8474235bebf-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/9271d7c49b827c0e13efe150c2b0ccd9-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/0097046d44c2e0e9ba6138d8e556bab0-full.jpg"
+        "https://photos.zillowstatic.com/fp/f92b51d6d12074750813100817208959-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/fced2641d2a79930999eba45a195cfd1-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/2cc2feb40d5d47b0a0c9847b74f2f68a-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/8d2c7ae949ae27b5c40e2e1ac9659d85-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/112a189dc6f2a7fe652ea299fb129aa3-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/bcba36969f649b6dfb01d4a7d302a0c4-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/c7e387b29404237a4915e8474235bebf-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/9271d7c49b827c0e13efe150c2b0ccd9-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0097046d44c2e0e9ba6138d8e556bab0-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -887,12 +919,12 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/5364b4dbd3f74b166e6403c0cebc66cd-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/a6ee5d1e9c4a501700318df7e370a746-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/35551f7ba59ff17d4dc7908e683dcc36-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/a14f73e42e0805b8d7cab1f0632b502d-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/89637bff77d20c4596f731e2e11c6853-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/dc699e86f1e7b66a017d25fe803513aa-full.jpg"
+        "https://photos.zillowstatic.com/fp/5364b4dbd3f74b166e6403c0cebc66cd-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/a6ee5d1e9c4a501700318df7e370a746-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/35551f7ba59ff17d4dc7908e683dcc36-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/a14f73e42e0805b8d7cab1f0632b502d-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/89637bff77d20c4596f731e2e11c6853-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/dc699e86f1e7b66a017d25fe803513aa-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -936,7 +968,31 @@
         }
       ],
       "images": [
-        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/ed1163d6-a2eb-4ca4-930e-a3748acaffea.jpg"
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/ed1163d6-a2eb-4ca4-930e-a3748acaffea.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/75b7b388-c2df-40d5-8ef9-cfd52cef7906.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/a418ccc8-8eee-4eab-9767-b11c4b2f899c.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/645229cd-8042-4175-bfbd-3a5e2badf592.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/471936ef-f5e2-4e40-bd11-ca2a9d027f37.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/3cbe1a9d-2f60-4425-88de-0e4e86c396bb.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/c7022519-0216-4f12-ad41-a0e07e6f9a9b.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/97966715-1b38-4b35-9935-54fe19d5fc41.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/7caae6d6-393f-488c-9731-3a5ab37d69e1.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/035943e8-8c07-431f-b4c8-bd40897d14c2.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/47b3c926-1a4c-4d64-9318-de692828defc.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/22684dc4-5b6c-485c-88dc-d625724ff077.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/505b4171-def2-4ab3-a708-93c34c1eabba.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/3a06a8bc-cfa8-4e9d-a977-ad43ccaee172.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/cc5fd1ea-e343-44c7-8b63-e77929bbb8df.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/d92b880e-7899-4d56-b569-d281a6f22e79.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/9fac4fd3-781c-4a93-9448-a9110dec9e68.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/ea45d521-2760-4040-88db-da88de2769bb.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/db41db9b-73a3-4e61-bd5c-696221e0b848.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/ac22b53c-fd5e-437e-9203-f02c7324c638.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/d0eadb9b-c591-4863-9729-c7213c650ee7.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/10/12/196b0b03-fcb2-4fc8-9e7f-9721aca77877.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/09/24/e6d375bb-881b-410d-bb56-168951a39181.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/09/24/be94a834-7267-44cc-b0a6-4400155f5a14.jpg",
+        "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/09/24/6fb3e2bd-1bab-4581-8fe7-5fcc2732a50e.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -1033,7 +1089,16 @@
           "url": "https://www.trulia.com/home/1286-guerrero-st-6-san-francisco-ca-94110-465082728"
         }
       ],
-      "images": [],
+      "images": [
+        "https://photos.zillowstatic.com/fp/e238129e742f08dfd7d795a35d985af2-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/9624b72e0de79f248a98e7492b3866cd-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/8781642cc141218f9f389ca07080cb1a-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/a663ddf80a1ac092f150372fd5af8d48-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/964601c2150efce5fda3da813b34235f-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/b2368143aefc8fa37706c01bdb4d5c2f-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0759aafccad4539ff08a7e7fb53d97f0-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/c3d5cc124343c0e0a017b5d0383b8f8f-cc_ft_1536.jpg"
+      ],
       "status": "NEW",
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-03",
@@ -1309,18 +1374,18 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/ea70db9cbbed91a4425dbdc1e608a6a2-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/7cbfd418539351829aff8ebd8a9c4611-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/8736dc3e992a2fc4be19c05c2262a4a0-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/048c523759b0eadabba30c3aecc5f3a2-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/d51efdf038ddaa17259b0c46d4c869b5-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/8fc4d207c273d6a9fd40daa3bb6e64ab-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/eaea4c12b8ca71e1aa73cc21e6fc4d6c-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/3f98c9ffec04454b587cd10311f4e2e6-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/9b4fcc970634bcbfe5d0ae9d8b93064b-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/51c4bda39e50e674be0a95f9d8ffade0-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/3286587eec658879992ae48db7a10a4e-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/40c699ea4357d481dafecb582bce50ee-full.jpg"
+        "https://photos.zillowstatic.com/fp/ea70db9cbbed91a4425dbdc1e608a6a2-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/7cbfd418539351829aff8ebd8a9c4611-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/8736dc3e992a2fc4be19c05c2262a4a0-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/048c523759b0eadabba30c3aecc5f3a2-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/d51efdf038ddaa17259b0c46d4c869b5-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/8fc4d207c273d6a9fd40daa3bb6e64ab-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/eaea4c12b8ca71e1aa73cc21e6fc4d6c-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/3f98c9ffec04454b587cd10311f4e2e6-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/9b4fcc970634bcbfe5d0ae9d8b93064b-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/51c4bda39e50e674be0a95f9d8ffade0-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/3286587eec658879992ae48db7a10a4e-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/40c699ea4357d481dafecb582bce50ee-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -1366,7 +1431,9 @@
       "images": [
         "https://mmgprop.com/mobius/wp-content/uploads/WPL/890/img_kitchen-resize.jpg",
         "https://mmgprop.com/mobius/wp-content/uploads/WPL/890/img_kitchen-2-resize.jpg",
-        "https://mmgprop.com/mobius/wp-content/uploads/WPL/890/img_BR-Resize.jpg"
+        "https://mmgprop.com/mobius/wp-content/uploads/WPL/890/img_bathroom-resize.jpg",
+        "https://mmgprop.com/mobius/wp-content/uploads/WPL/890/img_BR-Resize.jpg",
+        "https://mmgprop.com/mobius/wp-content/uploads/WPL/890/img_exterior-2.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -1410,17 +1477,18 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/56dfca0f14f3c6a0d09036fcd07e7228-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/12e5487b33f73e6c7eb7ebead213e2f4-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/d781d7a4f5b47ad75be387ee940fd007-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/e1460844ad5490e1ce1fe383522afa48-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/3f41ff886918d410b815b5233aa478dc-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/c5df664630c8384e1dc4e199328b2961-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/6df17cb9b8f6cd3575ff96f76ed144fb-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/a79fb13b6beb72297ff515728901dfe5-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/416ef25af51d01c4c34708e64ceb110b-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/9cf45572d1f228b07bc78e10239e13d0-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/41870e80e89d298d3982191698a367e7-full.jpg"
+        "https://photos.zillowstatic.com/fp/56dfca0f14f3c6a0d09036fcd07e7228-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/12e5487b33f73e6c7eb7ebead213e2f4-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/d781d7a4f5b47ad75be387ee940fd007-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/e1460844ad5490e1ce1fe383522afa48-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/3f41ff886918d410b815b5233aa478dc-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/c5df664630c8384e1dc4e199328b2961-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/6df17cb9b8f6cd3575ff96f76ed144fb-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/a79fb13b6beb72297ff515728901dfe5-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/029d292363eb2520125207b48b38ddef-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/416ef25af51d01c4c34708e64ceb110b-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/9cf45572d1f228b07bc78e10239e13d0-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/41870e80e89d298d3982191698a367e7-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -1522,17 +1590,18 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/beccc51083658cbfa598ec64e5a061ea-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/e8f72ce5fde45f10f974f7adf05a897b-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/f2bb7dff1745747b5c66549323d99bfe-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/f704b02a8be2e2142f2206726495fcc5-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/314cff8804470d444dae6f7fcb6edabc-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/921b73227034d9be8c1fdf8fc5120289-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/7190288cd359614a82abb57ca7be7508-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/284d1b45037d1ebf70f048e8ca357e5d-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/c8268eaae33e74c552c100379102e96c-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/a123eefcbcb91ea6f11e4aac2fb4e0c8-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/2a387a049ca0f24ee3b7800c337a13a2-full.jpg"
+        "https://photos.zillowstatic.com/fp/beccc51083658cbfa598ec64e5a061ea-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/e8f72ce5fde45f10f974f7adf05a897b-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f2bb7dff1745747b5c66549323d99bfe-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f704b02a8be2e2142f2206726495fcc5-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/314cff8804470d444dae6f7fcb6edabc-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/921b73227034d9be8c1fdf8fc5120289-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/7190288cd359614a82abb57ca7be7508-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/284d1b45037d1ebf70f048e8ca357e5d-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/c8268eaae33e74c552c100379102e96c-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/a123eefcbcb91ea6f11e4aac2fb4e0c8-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/2a387a049ca0f24ee3b7800c337a13a2-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/1bd53c45606ce9b3242c9771080d44ca-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -1632,7 +1701,14 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/e4c2669f62b8f242aa80434d36892783-full.jpg"
+        "https://photos.zillowstatic.com/fp/e4c2669f62b8f242aa80434d36892783-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/07f6ce6eed7327859720447753de24e8-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/6c5e0250d142bde86138893d8f7b5035-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/1fb6679c68a532ab86c0559683d11c91-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/5736ba946e5a03ed8cfa0bbbc0460c43-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/9aa3c965514069a4c132fd741fd72cde-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/eefabd3dbdec55885118d85e775be731-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/178821703ab343ee569437516b84feb3-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -1676,24 +1752,22 @@
         }
       ],
       "images": [
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_1,f_auto,g_center,h_415,q_auto,w_640/d41df155de570692c345a00fa29bf815.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_1,f_auto,g_center,h_415,q_auto,w_640/27e20e8c4e7b0bf08ed3e2ef5b0c5a3a.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_1,f_auto,g_center,h_415,q_auto,w_640/6cb2b0a0c84ba83fed5750696806126c.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/d41df155de570692c345a00fa29bf815.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/6cb2b0a0c84ba83fed5750696806126c.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/a499b242fe9df50e1c52db299275b29d.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/239b26a9f7fa8f824116364bd880abf6.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/78dbaf9ae65dae92602a21d7c611b1cb.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/59e23dc857a646189689c8d57a94b4d0.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/07fdf24fab6334d2f12787553cb86d72.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/fabeae4a5dba500a087b6197f8b7f86f.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/f90a6844b2118a00714066e8c4f73bbd.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/3a0165779c1f65c03ef9da78b7885a2b.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/0f2c6d8051503d1001308e41ce3464e3.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/1659ed09068d3e8eaa0b1a1b5f2694bc.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/f1984613dcf27eede54d91e620f8056c.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/2fbc13b6387550fed2e935bcb29f8124.jpg",
-        "https://images.apartmentlist.com/image/upload/c_fill,dpr_auto,f_auto,g_center,h_640,q_auto,w_960/8fd5cdc4eb283e315ca2ed51e1714bc5.jpg"
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/d41df155de570692c345a00fa29bf815.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/27e20e8c4e7b0bf08ed3e2ef5b0c5a3a.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/6cb2b0a0c84ba83fed5750696806126c.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/a499b242fe9df50e1c52db299275b29d.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/239b26a9f7fa8f824116364bd880abf6.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/78dbaf9ae65dae92602a21d7c611b1cb.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/59e23dc857a646189689c8d57a94b4d0.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/07fdf24fab6334d2f12787553cb86d72.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/fabeae4a5dba500a087b6197f8b7f86f.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/f90a6844b2118a00714066e8c4f73bbd.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/3a0165779c1f65c03ef9da78b7885a2b.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/0f2c6d8051503d1001308e41ce3464e3.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/1659ed09068d3e8eaa0b1a1b5f2694bc.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/f1984613dcf27eede54d91e620f8056c.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/2fbc13b6387550fed2e935bcb29f8124.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/8fd5cdc4eb283e315ca2ed51e1714bc5.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -1843,7 +1917,14 @@
       "images": [
         "https://cdn.turbotenant.com/uploads/photo/picture/16870641/full_1-IMG_4045.jpeg",
         "https://cdn.turbotenant.com/uploads/photo/picture/16870642/full_2-IMG_4047.jpeg",
-        "https://cdn.turbotenant.com/uploads/photo/picture/16870643/full_3-IMG_4049.jpeg"
+        "https://cdn.turbotenant.com/uploads/photo/picture/16870643/full_3-IMG_4049.jpeg",
+        "https://photos.zillowstatic.com/fp/dbba213bb78a43c716b5a2b51918467d-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f10f5002b3ebbb61255e430913541b7a-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/cf8ba3cb9b762c8278fb2d9f1066aeef-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/9ab4d6c3d343b1b4b5eddcc75c4d8c1d-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/c16950cf0507005a166a0e9106311e12-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/80db44706e9019a4d79e58e27bfa40f5-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/4c83c29bd41d524a138087ea2e800daf-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -1887,13 +1968,18 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/dba06f0b19b0d2215efb3e26d93570c2-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/fbe4a82754432af7f54367717de13a67-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/fb843d8ac3b0fddd90389799b7976dfa-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/0ce1d8cd6aee080385e228286856d1d6-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/3e6e65ef1ef4c778702882bb030b5c4b-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/b3f6bb204a743eaca1a722efedaad5da-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/4e112b5e185ac7cb44828727991570eb-full.jpg"
+        "https://photos.zillowstatic.com/fp/dba06f0b19b0d2215efb3e26d93570c2-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/a96e31c82542f475d956296725bee19e-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/fbe4a82754432af7f54367717de13a67-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f42faf81760fe30d0c867e641850ae91-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/fb843d8ac3b0fddd90389799b7976dfa-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0ce1d8cd6aee080385e228286856d1d6-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/3e6e65ef1ef4c778702882bb030b5c4b-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/9be5228365d1aede3c9bdc96bcffab40-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/73fdb8025081417564676e088a0affe0-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/b3f6bb204a743eaca1a722efedaad5da-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/4e112b5e185ac7cb44828727991570eb-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/da2f80bc4818e52843e47c487a5fa40c-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -1911,7 +1997,7 @@
       ]
     },
     {
-      "address": "250 Fell #24, San Francisco, CA",
+      "address": "250 Fell St #24, San Francisco, CA 94102",
       "title": "250 Fell #24 - 1bd/1ba in Hayes Valley",
       "price": 4745,
       "beds": 1,
@@ -1937,20 +2023,37 @@
         }
       ],
       "images": [
-        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-01.jpg"
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-01.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-02.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-03.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-04.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-05.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-06.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-07.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-08.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-09.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-10.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-11.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-12.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-13.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-14.jpg",
+        "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-15.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-03",
       "is_new_today": true,
-      "dedup_key": "url:https://rentsfnow.com/apartments/rental/250-fell-24",
-      "id": "url:https://rentsfnow.com/apartments/rental/250-fell-24",
+      "dedup_key": "addr:250 fell st #24",
+      "id": "addr:250 fell st #24",
       "rank": 36,
       "adjusted_all_in_rent": 4870,
       "price_drop_amount": null,
       "eas_nhood": "Hayes Valley",
-      "lat": 37.776304,
-      "lng": -122.422068
+      "lat": 37.776307,
+      "lng": -122.422042,
+      "legacy_ids": [
+        "url:https://rentsfnow.com/apartments/rental/250-fell-24"
+      ]
     },
     {
       "status": "NEW",
@@ -2098,7 +2201,21 @@
         }
       ],
       "images": [
-        "https://s3.amazonaws.com/ShowMojo-Dev/68288901/large/2112_Market_St__411-1b.jpg?1793483888"
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288901/large/2112_Market_St__411-1b.jpg?1793483888",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288913/large/2112_Market_St__411-8.jpg?1793483911",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288908/large/2112_Market_St__411-1.jpg?1793483903",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288905/large/2112_Market_St__411-13.jpg?1793483896",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288912/large/2112_Market_St__411-10.jpg?1793483911",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288906/large/2112_Market_St__411-29.jpg?1793483899",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288902/large/2112_Market_St__411-2b.jpg?1793483892",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288900/large/2112_Market_St__411-2a.jpg?1793483888",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288909/large/2112_Market_St__411-2.jpg?1793483904",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288903/large/2112_Market_St__411-3a.jpg?1793483892",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288904/large/2112_Market_St__411-3b.jpg?1793483896",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288911/large/2112_Market_St__411-3.jpg?1793483907",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288910/large/2112_Market_St__411-5.jpg?1793483907",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68288907/large/2112_Market_St__411-100.jpg?1793483900",
+        "https://s3.amazonaws.com/ShowMojo-Dev/68490815/large/Photo_4.webp.webp?1794693151"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -2301,15 +2418,18 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/0eb94500be6d3027b940c187fcd91cf2-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/75e4f0e2ec5e5b673d2e7e6a6a2798bb-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/027fbdad5be35a2371285068bfaf8596-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/a202e79b49f3c72bea7e5d2a16962f8e-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/94e163c37f22f9f4b1bc8fd9a834b12f-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/41d8ebfb8486df476c7f49ae7b9fe38c-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/aa2fd1d8dec24aa2d312b5c5f01618d2-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/d57984042fcc1dce158befa25c3d56cc-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/fcd6bafbee93be45b33900270ea63a61-full.jpg"
+        "https://photos.zillowstatic.com/fp/59c368f975d9ff9449d8e2d232ed5c38-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0eb94500be6d3027b940c187fcd91cf2-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/75e4f0e2ec5e5b673d2e7e6a6a2798bb-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/027fbdad5be35a2371285068bfaf8596-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/d400de9e41da9a258c5a7af4d9deb7c6-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/aae1c476b6ddad02188f926e4f50ac7d-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/a202e79b49f3c72bea7e5d2a16962f8e-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/94e163c37f22f9f4b1bc8fd9a834b12f-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/41d8ebfb8486df476c7f49ae7b9fe38c-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/aa2fd1d8dec24aa2d312b5c5f01618d2-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/d57984042fcc1dce158befa25c3d56cc-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/fcd6bafbee93be45b33900270ea63a61-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -2414,6 +2534,17 @@
         }
       ],
       "images": [
+        "https://photos.zillowstatic.com/fp/4f31421a64a278c284c22cfa10355b69-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/46a80328ffab0fb81341c0c4c4659f7e-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/57765ea9b1417b49d51dee1780679146-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/99c8328485d6a0bcab50184f2409b813-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/e7603accfcb0c51ed6560402eef543c8-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/a59428d36eb7babb399d1c11b179e2bb-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/276d4241556f6a328d901a76f1865379-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/ffe4ecf6919cdc30e89302510c82541c-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/b6d8a559f4b63d336eb8f2ac45b56295-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0b19c19bdaf8e24154230eb110cd4f31-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/82881c9f1611cabc48fc79ce404078d0-cc_ft_1536.jpg",
         "https://images.squarespace-cdn.com/content/6230fe153b169015720440c6/d5ac44ad-75f8-4a88-8f13-f4c642317448/291-30th.webp?content-type=image%2Fwebp"
       ],
       "status": "NEW",
@@ -3346,13 +3477,13 @@
         "https://images.cdn.appfolio.com/progressivesf/images/7177636f-bceb-4f6f-85aa-90b3a24de92f/large.jpeg",
         "https://images.cdn.appfolio.com/progressivesf/images/134f947c-7e98-4ccb-8223-20fd75a0bcda/large.jpeg",
         "https://images.cdn.appfolio.com/progressivesf/images/c5ea5aac-0f34-4494-8e2d-730a0e11411a/large.jpeg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/7b3c9b90ca3300f22618abf9b9f192dc-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/960f2499588ef95d7a11c81001a1148b-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/0407da60cadc3e4e67702b9c05042264-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/1e78d0722c4ed8aad61f045f7b11b34b-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/d0a48c698eb2c1299be4c7ae9441339b-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/68057f7d29e8df0490f2fbe072d61cfa-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/84190b2459eadbdd691500a26c6730cf-full.jpg"
+        "https://photos.zillowstatic.com/fp/7b3c9b90ca3300f22618abf9b9f192dc-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/960f2499588ef95d7a11c81001a1148b-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0407da60cadc3e4e67702b9c05042264-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/1e78d0722c4ed8aad61f045f7b11b34b-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/d0a48c698eb2c1299be4c7ae9441339b-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/68057f7d29e8df0490f2fbe072d61cfa-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/84190b2459eadbdd691500a26c6730cf-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -3520,18 +3651,18 @@
         }
       ],
       "images": [
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/11d62a5cb7bae456ffa9a8728a29f734-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/f1e5e82421dd257d01ce249caee9b71a-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/79676b69282ee10d3f11df3b7ced6b8f-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/fbfd3ebcc488df1d281ae8491157bf68-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/f01c6d46cc9d2748ca40080476849651-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/6ffc522e68e2b03ac813eb2cc8625d7f-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/d0af0ffa52c096e7d34c1f57ef50c1b8-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/623c70728ae5f60f751653760b3d58ad-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/b08f87cd3a8bf94900a541846a839c98-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/57032be80906c61a5bdf669b0b581159-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/61684423424ee52ca3d83787f2bd7ce9-full.jpg",
-        "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/0a5a347cec5708e2dfda3f410aa8be4d-full.jpg"
+        "https://photos.zillowstatic.com/fp/11d62a5cb7bae456ffa9a8728a29f734-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f1e5e82421dd257d01ce249caee9b71a-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/79676b69282ee10d3f11df3b7ced6b8f-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/fbfd3ebcc488df1d281ae8491157bf68-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f01c6d46cc9d2748ca40080476849651-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/6ffc522e68e2b03ac813eb2cc8625d7f-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/d0af0ffa52c096e7d34c1f57ef50c1b8-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/623c70728ae5f60f751653760b3d58ad-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/b08f87cd3a8bf94900a541846a839c98-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/57032be80906c61a5bdf669b0b581159-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/61684423424ee52ca3d83787f2bd7ce9-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0a5a347cec5708e2dfda3f410aa8be4d-cc_ft_1536.jpg"
       ],
       "status": "NEW",
       "first_seen": "2026-12-03",
@@ -4259,7 +4390,7 @@
       "baths": 1,
       "sqft": 700,
       "laundry": "In-unit laundry",
-      "rent_control": "Verify year built on Redfin",
+      "rent_control": "No (built 2017 - post-1979 Costa-Hawkins)",
       "parking": "Garage Attached",
       "wfh_fit": "700 sq ft 1BR footprint",
       "light_and_character": "17th & S Van Ness, steps from Valencia St and 16th St BART",
@@ -4292,7 +4423,8 @@
       "legacy_ids": [
         "url:https://redfin.com/CA/San-Francisco/600-S-Van-Ness-Ave-94110/apartment/144082512"
       ],
-      "eas_nhood": "Mission"
+      "eas_nhood": "Mission",
+      "year_built": 2017
     },
     {
       "score": 80,
@@ -6025,13 +6157,11 @@
         "https://images.craigslist.org/00Q0Q_7P36GxWlF7O_0c6084_1200x900.jpg",
         "https://images.craigslist.org/00a0a_l7gaRk3zhd4_07L05a_1200x900.jpg",
         "https://images.craigslist.org/00A0A_jRPjJua3Hyp_0c6084_1200x900.jpg",
-        "https://images.craigslist.org/00G0G_eIwxhqThrTk_0c6084_1200x900.jpg",
         "https://images.craigslist.org/00404_f9P85kUVMh2_0c6085_1200x900.jpg",
         "https://images.craigslist.org/00l0l_bCAw916vpBm_0c6084_1200x900.jpg",
         "https://images.craigslist.org/00k0k_1uxSc7SNHg_09a05a_1200x900.jpg",
         "https://images.craigslist.org/00v0v_aZ0GHTYB1eI_0c6084_1200x900.jpg",
         "https://images.craigslist.org/00Z0Z_RpMTajY8yx_09a05a_1200x900.jpg",
-        "https://images.craigslist.org/00R0R_ghGK8hAHS6V_09a05a_1200x900.jpg",
         "https://images.craigslist.org/01616_ewvccDeT32x_09a05a_1200x900.jpg"
       ],
       "urls": [
@@ -6377,9 +6507,7 @@
         "https://images.craigslist.org/00v0v_7ixZUQhJHrI_0c6084_1200x900.jpg",
         "https://images.craigslist.org/00Z0Z_RpMTajY8yx_09a05a_1200x900.jpg",
         "https://images.craigslist.org/00o0o_a274IeCyIm3_07L05a_1200x900.jpg",
-        "https://images.craigslist.org/00G0G_eIwxhqThrTk_0c6084_1200x900.jpg",
         "https://images.craigslist.org/00C0C_cAGJb73yzj9_07L05a_1200x900.jpg",
-        "https://images.craigslist.org/00R0R_ghGK8hAHS6V_09a05a_1200x900.jpg",
         "https://images.craigslist.org/00A0A_jRPjJua3Hyp_0c6084_1200x900.jpg",
         "https://images.craigslist.org/00z0z_8vt0IUh4UXL_0c6084_1200x900.jpg",
         "https://images.craigslist.org/00a0a_1DQaxVRodXf_0c6084_1200x900.jpg"
@@ -6457,61 +6585,6 @@
       "eas_nhood": "Western Addition"
     },
     {
-      "score": 69,
-      "status": "NEW",
-      "price_drop_amount": null,
-      "title": "Hayes Valley Rent-Controlled 1BR w/ In-Unit W/D on Fell St",
-      "address": "250 Fell St #24, San Francisco, CA 94102",
-      "neighborhood": "Hayes Valley",
-      "neighborhood_tier": "Tier 1",
-      "price": 4745,
-      "all_in_note": "Utilities excluded; pets OK up to 40 lb ($75/mo pet rent)",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 516,
-      "laundry": "In-unit W/D",
-      "rent_control": "Yes - SF Rent Ordinance building",
-      "parking": "Street parking only",
-      "wfh_fit": "Compact 516 sq ft 1BR; tight for two WFH setups",
-      "light_and_character": "Hardwood floors and remodeled kitchen/bath with stainless steel appliances steps from Patricia's Green",
-      "why_ranked_here": "Prime Tier 1 Hayes Valley location at Fell and Gough with in-unit washer/dryer, hardwood floors, remodeled finishes, and rent control under $5,000. Great walkability to Hayes Valley cafes, SFJAZZ, and Muni.",
-      "watchouts": "Veritas/RentSFNow-managed (check recent reviews before touring); compact 516 sq ft for $4,745 with no dishwasher listed and street parking only. Van Ness West Edge corridor - verify immediate block feel. Van Ness Ave edge corridor (west of -122.4198) - verify immediate block feel.",
-      "images": [
-        "https://images.craigslist.org/00W0W_1bdFjuywZ2A_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/00b0b_jiQ7qJGfj8n_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/00i0i_2y9kfzH0Obm_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/00y0y_g78WvtvncgH_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/00h0h_ccHi49pnQnW_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/00G0G_8AGKKZ1hcyz_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/01111_amDZZC3Ldzf_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/00l0l_i9jSfjE82ui_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/00I0I_iGjYigInexZ_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/00Q0Q_3yMGH8xiRRh_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/01111_bpLTMIOl6be_09G06s_1200x900.jpg",
-        "https://images.craigslist.org/00j0j_7pZLrKY6wXW_0cT08B_1200x900.jpg",
-        "https://images.craigslist.org/00e0e_iFZ7mWW29Ql_09o07g_1200x900.jpg"
-      ],
-      "urls": [
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-hayes-valley-250/7T63rSN7TCox3NrMnNkWtM"
-        }
-      ],
-      "dedup_key": "addr:250 fell st #24",
-      "first_seen": "2026-12-01",
-      "rank": 118,
-      "id": "addr:250 fell st #24",
-      "lat": 37.776307,
-      "lng": -122.422042,
-      "last_seen": "2026-12-03",
-      "is_new_today": false,
-      "move_in_date": "Dec 4",
-      "legacy_ids": [
-        "url:https://craigslist.org/view/d/san-francisco-hayes-valley-250/7T63rSN7TCox3NrMnNkWtM"
-      ],
-      "eas_nhood": "Hayes Valley"
-    },
-    {
       "score": 67,
       "status": "NEW",
       "price_drop_amount": null,
@@ -6555,7 +6628,7 @@
       ],
       "dedup_key": "addr:1511 gough st #102",
       "first_seen": "2026-12-01",
-      "rank": 119,
+      "rank": 118,
       "id": "addr:1511 gough st #102",
       "lat": 37.787654,
       "lng": -122.425505,
@@ -6607,7 +6680,7 @@
       ],
       "dedup_key": "addr:1690 broadway #512",
       "first_seen": "2026-12-01",
-      "rank": 120,
+      "rank": 119,
       "id": "addr:1690 broadway #512",
       "lat": 37.795643,
       "lng": -122.424817,
@@ -6665,7 +6738,7 @@
       ],
       "dedup_key": "addr:106 sanchez st #2",
       "first_seen": "2026-12-01",
-      "rank": 121,
+      "rank": 120,
       "id": "addr:106 sanchez st #2",
       "lat": 37.767374,
       "lng": -122.431408,
@@ -6725,7 +6798,7 @@
       ],
       "dedup_key": "addr:2068 mcallister st",
       "first_seen": "2026-12-01",
-      "rank": 122,
+      "rank": 121,
       "id": "addr:2068 mcallister st",
       "lat": 37.776896,
       "lng": -122.446099,
@@ -6776,7 +6849,7 @@
       ],
       "dedup_key": "addr:162 chattanooga st",
       "first_seen": "2026-12-01",
-      "rank": 123,
+      "rank": 122,
       "id": "addr:162 chattanooga st",
       "lat": 37.754009,
       "lng": -122.426817,
@@ -6835,7 +6908,7 @@
       ],
       "dedup_key": "addr:495 frederick st #1",
       "first_seen": "2026-12-01",
-      "rank": 124,
+      "rank": 123,
       "id": "addr:495 frederick st #1",
       "lat": 37.766303,
       "lng": -122.452619,
@@ -6892,7 +6965,7 @@
       ],
       "dedup_key": "addr:500 stanyan st #306",
       "first_seen": "2026-12-01",
-      "rank": 125,
+      "rank": 124,
       "id": "addr:500 stanyan st #306",
       "lat": 37.772801,
       "lng": -122.453943,
@@ -6930,7 +7003,6 @@
       "images": [
         "https://images.craigslist.org/00E0E_12OSNSOTAuY_0t20CI_1200x900.jpg",
         "https://images.craigslist.org/00t0t_8wjbubbdWpF_0CI0t2_1200x900.jpg",
-        "https://images.craigslist.org/00k0k_ddWu1ThU1QU_0t20CI_1200x900.jpg",
         "https://images.craigslist.org/00b0b_gtBqfEPudKy_0t20CI_1200x900.jpg",
         "https://images.craigslist.org/01515_g31WuQLdG4O_0t20CI_1200x900.jpg"
       ],
@@ -6942,7 +7014,7 @@
       ],
       "dedup_key": "addr:1566 church st",
       "first_seen": "2026-12-01",
-      "rank": 126,
+      "rank": 125,
       "id": "addr:1566 church st",
       "lat": 37.745727,
       "lng": -122.427085,
@@ -6977,7 +7049,6 @@
       "images": [
         "https://images.craigslist.org/00m0m_fr7SORhRa6S_0fT0a0_1200x900.jpg",
         "https://images.craigslist.org/00808_4vsWN61T4qB_0fc09H_1200x900.jpg",
-        "https://images.craigslist.org/01111_j01mJIw6rK5_0dH08x_1200x900.jpg",
         "https://images.craigslist.org/00I0I_giGDzobFXQb_0fu0kE_1200x900.jpg",
         "https://images.craigslist.org/00r0r_7HyYbqi0M3k_0jm0cU_1200x900.jpg",
         "https://images.craigslist.org/00c0c_11UcKc3pSr6_06S05a_1200x900.jpg"
@@ -6990,7 +7061,7 @@
       ],
       "dedup_key": "addr:1333 gough st #8n",
       "first_seen": "2026-12-01",
-      "rank": 127,
+      "rank": 126,
       "id": "addr:1333 gough st #8n",
       "lat": 37.785731,
       "lng": -122.425464,
