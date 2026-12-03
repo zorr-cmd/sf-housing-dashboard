@@ -1476,6 +1476,20 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(card.locator(".photo-dot.active").get_attribute("data-photo-idx"), "6")
         self.assert_clean_runtime()
 
+    def test_14_06_map_single_wheel_notch_zooms_by_one_level(self):
+        page = self.new_page()
+        page.wait_for_selector("#map .leaflet-tile-pane")
+        box = page.locator("#map").bounding_box()
+        self.assertIsNotNone(box)
+        zoom_before = page.evaluate("() => map.getZoom()")
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        # Standard single discrete mouse-wheel notch (deltaY = -120) must zoom by 1x, not 2x
+        page.mouse.wheel(0, -120)
+        page.wait_for_timeout(450)
+        zoom_after = page.evaluate("() => map.getZoom()")
+        self.assertEqual(zoom_after - zoom_before, 1)
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -486,6 +486,10 @@ function initMap() {
     zoom: 13,
     maxZoom: 20,
     zoomControl: true,
+    zoomDelta: 1,
+    zoomSnap: 1,
+    wheelPxPerZoomLevel: 140,
+    wheelDebounceTime: 80,
     preferCanvas: false,
   });
 
