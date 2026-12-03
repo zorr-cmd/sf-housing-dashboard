@@ -255,21 +255,30 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
 }
 
+function getTierNum(item) {
+  const raw = String(item?.neighborhood_tier || "").trim();
+  const m = raw.match(/tier\s*([1-4])/i);
+  return m ? Number(m[1]) : 2;
+}
+
+function getTierClass(item) {
+  return `tier-${getTierNum(item)}`;
+}
+
 function createClusterIcon(cluster) {
   const count = cluster.getChildCount();
   const children = cluster.getAllChildMarkers();
   const hasSaved = children.some((m) => m.options && m.options._isSaved);
   const allViewed = children.length > 0 && children.every((m) => m.options && m.options._isViewed);
-  const hasUnviewedTier1 = children.some((m) => m.options && m.options._isTier1 && !m.options._isViewed);
-  const hasTier1 = children.some((m) => m.options && m.options._isTier1);
+  const bestTier = children.length > 0
+    ? children.reduce((min, m) => Math.min(min, (m.options && m.options._tierNum) || (m.options && m.options._isTier1 ? 1 : 2)), 4)
+    : 2;
   const size = count >= 20 ? 38 : count >= 10 ? 34 : 30;
   const cls = hasSaved
     ? "sf-cluster is-saved"
     : allViewed
       ? "sf-cluster is-viewed"
-      : (hasUnviewedTier1 || hasTier1)
-        ? "sf-cluster tier-1"
-        : "sf-cluster tier-2";
+      : `sf-cluster tier-${bestTier}`;
   return L.divIcon({
     html: `<div class="${cls}" style="width:${size}px;height:${size}px">${count}</div>`,
     className: "sf-cluster-wrap",
@@ -358,7 +367,7 @@ function checkFeature(item, flag) {
     if (/(?:no parking|\bnone\b|street(?: parking)? only|not available|unavailable)/i.test(s)) {
       return false;
     }
-    return /(?:included|garage|carport|dedicated|available|assigned|off[\s\-]?street|spot)/i.test(s);
+    return /(?:included|garage|carport|dedicated|available|assigned|off[\s\-]?street|spaces?|spot)/i.test(s);
   }
   return false;
 }
@@ -687,10 +696,11 @@ function renderMarkers(refit = false) {
     used.set(cell, count + 1);
     coords.push([lat, lng]);
 
-    const isTier1 = item.neighborhood_tier === "Tier 1";
+    const tierNum = getTierNum(item);
+    const isTier1 = tierNum === 1;
     const isSaved = state.saved.has(item.id);
     const isViewed = state.viewed.has(item.id);
-    const tierCls = isTier1 ? "tier-1" : "tier-2";
+    const tierCls = `tier-${tierNum}`;
     const savedCls = isSaved ? "is-saved" : "";
     const viewedCls = isViewed ? "is-viewed" : "";
     const activeCls = state.activeId === item.id ? "is-active" : "";
@@ -704,8 +714,9 @@ function renderMarkers(refit = false) {
 
     const marker = L.marker([lat, lng], {
       icon,
-      zIndexOffset: state.activeId === item.id ? 1000 : isSaved ? 300 : isViewed ? 10 : isTier1 ? 200 : 50,
+      zIndexOffset: state.activeId === item.id ? 1000 : isSaved ? 300 : isViewed ? 10 : isTier1 ? 200 : tierNum === 2 ? 60 : tierNum === 3 ? 40 : 20,
       _isTier1: isTier1,
+      _tierNum: tierNum,
       _isSaved: isSaved,
       _isViewed: isViewed,
     });
@@ -821,9 +832,8 @@ function markViewed(id) {
   const entry = markersById.get(id);
   if (entry) {
     entry.marker.options._isViewed = true;
-    const isTier1 = entry.item.neighborhood_tier === "Tier 1";
     const isSaved = state.saved.has(id);
-    const tierCls = isTier1 ? "tier-1" : "tier-2";
+    const tierCls = getTierClass(entry.item);
     const savedCls = isSaved ? "is-saved" : "";
     const activeCls = state.activeId === id ? "is-active" : "";
     if (entry.marker.options.icon && entry.marker.options.icon.options) {
@@ -844,7 +854,8 @@ function highlightListing(id, scrollCard = false) {
     const prevPin = prevEntry.marker.getElement()?.querySelector(".sf-pin");
     if (prevPin) prevPin.classList.remove("is-active");
     const prevOpts = prevEntry.marker.options || {};
-    prevEntry.marker.setZIndexOffset(prevOpts._isSaved ? 300 : prevOpts._isViewed ? 10 : prevOpts._isTier1 ? 200 : 50);
+    const prevTierZ = prevOpts._isTier1 ? 200 : prevOpts._tierNum === 3 ? 40 : prevOpts._tierNum === 4 ? 20 : 50;
+    prevEntry.marker.setZIndexOffset(prevOpts._isSaved ? 300 : prevOpts._isViewed ? 10 : prevTierZ);
   }
   state.activeId = id;
   syncActivePin();

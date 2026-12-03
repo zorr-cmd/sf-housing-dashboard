@@ -9,6 +9,10 @@
   --accent: #0b57d0;
   --accent-hover: #0842a0;
   --pin-tier2: #1f2937;
+  --pin-tier3: #525866;
+  --pin-tier4-bg: #ffffff;
+  --pin-tier4-ink: #374151;
+  --pin-tier4-border: #9ca3af;
   --pin-saved: #b45309;
   --text-lg: 1.0625rem;   /* 17px */
   --text-base: 0.875rem;  /* 14px */
@@ -645,6 +649,17 @@ button, input, select {
   background: var(--pin-tier2);
 }
 
+.sf-pin.tier-3 {
+  background: var(--pin-tier3);
+}
+
+.sf-pin.tier-4 {
+  background: var(--pin-tier4-bg);
+  color: var(--pin-tier4-ink);
+  border-color: var(--pin-tier4-border);
+  box-shadow: 0 2px 5px rgba(17, 19, 21, 0.16);
+}
+
 .sf-pin.is-viewed {
   background: #e2e5ea;
   color: #4b5563;
@@ -655,11 +670,13 @@ button, input, select {
 .sf-pin.is-saved {
   background: var(--pin-saved);
   color: #ffffff;
+  border-color: #ffffff;
 }
 
 .sf-pin.is-active {
   background: #111315;
   color: #ffffff;
+  border-color: #ffffff;
   transform: scale(1.18);
 }
 
@@ -685,14 +702,26 @@ button, input, select {
   background: var(--pin-tier2);
 }
 
+.sf-cluster.tier-3 {
+  background: var(--pin-tier3);
+}
+
+.sf-cluster.tier-4 {
+  background: var(--pin-tier4-bg);
+  color: var(--pin-tier4-ink);
+  border-color: var(--pin-tier4-border);
+}
+
 .sf-cluster.is-viewed {
   background: #d1d5db;
   color: #374151;
+  border-color: #ffffff;
 }
 
 .sf-cluster.is-saved {
   background: var(--pin-saved);
   color: #ffffff;
+  border-color: #ffffff;
 }
 
 .sf-cluster:hover,
