@@ -1,11 +1,11 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-04T10:17:47.439004+00:00",
+  "updated_at": "2026-12-04T11:06:14.431962+00:00",
   "headline": "",
   "sources_scanned": 215,
   "sources_with_hits": 116,
   "new_today_count": 52,
-  "total_active_count": 231,
+  "total_active_count": 236,
   "listings": [
     {
       "status": "NEW",
@@ -268,7 +268,8 @@
         "raw_score": 91.5,
         "final_score": 92
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "status_updated": "2026-12-04"
     },
     {
       "status": "NEW",
@@ -1878,7 +1879,8 @@
         "raw_score": 84.5,
         "final_score": 84
       },
-      "year_built": 1974
+      "year_built": 1974,
+      "status_updated": "2026-12-04"
     },
     {
       "rank": 22,
@@ -1972,7 +1974,8 @@
         "raw_score": 83.5,
         "final_score": 84
       },
-      "year_built": 1906
+      "year_built": 1906,
+      "status_updated": "2026-12-04"
     },
     {
       "rank": 23,
@@ -2303,7 +2306,8 @@
         "raw_score": 83.0,
         "final_score": 83
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "status_updated": "2026-12-04"
     },
     {
       "status": "NEW",
@@ -3143,7 +3147,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://images.cdn.appfolio.com/ralstonmgmt/images/bcdb625c-79f7-4a7c-ae9f-68f1240534e5/large.jpg",
-      "why_ranked_here": "$3,750/mo 1BR/1BA in Tier 1 Hayes Valley with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$3,750/mo 1BR/1BA in Tier 1 Hayes Valley with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "address": "1286 Guerrero St #6, San Francisco, CA 94110",
@@ -4674,7 +4679,8 @@
         "raw_score": 78.5,
         "final_score": 78
       },
-      "year_built": 1968
+      "year_built": 1968,
+      "status_updated": "2026-12-04"
     },
     {
       "score": 78,
@@ -5016,7 +5022,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://images.craigslist.org/00M0M_bqZcWii4nRf_0CI0lM_1200x900.jpg",
-      "why_ranked_here": "$4,175/mo 1BR/1BA in Tier 1 Hayes Valley with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$4,175/mo 1BR/1BA in Tier 1 Hayes Valley with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "address": "2361 California St #8, San Francisco, CA 94115",
@@ -5502,7 +5509,8 @@
         "photo_count": 14,
         "raw_score": 76.5,
         "final_score": 76
-      }
+      },
+      "status_updated": "2026-12-04"
     },
     {
       "source": "Craigslist SF",
@@ -5588,7 +5596,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://images.craigslist.org/00m0m_ltWPESpOLJC_0ak07K_1200x900.jpg",
-      "why_ranked_here": "$4,500/mo 750 sq ft 2BR/1BA in Tier 2 Lower Pacific Heights with verified rent control and outdoor space."
+      "why_ranked_here": "$4,500/mo 750 sq ft 2BR/1BA in Tier 2 Lower Pacific Heights with verified rent control and outdoor space.",
+      "status": "NEW"
     },
     {
       "status": "NEW",
@@ -6184,7 +6193,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://images.craigslist.org/01616_1LPBrA47XHe_0CI0pO_1200x900.jpg",
-      "why_ranked_here": "$5,295/mo 1BR/1BA in Tier 2 Pacific Heights with verified rent control, offset by higher monthly rent."
+      "why_ranked_here": "$5,295/mo 1BR/1BA in Tier 2 Pacific Heights with verified rent control, offset by higher monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "3512 21st St - Dolores Heights (ApartmentList)",
@@ -6263,7 +6273,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/31215098ada4db2aee5831ef60dd6bfe.jpg",
-      "why_ranked_here": "$3,700/mo 1BR/1BA in Tier 2 Dolores Heights with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$3,700/mo 1BR/1BA in Tier 2 Dolores Heights with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "Craigslist SF",
@@ -6354,7 +6365,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://images.craigslist.org/00808_g7rZP9NkEAU_0hp0t2_1200x900.jpg",
-      "why_ranked_here": "$3,895/mo 1BR/1BA in Tier 1 NoPa with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$3,895/mo 1BR/1BA in Tier 1 NoPa with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "1945 Broadway #204 - Pacific Heights (ApartmentList)",
@@ -6432,7 +6444,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/c2eea2319062b642e4b69396d874924f.jpg",
-      "why_ranked_here": "$4,100/mo 1BR/1BA in Tier 2 Pacific Heights with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$4,100/mo 1BR/1BA in Tier 2 Pacific Heights with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "2664 California St #5 - Pacific Heights (ApartmentList)",
@@ -6510,7 +6523,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/d7e2dbe20e9c253ad838a029f9e6d95f.jpg",
-      "why_ranked_here": "$4,200/mo 1BR/1BA in Tier 2 Pacific Heights with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$4,200/mo 1BR/1BA in Tier 2 Pacific Heights with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "dedup_key": "addr:1855 oak st",
@@ -6907,7 +6921,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://photos.zillowstatic.com/fp/d60f71a870b88e763561baac8c25dd7e-cc_ft_1536.jpg",
-      "why_ranked_here": "$3,400/mo 430 sq ft 1BR/1BA in Tier 1 NoPa with verified rent control, offset by compact footprint."
+      "why_ranked_here": "$3,400/mo 430 sq ft 1BR/1BA in Tier 1 NoPa with verified rent control, offset by compact footprint.",
+      "status": "NEW"
     },
     {
       "rank": 82,
@@ -7159,7 +7174,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://images.cdn.appfolio.com/cybus/images/f0fd286e-8c3c-4c2a-abf8-ac356ff41098/large.jpg",
-      "why_ranked_here": "$4,375/mo 1BR/1BA in Tier 2 Cole Valley with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$4,375/mo 1BR/1BA in Tier 2 Cole Valley with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "score": 73,
@@ -7404,7 +7420,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://images.craigslist.org/00v0v_hokzcFZeeHL_0CI0lM_1200x900.jpg",
-      "why_ranked_here": "$5,440/mo 727 sq ft 1BR/1BA in Tier 1 Hayes Valley with verified rent control, offset by higher monthly rent."
+      "why_ranked_here": "$5,440/mo 727 sq ft 1BR/1BA in Tier 1 Hayes Valley with verified rent control, offset by higher monthly rent.",
+      "status": "NEW"
     },
     {
       "status": "NEW",
@@ -7649,7 +7666,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/002e877ae9f8ef8fd052ed79b2eee4af.jpg",
-      "why_ranked_here": "$3,995/mo 1BR/1BA in Tier 1 Mission Dolores with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$3,995/mo 1BR/1BA in Tier 1 Mission Dolores with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "dedup_key": "addr:119 haight st #27",
@@ -7876,7 +7894,8 @@
       "rent_control": "Yes (built 1964 - pre-1979 SF Rent Ordinance)",
       "year_built": 1964,
       "image_url": "https://images.cdn.appfolio.com/ralstonmgmt/images/33859cd6-b5c8-45bb-8fe4-836764518804/large.jpg",
-      "why_ranked_here": "$4,495/mo 1BR/1BA in Tier 2 Castro / Upper Market with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$4,495/mo 1BR/1BA in Tier 2 Castro / Upper Market with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "address": "1286 Guerrero St #9, San Francisco, CA 94110",
@@ -7952,6 +7971,86 @@
       "year_built": 1900
     },
     {
+      "source": "Trulia SF",
+      "source_id": "trulia",
+      "title": "200 Buchanan St",
+      "address": "200 Buchanan St, San Francisco, CA 94102",
+      "price": 4575,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 994,
+      "url": "https://www.trulia.com/building/alchemy-200-buchanan-st-san-francisco-ca-94102-1150989539",
+      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/27ceac9d323d4eb69f32443a1a9ae88a-full.jpg",
+      "images": [
+        "https://photos.zillowstatic.com/fp/27ceac9d323d4eb69f32443a1a9ae88a-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/96a9df08d345a6679349b501146d1555-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/8cebd6d200b620f403ae8a23a49a7549-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0282a69aa6da09443e592eae6c70aaf4-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/794d73ba140220f87efb579aa9cc9f93-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/bb6957d6cc00d759c912dfe56a771197-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0b372cfd3f30063df5d170815aee2ba8-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/9f121ed84eb75f6a93fd3141cdce00df-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/768d8984decb3a8d844e13b614f0c7ae-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/a4a3607119d2c71a7f3638c42f00e375-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/b77d6e35a15c29a2a8702a1a5f5edd08-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/8d452ce82691e0446d0ee83fc7363dbf-cc_ft_1536.jpg"
+      ],
+      "lat": 37.771793,
+      "lng": -122.42663,
+      "snippet": "200 Buchanan St, San Francisco, CA 94102 | $4575/mo | 1bd/1ba | 994 sqft",
+      "extractor": "trulia_next_data",
+      "gate_decision": "FLAG",
+      "auto_watchouts": [
+        "Greystar post-1979 non-rent-controlled institutional operator (DRE #01525765). Exempt from local SF rent control (AB 1482 / Costa-Hawkins applies); verify 12-mo vs 14-mo teaser matrix (e.g. Alchemy #287 $5,489 14-mo vs $7,130 12-mo), fixed monthly fees (+$28.12-$47.50/mo), and renewal increases."
+      ],
+      "adjusted_all_in_rent": 4575,
+      "matched_operator": "greystar_post1979_new_construction",
+      "id": "addr:200 buchanan st",
+      "dedup_key": "addr:200 buchanan st",
+      "is_new_today": false,
+      "status": "NEW",
+      "first_seen": "2026-12-01",
+      "image_url": "https://photos.zillowstatic.com/fp/27ceac9d323d4eb69f32443a1a9ae88a-cc_ft_1536.jpg",
+      "urls": [
+        {
+          "source": "Trulia SF",
+          "url": "https://www.trulia.com/building/alchemy-200-buchanan-st-san-francisco-ca-94102-1150989539"
+        }
+      ],
+      "rent_control": "Verify (built 1900 - check Costa-Hawkins unit count/condo status)",
+      "neighborhood": "Lower Haight",
+      "neighborhood_tier": "Tier 1",
+      "why_ranked_here": "Lower Haight 1BR (994 sq ft, built 1900, $4,575/mo, 12 photos)",
+      "price_drop_amount": null,
+      "score": 72,
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 16,
+        "character_era_light": 10.0,
+        "pre_1979": false,
+        "pre_1979_exempt_era": true,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 3.0,
+        "provenance": 4,
+        "known_sqft_bonus": 2,
+        "photo_count": 12,
+        "raw_score": 72.0,
+        "final_score": 72
+      },
+      "watchouts": "Greystar post-1979 non-rent-controlled institutional operator (DRE #01525765). Exempt from local SF rent control (AB 1482 / Costa-Hawkins applies); verify 12-mo vs 14-mo teaser matrix (e.g. Alchemy #287 $5,489 14-mo vs $7,130 12-mo), fixed monthly fees (+$28.12-$47.50/mo), and renewal increases.",
+      "eas_nhood": "Hayes Valley",
+      "legacy_ids": [
+        "url:https://trulia.com/building/alchemy-200-buchanan-st-san-francisco-ca-94102-1150989539"
+      ],
+      "last_seen": "2026-12-04",
+      "year_built": 1900,
+      "rank": 95
+    },
+    {
       "status": "NEW",
       "is_new_today": false,
       "first_seen": "2026-12-02",
@@ -8012,7 +8111,7 @@
         "https://images.craigslist.org/00m0m_5lcVoltTFOo_0gw0co_1200x900.jpg",
         "https://images.craigslist.org/00j0j_5Qz9cyEj4VB_0gw0co_1200x900.jpg"
       ],
-      "rank": 95,
+      "rank": 96,
       "price_drop_amount": null,
       "dedup_key": "addr:2000 broadway #510",
       "id": "addr:2000 broadway #510",
@@ -8104,7 +8203,7 @@
       "id": "addr:386 ivy st",
       "is_new": true,
       "summary": "386 Ivy St, San Francisco, CA 94102 | $5250/mo | 1bd/1ba | 655 sqft",
-      "rank": 96,
+      "rank": 97,
       "neighborhood": "Hayes Valley",
       "neighborhood_tier": "Tier 1",
       "urls": [
@@ -8124,7 +8223,8 @@
       "image_url": "https://photos.zillowstatic.com/fp/cc0e2b69ee1b478446b67a091f625a9e-cc_ft_1536.jpg",
       "why_ranked_here": "$5,250/mo 655 sq ft 1BR/1BA in Tier 1 Hayes Valley with higher monthly rent.",
       "rent_control": "Yes (built 1903 - pre-1979 SF Rent Ordinance)",
-      "year_built": 1903
+      "year_built": 1903,
+      "status": "NEW"
     },
     {
       "source": "Trulia SF",
@@ -8184,7 +8284,7 @@
       "id": "addr:126 fillmore st #g",
       "is_new": true,
       "summary": "126 Fillmore St #G, San Francisco, CA 94117 | $2499/mo | 1bd/1.5ba",
-      "rank": 97,
+      "rank": 98,
       "neighborhood": "Lower Haight",
       "urls": [
         {
@@ -8201,7 +8301,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://photos.zillowstatic.com/fp/c9c8a8e6c0b948fef5358fd682d6e96b-cc_ft_1536.jpg",
-      "why_ranked_here": "$2,499/mo 1BR/1.5BA in Tier 1 Lower Haight with verified rent control and below-target monthly rent."
+      "why_ranked_here": "$2,499/mo 1BR/1.5BA in Tier 1 Lower Haight with verified rent control and below-target monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "1015 Masonic Ave - Haight Ashbury (ApartmentList)",
@@ -8263,7 +8364,7 @@
       "id": "addr:1015 masonic ave",
       "is_new": true,
       "summary": "1015 Masonic Avenue, San Francisco, CA 94117 (Haight Ashbury) | $2550/mo (12m) | 1bd/1ba",
-      "rank": 98,
+      "rank": 99,
       "urls": [
         {
           "source": "1015 Masonic Ave - Haight Ashbury (ApartmentList)",
@@ -8276,7 +8377,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/9c84a6a87fd64afef5ceca93143edd33.jpg",
-      "why_ranked_here": "$2,550/mo 1BR/1BA in Tier 1 Haight-Ashbury with verified rent control and below-target monthly rent."
+      "why_ranked_here": "$2,550/mo 1BR/1BA in Tier 1 Haight-Ashbury with verified rent control and below-target monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "3135 Pacific Ave #3 - Presidio Heights (ApartmentList)",
@@ -8340,7 +8442,7 @@
       "id": "addr:3135 pacific ave #3",
       "is_new": true,
       "summary": "3135 Pacific Avenue #3, San Francisco, CA 94115 (Presidio Heights) | $2995/mo (12m) | 1bd/1ba",
-      "rank": 99,
+      "rank": 100,
       "neighborhood_tier": "Tier 2",
       "urls": [
         {
@@ -8357,7 +8459,84 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/2c7d40e31d4e5db05b3d506e5e45ec30.jpg",
-      "why_ranked_here": "$2,995/mo 1BR/1BA in Tier 2 Presidio Heights with verified rent control and below-target monthly rent."
+      "why_ranked_here": "$2,995/mo 1BR/1BA in Tier 2 Presidio Heights with verified rent control and below-target monthly rent.",
+      "status": "NEW"
+    },
+    {
+      "source": "Trulia SF",
+      "source_id": "trulia",
+      "title": "514 Hayes St #2",
+      "address": "514 Hayes St #2, San Francisco, CA 94102",
+      "price": 3095,
+      "beds": 1,
+      "baths": 1,
+      "sqft": null,
+      "url": "https://www.trulia.com/home/514-hayes-st-2-san-francisco-ca-94102-2061707779",
+      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/c5f2ab442b822a78fca2a81b4263404d-full.jpg",
+      "images": [
+        "https://photos.zillowstatic.com/fp/c5f2ab442b822a78fca2a81b4263404d-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/b73b02ee4c2d1e1e31724b4a22dc6564-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/4cd28e2e54c3ccf396ffaf67bf83d43a-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/4ce1e7e4ac9c24b373f53743aa65b4be-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/2405c594065d26c38fa3d2bf5c8c87ae-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/026f250c877a562058a7e552016e2398-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/7393939be197ebf1badf24f4a17532ce-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/c1d320dc6fdedd2ef7310de207127db4-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/ebee782e5e426c4f4ec5166cf6ee6250-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f90764d3c895e8860034f15c825a3680-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/c12f37350b04ee34094ccd45a3cae417-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0f67dfebf9104f706537e98853d12def-cc_ft_1536.jpg"
+      ],
+      "lat": 37.776817,
+      "lng": -122.42491,
+      "snippet": "514 Hayes St #2, San Francisco, CA 94102 | $3095/mo | 1bd/1ba",
+      "extractor": "trulia_next_data",
+      "gate_decision": "PASS",
+      "auto_watchouts": [],
+      "adjusted_all_in_rent": 3095,
+      "id": "addr:514 hayes st #2",
+      "dedup_key": "addr:514 hayes st #2",
+      "is_new_today": true,
+      "status": "NEW",
+      "first_seen": "2026-12-04",
+      "image_url": "https://photos.zillowstatic.com/fp/c5f2ab442b822a78fca2a81b4263404d-cc_ft_1536.jpg",
+      "urls": [
+        {
+          "source": "Trulia SF",
+          "url": "https://www.trulia.com/home/514-hayes-st-2-san-francisco-ca-94102-2061707779"
+        }
+      ],
+      "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
+      "year_built": 1900,
+      "neighborhood": "Hayes Valley",
+      "neighborhood_tier": "Tier 1",
+      "why_ranked_here": "Hayes Valley 1BR (built 1900, $3,095/mo, 12 photos)",
+      "price_drop_amount": null,
+      "score": 71,
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 17,
+        "character_era_light": 13.0,
+        "pre_1979": true,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 0.0,
+        "provenance": 4,
+        "known_sqft_bonus": 0,
+        "photo_count": 12,
+        "raw_score": 71.0,
+        "final_score": 71
+      },
+      "eas_nhood": "Hayes Valley",
+      "legacy_ids": [
+        "url:https://trulia.com/home/514-hayes-st-2-san-francisco-ca-94102-2061707779"
+      ],
+      "last_seen": "2026-12-04",
+      "rank": 101
     },
     {
       "source": "Trulia SF",
@@ -8414,7 +8593,7 @@
       "id": "addr:1335 stevenson st #1335f",
       "is_new": true,
       "summary": "1335 Stevenson St #1335F, San Francisco, CA 94103 | $3300/mo | 1bd/1ba | 500 sqft",
-      "rank": 100,
+      "rank": 102,
       "neighborhood": "Lower Haight",
       "neighborhood_tier": "Tier 1",
       "urls": [
@@ -8432,7 +8611,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://photos.zillowstatic.com/fp/e5f12d8711582a361d7d7d9fb3c93587-cc_ft_1536.jpg",
-      "why_ranked_here": "$3,300/mo 500 sq ft 1BR/1BA in Tier 1 Lower Haight with verified rent control, offset by compact footprint."
+      "why_ranked_here": "$3,300/mo 500 sq ft 1BR/1BA in Tier 1 Lower Haight with verified rent control, offset by compact footprint.",
+      "status": "NEW"
     },
     {
       "status": "NEW",
@@ -8481,7 +8661,7 @@
       "dedup_key": "addr:540 capp st #305",
       "lat": 37.758196,
       "lng": -122.418233,
-      "rank": 101,
+      "rank": 103,
       "price_drop_amount": null,
       "eas_nhood": "Mission",
       "legacy_ids": [
@@ -8582,7 +8762,7 @@
       ],
       "last_seen": "2026-12-04",
       "year_built": 1905,
-      "rank": 102,
+      "rank": 104,
       "image_url": "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/11/26/c9f69f8b-7d36-4008-ac66-b7fde7386f06.jpg",
       "score_breakdown": {
         "neighborhood": 37,
@@ -8604,7 +8784,7 @@
       }
     },
     {
-      "rank": 103,
+      "rank": 105,
       "score": 70,
       "status": "NEW",
       "price_drop_amount": null,
@@ -8711,7 +8891,7 @@
       ],
       "dedup_key": "addr:940 hayes st",
       "first_seen": "2026-11-30",
-      "rank": 104,
+      "rank": 106,
       "id": "addr:940 hayes st",
       "lat": 37.775997,
       "lng": -122.431974,
@@ -8793,7 +8973,7 @@
       "is_new_today": false,
       "dedup_key": "addr:622-624 shrader st #2",
       "id": "addr:622-624 shrader st #2",
-      "rank": 105,
+      "rank": 107,
       "price_drop_amount": null,
       "eas_nhood": "Haight Ashbury",
       "lat": 37.769016,
@@ -8865,7 +9045,7 @@
       "dedup_key": "addr:870 oak st #8",
       "lat": 37.77384,
       "lng": -122.433654,
-      "rank": 106,
+      "rank": 108,
       "price_drop_amount": null,
       "eas_nhood": "Hayes Valley",
       "legacy_ids": [
@@ -8971,7 +9151,7 @@
       "is_new_today": false,
       "dedup_key": "addr:1230 clayton st #4",
       "id": "addr:1230 clayton st #4",
-      "rank": 107,
+      "rank": 109,
       "price_drop_amount": null,
       "eas_nhood": "Castro/Upper Market",
       "lat": 37.761284,
@@ -9064,7 +9244,7 @@
         "url:https://trulia.com/home/1450-castro-st-9-san-francisco-ca-94114-2077179408"
       ],
       "last_seen": "2026-12-04",
-      "rank": 108,
+      "rank": 110,
       "image_url": "https://s3.amazonaws.com/ShowMojo-Dev/53873075/large/large.jpg?1777050517",
       "score_breakdown": {
         "neighborhood": 26,
@@ -9144,7 +9324,7 @@
       ],
       "dedup_key": "addr:1511 gough st #102",
       "first_seen": "2026-12-01",
-      "rank": 109,
+      "rank": 111,
       "id": "addr:1511 gough st #102",
       "lat": 37.787654,
       "lng": -122.425505,
@@ -9228,7 +9408,7 @@
       "is_new_today": false,
       "dedup_key": "addr:56 sanchez st #3",
       "id": "addr:56 sanchez st #3",
-      "rank": 110,
+      "rank": 112,
       "price_drop_amount": null,
       "eas_nhood": "Castro/Upper Market",
       "lat": 37.768371,
@@ -9316,7 +9496,7 @@
       "id": "addr:1430 hayes st #b",
       "is_new": true,
       "summary": "1430 Hayes Street #B, San Francisco, CA 94117 (Panhandle) | $2795/mo (12m) | 1bd/1ba",
-      "rank": 111,
+      "rank": 113,
       "urls": [
         {
           "source": "1430 Hayes St #B - Panhandle (ApartmentList)",
@@ -9332,7 +9512,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/ef21b7262030957e745a637af95bbafa.jpg",
-      "why_ranked_here": "$2,795/mo 1BR/1BA in Tier 1 Panhandle with verified rent control and below-target monthly rent."
+      "why_ranked_here": "$2,795/mo 1BR/1BA in Tier 1 Panhandle with verified rent control and below-target monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "1701 Vallejo St - Pacific Heights South of Green St (ApartmentList)",
@@ -9389,7 +9570,7 @@
       "id": "addr:1701 vallejo st #106",
       "is_new": true,
       "summary": "1701 Vallejo Street #106, San Francisco, CA 94109 (Pacific Heights) | $2950/mo (12m) | 1bd/1ba",
-      "rank": 112,
+      "rank": 114,
       "urls": [
         {
           "source": "1701 Vallejo St - Pacific Heights South of Green St (ApartmentList)",
@@ -9402,7 +9583,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/44bf72fd565b34138aebb2e9705691b1.jpg",
-      "why_ranked_here": "$2,950/mo 1BR/1BA in Tier 2 Pacific Heights with verified rent control and below-target monthly rent."
+      "why_ranked_here": "$2,950/mo 1BR/1BA in Tier 2 Pacific Heights with verified rent control and below-target monthly rent.",
+      "status": "NEW"
     },
     {
       "dedup_key": "addr:400-402 pierce st",
@@ -9474,7 +9656,7 @@
         "raw_score": 69.0,
         "final_score": 69
       },
-      "rank": 113,
+      "rank": 115,
       "eas_nhood": "Hayes Valley",
       "id": "addr:400-402 pierce st",
       "first_seen": "2026-12-03",
@@ -9524,7 +9706,7 @@
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
       "neighborhood_tier": "Tier 1",
       "score": 69,
-      "rank": 114,
+      "rank": 116,
       "price_drop_amount": null,
       "eas_nhood": "Haight Ashbury",
       "legacy_ids": [
@@ -9555,7 +9737,7 @@
       "year_built": 1900
     },
     {
-      "rank": 115,
+      "rank": 117,
       "score": 69,
       "status": "NEW",
       "price_drop_amount": null,
@@ -9677,7 +9859,7 @@
       ],
       "dedup_key": "addr:495 frederick st #1",
       "first_seen": "2026-12-01",
-      "rank": 116,
+      "rank": 118,
       "id": "addr:495 frederick st #1",
       "lat": 37.766303,
       "lng": -122.452619,
@@ -9759,7 +9941,7 @@
       "dedup_key": "url:https://craigslist.org/view/d/san-francisco-recently-remodeled-upper/o4Au7iY5zN99LHJy8Wds7E",
       "lat": 37.750927,
       "lng": -122.432491,
-      "rank": 117,
+      "rank": 119,
       "price_drop_amount": null,
       "id": "url:https://craigslist.org/view/d/san-francisco-recently-remodeled-upper/o4Au7iY5zN99LHJy8Wds7E",
       "first_seen": "2026-12-03",
@@ -9844,7 +10026,7 @@
       "id": "addr:520 clayton st #1",
       "is_new": true,
       "summary": "520 Clayton St #1, San Francisco, CA 94117 | $4500/mo | 1bd/1ba",
-      "rank": 118,
+      "rank": 120,
       "neighborhood": "Haight-Ashbury",
       "neighborhood_tier": "Tier 1",
       "urls": [
@@ -9862,113 +10044,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://photos.zillowstatic.com/fp/cc3c1ce629a31fbede63fc24463441aa-cc_ft_1536.jpg",
-      "why_ranked_here": "$4,500/mo 1BR/1BA in Tier 1 Haight-Ashbury with verified rent control and target-range monthly rent."
-    },
-    {
-      "score": 69,
-      "status": "PRICE_DROP",
-      "price_drop_amount": null,
-      "title": "Lower Pac Heights 762 sq ft 1BR w/ Balcony & Hardwood Floors",
-      "address": "1333 Gough St #08N, San Francisco, CA 94109",
-      "neighborhood": "Lower Pacific Heights",
-      "neighborhood_tier": "Tier 2",
-      "price": 5025,
-      "all_in_note": "12-mo total monthly price $5,027; pets OK up to 40 lb; covered parking extra",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 762,
-      "laundry": "Shared on-site laundry facility",
-      "rent_control": "Yes (built 1966 - pre-1979 SF Rent Ordinance)",
-      "parking": "Covered gated parking available (extra fee)",
-      "wfh_fit": "Spacious 762 sq ft 1BR with generous closets, linen closets, and private balcony",
-      "light_and_character": "Recently remodeled high-rise unit with hardwood floors, stainless kitchen with dishwasher, balcony, and 24-hour doorman",
-      "why_ranked_here": "Spacious 762 sq ft remodeled 1BR west of Van Ness near Japantown and Fillmore St with hardwood floors, balcony, dishwasher, generous closets, and optional covered parking. Easy walk to Geary and Fillmore transit.",
-      "watchouts": "Greystar-managed Cathedral Hill high-rise priced over $5,000 for a 1BR with shared laundry; on-site gym costs extra. | Greystar-managed pre-1979 SF Rent Ordinance building (former Trinity SF; 0 Veritas/Brick+Timber/RentSFNow overlap). Covered by SF Rent Control; verify exact 12-mo term in rentMatrix (+$2.46/mo fixed fees) and variable RUBS utilities.",
-      "images": [
-        "https://cdn.sightmap.com/assets/yj/p2/yjp2zzxxpxl/40/12/4012e4f84d492354b4dc4f3b489420aa.jpg",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/f77962037f894591abb74bba52624242_1280w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/72695e5cfce342c9be69009c8563efb6_1280w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/bf723df547af47499ec96190cc887eb7_793w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/4e5fb8fbf89842e19d2773e0e5a53189_794w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/259fe23548644a3d8e46fd8acdb60eb6_793w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/4d32ea4ac7d6449ca8fa0500cebe3d55_806w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/31422ae636194ed3b4199585deb12547_808w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/a73b5e648f174078bf69d4fdcb15c0df_960w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/da98ccdb6ce24d88a921bfc392f21c40_946w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/0ab98f5c78b0480e8683839c5e1a0d04_795w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/b0ec92d30ba24ac7a93f97e0589bf7ba_889w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/2980134dad32442bbf65a92308a8a65b_942w.webp?",
-        "https://images.craigslist.org/00s0s_3NYa92nLVpI_0dB08C_1200x900.jpg",
-        "https://images.craigslist.org/01111_j01mJIw6rK5_0dH08x_1200x900.jpg",
-        "https://images.craigslist.org/00r0r_7HyYbqi0M3k_0jm0cU_1200x900.jpg",
-        "https://images.craigslist.org/00m0m_fr7SORhRa6S_0fT0a0_1200x900.jpg",
-        "https://images.craigslist.org/00I0I_giGDzobFXQb_0fu0kE_1200x900.jpg",
-        "https://images.craigslist.org/00808_69RB8ouGjMX_0dD08y_1200x900.jpg",
-        "https://images.craigslist.org/00202_a4XrBBe2uXS_06S05a_1200x900.jpg",
-        "https://images.craigslist.org/00c0c_11UcKc3pSr6_06S05a_1200x900.jpg",
-        "https://images.craigslist.org/00G0G_kOM6KSAyLS3_0dF08w_1200x900.jpg",
-        "https://images.craigslist.org/00808_4vsWN61T4qB_0fc09H_1200x900.jpg"
-      ],
-      "urls": [
-        {
-          "source": "Cathedral Hill Plaza (SightMap)",
-          "url": "https://sightmap.com/embed/yjp24qkrvxl?unit=10016400"
-        },
-        {
-          "source": "2000 Broadway",
-          "url": "https://www.greystar.com/1333-gough-apartments-at-cathedral-hill-san-francisco-ca/p_18149"
-        },
-        {
-          "source": "IRIS Rents (Greystar)",
-          "url": "https://www.irisrents.com/apartments/7515"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-onsite-fitness/1snnzbeMGTV4c7DkTNEBsq"
-        }
-      ],
-      "dedup_key": "addr:1333 gough st #8n",
-      "first_seen": "2026-12-01",
-      "rank": 119,
-      "id": "addr:1333 gough st #8n",
-      "lat": 37.785731,
-      "lng": -122.425464,
-      "last_seen": "2026-12-04",
-      "is_new_today": true,
-      "source": "Cathedral Hill Plaza (SightMap)",
-      "legacy_ids": [
-        "addr:1333 gough st",
-        "url:https://irisrents.com/apartments/7515",
-        "url:https://craigslist.org/view/d/san-francisco-tmlp-12-mo-onsite-fitness/1snnzbeMGTV4c7DkTNEBsq",
-        "url:https://craigslist.org/view/d/san-francisco-tmlp-12-mo-onsite-fitness/582urJ5ViataXnKgHDTnzL",
-        "url:https://craigslist.org/view/d/san-francisco-tmlp-12-mo-linen-closets/hRZo7xhFstNdQxXNBSUdta"
-      ],
-      "move_in_date": "Dec 22",
-      "eas_nhood": "Japantown",
-      "lease_terms": "12 Months",
-      "liveness_status": "ACTIVE",
-      "url": "https://sightmap.com/embed/yjp24qkrvxl?unit=10016400",
-      "image_url": "https://cdn.sightmap.com/assets/yj/p2/yjp2zzxxpxl/40/12/4012e4f84d492354b4dc4f3b489420aa.jpg",
-      "previous_price": 5027,
-      "score_breakdown": {
-        "neighborhood": 28,
-        "neighborhood_base": 24,
-        "neighborhood_tier": "tier2",
-        "spatial_bonus": 4,
-        "price": 14,
-        "character_era_light": 10.5,
-        "pre_1979": true,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
-        "boutique_loft": false,
-        "livability": 6.5,
-        "provenance": 8,
-        "known_sqft_bonus": 2,
-        "photo_count": 23,
-        "raw_score": 69.0,
-        "final_score": 69
-      },
-      "year_built": 1966
+      "why_ranked_here": "$4,500/mo 1BR/1BA in Tier 1 Haight-Ashbury with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "title": "Remodeled Corner 1BR/1BA w/ In-Unit Laundry on Quiet Lexington St",
@@ -10017,7 +10094,7 @@
         "data/img/e4f86d49a0dd/08_f557cdd758.jpg",
         "data/img/e4f86d49a0dd/09_84d00c0ee0.jpg"
       ],
-      "rank": 120,
+      "rank": 121,
       "price_drop_amount": null,
       "dedup_key": "url:https://facebook.com/marketplace/item/2729432190785850",
       "id": "url:https://facebook.com/marketplace/item/2729432190785850",
@@ -10091,7 +10168,7 @@
       "is_new_today": false,
       "dedup_key": "addr:240 dolores st #232",
       "id": "addr:240 dolores st #232",
-      "rank": 121,
+      "rank": 122,
       "price_drop_amount": null,
       "eas_nhood": "Castro/Upper Market",
       "lat": 37.765574,
@@ -10193,7 +10270,7 @@
         "raw_score": 68.0,
         "final_score": 68
       },
-      "rank": 122,
+      "rank": 123,
       "neighborhood_tier": "Tier 2",
       "eas_nhood": "Pacific Heights",
       "id": "addr:2218 pine st",
@@ -10205,93 +10282,110 @@
       "year_built": 1900
     },
     {
-      "id": "addr:2055 sacramento st #805",
-      "dedup_key": "addr:2055 sacramento st #805",
-      "title": "2055 Sacramento St",
-      "address": "2055 sacramento st #805, San Francisco, CA",
-      "price": 5100,
+      "score": 68,
+      "status": "ALREADY_SEEN",
+      "price_drop_amount": null,
+      "title": "Lower Pac Heights 762 sq ft 1BR w/ Balcony & Hardwood Floors",
+      "address": "1333 Gough St #08N, San Francisco, CA 94109",
+      "neighborhood": "Lower Pacific Heights",
+      "neighborhood_tier": "Tier 2",
+      "price": 5025,
+      "all_in_note": "12-mo total monthly price $5,027; pets OK up to 40 lb; covered parking extra",
       "beds": 1,
       "baths": 1,
-      "sqft": 612,
-      "source": "Rent.com SF",
-      "sources": [
-        "Rent.com SF",
-        "IRIS Rents (Brick + Timber)"
+      "sqft": 762,
+      "laundry": "Shared on-site laundry facility",
+      "rent_control": "Yes (built 1966 - pre-1979 SF Rent Ordinance)",
+      "parking": "Covered gated parking available (extra fee)",
+      "wfh_fit": "Spacious 762 sq ft 1BR with generous closets, linen closets, and private balcony",
+      "light_and_character": "Recently remodeled high-rise unit with hardwood floors, stainless kitchen with dishwasher, balcony, and 24-hour doorman",
+      "why_ranked_here": "Spacious 762 sq ft remodeled 1BR west of Van Ness near Japantown and Fillmore St with hardwood floors, balcony, dishwasher, generous closets, and optional covered parking. Easy walk to Geary and Fillmore transit.",
+      "watchouts": "Greystar-managed Cathedral Hill high-rise priced over $5,000 for a 1BR with shared laundry; on-site gym costs extra. | Greystar-managed pre-1979 SF Rent Ordinance building (former Trinity SF; 0 Veritas/Brick+Timber/RentSFNow overlap). Covered by SF Rent Control; verify exact 12-mo term in rentMatrix (+$2.46/mo fixed fees) and variable RUBS utilities.",
+      "images": [
+        "https://cdn.sightmap.com/assets/yj/p2/yjp2zzxxpxl/40/12/4012e4f84d492354b4dc4f3b489420aa.jpg",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/f77962037f894591abb74bba52624242_1280w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/72695e5cfce342c9be69009c8563efb6_1280w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/bf723df547af47499ec96190cc887eb7_793w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/4e5fb8fbf89842e19d2773e0e5a53189_794w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/259fe23548644a3d8e46fd8acdb60eb6_793w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/4d32ea4ac7d6449ca8fa0500cebe3d55_806w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/31422ae636194ed3b4199585deb12547_808w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/a73b5e648f174078bf69d4fdcb15c0df_960w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/da98ccdb6ce24d88a921bfc392f21c40_946w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/0ab98f5c78b0480e8683839c5e1a0d04_795w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/b0ec92d30ba24ac7a93f97e0589bf7ba_889w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/2980134dad32442bbf65a92308a8a65b_942w.webp?",
+        "https://images.craigslist.org/00s0s_3NYa92nLVpI_0dB08C_1200x900.jpg",
+        "https://images.craigslist.org/01111_j01mJIw6rK5_0dH08x_1200x900.jpg",
+        "https://images.craigslist.org/00r0r_7HyYbqi0M3k_0jm0cU_1200x900.jpg",
+        "https://images.craigslist.org/00m0m_fr7SORhRa6S_0fT0a0_1200x900.jpg",
+        "https://images.craigslist.org/00I0I_giGDzobFXQb_0fu0kE_1200x900.jpg",
+        "https://images.craigslist.org/00808_69RB8ouGjMX_0dD08y_1200x900.jpg",
+        "https://images.craigslist.org/00202_a4XrBBe2uXS_06S05a_1200x900.jpg",
+        "https://images.craigslist.org/00c0c_11UcKc3pSr6_06S05a_1200x900.jpg",
+        "https://images.craigslist.org/00G0G_kOM6KSAyLS3_0dF08w_1200x900.jpg",
+        "https://images.craigslist.org/00808_4vsWN61T4qB_0fc09H_1200x900.jpg"
       ],
-      "url": "https://www.irisrents.com/apartments/6633",
       "urls": [
         {
-          "source": "IRIS Rents (Brick + Timber)",
-          "url": "https://www.irisrents.com/apartments/6633"
+          "source": "Cathedral Hill Plaza (SightMap)",
+          "url": "https://sightmap.com/embed/yjp24qkrvxl?unit=10016400"
         },
         {
-          "source": "Rent.com SF",
-          "url": "https://www.rent.com/apartment/2055-sacramento-street-san-francisco-ca-lc6489656"
+          "source": "2000 Broadway",
+          "url": "https://www.greystar.com/1333-gough-apartments-at-cathedral-hill-san-francisco-ca/p_18149"
+        },
+        {
+          "source": "IRIS Rents (Greystar)",
+          "url": "https://www.irisrents.com/apartments/7515"
+        },
+        {
+          "source": "Craigslist SF",
+          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-onsite-fitness/1snnzbeMGTV4c7DkTNEBsq"
         }
       ],
-      "images": [
-        "https://i.rent.com/t_3x2_fixed_webp_lg/a40aed363814abd511b7c03f2187fb9a",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/20dfe8753a385d11943ebef345fbcd2b",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/508b2823b5b1dc3abc6e1892befed66e",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/cf2e370766e71c1896ebe5dd9aac311b",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/1e9b513c6f611a445dd7691b760b273d",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/effe94bf19d4d9a7457239cb4063355e",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/5792a4c453c56370733666b44ea90b9c",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/fe0cd3b74a4fba908a852f7c0bec8900",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/a8e46b34360510c350a3aa9462b0b3a1",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/1b0569d646b75f07f3d4602b09c470ee",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/56df68f58532412d387aed849f39ce21",
-        "https://i.rent.com/t_3x2_fixed_webp_lg/195e7ceab1b088e6c6481b3f700b34f8",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/4e2b4ffd559e413e9960b97e26beebfc_1920w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/580331386a2a488181530bcf1d299bdd_1920w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/6de458faf5004deda95f43f8aa649e9d_1920w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/ebe73129cab040b9a5ae771a0b296050_1920w.webp?",
-        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/280ec51d640942839677ca60b4b99fc1_1920w.webp?"
-      ],
-      "image_url": "https://i.rent.com/t_3x2_fixed_webp_lg/a40aed363814abd511b7c03f2187fb9a",
-      "lat": 37.790724,
-      "lng": -122.42679,
-      "neighborhood": "Pacific Heights",
-      "status": "PRICE_DROP",
-      "previous_price": 5540,
-      "description": "2055 Sacramento St, San Francisco, CA 94109 | $4900/mo | 1bd/1ba | 612 sqft | Nestled in the heart of Pacific Heights, 2055 Sacramento blends classic San Francisco architecture with modern conveniences and neighborhood charm. This pet-friendly apartment offers amenities including an onsite resident manager, elevator access, and secured entry via intercom. Residents enjoy a serene courtyard and shared backyard, perf | Unit: Central air | Building: Elevator, Garage, Garden, Laundry in building, Storage space",
-      "available_date": "",
+      "dedup_key": "addr:1333 gough st #8n",
       "first_seen": "2026-12-01",
-      "rent_control": "Yes (built 1975 - pre-1979 SF Rent Ordinance)",
-      "neighborhood_tier": "Tier 2",
-      "score": 68,
-      "rank": 123,
-      "watchouts": "Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). Adjusted all-in rent est. $5,225/mo (base $5,100 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
-      "adjusted_all_in_rent": 5225,
-      "price_drop_amount": null,
-      "eas_nhood": "Pacific Heights",
-      "legacy_ids": [
-        "url:https://irisrents.com/apartments/6633",
-        "addr:2055 sacramento st"
-      ],
+      "rank": 124,
+      "id": "addr:1333 gough st #8n",
+      "lat": 37.785731,
+      "lng": -122.425464,
       "last_seen": "2026-12-04",
-      "is_new_today": true,
-      "move_in_date": "Now",
+      "is_new_today": false,
+      "source": "Cathedral Hill Plaza (SightMap)",
+      "legacy_ids": [
+        "addr:1333 gough st",
+        "url:https://irisrents.com/apartments/7515",
+        "url:https://craigslist.org/view/d/san-francisco-tmlp-12-mo-onsite-fitness/1snnzbeMGTV4c7DkTNEBsq",
+        "url:https://craigslist.org/view/d/san-francisco-tmlp-12-mo-onsite-fitness/582urJ5ViataXnKgHDTnzL",
+        "url:https://craigslist.org/view/d/san-francisco-tmlp-12-mo-linen-closets/hRZo7xhFstNdQxXNBSUdta"
+      ],
+      "move_in_date": "Dec 22",
+      "eas_nhood": "Japantown",
+      "lease_terms": "12 Months",
+      "liveness_status": "ACTIVE",
+      "url": "https://sightmap.com/embed/yjp24qkrvxl?unit=10016400",
+      "image_url": "https://cdn.sightmap.com/assets/yj/p2/yjp2zzxxpxl/40/12/4012e4f84d492354b4dc4f3b489420aa.jpg",
+      "previous_price": 5027,
       "score_breakdown": {
-        "neighborhood": 37,
-        "neighborhood_base": 33,
-        "neighborhood_tier": "tier1a",
+        "neighborhood": 28,
+        "neighborhood_base": 24,
+        "neighborhood_tier": "tier2",
         "spatial_bonus": 4,
-        "price": 11,
-        "character_era_light": 8.0,
+        "price": 14,
+        "character_era_light": 10.5,
         "pre_1979": true,
         "pre_1979_exempt_era": false,
         "explicit_post_1979": false,
         "boutique_loft": false,
-        "livability": 1.5,
-        "provenance": 8,
+        "livability": 6.5,
+        "provenance": 7,
         "known_sqft_bonus": 2,
-        "photo_count": 17,
-        "raw_score": 67.5,
+        "photo_count": 23,
+        "raw_score": 68.0,
         "final_score": 68
       },
-      "why_ranked_here": "$5,100/mo 612 sq ft 1BR/1BA in Tier 2 Pacific Heights with verified rent control, offset by higher monthly rent.",
-      "year_built": 1975
+      "year_built": 1966
     },
     {
       "id": "addr:1835 vallejo st #604",
@@ -10341,7 +10435,7 @@
       "eas_nhood": "Pacific Heights",
       "neighborhood_tier": "Tier 2",
       "score": 68,
-      "rank": 124,
+      "rank": 125,
       "watchouts": "Veritas / RentSFNow corporate management (check recent tenant reviews, maintenance responsiveness, and monthly utility pass-throughs before touring). Adjusted all-in rent est. $5,420/mo (base $5,295 + $125 mandatory fees/RUBS/12m uplift: RentSFNow/Veritas RUBS + $18/mo Damage Waiver (~$125/mo est.)).",
       "adjusted_all_in_rent": 5420,
       "price_drop_amount": null,
@@ -10447,8 +10541,8 @@
       ],
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-04",
-      "year_built": 1929,
-      "rank": 125
+      "rank": 126,
+      "year_built": 1929
     },
     {
       "source": "Zumper Public Listables POST API (SF 1-2BR <=$5,500)",
@@ -10530,7 +10624,7 @@
       ],
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-04",
-      "rank": 126
+      "rank": 127
     },
     {
       "status": "NEW",
@@ -10574,7 +10668,7 @@
       "dedup_key": "addr:1330 fell st",
       "lat": 37.774052,
       "lng": -122.43991,
-      "rank": 127,
+      "rank": 128,
       "price_drop_amount": null,
       "eas_nhood": "Hayes Valley",
       "legacy_ids": [
@@ -10654,7 +10748,7 @@
       "dedup_key": "addr:959 capp st #10",
       "lat": 37.751279,
       "lng": -122.41713,
-      "rank": 128,
+      "rank": 129,
       "price_drop_amount": null,
       "eas_nhood": "Mission",
       "legacy_ids": [
@@ -10738,7 +10832,7 @@
       "id": "addr:1227 hampshire st",
       "is_new": true,
       "summary": "Apartment | $4239/mo | 2bd/1ba | Apartment for rent  in San Francisco, CA for $4,239 with 2 bedrooms and 1 full bath.  This Apartment was built in 1978.",
-      "rank": 129,
+      "rank": 130,
       "neighborhood": "Mission",
       "neighborhood_tier": "Tier 2",
       "urls": [
@@ -10758,7 +10852,82 @@
       "image_url": "https://d36xftgacqn2p.cloudfront.net/listingphotos67/65319950-1.jpg",
       "why_ranked_here": "$4,239/mo 934 sq ft 2BR/1BA in Tier 2 Mission with generous floor space and target-range monthly rent.",
       "rent_control": "Yes (built 1978 - pre-1979 SF Rent Ordinance)",
-      "year_built": 1978
+      "year_built": 1978,
+      "status": "NEW"
+    },
+    {
+      "source": "Trulia SF",
+      "source_id": "trulia",
+      "title": "2101 Turk St #4",
+      "address": "2101 Turk St #4, San Francisco, CA 94115",
+      "price": 4395,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 725,
+      "url": "https://www.trulia.com/home/2101-turk-st-4-san-francisco-ca-94115-466679218",
+      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/59f8bff02333b1aa6e3954cac750b95c-full.jpg",
+      "images": [
+        "https://photos.zillowstatic.com/fp/59f8bff02333b1aa6e3954cac750b95c-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/4517601a048312ff8a204fc595aaaf09-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/d7b7af0939e73b3e621f0f3480817aeb-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0b6f128d45ad9117564bfd777621f1d7-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0a0df6f48b0119e5dd9ee987d19cc74d-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/c26beea29b2a8a6466e83af556538d06-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/bbed23913c66577e69c904d38d37e372-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/0c3df18deac19d0db05f65c1d91594b2-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/b058f38b17055b9f0da24bd6bb794d0a-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/6cce355328165093dd9c8849a0444cb7-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/7dab58bcd2fc832f69dd2b2cc688633b-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/c326576795b96f899b413e440c5723e8-cc_ft_1536.jpg"
+      ],
+      "lat": 37.779034,
+      "lng": -122.44377,
+      "snippet": "2101 Turk St #4, San Francisco, CA 94115 | $4395/mo | 1bd/1ba | 725 sqft",
+      "extractor": "trulia_next_data",
+      "gate_decision": "PASS",
+      "auto_watchouts": [],
+      "adjusted_all_in_rent": 4395,
+      "id": "addr:2101 turk st #4",
+      "dedup_key": "addr:2101 turk st #4",
+      "is_new_today": true,
+      "status": "NEW",
+      "first_seen": "2026-12-04",
+      "image_url": "https://photos.zillowstatic.com/fp/59f8bff02333b1aa6e3954cac750b95c-cc_ft_1536.jpg",
+      "urls": [
+        {
+          "source": "Trulia SF",
+          "url": "https://www.trulia.com/home/2101-turk-st-4-san-francisco-ca-94115-466679218"
+        }
+      ],
+      "neighborhood": "NoPa",
+      "neighborhood_tier": "Tier 1",
+      "why_ranked_here": "NoPa 1BR (725 sq ft, $4,395/mo, 12 photos)",
+      "price_drop_amount": null,
+      "score": 66,
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 20,
+        "character_era_light": 0.0,
+        "pre_1979": false,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 3.0,
+        "provenance": 4,
+        "known_sqft_bonus": 2,
+        "photo_count": 12,
+        "raw_score": 66.0,
+        "final_score": 66
+      },
+      "eas_nhood": "Lone Mountain/USF",
+      "legacy_ids": [
+        "url:https://trulia.com/home/2101-turk-st-4-san-francisco-ca-94115-466679218"
+      ],
+      "last_seen": "2026-12-04",
+      "rank": 131
     },
     {
       "address": "85 Henry St #8, San Francisco, CA 94114",
@@ -10800,7 +10969,7 @@
       "is_new_today": false,
       "dedup_key": "addr:85 henry st #8",
       "id": "addr:85 henry st #8",
-      "rank": 130,
+      "rank": 132,
       "price_drop_amount": null,
       "eas_nhood": "Castro/Upper Market",
       "lat": 37.766457,
@@ -10827,6 +10996,95 @@
         "final_score": 66
       },
       "year_built": 1900
+    },
+    {
+      "id": "addr:2055 sacramento st #805",
+      "dedup_key": "addr:2055 sacramento st #805",
+      "title": "2055 Sacramento St",
+      "address": "2055 sacramento st #805, San Francisco, CA",
+      "price": 5100,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 612,
+      "source": "Rent.com SF",
+      "sources": [
+        "Rent.com SF",
+        "IRIS Rents (Brick + Timber)"
+      ],
+      "url": "https://www.irisrents.com/apartments/6633",
+      "urls": [
+        {
+          "source": "IRIS Rents (Brick + Timber)",
+          "url": "https://www.irisrents.com/apartments/6633"
+        },
+        {
+          "source": "Rent.com SF",
+          "url": "https://www.rent.com/apartment/2055-sacramento-street-san-francisco-ca-lc6489656"
+        }
+      ],
+      "images": [
+        "https://i.rent.com/t_3x2_fixed_webp_lg/a40aed363814abd511b7c03f2187fb9a",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/20dfe8753a385d11943ebef345fbcd2b",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/508b2823b5b1dc3abc6e1892befed66e",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/cf2e370766e71c1896ebe5dd9aac311b",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/1e9b513c6f611a445dd7691b760b273d",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/effe94bf19d4d9a7457239cb4063355e",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/5792a4c453c56370733666b44ea90b9c",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/fe0cd3b74a4fba908a852f7c0bec8900",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/a8e46b34360510c350a3aa9462b0b3a1",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/1b0569d646b75f07f3d4602b09c470ee",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/56df68f58532412d387aed849f39ce21",
+        "https://i.rent.com/t_3x2_fixed_webp_lg/195e7ceab1b088e6c6481b3f700b34f8",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/4e2b4ffd559e413e9960b97e26beebfc_1920w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/580331386a2a488181530bcf1d299bdd_1920w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/6de458faf5004deda95f43f8aa649e9d_1920w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/ebe73129cab040b9a5ae771a0b296050_1920w.webp?",
+        "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/280ec51d640942839677ca60b4b99fc1_1920w.webp?"
+      ],
+      "image_url": "https://i.rent.com/t_3x2_fixed_webp_lg/a40aed363814abd511b7c03f2187fb9a",
+      "lat": 37.790724,
+      "lng": -122.42679,
+      "neighborhood": "Pacific Heights",
+      "status": "ALREADY_SEEN",
+      "previous_price": 5540,
+      "description": "2055 Sacramento St, San Francisco, CA 94109 | $4900/mo | 1bd/1ba | 612 sqft | Nestled in the heart of Pacific Heights, 2055 Sacramento blends classic San Francisco architecture with modern conveniences and neighborhood charm. This pet-friendly apartment offers amenities including an onsite resident manager, elevator access, and secured entry via intercom. Residents enjoy a serene courtyard and shared backyard, perf | Unit: Central air | Building: Elevator, Garage, Garden, Laundry in building, Storage space",
+      "available_date": "",
+      "first_seen": "2026-12-01",
+      "rent_control": "Yes (built 1975 - pre-1979 SF Rent Ordinance)",
+      "neighborhood_tier": "Tier 2",
+      "score": 66,
+      "rank": 133,
+      "watchouts": "Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). Adjusted all-in rent est. $5,225/mo (base $5,100 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
+      "adjusted_all_in_rent": 5225,
+      "price_drop_amount": null,
+      "eas_nhood": "Pacific Heights",
+      "legacy_ids": [
+        "url:https://irisrents.com/apartments/6633",
+        "addr:2055 sacramento st"
+      ],
+      "last_seen": "2026-12-04",
+      "is_new_today": false,
+      "move_in_date": "Now",
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 11,
+        "character_era_light": 8.0,
+        "pre_1979": true,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 1.5,
+        "provenance": 7,
+        "known_sqft_bonus": 2,
+        "photo_count": 17,
+        "raw_score": 66.5,
+        "final_score": 66
+      },
+      "why_ranked_here": "$5,100/mo 612 sq ft 1BR/1BA in Tier 2 Pacific Heights with verified rent control, offset by higher monthly rent.",
+      "year_built": 1975
     },
     {
       "source": "441 Hoffman - Upper Market (ApartmentList)",
@@ -10886,7 +11144,7 @@
       "id": "addr:441 hoffman",
       "is_new": true,
       "summary": "441 Hoffman, San Francisco, CA 94114 (Upper Market) | $3850/mo (12m) | 1bd/1ba",
-      "rank": 131,
+      "rank": 134,
       "urls": [
         {
           "source": "441 Hoffman - Upper Market (ApartmentList)",
@@ -10903,7 +11161,8 @@
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/124139838139fbd5613cd93ce0be1f34.jpg",
       "why_ranked_here": "$3,850/mo 1BR/1BA in Tier 2 Upper Market with verified rent control and target-range monthly rent.",
-      "neighborhood_tier": "Tier 1"
+      "neighborhood_tier": "Tier 1",
+      "status": "NEW"
     },
     {
       "address": "4479 17th St #2, San Francisco, CA 94114",
@@ -10976,7 +11235,7 @@
       "is_new_today": false,
       "dedup_key": "addr:4479 17th st #2",
       "id": "addr:4479 17th st #2",
-      "rank": 132,
+      "rank": 135,
       "price_drop_amount": null,
       "eas_nhood": "Castro/Upper Market",
       "lat": 37.761679,
@@ -11058,7 +11317,7 @@
       "first_seen": "2026-12-03",
       "neighborhood_tier": "Tier 1",
       "score": 64,
-      "rank": 133,
+      "rank": 136,
       "price_drop_amount": null,
       "last_seen": "2026-12-04",
       "is_new_today": false,
@@ -11158,7 +11417,7 @@
       ],
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
-      "rank": 134
+      "rank": 137
     },
     {
       "source": "Trulia SF",
@@ -11217,7 +11476,7 @@
       "id": "addr:8 buchanan st",
       "is_new": true,
       "summary": "8 Buchanan St, San Francisco, CA 94102 | $4200/mo | 1bd/1ba | 650 sqft",
-      "rank": 135,
+      "rank": 138,
       "neighborhood": "Mission Dolores",
       "neighborhood_tier": "Tier 1",
       "urls": [
@@ -11235,7 +11494,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://photos.zillowstatic.com/fp/6e77d776594e5ee2f4f0a17371b20557-cc_ft_1536.jpg",
-      "why_ranked_here": "$4,200/mo 650 sq ft 1BR/1BA in Tier 1 Mission Dolores with target-range monthly rent, offset by non-rent-controlled status."
+      "why_ranked_here": "$4,200/mo 650 sq ft 1BR/1BA in Tier 1 Mission Dolores with target-range monthly rent, offset by non-rent-controlled status.",
+      "status": "NEW"
     },
     {
       "score": 64,
@@ -11289,7 +11549,7 @@
       ],
       "dedup_key": "addr:162 chattanooga st",
       "first_seen": "2026-12-01",
-      "rank": 136,
+      "rank": 139,
       "id": "addr:162 chattanooga st",
       "lat": 37.754009,
       "lng": -122.426817,
@@ -11323,92 +11583,11 @@
         "raw_score": 63.5,
         "final_score": 64
       },
-      "year_built": 1896
+      "year_built": 1896,
+      "status_updated": "2026-12-04"
     },
     {
-      "address": "2175 Market St #509, San Francisco, CA 94114",
-      "title": "2175 Market St #509 - 1bd/1ba in Duboce Triangle / Castro",
-      "price": 4692,
-      "beds": 1,
-      "baths": 1,
-      "sqft": 509,
-      "neighborhood": "Duboce Triangle / Castro",
-      "neighborhood_tier": "Tier 2",
-      "score": 64,
-      "laundry": "In-unit W/D",
-      "parking": "Garage parking available",
-      "rent_control": "No (built 2015 - post-1979 Costa-Hawkins)",
-      "move_in_date": "Now",
-      "light_and_character": "Modern Duboce Triangle / Castro 1BR with sleek kitchen, in-unit W/D, and roof deck",
-      "wfh_fit": "Verify desk layout",
-      "why_ranked_here": "Modern Duboce Triangle / Castro 1BR with sleek kitchen, in-unit W/D, and roof deck",
-      "watchouts": "",
-      "all_in_note": "Verify utilities/fees on direct listing",
-      "source": "ApartmentList (2175 Market)",
-      "urls": [
-        {
-          "source": "ApartmentList (2175 Market)",
-          "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market"
-        }
-      ],
-      "images": [
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/d41df155de570692c345a00fa29bf815.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/6cb2b0a0c84ba83fed5750696806126c.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/a499b242fe9df50e1c52db299275b29d.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/239b26a9f7fa8f824116364bd880abf6.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/78dbaf9ae65dae92602a21d7c611b1cb.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/59e23dc857a646189689c8d57a94b4d0.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/07fdf24fab6334d2f12787553cb86d72.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/fabeae4a5dba500a087b6197f8b7f86f.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/f90a6844b2118a00714066e8c4f73bbd.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/3a0165779c1f65c03ef9da78b7885a2b.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/0f2c6d8051503d1001308e41ce3464e3.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/1659ed09068d3e8eaa0b1a1b5f2694bc.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/f1984613dcf27eede54d91e620f8056c.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/2fbc13b6387550fed2e935bcb29f8124.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/8fd5cdc4eb283e315ca2ed51e1714bc5.jpg",
-        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/27e20e8c4e7b0bf08ed3e2ef5b0c5a3a.jpg"
-      ],
-      "status": "PRICE_DROP",
-      "first_seen": "2026-12-03",
-      "last_seen": "2026-12-04",
-      "is_new_today": true,
-      "dedup_key": "addr:2175 market st #509",
-      "id": "addr:2175 market st #509",
-      "rank": 137,
-      "price_drop_amount": null,
-      "eas_nhood": "Castro/Upper Market",
-      "lat": 37.766502,
-      "lng": -122.429865,
-      "legacy_ids": [
-        "url:https://apartmentlist.com/ca/san-francisco/2175-market"
-      ],
-      "liveness_status": "ACTIVE",
-      "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market",
-      "previous_price": 4732,
-      "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/d41df155de570692c345a00fa29bf815.jpg",
-      "score_breakdown": {
-        "neighborhood": 37,
-        "neighborhood_base": 33,
-        "neighborhood_tier": "tier1a",
-        "spatial_bonus": 4,
-        "price": 16,
-        "character_era_light": 0.0,
-        "pre_1979": false,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": true,
-        "boutique_loft": false,
-        "livability": 3.5,
-        "provenance": 6,
-        "known_sqft_bonus": 2,
-        "photo_count": 16,
-        "raw_score": 64.5,
-        "final_score": 64
-      },
-      "year_built": 2015
-    },
-    {
-      "rank": 138,
+      "rank": 140,
       "score": 64,
       "status": "NEW",
       "price_drop_amount": null,
@@ -11546,7 +11725,7 @@
         "addr:2055 sacramento st"
       ],
       "last_seen": "2026-12-04",
-      "rank": 139,
+      "rank": 141,
       "image_url": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/a8b46618588447459ac221310962d033_1920w.webp?",
       "score_breakdown": {
         "neighborhood": 37,
@@ -11615,7 +11794,7 @@
       "rent_control": "No (built 1959 SFH/condo - Costa-Hawkins exempt)",
       "neighborhood_tier": "Tier 1",
       "score": 63,
-      "rank": 140,
+      "rank": 142,
       "watchouts": "Van Ness West Edge corridor - verify immediate block feel. Van Ness Ave edge corridor (west of -122.4198) - verify immediate block feel.",
       "price_drop_amount": null,
       "eas_nhood": "Hayes Valley",
@@ -11691,7 +11870,7 @@
       "is_new_today": false,
       "dedup_key": "addr:1123 stanyan st #1",
       "id": "addr:1123 stanyan st #1",
-      "rank": 141,
+      "rank": 143,
       "price_drop_amount": null,
       "eas_nhood": "Inner Sunset",
       "lat": 37.763927,
@@ -11782,7 +11961,7 @@
       "id": "addr:1542 baker st",
       "is_new": true,
       "summary": "1542 Baker Street, San Francisco, CA 94115 (Lower Pacific Heights) | $2695/mo (12m) | 1bd/1ba",
-      "rank": 142,
+      "rank": 144,
       "urls": [
         {
           "source": "1542 Baker St - Lower Pacific Heights (ApartmentList)",
@@ -11800,7 +11979,8 @@
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/bd236c98b8b50c7c30cc2c1238dbcea1.jpg",
       "why_ranked_here": "$2,695/mo 1BR/1BA in Tier 2 Lower Pacific Heights with below-target monthly rent.",
       "rent_control": "Yes (built 1914 - pre-1979 SF Rent Ordinance)",
-      "year_built": 1914
+      "year_built": 1914,
+      "status": "NEW"
     },
     {
       "id": "addr:1117 geary blvd #406",
@@ -11859,7 +12039,7 @@
       "available_date": "Now",
       "first_seen": "2026-12-03",
       "score": 62,
-      "rank": 143,
+      "rank": 145,
       "neighborhood_tier": "Tier 2",
       "watchouts": "Van Ness West Edge corridor - verify immediate block feel. Van Ness Ave edge corridor (west of -122.4198) - verify immediate block feel.",
       "price_drop_amount": null,
@@ -11944,7 +12124,7 @@
       "id": "addr:783 treat ave",
       "is_new": true,
       "summary": "783 Treat Ave, San Francisco, CA 94110 | $3000/mo | 1bd/1ba | 538 sqft",
-      "rank": 144,
+      "rank": 146,
       "neighborhood": "Mission",
       "neighborhood_tier": "Tier 2",
       "urls": [
@@ -11962,7 +12142,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://photos.zillowstatic.com/fp/98fcbd4f15f01d314668ec09c5e33822-cc_ft_1536.jpg",
-      "why_ranked_here": "$3,000/mo 538 sq ft 1BR/1BA in Tier 2 Mission with verified rent control, offset by compact footprint."
+      "why_ranked_here": "$3,000/mo 538 sq ft 1BR/1BA in Tier 2 Mission with verified rent control, offset by compact footprint.",
+      "status": "NEW"
     },
     {
       "dedup_key": "addr:901 valencia st",
@@ -12031,13 +12212,95 @@
         "raw_score": 62.0,
         "final_score": 62
       },
-      "rank": 145,
+      "rank": 147,
       "eas_nhood": "Mission",
       "id": "addr:901 valencia st",
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$3,186/mo 1BR/1BA in Tier 1 Mission with verified rent control and below-target monthly rent.",
       "neighborhood_tier": "Tier 2"
+    },
+    {
+      "source": "Craigslist SF",
+      "source_id": "craigslist_sf",
+      "title": "Welcome home to 2211 California Street #407! Just steps from vibrant F",
+      "address": "Welcome home to 2211 California Street #407! Just steps from vibrant F",
+      "neighborhood": "San Francisco CA",
+      "price": 3200,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 615,
+      "url": "https://www.craigslist.org/view/d/san-francisco-welcome-home-to-2211/rRNzBn6Aik1aV7vJQqUuu2",
+      "image": "https://images.craigslist.org/00b0b_djs2MPbQA4f_0oc0g7_1200x900.jpg",
+      "images": [
+        "https://images.craigslist.org/00b0b_djs2MPbQA4f_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00t0t_dzsoVMcXvYd_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00g0g_h37zBXlRYJh_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00Y0Y_2SrOCFsYn0m_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00000_3z7hIslT64n_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00707_9cIX8JJZalG_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00D0D_4cgG8hYaLOa_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00b0b_kn7KZ7dkzzv_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00H0H_kXJ0hUIkZdm_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00J0J_efCL6ofzWIf_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/01515_jPfweX2e3i6_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00D0D_cX204xhyWbW_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00J0J_fHHYx7crmpP_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00m0m_eXWtU7qziWW_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00808_jNRDX5nKz5G_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00h0h_8AzlitbIPou_0oc0g7_1200x900.jpg",
+        "https://images.craigslist.org/00p0p_3i2vdcyOMcz_0oc0g7_1200x900.jpg"
+      ],
+      "lat": 37.789302,
+      "lng": -122.430717,
+      "snippet": "Welcome home to 2211 California Street #407! Just steps from vibrant F | $3200/mo | San Francisco CA | Welcome home to 2211 California Street #407! Just steps from vibrant Fillmore street and majestic Alta Plaza Park, this stylish and sunny TOP floor corner unit is perfectly situated in a boutique Pacific Heights elevator building. The inviting entry opens to a large open living & dining room that is bathed in light from from a wall of south-facing windows that offer breathtaking 180 degree views. A breakfast bar and kitchen pass-thru lead to the remodeled kitchen (quartz counters, stainless | 1BR / 1Ba, 615ft2, rent period:, monthly, cats are OK - purrr",
+      "extractor": "craigslist_html_jsonld",
+      "gate_decision": "FLAG",
+      "auto_watchouts": [
+        "Inclusionary MOHCD/DAHLIA mixed-income building priced <= $3,738 (1BR AMI max) - verify market-rate unit."
+      ],
+      "adjusted_all_in_rent": 3200,
+      "description": "Welcome home to 2211 California Street #407! Just steps from vibrant Fillmore street and majestic Alta Plaza Park, this stylish and sunny TOP floor corner unit is perfectly situated in a boutique Pacific Heights elevator building. The inviting entry opens to a large open living & dining room that is bathed in light from from a wall of south-facing windows that offer breathtaking 180 degree views. A breakfast bar and kitchen pass-thru lead to the remodeled kitchen (quartz counters, stainless | 1BR / 1Ba, 615ft2, rent period:, monthly, cats are OK - purrr",
+      "id": "addr:2211 california st #407",
+      "dedup_key": "addr:2211 california st #407",
+      "is_new_today": true,
+      "status": "NEW",
+      "first_seen": "2026-12-04",
+      "image_url": "https://images.craigslist.org/00b0b_djs2MPbQA4f_0oc0g7_1200x900.jpg",
+      "urls": [
+        {
+          "source": "Craigslist SF",
+          "url": "https://www.craigslist.org/view/d/san-francisco-welcome-home-to-2211/rRNzBn6Aik1aV7vJQqUuu2"
+        }
+      ],
+      "neighborhood_tier": "Tier 2",
+      "why_ranked_here": "San Francisco CA 1BR (615 sq ft, $3,200/mo, 17 photos)",
+      "price_drop_amount": null,
+      "score": 62,
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 17,
+        "character_era_light": 0.0,
+        "pre_1979": false,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 1.5,
+        "provenance": 4,
+        "known_sqft_bonus": 2,
+        "photo_count": 17,
+        "raw_score": 61.5,
+        "final_score": 62
+      },
+      "watchouts": "Inclusionary MOHCD/DAHLIA mixed-income building priced <= $3,738 (1BR AMI max) - verify market-rate unit.",
+      "legacy_ids": [
+        "url:https://craigslist.org/view/d/san-francisco-welcome-home-to-2211/rRNzBn6Aik1aV7vJQqUuu2"
+      ],
+      "last_seen": "2026-12-04",
+      "rank": 148
     },
     {
       "score": 62,
@@ -12075,7 +12338,7 @@
       ],
       "dedup_key": "url:https://craigslist.org/view/d/san-francisco-walk-to-ucsf-bedroom-bath/sDyLoKAaqALabamcPh8CWp",
       "first_seen": "2026-11-30",
-      "rank": 146,
+      "rank": 149,
       "id": "url:https://craigslist.org/view/d/san-francisco-walk-to-ucsf-bedroom-bath/sDyLoKAaqALabamcPh8CWp",
       "lat": 37.764218,
       "lng": -122.454362,
@@ -12176,13 +12439,95 @@
         "raw_score": 62.0,
         "final_score": 62
       },
-      "rank": 147,
+      "rank": 150,
       "eas_nhood": "Mission",
       "id": "addr:3448 18th st",
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$4,550/mo 1BR/1BA in Tier 1 Mission with target-range monthly rent, offset by non-rent-controlled status.",
       "neighborhood_tier": "Tier 2"
+    },
+    {
+      "address": "2175 Market St #509, San Francisco, CA 94114",
+      "title": "2175 Market St #509 - 1bd/1ba in Duboce Triangle / Castro",
+      "price": 4692,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 509,
+      "neighborhood": "Duboce Triangle / Castro",
+      "neighborhood_tier": "Tier 2",
+      "score": 62,
+      "laundry": "In-unit W/D",
+      "parking": "Garage parking available",
+      "rent_control": "No (built 2015 - post-1979 Costa-Hawkins)",
+      "move_in_date": "Now",
+      "light_and_character": "Modern Duboce Triangle / Castro 1BR with sleek kitchen, in-unit W/D, and roof deck",
+      "wfh_fit": "Verify desk layout",
+      "why_ranked_here": "Modern Duboce Triangle / Castro 1BR with sleek kitchen, in-unit W/D, and roof deck",
+      "watchouts": "",
+      "all_in_note": "Verify utilities/fees on direct listing",
+      "source": "ApartmentList (2175 Market)",
+      "urls": [
+        {
+          "source": "ApartmentList (2175 Market)",
+          "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market"
+        }
+      ],
+      "images": [
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/d41df155de570692c345a00fa29bf815.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/6cb2b0a0c84ba83fed5750696806126c.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/a499b242fe9df50e1c52db299275b29d.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/239b26a9f7fa8f824116364bd880abf6.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/78dbaf9ae65dae92602a21d7c611b1cb.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/59e23dc857a646189689c8d57a94b4d0.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/07fdf24fab6334d2f12787553cb86d72.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/fabeae4a5dba500a087b6197f8b7f86f.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/f90a6844b2118a00714066e8c4f73bbd.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/3a0165779c1f65c03ef9da78b7885a2b.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/0f2c6d8051503d1001308e41ce3464e3.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/1659ed09068d3e8eaa0b1a1b5f2694bc.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/f1984613dcf27eede54d91e620f8056c.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/2fbc13b6387550fed2e935bcb29f8124.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/8fd5cdc4eb283e315ca2ed51e1714bc5.jpg",
+        "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/27e20e8c4e7b0bf08ed3e2ef5b0c5a3a.jpg"
+      ],
+      "status": "ALREADY_SEEN",
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-04",
+      "is_new_today": false,
+      "dedup_key": "addr:2175 market st #509",
+      "id": "addr:2175 market st #509",
+      "rank": 151,
+      "price_drop_amount": null,
+      "eas_nhood": "Castro/Upper Market",
+      "lat": 37.766502,
+      "lng": -122.429865,
+      "legacy_ids": [
+        "url:https://apartmentlist.com/ca/san-francisco/2175-market"
+      ],
+      "liveness_status": "ACTIVE",
+      "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market",
+      "previous_price": 4732,
+      "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/d41df155de570692c345a00fa29bf815.jpg",
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 16,
+        "character_era_light": 0.0,
+        "pre_1979": false,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": true,
+        "boutique_loft": false,
+        "livability": 3.5,
+        "provenance": 4,
+        "known_sqft_bonus": 2,
+        "photo_count": 16,
+        "raw_score": 62.5,
+        "final_score": 62
+      },
+      "year_built": 2015
     },
     {
       "status": "NEW",
@@ -12240,7 +12585,7 @@
       "dedup_key": "addr:135 valencia st",
       "lat": 37.771237,
       "lng": -122.422301,
-      "rank": 148,
+      "rank": 152,
       "price_drop_amount": null,
       "eas_nhood": "Mission",
       "legacy_ids": [
@@ -12339,7 +12684,7 @@
         "raw_score": 61.0,
         "final_score": 61
       },
-      "rank": 149,
+      "rank": 153,
       "eas_nhood": "Hayes Valley",
       "id": "addr:188 octavia st",
       "first_seen": "2026-12-03",
@@ -12408,7 +12753,7 @@
       "id": "addr:1944 webster st #1",
       "is_new": true,
       "summary": "1944 Webster Street #1, San Francisco, CA 94115 (Pacific Heights) | $4500/mo (12m) | 1bd/1ba",
-      "rank": 150,
+      "rank": 154,
       "urls": [
         {
           "source": "1944 Webster St #1 - Pacific Heights (ApartmentList)",
@@ -12424,7 +12769,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/1054598d4720e69cf23aba3fd7edaecd.jpg",
-      "why_ranked_here": "$4,500/mo 1BR/1BA in Tier 2 Pacific Heights with target-range monthly rent, offset by non-rent-controlled status."
+      "why_ranked_here": "$4,500/mo 1BR/1BA in Tier 2 Pacific Heights with target-range monthly rent, offset by non-rent-controlled status.",
+      "status": "NEW"
     },
     {
       "source": "Fifteen Fifty - 1550 Mission St (Related Rentals)",
@@ -12500,7 +12846,7 @@
         "raw_score": 61.0,
         "final_score": 61
       },
-      "rank": 151,
+      "rank": 155,
       "watchouts": "National REIT corporate apartment building (non-rent-controlled; verify 12-month all-in price with mandatory RUBS/amenity fees and annual renewal hike policy).",
       "urls": [
         {
@@ -12516,7 +12862,8 @@
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-04",
       "is_new_today": false,
-      "why_ranked_here": "$4,850/mo 1BR/1BA in Tier 2 Mission with rent above the $4,550 target range."
+      "why_ranked_here": "$4,850/mo 1BR/1BA in Tier 2 Mission with rent above the $4,550 target range.",
+      "status": "NEW"
     },
     {
       "source": "574 Castro St - Castro (ApartmentList)",
@@ -12581,7 +12928,7 @@
       "summary": "574 Castro Street, San Francisco, CA 94114 (Castro) | $5000/mo (12m) | 2bd/1ba",
       "year_built": 1900,
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
-      "rank": 152,
+      "rank": 156,
       "urls": [
         {
           "source": "574 Castro St - Castro (ApartmentList)",
@@ -12597,7 +12944,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/33b364a26f860ed282b016a29a4bb431.jpg",
-      "why_ranked_here": "$5,000/mo 2BR/1BA in Tier 2 Castro with verified rent control, offset by higher monthly rent."
+      "why_ranked_here": "$5,000/mo 2BR/1BA in Tier 2 Castro with verified rent control, offset by higher monthly rent.",
+      "status": "NEW"
     },
     {
       "id": "url:https://engelvoelkers.com/us/en/exposes/AM-5512509",
@@ -12653,7 +13001,7 @@
       "first_seen": "2026-12-03",
       "neighborhood_tier": "Tier 1",
       "score": 61,
-      "rank": 153,
+      "rank": 157,
       "price_drop_amount": null,
       "last_seen": "2026-12-04",
       "is_new_today": false,
@@ -12734,7 +13082,7 @@
       "id": "addr:1635 pierce st #10",
       "is_new": true,
       "summary": "1635 Pierce Street #10, San Francisco, CA 94115 (Lower Pacific Heights) | $2595/mo (12m) | 1bd/1ba",
-      "rank": 154,
+      "rank": 158,
       "urls": [
         {
           "source": "1635 Pierce St #10 - Lower Pacific Heights (ApartmentList)",
@@ -12749,7 +13097,8 @@
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/520a131fe819d34b8e2d83e04e97de0c.jpg",
       "why_ranked_here": "$2,595/mo 1BR/1BA in Tier 2 Lower Pacific Heights with below-target monthly rent.",
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
-      "year_built": 1900
+      "year_built": 1900,
+      "status": "NEW"
     },
     {
       "source": "Zumper Public Listables POST API (SF 1-2BR <=$5,500)",
@@ -12809,7 +13158,7 @@
       "id": "addr:3019 pine st #3023a",
       "is_new": true,
       "summary": "3019 Pine St #3023A, San Francisco, CA 94115 | Lower Pacific Heights | $3095/mo | 1bd/1.0ba | feed=tenant_cloud | Pine",
-      "rank": 155,
+      "rank": 159,
       "urls": [
         {
           "source": "Zumper Public Listables POST API (SF 1-2BR <=$5,500)",
@@ -12825,7 +13174,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://img.zumpercdn.com/940089945/1280x960",
-      "why_ranked_here": "$3,095/mo 1BR/1BA in Tier 2 Lower Pacific Heights with verified rent control and below-target monthly rent."
+      "why_ranked_here": "$3,095/mo 1BR/1BA in Tier 2 Lower Pacific Heights with verified rent control and below-target monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "Omarshall, Inc.",
@@ -12888,7 +13238,7 @@
       "id": "addr:45 ord ct",
       "is_new": true,
       "summary": "For more information and a tour, please give us a call at OMarshall, Inc. 650.873.6844 45 Ord Court San Francisco, CA 94114 Welcome to this cozy and quaint rental property situated in the heart of San Francisco! This inviting 1-bedroom home features a spacious layout with a large bonus room that offers versatile space for your needs. The single bathroom is designed for comfort, complete ...",
-      "rank": 156,
+      "rank": 160,
       "watchouts": "Omarshall, Inc. (#02066937) maintains A+ BBB standing, but DO Anne Elizabeth Oliva (#00980260) had her broker license revoked July 2018 (H-12043 SF) for trust-fund handling violations before Dec 2022 reinstatement.",
       "urls": [
         {
@@ -12908,7 +13258,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://images.cdn.appfolio.com/omarshall/images/f23032a9-9658-4d1a-8dec-26d1c7019235/large.jpg",
-      "why_ranked_here": "$5,500/mo 1BR/1BA in Tier 2 Castro with non-rent-controlled status and higher monthly rent."
+      "why_ranked_here": "$5,500/mo 1BR/1BA in Tier 2 Castro with non-rent-controlled status and higher monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "Trulia SF",
@@ -12967,7 +13318,7 @@
       "id": "addr:743a elizabeth st #743a",
       "is_new": true,
       "summary": "743A Elizabeth St #743A, San Francisco, CA 94114 | $4200/mo | 1bd/1ba | 550 sqft",
-      "rank": 157,
+      "rank": 161,
       "neighborhood": "Noe Valley",
       "neighborhood_tier": "Tier 3",
       "urls": [
@@ -12982,7 +13333,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://photos.zillowstatic.com/fp/cbac03af88d21feec790e5c05797f900-cc_ft_1536.jpg",
-      "why_ranked_here": "$4,200/mo 550 sq ft 1BR/1BA in Tier 3 Noe Valley with verified rent control, offset by compact footprint and secondary neighborhood tier."
+      "why_ranked_here": "$4,200/mo 550 sq ft 1BR/1BA in Tier 3 Noe Valley with verified rent control, offset by compact footprint and secondary neighborhood tier.",
+      "status": "NEW"
     },
     {
       "id": "addr:2562 post st #201",
@@ -13028,7 +13380,7 @@
       "eas_nhood": "Presidio Heights",
       "last_seen": "2026-12-04",
       "year_built": 1965,
-      "rank": 158,
+      "rank": 162,
       "image_url": "https://photos.zillowstatic.com/fp/b5c3354d7726b1b5fadabcfa6681be47-cc_ft_1536.jpg",
       "score_breakdown": {
         "neighborhood": 28,
@@ -13123,7 +13475,7 @@
         "raw_score": 58.0,
         "final_score": 58
       },
-      "rank": 159,
+      "rank": 163,
       "eas_nhood": "Lone Mountain/USF",
       "id": "addr:22 terra vista ave",
       "first_seen": "2026-12-03",
@@ -13171,7 +13523,7 @@
       "rent_control": "Yes (built 1964 - pre-1979 SF Rent Ordinance)",
       "neighborhood_tier": "Tier 2",
       "score": 58,
-      "rank": 160,
+      "rank": 164,
       "price_drop_amount": null,
       "eas_nhood": "Western Addition",
       "legacy_ids": [
@@ -13266,7 +13618,7 @@
         "https://images.cdn.appfolio.com/eminvest/images/70b8b65a-2ed6-4704-9e41-58e6d57bdcb5/large.jpg",
         "https://images.cdn.appfolio.com/eminvest/images/0f41b4aa-99f5-4b49-97e0-4b81536312b0/large.jpg"
       ],
-      "rank": 161,
+      "rank": 165,
       "price_drop_amount": null,
       "dedup_key": "addr:639 lincoln way #4",
       "id": "addr:639 lincoln way #4",
@@ -13346,7 +13698,7 @@
       "dedup_key": "addr:670 8th ave #4",
       "lat": 37.779859,
       "lng": -122.46399,
-      "rank": 162,
+      "rank": 166,
       "price_drop_amount": null,
       "legacy_ids": [
         "addr:670 8th ave",
@@ -13438,7 +13790,7 @@
       "summary": "1310 Fulton Street #307, San Francisco, CA 94117 (Alamo Square / NOPA) | $3350/mo (12m) | 1bd/1ba",
       "year_built": 1989,
       "rent_control": "No (built 1989 - post-1979 Costa-Hawkins)",
-      "rank": 163,
+      "rank": 167,
       "urls": [
         {
           "source": "1310 Fulton St #307 - Alamo Square / NOPA (ApartmentList)",
@@ -13451,7 +13803,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/6a3759a24dc4628f3b195fbe0cb9c8e0.jpg",
-      "why_ranked_here": "$3,350/mo 1BR/1BA in Tier 1 Alamo Square / NOPA with below-target monthly rent, offset by non-rent-controlled status."
+      "why_ranked_here": "$3,350/mo 1BR/1BA in Tier 1 Alamo Square / NOPA with below-target monthly rent, offset by non-rent-controlled status.",
+      "status": "NEW"
     },
     {
       "source": "Zumper Public Listables POST API (SF 1-2BR <=$5,500)",
@@ -13513,7 +13866,7 @@
       "summary": "1700 California St, San Francisco, CA 94109 | Pacific Heights | $3525/mo | 1bd/1.0ba | feed=yardi | 1 Bedroom - Plan 10",
       "year_built": 1987,
       "rent_control": "No (built 1987 - post-1979 Costa-Hawkins)",
-      "rank": 164,
+      "rank": 168,
       "urls": [
         {
           "source": "Zumper Public Listables POST API (SF 1-2BR <=$5,500)",
@@ -13529,7 +13882,88 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://img.zumpercdn.com/374765368/1280x960",
-      "why_ranked_here": "$3,525/mo 1BR/1BA in Tier 2 Pacific Heights with below-target monthly rent, offset by non-rent-controlled status."
+      "why_ranked_here": "$3,525/mo 1BR/1BA in Tier 2 Pacific Heights with below-target monthly rent, offset by non-rent-controlled status.",
+      "status": "NEW"
+    },
+    {
+      "source": "Trulia SF",
+      "source_id": "trulia",
+      "title": "2000 Post St",
+      "address": "2000 Post St, San Francisco, CA 94115",
+      "price": 4447,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 625,
+      "url": "https://www.trulia.com/building/2000-post-2000-post-st-san-francisco-ca-94115-1001479629",
+      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/34c5dcc0afad33ed93f8d8a8f4715935-full.jpg",
+      "images": [
+        "https://photos.zillowstatic.com/fp/34c5dcc0afad33ed93f8d8a8f4715935-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/6daacf1369310067723cf5f2fd39bd77-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/98a43d0d43ead2fded4f45d2f40c9a02-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/f647d6375d63212b6435a45e6b5c2190-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/37cdccd3ef7393efbf4823f312fa57db-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/aa68ef2d20b295615af0b6b8dcd0eda4-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/5b9007bf4659a0599a324af0d30d2b00-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/88927b5c65d3b59d00b78eaed5f41d46-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/67937f05a09c17e93221704fc7cbd882-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/27a4a222012b066eee6379c5b8de7e92-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/696837ff59522de646edc283116aac9a-cc_ft_1536.jpg",
+        "https://photos.zillowstatic.com/fp/ed83d048d5317266fed8c702aca10759-cc_ft_1536.jpg"
+      ],
+      "lat": 37.785236,
+      "lng": -122.43545,
+      "snippet": "2000 Post St, San Francisco, CA 94115 | $4447/mo | 1bd/1ba | 625 sqft",
+      "extractor": "trulia_next_data",
+      "gate_decision": "FLAG",
+      "auto_watchouts": [
+        "UDR corporate REIT (WARNING: teaser lowestRent quotes require 14-month leases while 12-month leases can jump +$1,400/mo; always verify 12-month rentsMatrix + monthlyCharges)."
+      ],
+      "adjusted_all_in_rent": 4447,
+      "matched_operator": "udr",
+      "id": "addr:2000 post st",
+      "dedup_key": "addr:2000 post st",
+      "is_new_today": false,
+      "status": "NEW",
+      "first_seen": "2026-11-30",
+      "image_url": "https://photos.zillowstatic.com/fp/34c5dcc0afad33ed93f8d8a8f4715935-cc_ft_1536.jpg",
+      "urls": [
+        {
+          "source": "Trulia SF",
+          "url": "https://www.trulia.com/building/2000-post-2000-post-st-san-francisco-ca-94115-1001479629"
+        }
+      ],
+      "rent_control": "No (built 1987 - post-1979 Costa-Hawkins)",
+      "year_built": 1987,
+      "neighborhood": "Lower Pacific Heights",
+      "neighborhood_tier": "Tier 2",
+      "why_ranked_here": "Lower Pacific Heights 1BR (625 sq ft, built 1987, $4,447/mo, 12 photos)",
+      "price_drop_amount": null,
+      "score": 56,
+      "score_breakdown": {
+        "neighborhood": 28,
+        "neighborhood_base": 24,
+        "neighborhood_tier": "tier2",
+        "spatial_bonus": 4,
+        "price": 20,
+        "character_era_light": 0.0,
+        "pre_1979": false,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": true,
+        "boutique_loft": false,
+        "livability": 1.5,
+        "provenance": 4,
+        "known_sqft_bonus": 2,
+        "photo_count": 12,
+        "raw_score": 55.5,
+        "final_score": 56
+      },
+      "watchouts": "UDR corporate REIT (WARNING: teaser lowestRent quotes require 14-month leases while 12-month leases can jump +$1,400/mo; always verify 12-month rentsMatrix + monthlyCharges).",
+      "eas_nhood": "Japantown",
+      "legacy_ids": [
+        "url:https://trulia.com/building/2000-post-2000-post-st-san-francisco-ca-94115-1001479629"
+      ],
+      "last_seen": "2026-12-04",
+      "rank": 169
     },
     {
       "source": "San Francisco Life Real Estate (sanfranciscolife.co)",
@@ -13601,7 +14035,7 @@
       "summary": "Rental term: yearly | Address: 44 Woodward St.#1 Neighborhood: Mission City: San Francisco 2 BR 2 BA Style: Condo Parking: Included Lease Term: 1 year/1 month security deposit Located near Valencia Street, this bottom floor unit in a three unit building is in one of the Mission\u2019s hottest locations. Enjoy all that San Francisco has to offer and the vibrant Mission at your doorstep. BART, Muni, tech shuttles, and freeways are all very accessible. Close to shops, parks, restaurants, and coffee shops, the location has a Walk Score of 97, a Transit Score of 100, and a Bike Score of 98. Now you can truly have it all in one of San Francisco s most dynamic and vibrant locations. Cats & Dogs are negotiable. Home Features: 2 BR, 2.5 bathroom Open floor plan allows for flexible living Living area fea",
       "year_built": 2018,
       "rent_control": "No (built 2018 - post-1979 Costa-Hawkins)",
-      "rank": 165,
+      "rank": 170,
       "neighborhood": "Mission",
       "neighborhood_tier": "Tier 2",
       "urls": [
@@ -13619,7 +14053,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://sanfranciscolife.co/wp-content/uploads/2023/10/44Woodward-1Bath-1-scaled.jpg",
-      "why_ranked_here": "$5,000/mo 1,200 sq ft 2BR/2BA in Tier 2 Mission with generous floor space, offset by non-rent-controlled status and higher monthly rent."
+      "why_ranked_here": "$5,000/mo 1,200 sq ft 2BR/2BA in Tier 2 Mission with generous floor space, offset by non-rent-controlled status and higher monthly rent.",
+      "status": "NEW"
     },
     {
       "status": "NEW",
@@ -13673,7 +14108,7 @@
         "https://images.cdn.appfolio.com/wcpm/images/bbd224d0-f143-4440-a2e0-820e69533c84/large.jpg",
         "https://images.cdn.appfolio.com/wcpm/images/0ca6f2c8-e586-4f2f-9f0f-483eaf173c55/large.jpg"
       ],
-      "rank": 166,
+      "rank": 171,
       "price_drop_amount": null,
       "dedup_key": "addr:2950 fulton st #7",
       "id": "addr:2950 fulton st #7",
@@ -13770,7 +14205,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 167,
+      "rank": 172,
       "neighborhood_tier": "Tier 1",
       "price_drop_amount": null,
       "legacy_ids": [
@@ -13783,7 +14218,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/2bb2f40a864c40718cf99fd812bd3711_1536w.webp?",
-      "why_ranked_here": "$5,000/mo 1BR/1BA in Tier 1 Lower Haight with non-rent-controlled status and higher monthly rent."
+      "why_ranked_here": "$5,000/mo 1BR/1BA in Tier 1 Lower Haight with non-rent-controlled status and higher monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "J.Wavro Associates",
@@ -13843,7 +14279,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 168,
+      "rank": 173,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://jwavro.com/rentals/3309096/san-francisco-2br-harrison",
@@ -13856,7 +14292,8 @@
       "is_new_today": false,
       "move_in_date": "Now",
       "image_url": "https://static.letsrent.com/jaguar/1796161040713-8e467205b1-1796161040468canvas3606885819751329296.png",
-      "why_ranked_here": "$4,995/mo 2BR/1.5BA in Tier 2 Inner Mission with rent above the $4,550 target range."
+      "why_ranked_here": "$4,995/mo 2BR/1.5BA in Tier 2 Inner Mission with rent above the $4,550 target range.",
+      "status": "NEW"
     },
     {
       "source": "Ansel Apartments - 1699 Market St (ApartmentList)",
@@ -13919,7 +14356,7 @@
         "raw_score": 53.5,
         "final_score": 54
       },
-      "rank": 169,
+      "rank": 174,
       "urls": [
         {
           "source": "Ansel Apartments - 1699 Market St (ApartmentList)",
@@ -13935,7 +14372,8 @@
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-04",
       "is_new_today": false,
-      "why_ranked_here": "$5,442/mo 618 sq ft 1BR/1BA in Tier 1 Hayes Valley / Mission Dolores with non-rent-controlled status and higher monthly rent."
+      "why_ranked_here": "$5,442/mo 618 sq ft 1BR/1BA in Tier 1 Hayes Valley / Mission Dolores with non-rent-controlled status and higher monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "1347 Minna St - Mission District (ApartmentList)",
@@ -13995,7 +14433,7 @@
       "id": "addr:1347 minna st",
       "is_new": true,
       "summary": "1347 Minna Street, San Francisco, CA 94103 (Mission District) | $5495/mo (12m) | 2bd/2ba",
-      "rank": 170,
+      "rank": 175,
       "urls": [
         {
           "source": "1347 Minna St - Mission District (ApartmentList)",
@@ -14011,7 +14449,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/c22c8d0c40fa5a6e01ee2eeea9c6c278.jpg",
-      "why_ranked_here": "$5,495/mo 2BR/2BA in Tier 2 Mission District with non-rent-controlled status and higher monthly rent."
+      "why_ranked_here": "$5,495/mo 2BR/2BA in Tier 2 Mission District with non-rent-controlled status and higher monthly rent.",
+      "status": "NEW"
     },
     {
       "status": "NEW",
@@ -14074,7 +14513,7 @@
         "https://images.craigslist.org/00p0p_5ttZcF0470s_0x20m3_1200x900.jpg",
         "https://images.craigslist.org/00m0m_7fnVE8vO5qp_0x20m3_1200x900.jpg"
       ],
-      "rank": 171,
+      "rank": 176,
       "adjusted_all_in_rent": 4220,
       "price_drop_amount": null,
       "dedup_key": "addr:310 6th ave #25",
@@ -14173,7 +14612,7 @@
         "https://images.cdn.appfolio.com/eminvest/images/acbce592-822a-4d90-9e0a-a45c2b07e6ad/large.jpg",
         "https://images.cdn.appfolio.com/eminvest/images/bf830fba-0453-4052-b7c5-b0ace40b2389/large.jpg"
       ],
-      "rank": 172,
+      "rank": 177,
       "price_drop_amount": null,
       "dedup_key": "addr:371 5th ave",
       "id": "addr:371 5th ave",
@@ -14268,7 +14707,7 @@
         "https://images.cdn.appfolio.com/baypropertygroup/images/bc09ed94-9ec0-4c34-9660-e444d1fb11b8/large.jpg",
         "https://images.cdn.appfolio.com/baypropertygroup/images/a03db7d5-fcc7-4bed-b10c-83b1237a828f/large.jpg"
       ],
-      "rank": 173,
+      "rank": 178,
       "price_drop_amount": null,
       "dedup_key": "addr:3030 turk blvd #1",
       "id": "addr:3030 turk blvd #1",
@@ -14365,7 +14804,7 @@
       "is_new_today": false,
       "dedup_key": "addr:289 graystone ter #1",
       "id": "addr:289 graystone ter #1",
-      "rank": 174,
+      "rank": 179,
       "price_drop_amount": null,
       "eas_nhood": "Castro/Upper Market",
       "lat": 37.756909,
@@ -14452,7 +14891,7 @@
       ],
       "dedup_key": "addr:4155 cesar chavez st #17",
       "first_seen": "2026-11-30",
-      "rank": 175,
+      "rank": 180,
       "id": "addr:4155 cesar chavez st #17",
       "lat": 37.747178,
       "lng": -122.432577,
@@ -14554,7 +14993,7 @@
       "summary": "725 Florida Street #13, San Francisco, CA 94110 (Mission) | $4785/mo (12m) | 1bd/1.5ba",
       "year_built": 2000,
       "rent_control": "No (built 2000 - post-1979 Costa-Hawkins)",
-      "rank": 176,
+      "rank": 181,
       "urls": [
         {
           "source": "725 Florida St #13 - Mission (ApartmentList)",
@@ -14570,7 +15009,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/11a39bf69c3ed803ea882be78f0f641e.jpg",
-      "why_ranked_here": "$4,785/mo 1BR/1.5BA in Tier 2 Mission with non-rent-controlled status."
+      "why_ranked_here": "$4,785/mo 1BR/1.5BA in Tier 2 Mission with non-rent-controlled status.",
+      "status": "NEW"
     },
     {
       "address": "160 Gardenside Dr #402, San Francisco, CA 94131",
@@ -14631,7 +15071,7 @@
       "is_new_today": false,
       "dedup_key": "addr:160 gardenside dr #402",
       "id": "addr:160 gardenside dr #402",
-      "rank": 177,
+      "rank": 182,
       "price_drop_amount": null,
       "eas_nhood": "Twin Peaks",
       "lat": 37.754344,
@@ -14719,7 +15159,7 @@
       "id": "addr:845 noe st #3",
       "is_new": true,
       "summary": "845 Noe St #3, San Francisco, CA 94114 | $5195/mo | 1bd/1ba | 875 sqft",
-      "rank": 178,
+      "rank": 183,
       "neighborhood": "Noe Valley",
       "neighborhood_tier": "Tier 3",
       "urls": [
@@ -14737,7 +15177,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://photos.zillowstatic.com/fp/8d4788542a469a483106df4a027189c5-cc_ft_1536.jpg",
-      "why_ranked_here": "$5,195/mo 875 sq ft 1BR/1BA in Tier 3 Noe Valley with verified rent control, offset by higher monthly rent and secondary neighborhood tier."
+      "why_ranked_here": "$5,195/mo 875 sq ft 1BR/1BA in Tier 3 Noe Valley with verified rent control, offset by higher monthly rent and secondary neighborhood tier.",
+      "status": "NEW"
     },
     {
       "score": 48,
@@ -14790,7 +15231,7 @@
       ],
       "dedup_key": "addr:458 day st",
       "first_seen": "2026-11-30",
-      "rank": 179,
+      "rank": 184,
       "id": "addr:458 day st",
       "lat": 37.742717,
       "lng": -122.432368,
@@ -14886,7 +15327,7 @@
       "id": "addr:1300 dolores st",
       "is_new": true,
       "summary": "1300 Dolores Street, San Francisco, CA 94131 (Noe Valley) | $4300/mo (12m) | 2bd/1ba | 700 sqft",
-      "rank": 180,
+      "rank": 185,
       "urls": [
         {
           "source": "1300 Dolores St - Noe Valley (ApartmentList)",
@@ -14901,7 +15342,8 @@
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/219f00ef3aaa4e94508ace475b4ea07f.jpg",
       "why_ranked_here": "$4,300/mo 700 sq ft 2BR/1BA in Tier 3 Noe Valley with target-range monthly rent, offset by secondary neighborhood tier.",
       "rent_control": "Yes (built 1910 - pre-1979 SF Rent Ordinance)",
-      "year_built": 1910
+      "year_built": 1910,
+      "status": "NEW"
     },
     {
       "id": "addr:181 sanchez st",
@@ -14949,7 +15391,7 @@
         "url:https://irisrents.com/apartments/7072"
       ],
       "last_seen": "2026-12-04",
-      "rank": 181,
+      "rank": 186,
       "image_url": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/9223ac12e53449e794543571c5cf93bd_1920w.webp?",
       "score_breakdown": {
         "neighborhood": 37,
@@ -15010,7 +15452,7 @@
       "is_new_today": false,
       "dedup_key": "addr:4425 california st",
       "id": "addr:4425 california st",
-      "rank": 182,
+      "rank": 187,
       "price_drop_amount": null,
       "eas_nhood": "Inner Richmond",
       "lat": 37.784661,
@@ -15082,7 +15524,7 @@
       ],
       "dedup_key": "url:https://craigslist.org/view/d/san-francisco-great-br-1ba-quiet-bright/u3A6w3hF6XeiZBj4tTVmXY",
       "first_seen": "2026-11-30",
-      "rank": 183,
+      "rank": 188,
       "id": "url:https://craigslist.org/view/d/san-francisco-great-br-1ba-quiet-bright/u3A6w3hF6XeiZBj4tTVmXY",
       "lat": 37.782683,
       "lng": -122.456741,
@@ -15180,7 +15622,7 @@
       "is_new_today": false,
       "dedup_key": "addr:291 30th st #a",
       "id": "addr:291 30th st #a",
-      "rank": 184,
+      "rank": 189,
       "price_drop_amount": null,
       "eas_nhood": "Glen Park",
       "lat": 37.741866,
@@ -15263,7 +15705,7 @@
         "https://images.cdn.appfolio.com/hppm/images/e3660490-b66f-4155-b77e-2a144f56f439/large.png",
         "https://images.cdn.appfolio.com/hppm/images/178ad079-4329-4efd-b3a1-32a0fb36c202/large.png"
       ],
-      "rank": 185,
+      "rank": 190,
       "price_drop_amount": null,
       "dedup_key": "addr:137 crown ct #8",
       "id": "addr:137 crown ct #8",
@@ -15293,101 +15735,6 @@
         "raw_score": 46.5,
         "final_score": 46
       }
-    },
-    {
-      "dedup_key": "addr:31 29th st #a",
-      "legacy_ids": [
-        "url:https://facebook.com/marketplace/item/1141247931843704",
-        "addr:31 29th st",
-        "url:https://myintellirent.com/listings/1571720",
-        "url:https://redfin.com/CA/San-Francisco/31-29th-St-94110/unit-A/home/207133867"
-      ],
-      "address": "31 29th Street # A, San Francisco, CA 94110",
-      "raw_address": "31 29th Street # A, San Francisco, CA 94110",
-      "title": "31 29th Street # A",
-      "price": 4995,
-      "beds": 2,
-      "baths": 2,
-      "sqft": 900,
-      "neighborhood": "Noe Valley",
-      "snippet": "31 29th Street # A, San Francisco, CA 94110 | $4995/mo | 2bd/2ba | Avail Aug 25, 2026 | 31 29th St Unit A, San Francisco, CA 94110 | $4995/mo | 2bd/2.0ba | 950 sqft | feed=REDFIN_DIY | New, Popular | Enjoy comfortable city living in this inviting 2-bedroom, 2-bathroom apartment at 31 29th Street, Unit A, in San Francisco. With approximately 950 sq. ft. of living space, this home offers a...",
-      "sources": [
-        "MyIntellirent (www Main Silo)",
-        "Redfin Rental Search API v1 (SF 1-2BR <=$5,500)"
-      ],
-      "urls": [
-        {
-          "source": "MyIntellirent (www Main Silo)",
-          "url": "https://www.myintellirent.com/listings/1571720"
-        },
-        {
-          "source": "Facebook Marketplace",
-          "url": "https://www.facebook.com/marketplace/item/1141247931843704/"
-        },
-        {
-          "source": "Redfin Rental Search API v1 (SF 1-2BR <=$5,500)",
-          "url": "https://www.redfin.com/CA/San-Francisco/31-29th-St-94110/unit-A/home/207133867"
-        }
-      ],
-      "images": [
-        "data/img/6555a598089f/00_1862d37504.jpg",
-        "data/img/6555a598089f/01_eaeffb8899.jpg",
-        "data/img/6555a598089f/02_c95338c621.jpg",
-        "data/img/6555a598089f/03_e2de7641bf.jpg",
-        "data/img/6555a598089f/04_334e21abd5.jpg",
-        "data/img/6555a598089f/05_8a526d0053.jpg",
-        "data/img/6555a598089f/06_2231fa2f64.jpg",
-        "data/img/6555a598089f/07_a6b5eea837.jpg",
-        "data/img/6555a598089f/08_43b70f8e12.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/0_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/1_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/2_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/3_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/4_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/5_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/6_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/7_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/8_2.jpg"
-      ],
-      "source": "MyIntellirent (www Main Silo)",
-      "url": "https://www.myintellirent.com/listings/1571720",
-      "source_id": "myintellirent_www",
-      "move_in_date": "Now",
-      "lat": 37.743879,
-      "lng": -122.421571,
-      "extractor": "myintellirent_geojson",
-      "status": "ALREADY_SEEN",
-      "previous_price": 5200,
-      "price_drop_amount": 205,
-      "last_seen": "2026-12-04",
-      "rent_control": "Yes (built 1925 - pre-1979 SF Rent Ordinance)",
-      "year_built": 1925,
-      "first_seen": "2026-12-03",
-      "score": 46,
-      "score_breakdown": {
-        "neighborhood": 4,
-        "neighborhood_base": 4,
-        "neighborhood_tier": "tier3_geo_edge",
-        "spatial_bonus": 0,
-        "price": 16,
-        "character_era_light": 13.0,
-        "pre_1979": true,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
-        "boutique_loft": false,
-        "livability": 3.0,
-        "provenance": 8,
-        "known_sqft_bonus": 2,
-        "photo_count": 18,
-        "raw_score": 46.0,
-        "final_score": 46
-      },
-      "rank": 186,
-      "id": "addr:31 29th st #a",
-      "is_new_today": false,
-      "image_url": "data/img/6555a598089f/00_1862d37504.jpg",
-      "why_ranked_here": "$4,995/mo 900 sq ft 2BR/2BA in a Tier 3 area with verified rent control and generous floor space, offset by secondary neighborhood tier.",
-      "neighborhood_tier": "Tier 3"
     },
     {
       "source": "299 Cole St - Cole Valley / Haight (ApartmentList)",
@@ -15448,7 +15795,7 @@
       "id": "addr:299 cole st",
       "is_new": true,
       "summary": "299 Cole Street, San Francisco, CA 94117 (Cole Valley / Haight-Ashbury) | $3100/mo (12m) | 1bd/1ba",
-      "rank": 187,
+      "rank": 191,
       "urls": [
         {
           "source": "299 Cole St - Cole Valley / Haight (ApartmentList)",
@@ -15464,7 +15811,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/42988fdceb86bf5b61fb8c6aa3aa40de.jpg",
-      "why_ranked_here": "$3,100/mo 1BR/1BA in Tier 2 Cole Valley / Haight-Ashbury with below-target monthly rent."
+      "why_ranked_here": "$3,100/mo 1BR/1BA in Tier 2 Cole Valley / Haight-Ashbury with below-target monthly rent.",
+      "status": "NEW"
     },
     {
       "score": 45,
@@ -15520,7 +15868,7 @@
       ],
       "dedup_key": "addr:1805 10th ave",
       "first_seen": "2026-11-30",
-      "rank": 188,
+      "rank": 192,
       "id": "addr:1805 10th ave",
       "lat": 37.754444,
       "lng": -122.46691,
@@ -15558,7 +15906,8 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "year_built": 1953
+      "year_built": 1953,
+      "status_updated": "2026-12-04"
     },
     {
       "source": "MLSListings.com SF Rentals",
@@ -15634,7 +15983,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 189,
+      "rank": 193,
       "neighborhood_tier": "Tier 3",
       "price_drop_amount": null,
       "legacy_ids": [
@@ -15648,7 +15997,103 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://media.mlslmedia.com/property/MLSL/82067798/28e0469f06ab48f8914145ab8d5a96c3/2/1",
-      "why_ranked_here": "$4,400/mo 800 sq ft 2BR/1BA in Tier 3 Bernal Heights with target-range monthly rent, offset by non-rent-controlled status and secondary neighborhood tier."
+      "why_ranked_here": "$4,400/mo 800 sq ft 2BR/1BA in Tier 3 Bernal Heights with target-range monthly rent, offset by non-rent-controlled status and secondary neighborhood tier.",
+      "status": "NEW"
+    },
+    {
+      "dedup_key": "addr:31 29th st #a",
+      "legacy_ids": [
+        "url:https://facebook.com/marketplace/item/1141247931843704",
+        "addr:31 29th st",
+        "url:https://myintellirent.com/listings/1571720",
+        "url:https://redfin.com/CA/San-Francisco/31-29th-St-94110/unit-A/home/207133867"
+      ],
+      "address": "31 29th Street # A, San Francisco, CA 94110",
+      "raw_address": "31 29th Street # A, San Francisco, CA 94110",
+      "title": "31 29th Street # A",
+      "price": 4995,
+      "beds": 2,
+      "baths": 2,
+      "sqft": 900,
+      "neighborhood": "Noe Valley",
+      "snippet": "31 29th Street # A, San Francisco, CA 94110 | $4995/mo | 2bd/2ba | Avail Aug 25, 2026 | 31 29th St Unit A, San Francisco, CA 94110 | $4995/mo | 2bd/2.0ba | 950 sqft | feed=REDFIN_DIY | New, Popular | Enjoy comfortable city living in this inviting 2-bedroom, 2-bathroom apartment at 31 29th Street, Unit A, in San Francisco. With approximately 950 sq. ft. of living space, this home offers a...",
+      "sources": [
+        "MyIntellirent (www Main Silo)",
+        "Redfin Rental Search API v1 (SF 1-2BR <=$5,500)"
+      ],
+      "urls": [
+        {
+          "source": "MyIntellirent (www Main Silo)",
+          "url": "https://www.myintellirent.com/listings/1571720"
+        },
+        {
+          "source": "Facebook Marketplace",
+          "url": "https://www.facebook.com/marketplace/item/1141247931843704/"
+        },
+        {
+          "source": "Redfin Rental Search API v1 (SF 1-2BR <=$5,500)",
+          "url": "https://www.redfin.com/CA/San-Francisco/31-29th-St-94110/unit-A/home/207133867"
+        }
+      ],
+      "images": [
+        "data/img/6555a598089f/00_1862d37504.jpg",
+        "data/img/6555a598089f/01_eaeffb8899.jpg",
+        "data/img/6555a598089f/02_c95338c621.jpg",
+        "data/img/6555a598089f/03_e2de7641bf.jpg",
+        "data/img/6555a598089f/04_334e21abd5.jpg",
+        "data/img/6555a598089f/05_8a526d0053.jpg",
+        "data/img/6555a598089f/06_2231fa2f64.jpg",
+        "data/img/6555a598089f/07_a6b5eea837.jpg",
+        "data/img/6555a598089f/08_43b70f8e12.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/0_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/1_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/2_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/3_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/4_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/5_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/6_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/7_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c3870c69-27e1-45da-9a34-ea3733ba9f51/bigphoto/8_2.jpg"
+      ],
+      "source": "MyIntellirent (www Main Silo)",
+      "url": "https://www.myintellirent.com/listings/1571720",
+      "source_id": "myintellirent_www",
+      "move_in_date": "Now",
+      "lat": 37.743879,
+      "lng": -122.421571,
+      "extractor": "myintellirent_geojson",
+      "status": "ALREADY_SEEN",
+      "previous_price": 5200,
+      "price_drop_amount": null,
+      "last_seen": "2026-12-04",
+      "rent_control": "Yes (built 1925 - pre-1979 SF Rent Ordinance)",
+      "year_built": 1925,
+      "first_seen": "2026-12-03",
+      "score": 45,
+      "score_breakdown": {
+        "neighborhood": 4,
+        "neighborhood_base": 4,
+        "neighborhood_tier": "tier3_geo_edge",
+        "spatial_bonus": 0,
+        "price": 16,
+        "character_era_light": 13.0,
+        "pre_1979": true,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 3.0,
+        "provenance": 7,
+        "known_sqft_bonus": 2,
+        "photo_count": 18,
+        "raw_score": 45.0,
+        "final_score": 45
+      },
+      "rank": 194,
+      "id": "addr:31 29th st #a",
+      "is_new_today": false,
+      "image_url": "data/img/6555a598089f/00_1862d37504.jpg",
+      "why_ranked_here": "$4,995/mo 900 sq ft 2BR/2BA in a Tier 3 area with verified rent control and generous floor space, offset by secondary neighborhood tier.",
+      "neighborhood_tier": "Tier 3"
     },
     {
       "address": "3930 24th St #14, San Francisco, CA 94114",
@@ -15695,7 +16140,7 @@
       "is_new_today": false,
       "dedup_key": "addr:3930 24th st #14",
       "id": "addr:3930 24th st #14",
-      "rank": 190,
+      "rank": 195,
       "price_drop_amount": null,
       "eas_nhood": "Noe Valley",
       "lat": 37.751758,
@@ -15782,7 +16227,7 @@
         "data/img/b36fcd7a3b37/09_d1d04798a2.jpg",
         "data/img/b36fcd7a3b37/10_14785af371.jpg"
       ],
-      "rank": 191,
+      "rank": 196,
       "price_drop_amount": null,
       "dedup_key": "addr:239 2nd ave #1",
       "id": "addr:239 2nd ave #1",
@@ -15850,7 +16295,7 @@
       ],
       "dedup_key": "addr:1566 church st",
       "first_seen": "2026-12-01",
-      "rank": 192,
+      "rank": 197,
       "id": "addr:1566 church st",
       "lat": 37.745727,
       "lng": -122.427085,
@@ -15886,7 +16331,7 @@
       "year_built": 1924
     },
     {
-      "rank": 193,
+      "rank": 198,
       "score": 44,
       "status": "NEW",
       "price_drop_amount": null,
@@ -16049,7 +16494,7 @@
       "id": "addr:285 30th st #a",
       "is_new": true,
       "summary": "285 30th St Unit A, San Francisco, CA 94131 | $4750/mo | 2bd/1.0ba | 790 sqft | feed=AVAIL | Open House this Sunday 11/22 from 11-11:30am PST. Enjoy classic San Francisco living in the heart of Noe Valley, one of the city's most sought-after neighborhoods. This 2-bedroom, 1-bath rental puts...",
-      "rank": 194,
+      "rank": 199,
       "neighborhood_tier": "Tier 3",
       "urls": [
         {
@@ -16066,10 +16511,11 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/0_6.jpg",
-      "why_ranked_here": "$4,750/mo 790 sq ft 2BR/1BA in Tier 3 Noe Valley with verified rent control, offset by secondary neighborhood tier."
+      "why_ranked_here": "$4,750/mo 790 sq ft 2BR/1BA in Tier 3 Noe Valley with verified rent control, offset by secondary neighborhood tier.",
+      "status": "NEW"
     },
     {
-      "rank": 195,
+      "rank": 200,
       "score": 44,
       "status": "NEW",
       "price_drop_amount": null,
@@ -16204,7 +16650,7 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "rank": 196,
+      "rank": 201,
       "eas_nhood": "Inner Sunset",
       "id": "addr:236 ortega st",
       "first_seen": "2026-12-03",
@@ -16274,7 +16720,7 @@
       "id": "addr:375 bocana st",
       "is_new": true,
       "summary": "375 Bocana Street #top floor, San Francisco, CA 94110 (Holly Park) | $3995/mo (12m) | 2bd/1ba",
-      "rank": 197,
+      "rank": 202,
       "urls": [
         {
           "source": "375 Bocana St #top floor - Holly Park (ApartmentList)",
@@ -16290,7 +16736,8 @@
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/fb44f481e2a51a35befa7befbfb5c725.jpg",
       "why_ranked_here": "$3,995/mo 2BR/1BA in Tier 3 Holly Park with target-range monthly rent, offset by non-rent-controlled status and secondary neighborhood tier.",
-      "neighborhood_tier": "Tier 3"
+      "neighborhood_tier": "Tier 3",
+      "status": "NEW"
     },
     {
       "source": "1308 Dolores St - Dolores Heights (ApartmentList)",
@@ -16354,7 +16801,7 @@
       "id": "addr:1308 dolores st",
       "is_new": true,
       "summary": "1308 Dolores Street, San Francisco, CA 94131 (Dolores Heights) | $4200/mo (12m) | 2bd/1ba",
-      "rank": 198,
+      "rank": 203,
       "urls": [
         {
           "source": "1308 Dolores St - Dolores Heights (ApartmentList)",
@@ -16370,7 +16817,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/140aac23893ecc77928fbef7e4ed7eaa.jpg",
-      "why_ranked_here": "$4,200/mo 2BR/1BA in Tier 2 Dolores Heights with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$4,200/mo 2BR/1BA in Tier 2 Dolores Heights with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "address": "25 Bronte Street, San Francisco, CA 94110",
@@ -16443,7 +16891,7 @@
       "is_new_today": false,
       "dedup_key": "addr:25 bronte st",
       "id": "addr:25 bronte st",
-      "rank": 199,
+      "rank": 204,
       "price_drop_amount": null,
       "eas_nhood": "Bernal Heights",
       "lat": 37.739253,
@@ -16478,7 +16926,7 @@
       "year_built": 1909
     },
     {
-      "rank": 200,
+      "rank": 205,
       "score": 43,
       "status": "NEW",
       "price_drop_amount": null,
@@ -16502,7 +16950,6 @@
       "images": [
         "https://brickandmortarsf.com/wp-content/uploads/2026/09/FR401399_400_401_402_403.jpg",
         "https://brickandmortarsf.com/wp-content/uploads/2026/09/FR401519_20_21_22_23.jpeg",
-        "https://brickandmortarsf.com/wp-content/uploads/2026/09/FR401519_20_21_22_23-1536x1022.jpeg",
         "https://brickandmortarsf.com/wp-content/uploads/2026/09/FR401339_40_41_42_43.jpg",
         "https://brickandmortarsf.com/wp-content/uploads/2026/09/FR401349_50_51_52_53.jpg",
         "https://brickandmortarsf.com/wp-content/uploads/2026/09/FR401389_90_91_92_93.jpg",
@@ -16549,7 +16996,7 @@
         "livability": 5.0,
         "provenance": 7,
         "known_sqft_bonus": 0,
-        "photo_count": 14,
+        "photo_count": 13,
         "raw_score": 43.0,
         "final_score": 43
       },
@@ -16622,7 +17069,7 @@
         "raw_score": 41.5,
         "final_score": 42
       },
-      "rank": 201,
+      "rank": 206,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://ajandco.appfolio.com/listings/detail/1e08f419-787c-47ab-8645-58be8f5534f6",
@@ -16636,7 +17083,8 @@
       "rent_control": "Yes (built 1964 - pre-1979 SF Rent Ordinance)",
       "year_built": 1964,
       "image_url": "https://images.cdn.appfolio.com/ajandco/images/731ed93c-3190-4b06-aaf0-79ceda7b9341/large.jpg",
-      "why_ranked_here": "$2,950/mo 1BR/1BA in Tier 3 Glen Park with verified rent control and outdoor space, offset by secondary neighborhood tier."
+      "why_ranked_here": "$2,950/mo 1BR/1BA in Tier 3 Glen Park with verified rent control and outdoor space, offset by secondary neighborhood tier.",
+      "status": "NEW"
     },
     {
       "dedup_key": "addr:182 precita ave",
@@ -16708,7 +17156,7 @@
         "raw_score": 42.0,
         "final_score": 42
       },
-      "rank": 202,
+      "rank": 207,
       "eas_nhood": "Bernal Heights",
       "id": "addr:182 precita ave",
       "first_seen": "2026-12-03",
@@ -16785,7 +17233,7 @@
         "raw_score": 42.5,
         "final_score": 42
       },
-      "rank": 203,
+      "rank": 208,
       "eas_nhood": "Inner Richmond",
       "id": "addr:109 clement st",
       "first_seen": "2026-12-03",
@@ -16861,7 +17309,7 @@
         "raw_score": 42.0,
         "final_score": 42
       },
-      "rank": 204,
+      "rank": 209,
       "id": "addr:451 9th ave #2",
       "first_seen": "2026-12-03",
       "is_new_today": false,
@@ -16910,7 +17358,7 @@
       "is_new_today": false,
       "dedup_key": "addr:1749-1751 9th ave",
       "id": "addr:1749-1751 9th ave",
-      "rank": 205,
+      "rank": 210,
       "price_drop_amount": null,
       "lat": 37.75564,
       "lng": -122.465967,
@@ -17016,7 +17464,7 @@
         "raw_score": 41.0,
         "final_score": 41
       },
-      "rank": 206,
+      "rank": 211,
       "eas_nhood": "Noe Valley",
       "id": "addr:175 28th st #3",
       "first_seen": "2026-12-03",
@@ -17090,7 +17538,7 @@
       "is_new_today": false,
       "dedup_key": "addr:555 bartlett st #310",
       "id": "addr:555 bartlett st #310",
-      "rank": 207,
+      "rank": 212,
       "price_drop_amount": null,
       "eas_nhood": "Mission",
       "lat": 37.748373,
@@ -17181,7 +17629,7 @@
         "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/cd15361b1b97028db203a16862595fba4da7f724f60f3c6dee8346999995d004.webp",
         "https://images.cdn.appfolio.com/vestaassetmgmt/images/7155cb1c-3cff-4128-aec9-61538264b6ef/large.jpg"
       ],
-      "rank": 208,
+      "rank": 213,
       "dedup_key": "addr:125 3rd ave #1",
       "id": "addr:125 3rd ave #1",
       "lat": 37.786256,
@@ -17265,7 +17713,7 @@
         "data/img/2374cfb28ed6/09_b0d55d5f0e.jpg",
         "data/img/2374cfb28ed6/10_f1c48ecd54.jpg"
       ],
-      "rank": 209,
+      "rank": 214,
       "price_drop_amount": null,
       "eas_nhood": "Bernal Heights",
       "legacy_ids": [
@@ -17349,7 +17797,7 @@
       ],
       "dedup_key": "addr:270 10th ave #a",
       "first_seen": "2026-11-30",
-      "rank": 210,
+      "rank": 215,
       "id": "addr:270 10th ave #a",
       "lat": 37.783343,
       "lng": -122.468643,
@@ -17385,7 +17833,8 @@
         "raw_score": 39.0,
         "final_score": 39
       },
-      "year_built": 1916
+      "year_built": 1916,
+      "status_updated": "2026-12-04"
     },
     {
       "source": "3141 Folsom St - Bernal Heights (ApartmentList)",
@@ -17450,7 +17899,7 @@
       "id": "addr:3141 folsom st",
       "is_new": true,
       "summary": "3141 Folsom Street, San Francisco, CA 94110 (Bernal Heights) | $4750/mo (12m) | 2bd/2ba",
-      "rank": 211,
+      "rank": 216,
       "urls": [
         {
           "source": "3141 Folsom St - Bernal Heights (ApartmentList)",
@@ -17466,7 +17915,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/e8d00ba714f27f2c3a805b177b9f4328.jpg",
-      "why_ranked_here": "$4,750/mo 2BR/2BA in Tier 3 Bernal Heights with verified rent control, offset by secondary neighborhood tier."
+      "why_ranked_here": "$4,750/mo 2BR/2BA in Tier 3 Bernal Heights with verified rent control, offset by secondary neighborhood tier.",
+      "status": "NEW"
     },
     {
       "source": "3222 Folsom St - Bernal Heights (ApartmentList)",
@@ -17531,7 +17981,7 @@
       "id": "addr:3222 folsom st",
       "is_new": true,
       "summary": "3222 Folsom Street, San Francisco, CA 94110 (Bernal Heights) | $3000/mo (12m) | 1bd/1ba",
-      "rank": 212,
+      "rank": 217,
       "urls": [
         {
           "source": "3222 Folsom St - Bernal Heights (ApartmentList)",
@@ -17547,7 +17997,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/f5a6b02526be151724cfd897d9a71e17.jpg",
-      "why_ranked_here": "$3,000/mo 1BR/1BA in Tier 3 Bernal Heights with verified rent control, offset by secondary neighborhood tier."
+      "why_ranked_here": "$3,000/mo 1BR/1BA in Tier 3 Bernal Heights with verified rent control, offset by secondary neighborhood tier.",
+      "status": "NEW"
     },
     {
       "source": "3763 Cesar Chavez St - Noe Valley (ApartmentList)",
@@ -17610,7 +18061,7 @@
       "id": "addr:3763 cesar chavez st #b",
       "is_new": true,
       "summary": "3763 Cesar Chavez Street #B, San Francisco, CA 94110 (Noe Valley) | $3549/mo (12m) | 1bd/1ba",
-      "rank": 213,
+      "rank": 218,
       "urls": [
         {
           "source": "3763 Cesar Chavez St - Noe Valley (ApartmentList)",
@@ -17626,7 +18077,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/ea2a5395991fe2817770b2bffaa900bd.jpg",
-      "why_ranked_here": "$3,549/mo 1BR/1BA in Tier 3 Noe Valley with verified rent control, offset by secondary neighborhood tier."
+      "why_ranked_here": "$3,549/mo 1BR/1BA in Tier 3 Noe Valley with verified rent control, offset by secondary neighborhood tier.",
+      "status": "NEW"
     },
     {
       "dedup_key": "addr:1877 8th ave",
@@ -17701,7 +18153,7 @@
         "raw_score": 38.0,
         "final_score": 38
       },
-      "rank": 214,
+      "rank": 219,
       "id": "addr:1877 8th ave",
       "first_seen": "2026-12-03",
       "is_new_today": false,
@@ -17764,7 +18216,7 @@
         "raw_score": 37.5,
         "final_score": 38
       },
-      "rank": 215,
+      "rank": 220,
       "neighborhood_tier": "Tier 2",
       "price_drop_amount": null,
       "legacy_ids": [
@@ -17776,7 +18228,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "image_url": "https://photos.zillowstatic.com/fp/da771c6d3d96fd17a53dae9a49a9328e-cc_ft_1536.jpg",
-      "why_ranked_here": "$4,395/mo 650 sq ft 1BR/1BA in Tier 2 Laurel Heights with verified rent control and target-range monthly rent."
+      "why_ranked_here": "$4,395/mo 650 sq ft 1BR/1BA in Tier 2 Laurel Heights with verified rent control and target-range monthly rent.",
+      "status": "NEW"
     },
     {
       "source": "4138 26th St - Noe Valley (ApartmentList)",
@@ -17835,7 +18288,7 @@
       "id": "addr:4138 26th st #1",
       "is_new": true,
       "summary": "4138 26th Street #1, San Francisco, CA 94114 (Noe Valley) | $4200/mo (12m) | 2bd/1ba",
-      "rank": 216,
+      "rank": 221,
       "urls": [
         {
           "source": "4138 26th St - Noe Valley (ApartmentList)",
@@ -17851,7 +18304,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/e132319bc5bfb1f632309976179e88fc.jpg",
-      "why_ranked_here": "$4,200/mo 2BR/1BA in Tier 3 Noe Valley with verified rent control, offset by secondary neighborhood tier."
+      "why_ranked_here": "$4,200/mo 2BR/1BA in Tier 3 Noe Valley with verified rent control, offset by secondary neighborhood tier.",
+      "status": "NEW"
     },
     {
       "source": "144 27th St - Noe Valley (ApartmentList)",
@@ -17914,7 +18368,7 @@
       "id": "addr:144 27th st",
       "is_new": true,
       "summary": "144 27th Street, San Francisco, CA 94110 (Noe Valley) | $2200/mo (12m) | 1bd/1ba",
-      "rank": 217,
+      "rank": 222,
       "urls": [
         {
           "source": "144 27th St - Noe Valley (ApartmentList)",
@@ -17930,7 +18384,8 @@
       "last_seen": "2026-12-04",
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/e8acf4ef260cd6cc6a9ba44a07b59d63.jpg",
-      "why_ranked_here": "$2,200/mo 1BR/1BA in Tier 3 Noe Valley with below-target monthly rent, offset by non-rent-controlled status and secondary neighborhood tier."
+      "why_ranked_here": "$2,200/mo 1BR/1BA in Tier 3 Noe Valley with below-target monthly rent, offset by non-rent-controlled status and secondary neighborhood tier.",
+      "status": "NEW"
     },
     {
       "source": "1795 10th Ave - Golden Gate Heights (ApartmentList)",
@@ -17987,7 +18442,7 @@
       "id": "addr:1795 10th ave",
       "is_new": true,
       "summary": "1795 10th Avenue, San Francisco, CA 94122 (Golden Gate Heights) | $2800/mo (12m) | 2bd/1ba",
-      "rank": 218,
+      "rank": 223,
       "urls": [
         {
           "source": "1795 10th Ave - Golden Gate Heights (ApartmentList)",
@@ -18004,7 +18459,8 @@
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/5a43ef3c9205dc5b04930c6f7194d9c1.jpg",
       "why_ranked_here": "$2,800/mo 2BR/1BA in Tier 3 Golden Gate Heights with below-target monthly rent, offset by secondary neighborhood tier.",
-      "neighborhood_tier": "Tier 3"
+      "neighborhood_tier": "Tier 3",
+      "status": "NEW"
     },
     {
       "status": "PRICE_DROP",
@@ -18064,7 +18520,7 @@
       "price_drop_amount": 282,
       "lat": 37.759569,
       "lng": -122.46255,
-      "rank": 219,
+      "rank": 224,
       "eas_nhood": "Inner Sunset",
       "legacy_ids": [
         "url:https://hampshire.appfolio.com/listings/detail/10a2c26a-0242-4a3f-8c20-29b4f4ba4d41"
@@ -18094,7 +18550,8 @@
         "raw_score": 34.0,
         "final_score": 35
       },
-      "year_built": 1961
+      "year_built": 1961,
+      "status_updated": "2026-12-04"
     },
     {
       "status": "NEW",
@@ -18153,7 +18610,7 @@
       "dedup_key": "addr:6 locksley ave #5h",
       "lat": 37.759569,
       "lng": -122.46255,
-      "rank": 220,
+      "rank": 225,
       "price_drop_amount": null,
       "eas_nhood": "Inner Sunset",
       "legacy_ids": [
@@ -18243,7 +18700,7 @@
       "dedup_key": "addr:8 locksley ave #6h",
       "lat": 37.759198,
       "lng": -122.462892,
-      "rank": 221,
+      "rank": 226,
       "price_drop_amount": null,
       "eas_nhood": "Inner Sunset",
       "legacy_ids": [
@@ -18337,7 +18794,7 @@
       "dedup_key": "addr:8 locksley ave #1h",
       "lat": 37.759198,
       "lng": -122.462892,
-      "rank": 222,
+      "rank": 227,
       "price_drop_amount": null,
       "eas_nhood": "Inner Sunset",
       "legacy_ids": [
@@ -18432,7 +18889,7 @@
       "dedup_key": "addr:8 locksley ave #1e",
       "lat": 37.759198,
       "lng": -122.462892,
-      "rank": 223,
+      "rank": 228,
       "price_drop_amount": null,
       "eas_nhood": "Inner Sunset",
       "legacy_ids": [
@@ -18530,7 +18987,7 @@
       "dedup_key": "addr:8 locksley ave #7d",
       "lat": 37.759198,
       "lng": -122.462892,
-      "rank": 224,
+      "rank": 229,
       "price_drop_amount": null,
       "eas_nhood": "Inner Sunset",
       "legacy_ids": [
@@ -18624,7 +19081,7 @@
       "dedup_key": "addr:8 locksley ave #5g",
       "lat": 37.759198,
       "lng": -122.462892,
-      "rank": 225,
+      "rank": 230,
       "price_drop_amount": null,
       "eas_nhood": "Inner Sunset",
       "legacy_ids": [
@@ -18716,7 +19173,7 @@
       "dedup_key": "addr:8 locksley ave #10d",
       "lat": 37.759198,
       "lng": -122.462892,
-      "rank": 226,
+      "rank": 231,
       "price_drop_amount": null,
       "eas_nhood": "Inner Sunset",
       "legacy_ids": [
@@ -18812,7 +19269,7 @@
       "id": "addr:3306 fulton st",
       "is_new": true,
       "summary": "3306 Fulton Street, San Francisco, CA 94118 (Inner Richmond) | $5000/mo (12m) | 2bd/1ba",
-      "rank": 227,
+      "rank": 232,
       "urls": [
         {
           "source": "3306 Fulton St - Inner Richmond <=12th Ave (ApartmentList)",
@@ -18830,10 +19287,11 @@
       "rent_control": "Yes (built 1915 - pre-1979 SF Rent Ordinance)",
       "year_built": 1915,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/99579ba9816186b555eddf0d63845042.jpg",
-      "why_ranked_here": "$5,000/mo 2BR/1BA in Tier 2 Inner Richmond with verified rent control, offset by higher monthly rent."
+      "why_ranked_here": "$5,000/mo 2BR/1BA in Tier 2 Inner Richmond with verified rent control, offset by higher monthly rent.",
+      "status": "NEW"
     },
     {
-      "rank": 228,
+      "rank": 233,
       "score": 35,
       "status": "ACTIVE",
       "price_drop_amount": null,
@@ -18961,7 +19419,7 @@
       "id": "addr:2620 mcallister st #b",
       "is_new": true,
       "summary": "2620 McAllister Street #B, San Francisco, CA 94118 (Lone Mountain) | $5300/mo (12m) | 2bd/1ba",
-      "rank": 229,
+      "rank": 234,
       "urls": [
         {
           "source": "2620 McAllister St #B - Lone Mountain (ApartmentList)",
@@ -18978,7 +19436,8 @@
       "is_new_today": true,
       "image_url": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/308a178fdee1f041dbd267ab2681ddc6.jpg",
       "why_ranked_here": "$5,300/mo 2BR/1BA in Tier 3 Lone Mountain with verified rent control, offset by higher monthly rent and secondary neighborhood tier.",
-      "neighborhood_tier": "Tier 2"
+      "neighborhood_tier": "Tier 2",
+      "status": "NEW"
     },
     {
       "title": "Remodeled 3rd-Floor 2BR/2BA w/ Private Deck, AC & Views - Bernal Heights",
@@ -19022,7 +19481,7 @@
         "data/img/43c0f37b849a/03_643a5efaea.jpg",
         "data/img/43c0f37b849a/04_a75b539988.jpg"
       ],
-      "rank": 230,
+      "rank": 235,
       "price_drop_amount": null,
       "dedup_key": "url:https://facebook.com/marketplace/item/1836067504311333",
       "id": "url:https://facebook.com/marketplace/item/1836067504311333",
@@ -19080,9 +19539,7 @@
         "https://images.craigslist.org/00n0n_i70nSJSAaAJ_0CI0t2_1200x900.jpg"
       ],
       "dedup_key": "addr:1377 9th ave",
-      "lat": 37.771664,
-      "lng": -122.43496,
-      "rank": 231,
+      "rank": 236,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-2br-2ba-inner-sunset-amsi/udmW6YqjPtUj9a8F4oLG3F"
@@ -19096,10 +19553,10 @@
       "url": "https://www.craigslist.org/view/d/san-francisco-2br-2ba-inner-sunset-amsi/udmW6YqjPtUj9a8F4oLG3F",
       "image_url": "https://images.craigslist.org/00n0n_i70nSJSAaAJ_0CI0t2_1200x900.jpg",
       "score_breakdown": {
-        "neighborhood": 8,
+        "neighborhood": 4,
         "neighborhood_base": 4,
         "neighborhood_tier": "tier3",
-        "spatial_bonus": 4,
+        "spatial_bonus": 0,
         "price": 12,
         "character_era_light": 13.0,
         "pre_1979": true,
@@ -19110,9 +19567,12 @@
         "provenance": -4,
         "known_sqft_bonus": 0,
         "photo_count": 1,
-        "raw_score": 29.0,
+        "raw_score": 25.0,
         "final_score": 35
-      }
+      },
+      "eas_nhood": "Inner Sunset",
+      "lat": 37.762594,
+      "lng": -122.466363
     }
   ]
 }
