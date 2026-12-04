@@ -2404,6 +2404,226 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertIn("Street parking", watchout_text)
         self.assert_clean_runtime()
 
+    def test_15_15_new_only_saved_toggle_transitions_cleanly(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t2-drop-2bd'] button[data-action='save']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+
+        new_btn = page.locator("#new-only-btn")
+        saved_btn = page.locator("#starred-btn")
+
+        # New only -> Saved -> New only must enter New only (6 new cards), NOT All (10)
+        new_btn.click()
+        self.assertEqual(new_btn.get_attribute("aria-pressed"), "true")
+        self.assertEqual(page.locator(".card").count(), 6)
+
+        saved_btn.click()
+        self.assertEqual(saved_btn.get_attribute("aria-pressed"), "true")
+        self.assertEqual(new_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(self.card_ids(page), ["fix-t2-drop-2bd"])
+
+        new_btn.click()
+        self.assertEqual(saved_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(new_btn.get_attribute("aria-pressed"), "true")
+        self.assertEqual(page.locator(".card").count(), 6)
+
+        # New only -> Saved -> unclick Saved must land on All (10), NOT silently re-enable New only
+        saved_btn.click()
+        self.assertEqual(saved_btn.get_attribute("aria-pressed"), "true")
+        self.assertEqual(new_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(self.card_ids(page), ["fix-t2-drop-2bd"])
+
+        saved_btn.click()
+        self.assertEqual(saved_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(new_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assert_clean_runtime()
+
+    def test_15_16_not_seen_saved_toggle_transitions_cleanly(self):
+        page = self.new_page()
+        # Save one listing (marks it saved + viewed) and open another (marks viewed) -> 8 unseen
+        page.locator(".card[data-id='fix-t2-drop-2bd'] button[data-action='save']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        page.locator("#drawer-close").click()
+
+        unseen_btn = page.locator("#unseen-only-btn")
+        saved_btn = page.locator("#starred-btn")
+
+        # Not seen -> Saved -> Not seen must enter Not seen (8 cards), NOT All (10)
+        unseen_btn.click()
+        self.assertEqual(unseen_btn.get_attribute("aria-pressed"), "true")
+        self.assertEqual(page.locator(".card").count(), 8)
+
+        saved_btn.click()
+        self.assertEqual(saved_btn.get_attribute("aria-pressed"), "true")
+        self.assertEqual(unseen_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(self.card_ids(page), ["fix-t2-drop-2bd"])
+
+        unseen_btn.click()
+        self.assertEqual(saved_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(unseen_btn.get_attribute("aria-pressed"), "true")
+        self.assertEqual(page.locator(".card").count(), 8)
+
+        # Not seen -> Saved -> unclick Saved must land on All (10), NOT silently re-enable Not seen
+        saved_btn.click()
+        self.assertEqual(saved_btn.get_attribute("aria-pressed"), "true")
+        self.assertEqual(unseen_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(self.card_ids(page), ["fix-t2-drop-2bd"])
+
+        saved_btn.click()
+        self.assertEqual(saved_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(unseen_btn.get_attribute("aria-pressed"), "false")
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assert_clean_runtime()
+
+    def test_15_17_broken_gallery_thumb_updates_counter_and_hides_arrows(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "thumb-fail-unit",
+                    "score": 91,
+                    "title": "One Working Photo Plus Broken Thumb",
+                    "address": "100 Gough St, San Francisco, CA 94102",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.775,
+                    "lng": -122.422,
+                    "images": [
+                        "https://img.test/working-1.jpg",
+                        "https://broken.test/thumb-404.jpg",
+                    ],
+                }
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        page.locator(".card[data-id='thumb-fail-unit']").click()
+
+        count_el = page.locator("#drawer-body .gallery-count")
+        broken_thumb = page.locator("#drawer-body .gallery-thumb[data-thumb='1']")
+        self.wait_until(lambda: count_el.text_content().strip() == "1 / 1", timeout=3.0)
+        self.assertEqual(count_el.text_content().strip(), "1 / 1")
+        self.assertTrue(broken_thumb.evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(page.locator("#d-prev").evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(page.locator("#d-next").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(self.page_errors, [])
+        self.assertEqual(self.failed_local_requests, [])
+
+    def test_15_18_tablet_filters_popover_inside_viewport_at_920px_and_1024px(self):
+        for width in (920, 1024):
+            page = self.new_page(viewport={"width": width, "height": 800})
+            page.locator("#filters-btn").click()
+            popover = page.locator("#filters-popover")
+            self.assertFalse(popover.evaluate("el => el.classList.contains('hidden')"))
+            rect = popover.evaluate(
+                """(el) => {
+                  const r = el.getBoundingClientRect();
+                  return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width };
+                }"""
+            )
+            self.assertGreaterEqual(rect["left"], 8, f"Popover clipped on left at {width}px: {rect}")
+            self.assertLessEqual(rect["right"], width - 8, f"Popover clipped on right at {width}px: {rect}")
+            self.assert_clean_runtime()
+
+    def test_15_19_matches_beds_whitespace_strict_price_excludes_unlisted_and_empty_state_excludes_hidden(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "beds-space-dash",
+                    "status": "ACTIVE",
+                    "is_new_today": False,
+                    "score": 94,
+                    "title": "Flexible 1 - 2 BR",
+                    "address": "101 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4200,
+                    "beds": "1 - 2",
+                    "baths": 1,
+                    "lat": 37.791,
+                    "lng": -122.435,
+                    "images": [],
+                },
+                {
+                    "id": "beds-comma-zero-price",
+                    "status": "ACTIVE",
+                    "is_new_today": False,
+                    "score": 90,
+                    "title": "Flexible 1, 2 BR Unlisted Zero",
+                    "address": "202 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 0,
+                    "beds": "1, 2",
+                    "baths": 1,
+                    "lat": 37.788,
+                    "lng": -122.432,
+                    "images": [],
+                },
+                {
+                    "id": "unlisted-null-price",
+                    "status": "ACTIVE",
+                    "is_new_today": False,
+                    "score": 86,
+                    "title": "Unlisted Null Price 1BR",
+                    "address": "303 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": None,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.752,
+                    "lng": -122.431,
+                    "images": [],
+                },
+                {
+                    "id": "new-2bd-item",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "score": 82,
+                    "title": "New 2BR Unit",
+                    "address": "404 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4800,
+                    "beds": 2,
+                    "baths": 1,
+                    "lat": 37.776,
+                    "lng": -122.423,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        self.assertEqual(page.locator(".card").count(), 4)
+
+        # 1 bd filter matches "1 - 2", "1, 2", and 1
+        page.locator("#beds-filter button[data-beds='1']").click()
+        self.assertEqual(set(self.card_ids(page)), {"beds-space-dash", "beds-comma-zero-price", "unlisted-null-price"})
+
+        # 2 bd filter matches "1 - 2", "1, 2", and 2
+        page.locator("#beds-filter button[data-beds='2']").click()
+        self.assertEqual(set(self.card_ids(page)), {"beds-space-dash", "beds-comma-zero-price", "new-2bd-item"})
+
+        # Reset beds to Any -> lowering price cap below 5500 excludes price: 0 and price: null
+        page.locator("#beds-filter button[data-beds='all']").click()
+        page.locator("#price-select").select_option("5000")
+        self.assertEqual(set(self.card_ids(page)), {"beds-space-dash", "new-2bd-item"})
+
+        # Reset price to 5500, hide the only NEW listing, then toggle New only -> empty-state counts 3 visible (not 4)
+        page.locator("#price-select").select_option("5500")
+        page.locator(".card[data-id='new-2bd-item'] button[data-action='hide']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        page.locator("#new-only-btn").click()
+        self.assertFalse(page.locator("#empty-state").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.locator("#empty-reset-btn").text_content().strip(), "Show all 3 apartments")
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -687,8 +687,9 @@ function checkFeature(item, flag) {
 function matchesBeds(item, target) {
   if (target === "all") return true;
   const b = String(item.beds || "").toLowerCase();
-  if (target === "1") return b.startsWith("1") || b.includes("1-2");
-  if (target === "2") return b.startsWith("2") || b.includes("1-2");
+  const isOneOrTwo = /\b1\s*[-–—,\/]\s*2\b/.test(b);
+  if (target === "1") return b.startsWith("1") || isOneOrTwo;
+  if (target === "2") return b.startsWith("2") || isOneOrTwo;
   return true;
 }
 
@@ -783,7 +784,12 @@ function applyFilters(refitMap = false) {
     if (state.newOnly && !state.savedOnly && !isFromLatestScan(item)) return false;
     if (state.unseenOnly && !state.savedOnly && isSeenOrInteracted(item)) return false;
 
-    if (item.price && Number(item.price) > state.maxPrice) return false;
+    const priceNum = Number(item.price);
+    if (state.maxPrice < 5500) {
+      if (!item.price || !Number.isFinite(priceNum) || priceNum <= 0 || priceNum > state.maxPrice) return false;
+    } else if (item.price && Number.isFinite(priceNum) && priceNum > state.maxPrice) {
+      return false;
+    }
     if (!matchesBeds(item, state.beds)) return false;
 
     if (state.tier === "Tier 1" && getTierNum(item) !== 1) return false;
@@ -974,9 +980,10 @@ function renderCards() {
     const emptyTitle = empty.querySelector(".empty-title");
     const emptyBtn = document.getElementById("empty-reset-btn");
     if (emptyTitle && emptyBtn) {
-      if (state.newOnly && !state.savedOnly && state.listings.length > 0) {
+      const totalVisible = state.listings.filter((item) => !isHidden(item)).length;
+      if (state.newOnly && !state.savedOnly && totalVisible > 0) {
         emptyTitle.textContent = "No new apartments match from the last scan.";
-        emptyBtn.textContent = `Show all ${state.listings.length} apartments`;
+        emptyBtn.textContent = `Show all ${totalVisible} apartments`;
       } else {
         emptyTitle.textContent = "No apartments match these filters.";
         emptyBtn.textContent = "Reset filters";
@@ -1389,9 +1396,27 @@ function handleBrokenImage(img) {
     getFailedSet(id).add(failedIdx);
   }
 
-  // Thumbnail in drawer: just hide broken thumbnail
+  // Thumbnail in drawer: hide broken thumbnail and update drawer counter/arrows
   if (img.classList.contains("gallery-thumb")) {
     img.classList.add("hidden");
+    const failed = state.failedPhotos.get(id);
+    const workingIndices = photos.map((_, i) => i).filter((i) => !failed || !failed.has(i));
+    const drawerImg = document.getElementById("drawer-main-img");
+    if (drawerImg && drawerImg.dataset.imgId === id) {
+      const curIdx = Number(drawerImg.dataset.imgIdx);
+      const pos = Math.max(0, workingIndices.indexOf(curIdx));
+      const countEl = document.querySelector("#drawer-body .gallery-count");
+      if (countEl) {
+        if (workingIndices.length > 0) {
+          countEl.textContent = `${pos + 1} / ${workingIndices.length}`;
+        } else {
+          countEl.classList.add("hidden");
+        }
+      }
+      if (workingIndices.length <= 1) {
+        document.querySelectorAll("#drawer-body .photo-arrow").forEach((el) => el.classList.add("hidden"));
+      }
+    }
     return;
   }
 
@@ -1447,6 +1472,9 @@ function handleBrokenImage(img) {
       const pos = Math.max(0, workingIndices.indexOf(nextIdx));
       const countEl = document.querySelector("#drawer-body .gallery-count");
       if (countEl) countEl.textContent = `${pos + 1} / ${workingIndices.length}`;
+      if (workingIndices.length <= 1) {
+        document.querySelectorAll("#drawer-body .photo-arrow").forEach((el) => el.classList.add("hidden"));
+      }
       document.querySelectorAll("#drawer-body .gallery-thumb").forEach((t) => {
         const ti = Number(t.dataset.thumb);
         if (failed && failed.has(ti)) t.classList.add("hidden");
@@ -1485,6 +1513,9 @@ function handleBrokenImage(img) {
         drawerImg.src = photos[nextIdx];
         const drawerCount = document.querySelector("#drawer-body .gallery-count");
         if (drawerCount) drawerCount.textContent = `${pos + 1} / ${workingIndices.length}`;
+        if (workingIndices.length <= 1) {
+          document.querySelectorAll("#drawer-body .photo-arrow").forEach((el) => el.classList.add("hidden"));
+        }
         document.querySelectorAll("#drawer-body .gallery-thumb").forEach((t) => {
           const ti = Number(t.dataset.thumb);
           if (failed && failed.has(ti)) t.classList.add("hidden");
@@ -1838,11 +1869,36 @@ function closeDrawer() {
   highlightListing(null, false);
 }
 
+function positionFiltersPopover() {
+  const popover = document.getElementById("filters-popover");
+  if (!popover || popover.classList.contains("hidden")) return;
+  popover.style.left = "";
+  popover.style.right = "";
+  if (window.innerWidth <= 860) return;
+  const anchor = popover.parentElement;
+  if (!anchor) return;
+  const anchorRect = anchor.getBoundingClientRect();
+  const rect = popover.getBoundingClientRect();
+  const popWidth = rect.width || 304;
+  const pad = 8;
+  let desiredLeft = anchorRect.right - popWidth;
+  if (desiredLeft < pad) {
+    desiredLeft = Math.min(anchorRect.left, window.innerWidth - popWidth - pad);
+  }
+  desiredLeft = Math.max(pad, Math.min(desiredLeft, window.innerWidth - popWidth - pad));
+  if (Math.abs(desiredLeft - (anchorRect.right - popWidth)) > 0.5) {
+    popover.style.left = `${desiredLeft - anchorRect.left}px`;
+    popover.style.right = "auto";
+  }
+}
+
 function closeFiltersPopover() {
   const popover = document.getElementById("filters-popover");
   const filtersBtn = document.getElementById("filters-btn");
   if (popover && !popover.classList.contains("hidden")) {
     popover.classList.add("hidden");
+    popover.style.left = "";
+    popover.style.right = "";
     if (filtersBtn) filtersBtn.setAttribute("aria-expanded", "false");
     return true;
   }
@@ -1975,7 +2031,13 @@ function bindEvents() {
     e.stopPropagation();
     const open = popover.classList.toggle("hidden") === false;
     filtersBtn.setAttribute("aria-expanded", String(open));
+    if (open) positionFiltersPopover();
+    else {
+      popover.style.left = "";
+      popover.style.right = "";
+    }
   });
+  window.addEventListener("resize", positionFiltersPopover);
   document.getElementById("close-filters-btn").addEventListener("click", closeFiltersPopover);
   document.addEventListener("click", (e) => {
     if (!popover.classList.contains("hidden") && !popover.contains(e.target) && e.target !== filtersBtn) {
@@ -2008,23 +2070,37 @@ function bindEvents() {
   });
 
   document.getElementById("new-only-btn").addEventListener("click", () => {
-    state.savedOnly = false;
+    if (state.savedOnly) {
+      state.savedOnly = false;
+      state.newOnly = true;
+      state.unseenOnly = false;
+    } else {
+      state.newOnly = !state.newOnly;
+    }
     document.getElementById("starred-btn").setAttribute("aria-pressed", "false");
-    state.newOnly = !state.newOnly;
     document.getElementById("new-only-btn").setAttribute("aria-pressed", String(state.newOnly));
     applyFilters(true);
   });
 
   document.getElementById("unseen-only-btn").addEventListener("click", () => {
-    state.savedOnly = false;
+    if (state.savedOnly) {
+      state.savedOnly = false;
+      state.unseenOnly = true;
+      state.newOnly = false;
+    } else {
+      state.unseenOnly = !state.unseenOnly;
+    }
     document.getElementById("starred-btn").setAttribute("aria-pressed", "false");
-    state.unseenOnly = !state.unseenOnly;
     document.getElementById("unseen-only-btn").setAttribute("aria-pressed", String(state.unseenOnly));
     applyFilters(true);
   });
 
   document.getElementById("starred-btn").addEventListener("click", () => {
     state.savedOnly = !state.savedOnly;
+    if (state.savedOnly) {
+      state.newOnly = false;
+      state.unseenOnly = false;
+    }
     document.getElementById("starred-btn").setAttribute("aria-pressed", String(state.savedOnly));
     applyFilters(false);
   });
