@@ -45,6 +45,7 @@ const state = {
   savedOnly: false,
   flags: new Set(),
   filterByMap: false,
+  lastValidMapBounds: null,
   saved: new Set(loadJson(STORAGE_SAVED, [])),
   hidden: new Set(loadJson(STORAGE_HIDDEN, [])),
   viewed: new Set(loadJson(STORAGE_VIEWED, [])),
@@ -52,6 +53,7 @@ const state = {
   failedPhotos: new Map(),
   activeId: null,
   drawerId: null,
+  drawerLastIdx: -1,
   drawerPhotoIdx: 0,
   lightboxOpen: false,
 };
@@ -64,12 +66,14 @@ const markersById = new Map();
 let activeClusterEl = null;
 let activeCardEl = null;
 let suppressMapFilter = false;
+let suppressMapFilterMode = "timer";
 let suppressMapTimer = null;
 let lastHoverX = -1;
 let lastHoverY = -1;
 let searchTimer = null;
 let sharedWriteQueue = Promise.resolve();
 let sharedPendingOpsCount = 0;
+let pullInFlight = false;
 let pendingSyncOps = loadJson(STORAGE_PENDING_OPS, []);
 if (!Array.isArray(pendingSyncOps)) pendingSyncOps = [];
 
@@ -187,12 +191,24 @@ function applyPendingOpsToSets(savedSet, hiddenSet, ops) {
   }
 }
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    const opts = controller ? { ...options, signal: controller.signal } : options;
+    return await fetch(url, opts);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 async function fetchRemoteSharedState() {
-  const res = await fetch(`${SHARED_STATE_URL}?t=${Date.now()}`, { cache: "no-store" });
+  const res = await fetchWithTimeout(`${SHARED_STATE_URL}?t=${Date.now()}`, { cache: "no-store" }, 8000);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const txt = (await res.text()).trim();
   if (!txt) return { saved: [], hidden: [], updated_at: 0 };
-  const data = JSON.parse(txt);
+  let data = JSON.parse(txt);
+  if (!data || typeof data !== "object" || Array.isArray(data)) data = {};
   return {
     saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string") : [],
     hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string") : [],
@@ -209,11 +225,15 @@ async function pushSharedSnapshot(savedSet, hiddenSet, maxRetries = 2) {
   let lastErr = null;
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
     try {
-      const res = await fetch(SHARED_STATE_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain" },
-        body: payload,
-      });
+      const res = await fetchWithTimeout(
+        SHARED_STATE_URL,
+        {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: payload,
+        },
+        8000
+      );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return;
     } catch (err) {
@@ -226,67 +246,85 @@ async function pushSharedSnapshot(savedSet, hiddenSet, maxRetries = 2) {
   throw lastErr || new Error("Failed to sync shared state");
 }
 
-async function pullSharedState(isInitial = false) {
-  if (sharedPendingOpsCount > 0) return;
-  try {
-    const remote = await fetchRemoteSharedState();
-    const remoteSaved = new Set(remote.saved);
-    const remoteHidden = new Set(remote.hidden);
+function pullSharedState(isInitial = false) {
+  if (sharedPendingOpsCount > 0 || pullInFlight) return Promise.resolve();
+  pullInFlight = true;
+  sharedWriteQueue = sharedWriteQueue
+    .then(async () => {
+      if (sharedPendingOpsCount > 0) return;
+      try {
+        const remote = await fetchRemoteSharedState();
+        if (sharedPendingOpsCount > 0) return;
+        const remoteSaved = new Set(remote.saved);
+        const remoteHidden = new Set(remote.hidden);
 
-    if (pendingSyncOps.length > 0) {
-      const opsSnapshot = pendingSyncOps.slice();
-      applyPendingOpsToSets(remoteSaved, remoteHidden, opsSnapshot);
-      await pushSharedSnapshot(remoteSaved, remoteHidden);
-      pendingSyncOps = pendingSyncOps.slice(opsSnapshot.length);
-      persistPendingSyncOps();
-      state.saved = remoteSaved;
-      state.hidden = remoteHidden;
-      saveSet(STORAGE_SAVED, state.saved);
-      saveSet(STORAGE_HIDDEN, state.hidden);
-      if (state.listings.length) {
-        applyFilters(false);
-        if (state.drawerId) updateDrawerHeaderButtons();
+        if (pendingSyncOps.length > 0) {
+          const opsSnapshot = pendingSyncOps.slice();
+          applyPendingOpsToSets(remoteSaved, remoteHidden, opsSnapshot);
+          await pushSharedSnapshot(remoteSaved, remoteHidden);
+          pendingSyncOps = pendingSyncOps.slice(opsSnapshot.length);
+          persistPendingSyncOps();
+          const mergedSaved = new Set(remoteSaved);
+          const mergedHidden = new Set(remoteHidden);
+          if (pendingSyncOps.length > 0) {
+            applyPendingOpsToSets(mergedSaved, mergedHidden, pendingSyncOps);
+          }
+          if (sharedPendingOpsCount > 0) return;
+          state.saved = mergedSaved;
+          state.hidden = mergedHidden;
+          saveSet(STORAGE_SAVED, state.saved);
+          saveSet(STORAGE_HIDDEN, state.hidden);
+          if (state.listings.length) {
+            applyFilters(false);
+            if (state.drawerId) updateDrawerHeaderButtons();
+          }
+          return;
+        }
+
+        // On first sync against a brand-new empty bucket (updated_at === 0), seed remote cleanly
+        if (
+          isInitial &&
+          remoteSaved.size === 0 &&
+          remoteHidden.size === 0 &&
+          (remote.updated_at || 0) === 0 &&
+          (state.saved.size > 0 || state.hidden.size > 0)
+        ) {
+          await pushSharedSnapshot(state.saved, state.hidden);
+          return;
+        }
+
+        if (sharedPendingOpsCount > 0 || pendingSyncOps.length > 0) return;
+        const changed = !setsEqual(state.saved, remoteSaved) || !setsEqual(state.hidden, remoteHidden);
+        if (changed) {
+          state.saved = remoteSaved;
+          state.hidden = remoteHidden;
+          saveSet(STORAGE_SAVED, state.saved);
+          saveSet(STORAGE_HIDDEN, state.hidden);
+          if (state.listings.length) {
+            applyFilters(false);
+            if (state.drawerId) updateDrawerHeaderButtons();
+          }
+        }
+      } catch {
+        // Offline or transient failure: localStorage remains source of truth until next poll
       }
-      return;
-    }
-
-    // On first sync against a brand-new empty bucket (updated_at === 0), seed remote cleanly
-    if (
-      isInitial &&
-      remoteSaved.size === 0 &&
-      remoteHidden.size === 0 &&
-      (remote.updated_at || 0) === 0 &&
-      (state.saved.size > 0 || state.hidden.size > 0)
-    ) {
-      await pushSharedSnapshot(state.saved, state.hidden);
-      return;
-    }
-
-    const changed = !setsEqual(state.saved, remoteSaved) || !setsEqual(state.hidden, remoteHidden);
-    if (changed) {
-      state.saved = remoteSaved;
-      state.hidden = remoteHidden;
-      saveSet(STORAGE_SAVED, state.saved);
-      saveSet(STORAGE_HIDDEN, state.hidden);
-      if (state.listings.length) {
-        applyFilters(false);
-        if (state.drawerId) updateDrawerHeaderButtons();
-      }
-    }
-  } catch {
-    // Offline or transient failure: localStorage remains source of truth until next poll
-  }
+    })
+    .finally(() => {
+      pullInFlight = false;
+    });
+  return sharedWriteQueue;
 }
 
 function mutateSharedState(field, id, shouldAdd, keys = null) {
   const itemKeys = Array.isArray(keys) && keys.length ? keys : [id];
-  pendingSyncOps.push({
+  const op = {
     field,
     id,
     keys: itemKeys,
     add: Boolean(shouldAdd),
     ts: Date.now(),
-  });
+  };
+  pendingSyncOps.push(op);
   persistPendingSyncOps();
   sharedPendingOpsCount += 1;
 
@@ -303,7 +341,8 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
 
       const nextSaved = new Set(remote.saved);
       const nextHidden = new Set(remote.hidden);
-      const opsSnapshot = pendingSyncOps.slice();
+      const opIdx = pendingSyncOps.indexOf(op);
+      const opsSnapshot = opIdx >= 0 ? pendingSyncOps.slice(0, opIdx + 1) : pendingSyncOps.slice();
       if (opsSnapshot.length > 0) {
         applyPendingOpsToSets(nextSaved, nextHidden, opsSnapshot);
       } else {
@@ -314,8 +353,13 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
         await pushSharedSnapshot(nextSaved, nextHidden);
         pendingSyncOps = pendingSyncOps.slice(opsSnapshot.length);
         persistPendingSyncOps();
-        state.saved = nextSaved;
-        state.hidden = nextHidden;
+        const mergedSaved = new Set(nextSaved);
+        const mergedHidden = new Set(nextHidden);
+        if (pendingSyncOps.length > 0) {
+          applyPendingOpsToSets(mergedSaved, mergedHidden, pendingSyncOps);
+        }
+        state.saved = mergedSaved;
+        state.hidden = mergedHidden;
         saveSet(STORAGE_SAVED, state.saved);
         saveSet(STORAGE_HIDDEN, state.hidden);
         applyFilters(false);
@@ -499,6 +543,26 @@ function createClusterIcon(cluster) {
   });
 }
 
+function isMapVisible() {
+  if (!map || state.view === "list") return false;
+  const mapEl = document.getElementById("map");
+  return Boolean(mapEl && mapEl.offsetWidth > 0 && mapEl.offsetHeight > 0);
+}
+
+function captureValidMapBounds() {
+  if (!isMapVisible()) return state.lastValidMapBounds;
+  const b = map.getBounds();
+  if (b && typeof b.isValid === "function" && b.isValid()) {
+    const latSpan = Math.abs(b.getNorth() - b.getSouth());
+    const lngSpan = Math.abs(b.getEast() - b.getWest());
+    if (latSpan > 1e-6 && lngSpan > 1e-6) {
+      state.lastValidMapBounds = b;
+      return b;
+    }
+  }
+  return state.lastValidMapBounds;
+}
+
 function initMap() {
   map = L.map("map", {
     center: [37.77, -122.437],
@@ -557,16 +621,29 @@ function initMap() {
   beaconLayer = L.layerGroup().addTo(map);
 
   map.on("moveend", () => {
-    if (state.filterByMap && !suppressMapFilter) applyFilters(false);
+    if (!isMapVisible()) return;
+    captureValidMapBounds();
+    if (suppressMapFilter) {
+      if (suppressMapFilterMode === "once") {
+        suppressMapFilter = false;
+        clearTimeout(suppressMapTimer);
+      }
+      return;
+    }
+    if (state.filterByMap) applyFilters(false);
   });
   map.on("zoomend", syncActivePin);
 
   const mapEl = document.getElementById("map");
   if (typeof ResizeObserver !== "undefined") {
     new ResizeObserver(() => {
-      if (map) map.invalidateSize(false);
+      if (!map || state.view === "list") return;
+      if (mapEl.offsetWidth === 0 || mapEl.offsetHeight === 0) return;
+      map.invalidateSize(false);
+      captureValidMapBounds();
     }).observe(mapEl);
   }
+  captureValidMapBounds();
 }
 
 function checkFeature(item, flag) {
@@ -696,8 +773,9 @@ function isFromLatestScan(item) {
 
 function applyFilters(refitMap = false) {
   const q = state.search.trim().toLowerCase();
-  const bounds = state.filterByMap && map ? map.getBounds() : null;
+  const bounds = state.filterByMap ? captureValidMapBounds() : null;
   const showHidden = state.flags.has("show_dismissed");
+  const prevFiltered = state.filtered;
 
   const out = state.listings.filter((item) => {
     if (isHidden(item) && !showHidden) return false;
@@ -774,7 +852,42 @@ function applyFilters(refitMap = false) {
     return sd !== 0 ? sd : (Number(a.price) || 99999) - (Number(b.price) || 99999);
   });
 
+  if (state.drawerId) {
+    const newIdx = out.findIndex((item) => item.id === state.drawerId);
+    if (newIdx >= 0) {
+      state.drawerLastIdx = newIdx;
+    } else {
+      const oldIdx = prevFiltered.findIndex((item) => item.id === state.drawerId);
+      if (oldIdx >= 0) {
+        const outIdxById = new Map(out.map((item, i) => [item.id, i]));
+        let anchor = -1;
+        for (let i = oldIdx + 1; i < prevFiltered.length; i += 1) {
+          const match = outIdxById.get(prevFiltered[i].id);
+          if (match !== undefined) {
+            anchor = match;
+            break;
+          }
+        }
+        if (anchor < 0) {
+          for (let i = oldIdx - 1; i >= 0; i -= 1) {
+            const match = outIdxById.get(prevFiltered[i].id);
+            if (match !== undefined) {
+              anchor = match + 1;
+              break;
+            }
+          }
+        }
+        state.drawerLastIdx = anchor >= 0 ? anchor : Math.min(Math.max(state.drawerLastIdx, 0), out.length);
+      } else {
+        state.drawerLastIdx = Math.min(Math.max(state.drawerLastIdx, 0), out.length);
+      }
+    }
+  }
+
   state.filtered = out;
+  if (state.activeId && !out.some((item) => item.id === state.activeId)) {
+    state.activeId = state.drawerId && out.some((item) => item.id === state.drawerId) ? state.drawerId : null;
+  }
   updateHeaderCounts();
   renderCards();
   renderMarkers(refitMap);
@@ -1028,7 +1141,8 @@ function renderMarkers(refit = false) {
     const photos = getPhotos(item);
     const firstPhotoIdx = findNextWorkingPhotoIdx(item, state.photoIdx.get(item.id) || 0, 1);
     const img = firstPhotoIdx >= 0 ? photos[firstPhotoIdx] : "";
-    const link = item.urls && item.urls[0] ? item.urls[0] : null;
+    const validLinks = dedupListingLinks(item.urls);
+    const link = validLinks[0] || null;
     const popupHtml = `
       <div class="popup-box" data-open-drawer="${esc(item.id)}">
         ${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" decoding="async" alt="" data-popup-img="1" data-img-id="${esc(item.id)}" data-img-idx="${firstPhotoIdx}" />` : ""}
@@ -1037,23 +1151,28 @@ function renderMarkers(refit = false) {
           <div class="popup-addr">${esc(shortAddress(item.address) || item.title)}</div>
           <div class="popup-links">
             <button type="button" data-open-drawer="${esc(item.id)}">Photos &amp; notes</button>
-            ${link ? `<a href="${esc(safeHref(link.url))}" target="_blank" rel="noopener noreferrer">${esc(link.source)} &#8599;</a>` : ""}
+            ${link ? `<a href="${esc(safeHref(link.url))}" target="_blank" rel="noopener noreferrer">${esc(link.label)} &#8599;</a>` : ""}
           </div>
         </div>
       </div>
     `;
+
+    // Guard popup autoPan BEFORE bindPopup registers its click listener so Search this area never clears the popup
+    marker.on("preclick", () => {
+      if (state.filterByMap) armMapFilterSuppression(700, "once");
+    });
+    // Never call setIcon() inside click handler - toggle class in place so popup stays open
+    marker.on("click", () => {
+      if (state.filterByMap) armMapFilterSuppression(700, "once");
+      markViewed(item.id);
+      highlightListing(item.id, true);
+    });
 
     marker.bindPopup(popupHtml, {
       closeButton: true,
       maxWidth: 250,
       autoPanPaddingTopLeft: [56, 68],
       autoPanPaddingBottomRight: [20, 20],
-    });
-
-    // Never call setIcon() inside click handler - toggle class in place so popup stays open
-    marker.on("click", () => {
-      markViewed(item.id);
-      highlightListing(item.id, true);
     });
 
     batch.push(marker);
@@ -1066,8 +1185,9 @@ function renderMarkers(refit = false) {
     batch.forEach((m) => m.addTo(markersLayer));
   }
 
-  if (refit && coords.length > 0 && !state.filterByMap) {
+  if (refit && coords.length > 0 && !state.filterByMap && isMapVisible()) {
     map.fitBounds(coords, { padding: [36, 36], maxZoom: 15 });
+    captureValidMapBounds();
   }
   syncActivePin();
 }
@@ -1078,11 +1198,26 @@ function showMapBeacon(id) {
   beaconMarker = null;
   if (!id) return;
   const entry = markersById.get(id);
-  if (!entry) return;
-  const ll = entry.marker.getLatLng();
+  let ll = null;
+  let item = null;
+  if (entry) {
+    ll = entry.marker.getLatLng();
+    item = entry.item;
+  } else if (id === state.drawerId) {
+    const listing = state.listingById.get(id);
+    if (listing && listing.lat && listing.lng) {
+      const lat = Number(listing.lat);
+      const lng = Number(listing.lng);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) {
+        ll = [lat, lng];
+        item = listing;
+      }
+    }
+  }
+  if (!ll || !item) return;
   const icon = L.divIcon({
     className: "sf-beacon-wrap",
-    html: `<div class="sf-beacon">${fmtPinPrice(entry.item.price)}</div>`,
+    html: `<div class="sf-beacon">${fmtPinPrice(item.price)}</div>`,
     iconSize: [0, 0],
     iconAnchor: [0, 0],
   });
@@ -1100,8 +1235,11 @@ function syncActivePin() {
     activeClusterEl.classList.remove("is-active");
     activeClusterEl = null;
   }
-  const targetId = state.activeId || state.drawerId;
-  if (!targetId || !markersById.has(targetId)) {
+  let targetId = state.activeId && markersById.has(state.activeId) ? state.activeId : null;
+  if (!targetId && state.drawerId) {
+    targetId = state.drawerId;
+  }
+  if (!targetId) {
     showMapBeacon(null);
     return;
   }
@@ -1110,6 +1248,7 @@ function syncActivePin() {
   showMapBeacon(targetId);
 
   const entry = markersById.get(targetId);
+  if (!entry) return;
   const pinEl = entry.marker.getElement()?.querySelector(".sf-pin");
   if (pinEl) {
     pinEl.classList.add("is-active");
@@ -1161,7 +1300,7 @@ function highlightListing(id, scrollCard = false) {
     const prevPin = prevEntry.marker.getElement()?.querySelector(".sf-pin");
     if (prevPin) prevPin.classList.remove("is-active");
     const prevOpts = prevEntry.marker.options || {};
-    const prevTierZ = prevOpts._isTier1 ? 200 : prevOpts._tierNum === 3 ? 40 : prevOpts._tierNum === 4 ? 20 : 50;
+    const prevTierZ = prevOpts._isTier1 ? 200 : prevOpts._tierNum === 3 ? 40 : prevOpts._tierNum === 4 ? 20 : 60;
     prevEntry.marker.setZIndexOffset(prevOpts._isSaved ? 300 : prevOpts._isViewed ? 10 : prevTierZ);
   }
   state.activeId = id;
@@ -1188,15 +1327,23 @@ function highlightListing(id, scrollCard = false) {
   }
 }
 
-function runWithSuppressedMapFilter(fn) {
+function armMapFilterSuppression(fallbackMs = 900, mode = "once") {
   suppressMapFilter = true;
+  suppressMapFilterMode = mode;
   clearTimeout(suppressMapTimer);
+  suppressMapTimer = setTimeout(() => {
+    suppressMapFilter = false;
+  }, fallbackMs);
+}
+
+function runWithSuppressedMapFilter(fn, fallbackMs = 900, mode = "once") {
+  armMapFilterSuppression(fallbackMs, mode);
   try {
     fn();
-  } finally {
-    suppressMapTimer = setTimeout(() => {
-      suppressMapFilter = false;
-    }, 600);
+  } catch (err) {
+    suppressMapFilter = false;
+    clearTimeout(suppressMapTimer);
+    throw err;
   }
 }
 
@@ -1212,15 +1359,19 @@ function focusMarker(id) {
       runWithSuppressedMapFilter(() => {
         markersLayer.zoomToShowLayer(entry.marker, () => {
           syncActivePin();
+          clearTimeout(suppressMapTimer);
+          suppressMapTimer = setTimeout(() => {
+            suppressMapFilter = false;
+          }, 150);
         });
-      });
+      }, 1200, "timer");
       return;
     }
   }
 
   runWithSuppressedMapFilter(() => {
     map.panTo(entry.marker.getLatLng(), { animate });
-  });
+  }, 700, "once");
   syncActivePin();
 }
 
@@ -1307,7 +1458,7 @@ function handleBrokenImage(img) {
       if (wrap) {
         const fb = wrap.querySelector(".photo-empty");
         if (fb) fb.classList.remove("hidden");
-        wrap.querySelectorAll(".photo-arrow, .gallery-count").forEach((el) => el.classList.add("hidden"));
+        wrap.querySelectorAll(".photo-arrow, .gallery-count, #d-expand").forEach((el) => el.classList.add("hidden"));
       }
     }
     return;
@@ -1327,8 +1478,31 @@ function handleBrokenImage(img) {
       const hasMulti = workingIndices.length > 1;
       document.getElementById("lightbox-prev")?.classList.toggle("hidden", !hasMulti);
       document.getElementById("lightbox-next")?.classList.toggle("hidden", !hasMulti);
+      const drawerImg = document.getElementById("drawer-main-img");
+      if (drawerImg && drawerImg.dataset.imgId === id) {
+        drawerImg.style.display = "block";
+        drawerImg.dataset.imgIdx = String(nextIdx);
+        drawerImg.src = photos[nextIdx];
+        const drawerCount = document.querySelector("#drawer-body .gallery-count");
+        if (drawerCount) drawerCount.textContent = `${pos + 1} / ${workingIndices.length}`;
+        document.querySelectorAll("#drawer-body .gallery-thumb").forEach((t) => {
+          const ti = Number(t.dataset.thumb);
+          if (failed && failed.has(ti)) t.classList.add("hidden");
+          t.classList.toggle("active", ti === nextIdx);
+        });
+      }
     } else {
       closeLightbox();
+      const drawerImg = document.getElementById("drawer-main-img");
+      if (drawerImg && drawerImg.dataset.imgId === id) {
+        drawerImg.style.display = "none";
+        const wrap = drawerImg.closest(".gallery-main");
+        if (wrap) {
+          const fb = wrap.querySelector(".photo-empty");
+          if (fb) fb.classList.remove("hidden");
+          wrap.querySelectorAll(".photo-arrow, .gallery-count, #d-expand").forEach((el) => el.classList.add("hidden"));
+        }
+      }
       showToast("Photos unavailable");
     }
   }
@@ -1380,6 +1554,8 @@ function updateDrawerPhoto(nextIdx) {
   if (wrap) {
     const fb = wrap.querySelector(".photo-empty");
     if (fb) fb.classList.add("hidden");
+    const expandBtn = wrap.querySelector("#d-expand");
+    if (expandBtn) expandBtn.classList.remove("hidden");
   }
 
   const failed = state.failedPhotos.get(item.id);
@@ -1423,13 +1599,22 @@ function updateDrawerNav() {
   const total = state.filtered.length;
   const idx = state.drawerId ? state.filtered.findIndex((item) => item.id === state.drawerId) : -1;
   if (idx >= 0) {
+    state.drawerLastIdx = idx;
     posEl.textContent = `${idx + 1} / ${total}`;
     prevBtn.disabled = total <= 1 || idx <= 0;
     nextBtn.disabled = total <= 1 || idx >= total - 1;
   } else {
-    posEl.textContent = total ? `- / ${total}` : "";
-    prevBtn.disabled = total === 0;
-    nextBtn.disabled = total === 0;
+    const anchor = Math.min(Math.max(state.drawerLastIdx, 0), total);
+    const item = state.drawerId ? state.listingById.get(state.drawerId) : null;
+    if (total === 0) {
+      posEl.textContent = "";
+    } else if (item && isSaved(item) && state.unseenOnly) {
+      posEl.textContent = `Saved · ${total}`;
+    } else {
+      posEl.textContent = `• / ${total}`;
+    }
+    prevBtn.disabled = total === 0 || anchor <= 0;
+    nextBtn.disabled = total === 0 || anchor >= total;
   }
 }
 
@@ -1437,8 +1622,10 @@ function stepDrawerListing(delta) {
   if (!state.drawerId || !state.filtered.length) return;
   const idx = state.filtered.findIndex((item) => item.id === state.drawerId);
   if (idx < 0) {
-    const fallbackIdx = delta >= 0 ? 0 : state.filtered.length - 1;
-    openDrawer(state.filtered[fallbackIdx].id);
+    const anchor = Math.min(Math.max(state.drawerLastIdx, 0), state.filtered.length);
+    const targetIdx = delta >= 0 ? anchor : anchor - 1;
+    if (targetIdx < 0 || targetIdx >= state.filtered.length) return;
+    openDrawer(state.filtered[targetIdx].id);
     return;
   }
   const nextIdx = idx + delta;
@@ -1451,6 +1638,8 @@ function openDrawer(id) {
   if (!item) return;
   markViewed(id);
   state.drawerId = id;
+  const curIdx = state.filtered.findIndex((x) => x.id === id);
+  state.drawerLastIdx = curIdx >= 0 ? curIdx : 0;
   const preferred = state.photoIdx.get(id) || 0;
   const safeIdx = findNextWorkingPhotoIdx(item, preferred, 1);
   state.drawerPhotoIdx = safeIdx >= 0 ? safeIdx : 0;
@@ -1595,7 +1784,15 @@ function renderLightbox() {
   }
   state.drawerPhotoIdx = idx;
   const img = document.getElementById("lightbox-img");
+  if (img.dataset.imgId !== item.id) {
+    img._triedIdx = new Set();
+  }
   img.classList.remove("is-zoomed");
+  const stage = lb.querySelector(".lightbox-stage");
+  if (stage) {
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+  }
   img.dataset.imgId = item.id;
   img.dataset.imgIdx = String(idx);
   img.src = photos[idx];
@@ -1620,12 +1817,16 @@ function closeLightbox() {
   const lb = document.getElementById("lightbox");
   if (lb) lb.classList.add("hidden");
   const img = document.getElementById("lightbox-img");
-  if (img) img.classList.remove("is-zoomed");
+  if (img) {
+    img.classList.remove("is-zoomed");
+    img._triedIdx = new Set();
+  }
 }
 
 function closeDrawer() {
   closeLightbox();
   state.drawerId = null;
+  state.drawerLastIdx = -1;
   document.getElementById("drawer-backdrop").classList.add("hidden");
   document.getElementById("detail-drawer").classList.add("hidden");
   highlightListing(null, false);
@@ -1682,6 +1883,9 @@ function toggleHide(id) {
 }
 
 function setView(view) {
+  if (view === "list") {
+    captureValidMapBounds();
+  }
   state.view = view;
   const ws = document.getElementById("workspace");
   ws.classList.remove("view-split", "view-list", "view-map");
@@ -1690,7 +1894,14 @@ function setView(view) {
     b.classList.toggle("active", b.dataset.view === view);
   });
   if (map && view !== "list") {
-    setTimeout(() => map.invalidateSize(false), 100);
+    setTimeout(() => {
+      if (isMapVisible()) {
+        runWithSuppressedMapFilter(() => {
+          map.invalidateSize(false);
+        }, 500, "once");
+        captureValidMapBounds();
+      }
+    }, 100);
   }
 }
 
@@ -1829,7 +2040,13 @@ function bindEvents() {
     const items = state.listings.filter((l) => isSaved(l));
     if (!items.length) return;
     const text = items
-      .map((l) => `${shortAddress(l.address)} (${fmtPrice(l.price)}, ${l.neighborhood}) - ${l.urls?.[0]?.url || ""}`)
+      .map((l) => {
+        const label = shortAddress(l.address) || l.title || "SF Listing";
+        const hood = String(l.neighborhood || "").trim();
+        const meta = hood ? `${fmtPrice(l.price)}, ${hood}` : fmtPrice(l.price);
+        const link = l.urls?.[0]?.url || "";
+        return link ? `${label} (${meta}) - ${link}` : `${label} (${meta})`;
+      })
       .join("\n");
     try {
       await navigator.clipboard.writeText(text);
@@ -1979,11 +2196,13 @@ function bindEvents() {
       return;
     }
     if (e.key === "ArrowLeft") {
+      e.preventDefault();
       stepDrawerPhoto(-1);
       if (state.lightboxOpen) renderLightbox();
       return;
     }
     if (e.key === "ArrowRight") {
+      e.preventDefault();
       stepDrawerPhoto(1);
       if (state.lightboxOpen) renderLightbox();
       return;
@@ -2002,16 +2221,32 @@ function bindEvents() {
     } else if (k === "h") {
       e.preventDefault();
       const prevId = state.drawerId;
-      const idx = state.filtered.findIndex((item) => item.id === prevId);
-      let nextId = null;
-      if (idx >= 0 && state.filtered.length > 1) {
-        nextId =
-          idx + 1 < state.filtered.length
-            ? state.filtered[idx + 1].id
-            : state.filtered[idx - 1].id;
-      }
+      const prevFiltered = state.filtered.slice();
+      const idx = prevFiltered.findIndex((item) => item.id === prevId);
+      const savedAnchor = state.drawerLastIdx;
       toggleHide(prevId);
-      if (nextId && state.listingById.has(nextId) && state.filtered.some((item) => item.id === nextId)) {
+      let nextId = null;
+      if (idx >= 0) {
+        const remainingIds = new Set(state.filtered.map((item) => item.id));
+        for (let i = idx + 1; i < prevFiltered.length; i += 1) {
+          if (remainingIds.has(prevFiltered[i].id)) {
+            nextId = prevFiltered[i].id;
+            break;
+          }
+        }
+        if (!nextId) {
+          for (let i = idx - 1; i >= 0; i -= 1) {
+            if (remainingIds.has(prevFiltered[i].id)) {
+              nextId = prevFiltered[i].id;
+              break;
+            }
+          }
+        }
+      } else if (state.filtered.length > 0) {
+        const targetIdx = Math.min(Math.max(savedAnchor, 0), state.filtered.length - 1);
+        nextId = state.filtered[targetIdx].id;
+      }
+      if (nextId && state.listingById.has(nextId)) {
         openDrawer(nextId);
       }
     }

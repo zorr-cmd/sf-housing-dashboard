@@ -90,6 +90,7 @@ button, input, select {
 .search-field {
   position: relative;
   width: 100%;
+  min-width: 150px;
   max-width: 300px;
 }
 
@@ -438,20 +439,19 @@ button, input, select {
 .photo-dots {
   position: absolute;
   bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 12px;
+  right: 12px;
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  max-width: calc(100% - 24px);
-  gap: 5px;
+  gap: 4px 5px;
   pointer-events: none;
   z-index: 2;
 }
 
 .photo-dots.is-dense {
-  gap: 3px;
+  gap: 3px 3px;
 }
 
 .photo-dot {
@@ -1112,28 +1112,25 @@ button, input, select {
   height: 100%;
   padding: 56px 72px 64px;
   display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: auto;
 }
 
 #lightbox-img {
+  margin: auto;
+  flex: 0 0 auto;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   border-radius: 6px;
   cursor: zoom-in;
   user-select: none;
-  transition: transform 180ms var(--ease);
 }
 
 #lightbox-img.is-zoomed {
   max-width: none;
   max-height: none;
-  width: auto;
+  width: 165%;
   height: auto;
-  transform: scale(1.65);
-  transform-origin: center center;
   cursor: zoom-out;
 }
 
@@ -1461,6 +1458,30 @@ button, input, select {
 
 /* Responsive */
 @media (max-width: 1120px) {
+  .header {
+    height: auto;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .header-left {
+    width: 100%;
+    flex: 1 1 100%;
+    gap: 14px;
+  }
+  .search-field {
+    max-width: none;
+    min-width: 180px;
+  }
+  .header-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .drawer {
+    top: 0;
+    height: 100dvh;
+  }
   .cards-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1535,6 +1556,7 @@ button, input, select {
   }
   .header-controls {
     width: 100%;
+    flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
     gap: 6px;
