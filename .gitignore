@@ -1,0 +1,4 @@
+data/listings.json.lock
+__pycache__/
+*.py[cod]
+.pytest_cache/
