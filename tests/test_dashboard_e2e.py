@@ -3702,6 +3702,257 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertFalse(res["suppressMapFilter"])
         self.assert_clean_runtime()
 
+    # =========================================================================
+    # ITERATION 17: Cycle 70 Quota Recovery, Scroll, Online Flush & Coalescing
+    # =========================================================================
+
+    def test_17_01_quota_exceeded_prunes_viewed_and_persists_pending_sync_ops(self):
+        page = self.new_page()
+        self.textdb_status = 500
+
+        # Part A: Seed stale IDs + 1 active ID in state.viewed & localStorage; simulate QuotaExceededError until viewed shrinks
+        page.evaluate(
+            """() => {
+              const stale = Array.from({ length: 120 }, (_, i) => `stale-evicted-${i}`);
+              stale.push('fix-t1-new-1bd');
+              state.viewed = new Set(stale);
+              localStorage.setItem('sf_housing_viewed_v1', JSON.stringify(stale));
+
+              const origSetItem = Storage.prototype.setItem;
+              window.__origSetItem = origSetItem;
+              window.__quotaFailures = 0;
+              Storage.prototype.setItem = function(k, v) {
+                const viewedRaw = localStorage.getItem('sf_housing_viewed_v1') || '[]';
+                const viewedArr = JSON.parse(viewedRaw);
+                if (k === 'sf_housing_pending_ops_v1' && viewedArr.length > 10) {
+                  window.__quotaFailures += 1;
+                  throw new DOMException('Quota exceeded', 'QuotaExceededError');
+                }
+                return origSetItem.call(this, k, v);
+              };
+            }"""
+        )
+
+        page.locator(".card[data-id='fix-t2-drop-2bd'] button[data-action='save']").click()
+        self.wait_until(lambda: page.evaluate("() => sharedPendingOpsCount === 0"), timeout=3.0)
+
+        res = page.evaluate(
+            """() => {
+              Storage.prototype.setItem = window.__origSetItem;
+              return {
+                quotaFailures: window.__quotaFailures,
+                viewedState: Array.from(state.viewed),
+                viewedLs: JSON.parse(localStorage.getItem('sf_housing_viewed_v1') || '[]'),
+                pendingLs: JSON.parse(localStorage.getItem('sf_housing_pending_ops_v1') || '[]'),
+                savedLs: JSON.parse(localStorage.getItem('sf_housing_starred_v1') || '[]'),
+              };
+            }"""
+        )
+        self.assertGreaterEqual(res["quotaFailures"], 1)
+        self.assertEqual(set(res["viewedState"]), {"fix-t1-new-1bd", "fix-t2-drop-2bd"})
+        self.assertEqual(set(res["viewedLs"]), {"fix-t1-new-1bd", "fix-t2-drop-2bd"})
+        self.assertTrue(any(op.get("id") == "fix-t2-drop-2bd" for op in res["pendingLs"]))
+        self.assertIn("fix-t2-drop-2bd", res["savedLs"])
+
+        # Part B: If still full with only active IDs in state.viewed, safeLocalStorageSet trims oldest half and retries
+        part_b = page.evaluate(
+            """() => {
+              state.viewed = new Set(['fix-t1-new-1bd', 'fix-t2-drop-2bd', 'fix-t3-new-1bd-cheap', 'fix-t2-active-2bd']);
+              localStorage.setItem('sf_housing_viewed_v1', JSON.stringify(Array.from(state.viewed)));
+              let thrown = false;
+              const origSetItem = Storage.prototype.setItem;
+              Storage.prototype.setItem = function(k, v) {
+                const viewedLen = JSON.parse(localStorage.getItem('sf_housing_viewed_v1') || '[]').length;
+                if (k === 'sf_housing_pending_ops_v1' && viewedLen > 2 && !thrown) {
+                  thrown = true;
+                  throw new DOMException('Quota exceeded', 'QuotaExceededError');
+                }
+                return origSetItem.call(this, k, v);
+              };
+              const ok = safeLocalStorageSet('sf_housing_pending_ops_v1', JSON.stringify(pendingSyncOps));
+              Storage.prototype.setItem = origSetItem;
+              return {
+                ok,
+                thrown,
+                viewedAfter: Array.from(state.viewed),
+                pendingAfter: JSON.parse(localStorage.getItem('sf_housing_pending_ops_v1') || '[]'),
+              };
+            }"""
+        )
+        self.assertTrue(part_b["thrown"])
+        self.assertTrue(part_b["ok"])
+        self.assertEqual(part_b["viewedAfter"], ["fix-t3-new-1bd-cheap", "fix-t2-active-2bd"])
+        self.assertTrue(any(op.get("id") == "fix-t2-drop-2bd" for op in part_b["pendingAfter"]))
+        self.assertEqual(self.page_errors, [])
+        self.assertEqual(self.failed_local_requests, [])
+
+    def test_17_02_scroll_preserved_across_split_map_split_and_list_map_list(self):
+        page = self.new_page(viewport={"width": 1280, "height": 540})
+        scroll_info = page.evaluate(
+            """() => {
+              const fp = document.querySelector('.feed-pane');
+              fp.scrollTop = 260;
+              return { scrollTop: fp.scrollTop, scrollHeight: fp.scrollHeight, clientHeight: fp.clientHeight };
+            }"""
+        )
+        self.assertGreater(scroll_info["scrollHeight"], scroll_info["clientHeight"])
+        self.assertGreater(scroll_info["scrollTop"], 100)
+        target_split_top = scroll_info["scrollTop"]
+
+        # Split -> Map -> Split restores .feed-pane.scrollTop via requestAnimationFrame
+        page.locator("#view-toggle button[data-view='map']").click()
+        self.assertEqual(
+            page.evaluate("() => getComputedStyle(document.querySelector('.feed-pane')).display"),
+            "none",
+        )
+        page.locator("#view-toggle button[data-view='split']").click()
+        self.wait_until(
+            lambda: abs(page.evaluate("() => document.querySelector('.feed-pane').scrollTop") - target_split_top) <= 2,
+            timeout=3.0,
+        )
+        restored_split_top = page.evaluate("() => document.querySelector('.feed-pane').scrollTop")
+        self.assertLessEqual(abs(restored_split_top - target_split_top), 2)
+
+        # List -> Map -> List also restores .feed-pane.scrollTop
+        page.locator("#view-toggle button[data-view='list']").click()
+        target_list_top = page.evaluate(
+            """() => {
+              const fp = document.querySelector('.feed-pane');
+              fp.scrollTop = 180;
+              return fp.scrollTop;
+            }"""
+        )
+        self.assertGreater(target_list_top, 100)
+        page.locator("#view-toggle button[data-view='map']").click()
+        page.locator("#view-toggle button[data-view='list']").click()
+        self.wait_until(
+            lambda: abs(page.evaluate("() => document.querySelector('.feed-pane').scrollTop") - target_list_top) <= 2,
+            timeout=3.0,
+        )
+        restored_list_top = page.evaluate("() => document.querySelector('.feed-pane').scrollTop")
+        self.assertLessEqual(abs(restored_list_top - target_list_top), 2)
+        self.assert_clean_runtime()
+
+    def test_17_03_online_event_flushes_pending_ops_and_clears_failed_photos(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "unit-online-1",
+                    "score": 95,
+                    "title": "Online Recovery Unit",
+                    "address": "101 Steiner St, San Francisco, CA 94117",
+                    "neighborhood": "Lower Haight",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.771,
+                    "lng": -122.432,
+                    "images": ["https://img.test/flaky-online-1.jpg"],
+                }
+            ],
+        }
+        photo_offline = {"fail": True}
+        page = self.new_page(listings_payload=payload)
+
+        def flaky_route(route):
+            if photo_offline["fail"]:
+                route.fulfill(status=500, content_type="text/plain", body="offline")
+            else:
+                route.fulfill(status=200, content_type="image/png", body=TINY_PNG)
+
+        page.route("**/flaky-online-1.jpg", flaky_route)
+        # Reload with flaky image route active and textdb offline (500)
+        self.textdb_status = 500
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+
+        card = page.locator(".card[data-id='unit-online-1']")
+        self.wait_until(
+            lambda: page.evaluate("() => (state.failedPhotos.get('unit-online-1')?.size || 0) > 0"),
+            timeout=3.0,
+        )
+        self.assertFalse(card.locator(".photo-empty").evaluate("el => el.classList.contains('hidden')"))
+
+        # Save listing while offline -> queued in pendingSyncOps, zero textdb POSTs
+        card.locator("button[data-action='save']").click()
+        self.wait_until(lambda: page.evaluate("() => sharedPendingOpsCount === 0"), timeout=3.0)
+        self.assertEqual(len(self.textdb_posts), 0)
+        pending_ls = json.loads(page.evaluate("() => localStorage.getItem('sf_housing_pending_ops_v1')"))
+        self.assertEqual(len(pending_ls), 1)
+
+        # Recover connectivity and fire 'online' event -> immediately flushes pendingSyncOps & reloads photo!
+        photo_offline["fail"] = False
+        self.textdb_status = 200
+        posts_before = len(self.textdb_posts)
+        page.evaluate("() => window.dispatchEvent(new Event('online'))")
+
+        self.wait_until(lambda: len(self.textdb_posts) > posts_before, timeout=3.0)
+        self.assertEqual(self.textdb_state["saved"], ["unit-online-1"])
+        self.assertEqual(json.loads(page.evaluate("() => localStorage.getItem('sf_housing_pending_ops_v1')")), [])
+        self.assertEqual(page.evaluate("() => state.failedPhotos.size"), 0)
+        self.wait_until(
+            lambda: page.evaluate(
+                "() => { const img = document.querySelector(\".card[data-id='unit-online-1'] img[data-card-img]\"); return Boolean(img && img.complete && img.naturalWidth > 0); }"
+            ),
+            timeout=3.0,
+        )
+        self.assertTrue(card.locator(".photo-empty").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(self.page_errors, [])
+        self.assertEqual(self.failed_local_requests, [])
+
+    def test_17_04_rapid_multiclick_coalescing_and_setview_pan_not_swallowed(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+
+        # Part A: Rapid burst of 5 Save/Unsave/Hide clicks coalesces into a single GET+POST cycle with exact final state
+        gets_before = len(self.textdb_gets)
+        posts_before = len(self.textdb_posts)
+        page.evaluate(
+            """() => {
+              document.querySelector(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click();
+              document.querySelector(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click();
+              document.querySelector(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click();
+              document.querySelector(".card[data-id='fix-t2-drop-2bd'] button[data-action='save']").click();
+              document.querySelector(".card[data-id='fix-t3-new-1bd-cheap'] button[data-action='hide']").click();
+            }"""
+        )
+        self.wait_until(
+            lambda: page.evaluate("() => sharedPendingOpsCount === 0") and len(self.textdb_posts) > posts_before,
+            timeout=3.0,
+        )
+        page.wait_for_timeout(100)
+
+        self.assertEqual(len(self.textdb_gets) - gets_before, 1)
+        self.assertEqual(len(self.textdb_posts) - posts_before, 1)
+        self.assertEqual(set(self.textdb_state["saved"]), {"fix-t1-new-1bd", "fix-t2-drop-2bd"})
+        self.assertEqual(self.textdb_state["hidden"], ["fix-t3-new-1bd-cheap"])
+
+        # Part B: setView('map') / setView('split') must NOT leave suppressMapFilter armed after ResizeObserver runs
+        page.locator("#map-bounds-checkbox").check()
+        page.evaluate(
+            """() => {
+              const ll = markersById.get('fix-t1-new-1bd').marker.getLatLng();
+              map.setView([ll.lat, ll.lng], 15, { animate: false });
+            }"""
+        )
+        self.wait_until(lambda: page.locator(".card").count() < 10, timeout=3.0)
+        count_in_bounds = page.locator(".card").count()
+
+        page.locator("#view-toggle button[data-view='map']").click()
+        page.wait_for_timeout(160)
+        self.assertFalse(page.evaluate("() => suppressMapFilter"))
+
+        page.locator("#view-toggle button[data-view='split']").click()
+        page.wait_for_timeout(160)
+        self.assertFalse(page.evaluate("() => suppressMapFilter"))
+
+        # Immediate pan away within the old 500ms window must filter immediately
+        page.evaluate("() => map.panBy([1600, 1600], { animate: false })")
+        self.wait_until(lambda: page.locator(".card").count() != count_in_bounds, timeout=3.0)
+        self.assertEqual(page.locator(".card[data-id='fix-t1-new-1bd']").count(), 0)
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

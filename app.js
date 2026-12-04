@@ -81,6 +81,8 @@ let pullInFlight = false;
 let localUpdatedAt = loadUpdatedAt();
 let pendingSyncOps = loadJson(STORAGE_PENDING_OPS, []);
 if (!Array.isArray(pendingSyncOps)) pendingSyncOps = [];
+const inFlightSyncOps = new Set();
+let savedFeedScrollTop = 0;
 
 function getItemKeys(item) {
   if (!item) return [];
@@ -180,10 +182,82 @@ function loadJson(key, fallback) {
   }
 }
 
-function saveSet(key, setObj) {
+function isQuotaExceededError(err) {
+  if (!err) return false;
+  return (
+    err.name === "QuotaExceededError" ||
+    err.name === "NS_ERROR_DOM_QUOTA_REACHED" ||
+    err.code === 22 ||
+    err.code === 1014 ||
+    /quota/i.test(`${err.name || ""} ${err.message || ""}`)
+  );
+}
+
+function pruneViewedForQuota(forceTrimHalf = false) {
+  let changed = false;
+  if (!forceTrimHalf && state.listings.length > 0 && state.viewed.size > 0) {
+    const activeKeys = new Set();
+    for (const item of state.listings) {
+      for (const k of getItemKeys(item)) activeKeys.add(k);
+    }
+    const pruned = new Set();
+    for (const id of state.viewed) {
+      if (activeKeys.has(id)) pruned.add(id);
+    }
+    if (pruned.size < state.viewed.size) {
+      state.viewed = pruned;
+      changed = true;
+    }
+  }
+  if ((forceTrimHalf || !changed) && state.viewed.size > 0) {
+    const arr = Array.from(state.viewed);
+    const keepFrom = arr.length > 1 ? Math.ceil(arr.length / 2) : arr.length;
+    state.viewed = new Set(arr.slice(keepFrom));
+    changed = true;
+  }
+  if (changed) {
+    try {
+      if (state.viewed.size === 0) {
+        localStorage.removeItem(STORAGE_VIEWED);
+      } else {
+        localStorage.setItem(STORAGE_VIEWED, JSON.stringify(Array.from(state.viewed)));
+      }
+    } catch {
+      try {
+        localStorage.removeItem(STORAGE_VIEWED);
+      } catch {}
+    }
+  }
+  return changed;
+}
+
+function safeLocalStorageSet(key, value) {
   try {
-    localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
-  } catch {}
+    localStorage.setItem(key, value);
+    return true;
+  } catch (err) {
+    if (!isQuotaExceededError(err)) return false;
+    pruneViewedForQuota(false);
+    const retryVal = key === STORAGE_VIEWED ? JSON.stringify(Array.from(state.viewed)) : value;
+    try {
+      localStorage.setItem(key, retryVal);
+      return true;
+    } catch (err2) {
+      if (isQuotaExceededError(err2) && state.viewed.size > 0) {
+        pruneViewedForQuota(true);
+        const retryVal2 = key === STORAGE_VIEWED ? JSON.stringify(Array.from(state.viewed)) : value;
+        try {
+          localStorage.setItem(key, retryVal2);
+          return true;
+        } catch {}
+      }
+      return false;
+    }
+  }
+}
+
+function saveSet(key, setObj) {
+  safeLocalStorageSet(key, JSON.stringify(Array.from(setObj)));
 }
 
 function loadUpdatedAt() {
@@ -196,9 +270,7 @@ function persistLocalUpdatedAt(ts) {
   const num = Number(ts);
   if (!Number.isFinite(num) || num <= 0) return;
   localUpdatedAt = Math.max(localUpdatedAt, num);
-  try {
-    localStorage.setItem(STORAGE_SHARED_UPDATED_AT, JSON.stringify(localUpdatedAt));
-  } catch {}
+  safeLocalStorageSet(STORAGE_SHARED_UPDATED_AT, JSON.stringify(localUpdatedAt));
 }
 
 function setsEqual(a, b) {
@@ -210,9 +282,7 @@ function setsEqual(a, b) {
 }
 
 function persistPendingSyncOps() {
-  try {
-    localStorage.setItem(STORAGE_PENDING_OPS, JSON.stringify(pendingSyncOps));
-  } catch {}
+  safeLocalStorageSet(STORAGE_PENDING_OPS, JSON.stringify(pendingSyncOps));
 }
 
 function applyPendingOpsToSets(savedSet, hiddenSet, ops) {
@@ -248,30 +318,49 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
   }
 }
 
-async function fetchRemoteSharedState() {
-  const res = await fetchWithTimeout(`${SHARED_STATE_URL}?t=${Date.now()}`, { cache: "no-store" }, 8000);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const txt = (await res.text()).trim();
-  if (!txt) return { _empty: true, _unparseable: false, saved: [], hidden: [], updated_at: 0 };
-  let data;
-  try {
-    data = JSON.parse(txt);
-  } catch {
-    return { _empty: true, _unparseable: true, saved: [], hidden: [], updated_at: 0 };
+async function fetchRemoteSharedState(maxRetries = 1) {
+  let lastErr = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    try {
+      const res = await fetchWithTimeout(`${SHARED_STATE_URL}?t=${Date.now()}`, { cache: "no-store" }, 8000);
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      const txt = (await res.text()).trim();
+      if (!txt) return { _empty: true, _unparseable: false, saved: [], hidden: [], updated_at: 0 };
+      let data;
+      try {
+        data = JSON.parse(txt);
+      } catch {
+        return { _empty: true, _unparseable: true, saved: [], hidden: [], updated_at: 0 };
+      }
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        return { _empty: true, _unparseable: true, saved: [], hidden: [], updated_at: 0 };
+      }
+      if (Object.keys(data).length === 0) {
+        return { _empty: true, _unparseable: false, saved: [], hidden: [], updated_at: 0 };
+      }
+      return {
+        _empty: false,
+        _unparseable: false,
+        saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
+        hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
+        updated_at: Number(data.updated_at) || 0,
+      };
+    } catch (err) {
+      lastErr = err;
+      const isNonRetryable4xx =
+        err && typeof err.status === "number" && err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429;
+      if (attempt < maxRetries && !isNonRetryable4xx) {
+        await new Promise((r) => setTimeout(r, 250));
+        continue;
+      }
+      throw err;
+    }
   }
-  if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return { _empty: true, _unparseable: true, saved: [], hidden: [], updated_at: 0 };
-  }
-  if (Object.keys(data).length === 0) {
-    return { _empty: true, _unparseable: false, saved: [], hidden: [], updated_at: 0 };
-  }
-  return {
-    _empty: false,
-    _unparseable: false,
-    saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
-    hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
-    updated_at: Number(data.updated_at) || 0,
-  };
+  throw lastErr || new Error("Failed to fetch shared state");
 }
 
 async function pushSharedSnapshot(savedSet, hiddenSet, maxRetries = 2) {
@@ -328,19 +417,17 @@ function pullSharedState(isInitial = false) {
         const remoteUpdatedAt = Number(remote.updated_at) || 0;
 
         if (pendingSyncOps.length > 0) {
-          if (
-            remoteSaved.size === 0 &&
-            remoteHidden.size === 0 &&
-            remoteUpdatedAt === 0 &&
-            localUpdatedAt > 0
-          ) {
-            return;
-          }
           const opsSnapshot = pendingSyncOps.slice();
-          applyPendingOpsToSets(remoteSaved, remoteHidden, opsSnapshot);
-          await pushSharedSnapshot(remoteSaved, remoteHidden);
-          pendingSyncOps = pendingSyncOps.slice(opsSnapshot.length);
-          persistPendingSyncOps();
+          opsSnapshot.forEach((o) => inFlightSyncOps.add(o));
+          try {
+            applyPendingOpsToSets(remoteSaved, remoteHidden, opsSnapshot);
+            await pushSharedSnapshot(remoteSaved, remoteHidden);
+            const flushed = new Set(opsSnapshot);
+            pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
+            persistPendingSyncOps();
+          } finally {
+            opsSnapshot.forEach((o) => inFlightSyncOps.delete(o));
+          }
           const mergedSaved = new Set(remoteSaved);
           const mergedHidden = new Set(remoteHidden);
           if (pendingSyncOps.length > 0) {
@@ -407,6 +494,16 @@ function pullSharedState(isInitial = false) {
   return sharedWriteQueue;
 }
 
+function canCoalesceOp(prev, next) {
+  if (!prev || !next || inFlightSyncOps.has(prev)) return false;
+  if (prev.id !== next.id) return false;
+  const prevKeys = Array.isArray(prev.keys) && prev.keys.length ? prev.keys : [prev.id];
+  const nextKeys = new Set(Array.isArray(next.keys) && next.keys.length ? next.keys : [next.id]);
+  if (!prevKeys.every((k) => nextKeys.has(k))) return false;
+  if (next.add) return true;
+  return prev.field === next.field && prev.add === next.add;
+}
+
 function mutateSharedState(field, id, shouldAdd, keys = null) {
   const itemKeys = Array.isArray(keys) && keys.length ? keys : [id];
   const op = {
@@ -416,12 +513,18 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
     add: Boolean(shouldAdd),
     ts: Date.now(),
   };
+  while (pendingSyncOps.length > 0 && canCoalesceOp(pendingSyncOps[pendingSyncOps.length - 1], op)) {
+    pendingSyncOps.pop();
+  }
   pendingSyncOps.push(op);
   persistPendingSyncOps();
   sharedPendingOpsCount += 1;
 
   sharedWriteQueue = sharedWriteQueue
     .then(async () => {
+      if (!pendingSyncOps.includes(op)) {
+        return;
+      }
       let remote;
       try {
         remote = await fetchRemoteSharedState();
@@ -443,19 +546,18 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
         return;
       }
 
+      const opsSnapshot = pendingSyncOps.slice();
+      if (!opsSnapshot.length) return;
+      opsSnapshot.forEach((o) => inFlightSyncOps.add(o));
+
       const nextSaved = remote._empty ? new Set(state.saved) : new Set(remote.saved);
       const nextHidden = remote._empty ? new Set(state.hidden) : new Set(remote.hidden);
-      const opIdx = pendingSyncOps.indexOf(op);
-      const opsSnapshot = opIdx >= 0 ? pendingSyncOps.slice(0, opIdx + 1) : pendingSyncOps.slice();
-      if (opsSnapshot.length > 0) {
-        applyPendingOpsToSets(nextSaved, nextHidden, opsSnapshot);
-      } else {
-        applyPendingOpsToSets(nextSaved, nextHidden, [{ field, id, keys: itemKeys, add: Boolean(shouldAdd) }]);
-      }
+      applyPendingOpsToSets(nextSaved, nextHidden, opsSnapshot);
 
       try {
         await pushSharedSnapshot(nextSaved, nextHidden);
-        pendingSyncOps = pendingSyncOps.slice(opsSnapshot.length);
+        const flushed = new Set(opsSnapshot);
+        pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
         persistPendingSyncOps();
         const mergedSaved = new Set(nextSaved);
         const mergedHidden = new Set(nextHidden);
@@ -476,6 +578,8 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
         }
       } catch {
         showToast("Sync error - saved locally, will retry");
+      } finally {
+        opsSnapshot.forEach((o) => inFlightSyncOps.delete(o));
       }
     })
     .finally(() => {
@@ -2209,6 +2313,11 @@ function toggleHide(id, keepDrawerOpen = false) {
 }
 
 function setView(view) {
+  const prevView = state.view;
+  if (prevView !== "map" && view === "map") {
+    const feedPane = document.querySelector(".feed-pane");
+    if (feedPane) savedFeedScrollTop = feedPane.scrollTop;
+  }
   if (view === "list") {
     captureValidMapBounds();
   }
@@ -2221,12 +2330,30 @@ function setView(view) {
   document.querySelectorAll("#view-toggle .seg-item").forEach((b) => {
     b.classList.toggle("active", b.dataset.view === view);
   });
+  if (prevView === "map" && view !== "map") {
+    const targetScrollTop = savedFeedScrollTop;
+    requestAnimationFrame(() => {
+      const feedPane = document.querySelector(".feed-pane");
+      if (feedPane && state.view !== "map") {
+        feedPane.scrollTop = targetScrollTop;
+      }
+    });
+  }
   if (map && view !== "list") {
     setTimeout(() => {
       if (isMapVisible()) {
-        runWithSuppressedMapFilter(() => {
-          map.invalidateSize(false);
-        }, 500, "once");
+        const mapEl = document.getElementById("map");
+        const curSize = typeof map.getSize === "function" ? map.getSize() : null;
+        const needsInvalidate =
+          !mapEl ||
+          !curSize ||
+          curSize.x !== mapEl.clientWidth ||
+          curSize.y !== mapEl.clientHeight;
+        if (needsInvalidate) {
+          runWithSuppressedMapFilter(() => {
+            map.invalidateSize(false);
+          }, 500, "once");
+        }
         captureValidMapBounds();
       }
     }, 100);
@@ -2693,6 +2820,19 @@ function bindEvents() {
   });
 
   window.addEventListener("focus", () => pullSharedState(false));
+  window.addEventListener("online", () => {
+    if (state.failedPhotos.size > 0) {
+      state.failedPhotos.clear();
+      if (state.listings.length > 0) {
+        const scroller = document.querySelector(".feed-pane");
+        const prevTop = scroller ? scroller.scrollTop : 0;
+        renderCards();
+        if (scroller && prevTop > 0) scroller.scrollTop = prevTop;
+        if (state.drawerId) renderDrawer();
+      }
+    }
+    pullSharedState(false);
+  });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) pullSharedState(false);
   });
@@ -2706,7 +2846,7 @@ async function boot() {
   bindEvents();
 
   try {
-    const res = await fetch(`data/listings.json?t=${Date.now()}`);
+    const res = await fetchWithTimeout(`data/listings.json?t=${Date.now()}`, {}, 10000);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const payload = await res.json();
     state.meta = payload;
