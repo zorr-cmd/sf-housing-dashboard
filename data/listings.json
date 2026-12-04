@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-04T11:28:05.450801+00:00",
+  "updated_at": "2026-12-04T11:44:48.963556+00:00",
   "headline": "",
   "sources_scanned": 215,
   "sources_with_hits": 116,
@@ -272,90 +272,7 @@
       "status_updated": "2026-12-04"
     },
     {
-      "status": "NEW",
-      "score": 91,
-      "title": "Sun-Drenched South-Facing Corner 1BR on Divisadero near Duboce Park",
-      "address": "254 Divisadero St #1, San Francisco, CA 94117",
-      "neighborhood": "Duboce Triangle / Lower Haight",
-      "neighborhood_tier": "Tier 1",
-      "price": 4200,
-      "beds": 1,
-      "baths": 1,
-      "sqft": null,
-      "move_in_date": "Now",
-      "all_in_note": "$4,200/mo; all utilities included except PG&E; 12-mo lease; rent-controlled",
-      "why_ranked_here": "South-facing bay-window corner unit flooding hardwood floors with sun, renovated stainless kitchen with gas stove and dishwasher, rent-controlled, and steps to Duboce Park, Buena Vista Park, and Divisadero.",
-      "light_and_character": "South-facing bay-window corner unit with warm hardwood floors and double-paned windows",
-      "wfh_fit": "Open corner living room with bay window alcove fits a sunlit WFH desk alongside the enclosed 1BR",
-      "laundry": "Laundry in building (coin or card)",
-      "rent_control": "Yes (built 1925 - pre-1979 SF Rent Ordinance)",
-      "parking": "Street parking",
-      "watchouts": "1BR/1BA without in-unit laundry; directly on Divisadero corridor (double-paned windows mitigate noise); surfaced exclusively via Meridian Management Group's MyIntellirent silo",
-      "source": "MyIntellirent (Meridian Management Group)",
-      "urls": [
-        {
-          "source": "MyIntellirent (Meridian Management Group)",
-          "url": "https://mmgprop.myintellirent.com/listings/1917941"
-        }
-      ],
-      "images": [
-        "data/img/0a4bd42c7859/00_80005923a2.jpg",
-        "data/img/0a4bd42c7859/00_91a134a9f4.jpg",
-        "data/img/0a4bd42c7859/01_653fdc566a.jpg",
-        "data/img/0a4bd42c7859/02_6ed77fbd8a.jpg",
-        "data/img/0a4bd42c7859/03_e7390bed59.jpg",
-        "data/img/0a4bd42c7859/04_6d6526303c.jpg",
-        "data/img/0a4bd42c7859/05_9f8722b9d7.jpg",
-        "data/img/0a4bd42c7859/06_3c1685e7f4.jpg",
-        "data/img/0a4bd42c7859/07_6df441c780.jpg",
-        "data/img/0a4bd42c7859/08_3c246e570d.jpg",
-        "data/img/0a4bd42c7859/09_6d2035d687.jpg",
-        "data/img/0a4bd42c7859/10_4f3fd07df8.jpg",
-        "data/img/0a4bd42c7859/11_ad9825e16b.jpg",
-        "data/img/0a4bd42c7859/12_a2191ec299.jpg",
-        "data/img/0a4bd42c7859/13_911be9203b.jpg",
-        "data/img/0a4bd42c7859/14_c9e41693d9.jpg",
-        "data/img/0a4bd42c7859/15_528ba9e405.jpg",
-        "data/img/0a4bd42c7859/16_842bba638f.jpg"
-      ],
       "rank": 4,
-      "dedup_key": "addr:254 divisadero st #1",
-      "id": "addr:254 divisadero st #1",
-      "lat": 37.771525,
-      "lng": -122.436913,
-      "first_seen": "2026-12-02",
-      "last_seen": "2026-12-04",
-      "is_new_today": false,
-      "price_drop_amount": null,
-      "legacy_ids": [
-        "url:https://mmgprop.myintellirent.com/listings/1917941"
-      ],
-      "eas_nhood": "Haight Ashbury",
-      "liveness_status": "ACTIVE",
-      "url": "https://mmgprop.myintellirent.com/listings/1917941",
-      "image_url": "data/img/0a4bd42c7859/00_80005923a2.jpg",
-      "score_breakdown": {
-        "neighborhood": 37,
-        "neighborhood_base": 33,
-        "neighborhood_tier": "tier1a",
-        "spatial_bonus": 4,
-        "price": 20,
-        "character_era_light": 20.0,
-        "pre_1979": true,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
-        "boutique_loft": false,
-        "livability": 7.0,
-        "provenance": 7,
-        "known_sqft_bonus": 0,
-        "photo_count": 18,
-        "raw_score": 91.0,
-        "final_score": 91
-      },
-      "year_built": 1925
-    },
-    {
-      "rank": 5,
       "score": 90,
       "status": "NEW",
       "price_drop_amount": null,
@@ -500,7 +417,7 @@
         "https://images.cdn.appfolio.com/towerrents/images/ea2201e2-d018-43ff-bb05-86050b751066/large.jpg",
         "https://images.cdn.appfolio.com/towerrents/images/137f6bf1-ae84-4377-9231-921752742132/large.jpg"
       ],
-      "rank": 6,
+      "rank": 5,
       "price_drop_amount": null,
       "dedup_key": "addr:20-24a cumberland st #24",
       "id": "addr:20-24a cumberland st #24",
@@ -533,6 +450,89 @@
         "final_score": 90
       },
       "year_built": 1908
+    },
+    {
+      "status": "NEW",
+      "score": 89,
+      "title": "Sun-Drenched South-Facing Corner 1BR on Divisadero near Duboce Park",
+      "address": "254 Divisadero St #1, San Francisco, CA 94117",
+      "neighborhood": "Duboce Triangle / Lower Haight",
+      "neighborhood_tier": "Tier 1",
+      "price": 4200,
+      "beds": 1,
+      "baths": 1,
+      "sqft": null,
+      "move_in_date": "Now",
+      "all_in_note": "$4,200/mo; all utilities included except PG&E; 12-mo lease; rent-controlled",
+      "why_ranked_here": "South-facing bay-window corner unit flooding hardwood floors with sun, renovated stainless kitchen with gas stove and dishwasher, rent-controlled, and steps to Duboce Park, Buena Vista Park, and Divisadero.",
+      "light_and_character": "South-facing bay-window corner unit with warm hardwood floors and double-paned windows",
+      "wfh_fit": "Open corner living room with bay window alcove fits a sunlit WFH desk alongside the enclosed 1BR",
+      "laundry": "Laundry in building (coin or card)",
+      "rent_control": "Yes (built 1925 - pre-1979 SF Rent Ordinance)",
+      "parking": "Street parking",
+      "watchouts": "1BR/1BA without in-unit laundry; directly on Divisadero corridor (double-paned windows mitigate noise); surfaced exclusively via Meridian Management Group's MyIntellirent silo",
+      "source": "MyIntellirent (Meridian Management Group)",
+      "urls": [
+        {
+          "source": "MyIntellirent (Meridian Management Group)",
+          "url": "https://mmgprop.myintellirent.com/listings/1917941"
+        }
+      ],
+      "images": [
+        "data/img/0a4bd42c7859/00_80005923a2.jpg",
+        "data/img/0a4bd42c7859/00_91a134a9f4.jpg",
+        "data/img/0a4bd42c7859/01_653fdc566a.jpg",
+        "data/img/0a4bd42c7859/02_6ed77fbd8a.jpg",
+        "data/img/0a4bd42c7859/03_e7390bed59.jpg",
+        "data/img/0a4bd42c7859/04_6d6526303c.jpg",
+        "data/img/0a4bd42c7859/05_9f8722b9d7.jpg",
+        "data/img/0a4bd42c7859/06_3c1685e7f4.jpg",
+        "data/img/0a4bd42c7859/07_6df441c780.jpg",
+        "data/img/0a4bd42c7859/08_3c246e570d.jpg",
+        "data/img/0a4bd42c7859/09_6d2035d687.jpg",
+        "data/img/0a4bd42c7859/10_4f3fd07df8.jpg",
+        "data/img/0a4bd42c7859/11_ad9825e16b.jpg",
+        "data/img/0a4bd42c7859/12_a2191ec299.jpg",
+        "data/img/0a4bd42c7859/13_911be9203b.jpg",
+        "data/img/0a4bd42c7859/14_c9e41693d9.jpg",
+        "data/img/0a4bd42c7859/15_528ba9e405.jpg",
+        "data/img/0a4bd42c7859/16_842bba638f.jpg"
+      ],
+      "rank": 6,
+      "dedup_key": "addr:254 divisadero st #1",
+      "id": "addr:254 divisadero st #1",
+      "lat": 37.771525,
+      "lng": -122.436913,
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-04",
+      "is_new_today": false,
+      "price_drop_amount": null,
+      "legacy_ids": [
+        "url:https://mmgprop.myintellirent.com/listings/1917941"
+      ],
+      "eas_nhood": "Haight Ashbury",
+      "liveness_status": "ACTIVE",
+      "url": "https://mmgprop.myintellirent.com/listings/1917941",
+      "image_url": "data/img/0a4bd42c7859/00_80005923a2.jpg",
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 20,
+        "character_era_light": 20.0,
+        "pre_1979": true,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 5.0,
+        "provenance": 7,
+        "known_sqft_bonus": 0,
+        "photo_count": 18,
+        "raw_score": 89.0,
+        "final_score": 89
+      },
+      "year_built": 1925
     },
     {
       "status": "NEW",
@@ -4068,6 +4068,79 @@
       "year_built": 1900
     },
     {
+      "source": "Craigslist SF",
+      "source_id": "craigslist_sf",
+      "title": "Bright Updated 1BR/1BA Laundry In Unit Bay Window Pet Friendly",
+      "address": "520 buchanan",
+      "neighborhood": "Hayes Valley",
+      "price": 4175,
+      "beds": 1,
+      "baths": 1,
+      "sqft": null,
+      "url": "https://www.craigslist.org/view/d/san-francisco-bright-updated-1br-1ba/1L1eJF9eLuDhMMtNspCmND",
+      "image": "https://images.craigslist.org/00M0M_bqZcWii4nRf_0CI0lM_1200x900.jpg",
+      "images": [
+        "https://images.craigslist.org/00M0M_bqZcWii4nRf_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00101_imd6JNNGrX6_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00b0b_cFFOAodH8re_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00O0O_jBTvVNqxgu0_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00v0v_4Myp6jC0ZqI_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00F0F_lUA2TudIwl4_0CI0lM_1200x900.jpg"
+      ],
+      "lat": 37.774856,
+      "lng": -122.42763,
+      "snippet": "Bright Updated 1BR/1BA Laundry In Unit Bay Window Pet Friendly | $4175/mo | hayes valley",
+      "extractor": "craigslist_html_jsonld",
+      "gate_decision": "PASS",
+      "auto_watchouts": [],
+      "adjusted_all_in_rent": 4175,
+      "neighborhood_tier": "Tier 1",
+      "move_in_date": "Now",
+      "year_built": 1924,
+      "rent_control": "Yes (built 1924 - pre-1979 SF Rent Ordinance)",
+      "score": 79,
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 20,
+        "character_era_light": 20.0,
+        "pre_1979": true,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 2.0,
+        "provenance": 0,
+        "known_sqft_bonus": 0,
+        "photo_count": 6,
+        "raw_score": 79.0,
+        "final_score": 79
+      },
+      "dedup_key": "addr:520 buchanan st",
+      "id": "addr:520 buchanan st",
+      "is_new": true,
+      "summary": "Bright Updated 1BR/1BA Laundry In Unit Bay Window Pet Friendly | $4175/mo | hayes valley",
+      "rank": 48,
+      "urls": [
+        {
+          "source": "Craigslist SF",
+          "url": "https://www.craigslist.org/view/d/san-francisco-bright-updated-1br-1ba/1L1eJF9eLuDhMMtNspCmND"
+        }
+      ],
+      "price_drop_amount": null,
+      "eas_nhood": "Hayes Valley",
+      "legacy_ids": [
+        "url:https://craigslist.org/view/d/san-francisco-bright-updated-1br-1ba/1L1eJF9eLuDhMMtNspCmND"
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-04",
+      "is_new_today": false,
+      "image_url": "https://images.craigslist.org/00M0M_bqZcWii4nRf_0CI0lM_1200x900.jpg",
+      "why_ranked_here": "$4,175/mo 1BR/1BA in Tier 1 Hayes Valley with verified rent control and target-range monthly rent.",
+      "status": "NEW"
+    },
+    {
       "score": 79,
       "status": "NEW",
       "price_drop_amount": null,
@@ -4110,7 +4183,7 @@
       ],
       "dedup_key": "addr:249 oak st #152-4",
       "first_seen": "2026-12-01",
-      "rank": 48,
+      "rank": 49,
       "id": "addr:249 oak st #152-4",
       "lat": 37.774673,
       "lng": -122.423345,
@@ -4215,7 +4288,7 @@
       "is_new_today": false,
       "dedup_key": "addr:250 fell st #24",
       "id": "addr:250 fell st #24",
-      "rank": 49,
+      "rank": 50,
       "adjusted_all_in_rent": 4870,
       "price_drop_amount": null,
       "eas_nhood": "Hayes Valley",
@@ -4297,7 +4370,7 @@
       "is_new_today": false,
       "dedup_key": "addr:1600 15th st #514",
       "id": "addr:1600 15th st #514",
-      "rank": 50,
+      "rank": 51,
       "price_drop_amount": null,
       "eas_nhood": "Mission",
       "lat": 37.76676,
@@ -4375,7 +4448,7 @@
       "is_new_today": false,
       "dedup_key": "addr:970 hayes st #a",
       "id": "addr:970 hayes st #a",
-      "rank": 51,
+      "rank": 52,
       "price_drop_amount": null,
       "eas_nhood": "Hayes Valley",
       "lat": 37.775966,
@@ -4458,7 +4531,7 @@
       ],
       "dedup_key": "addr:295 buchanan st #105",
       "first_seen": "2026-12-01",
-      "rank": 52,
+      "rank": 53,
       "id": "addr:295 buchanan st #105",
       "lat": 37.772292,
       "lng": -122.427324,
@@ -4543,7 +4616,7 @@
       ],
       "dedup_key": "addr:243a henry st",
       "first_seen": "2026-12-01",
-      "rank": 53,
+      "rank": 54,
       "id": "addr:243a henry st",
       "lat": 37.76635,
       "lng": -122.436405,
@@ -4636,7 +4709,7 @@
       ],
       "dedup_key": "addr:240 dolores st #209",
       "first_seen": "2026-12-01",
-      "rank": 54,
+      "rank": 55,
       "id": "addr:240 dolores st #209",
       "lat": 37.765574,
       "lng": -122.426291,
@@ -4749,7 +4822,7 @@
       ],
       "dedup_key": "addr:106 sanchez st #2",
       "first_seen": "2026-12-01",
-      "rank": 55,
+      "rank": 56,
       "id": "addr:106 sanchez st #2",
       "lat": 37.767374,
       "lng": -122.431408,
@@ -4829,7 +4902,7 @@
       ],
       "dedup_key": "addr:615 cole st",
       "first_seen": "2026-12-01",
-      "rank": 56,
+      "rank": 57,
       "id": "addr:615 cole st",
       "lat": 37.769196,
       "lng": -122.450782,
@@ -4865,7 +4938,7 @@
       "year_built": 1907
     },
     {
-      "rank": 57,
+      "rank": 58,
       "score": 77,
       "status": "NEW",
       "price_drop_amount": null,
@@ -4951,79 +5024,6 @@
         "final_score": 77
       },
       "year_built": 1978
-    },
-    {
-      "source": "Craigslist SF",
-      "source_id": "craigslist_sf",
-      "title": "Bright Updated 1BR/1BA Laundry In Unit Bay Window Pet Friendly",
-      "address": "520 buchanan",
-      "neighborhood": "Hayes Valley",
-      "price": 4175,
-      "beds": 1,
-      "baths": 1,
-      "sqft": null,
-      "url": "https://www.craigslist.org/view/d/san-francisco-bright-updated-1br-1ba/1L1eJF9eLuDhMMtNspCmND",
-      "image": "https://images.craigslist.org/00M0M_bqZcWii4nRf_0CI0lM_1200x900.jpg",
-      "images": [
-        "https://images.craigslist.org/00M0M_bqZcWii4nRf_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00101_imd6JNNGrX6_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00b0b_cFFOAodH8re_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00O0O_jBTvVNqxgu0_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00v0v_4Myp6jC0ZqI_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00F0F_lUA2TudIwl4_0CI0lM_1200x900.jpg"
-      ],
-      "lat": 37.774856,
-      "lng": -122.42763,
-      "snippet": "Bright Updated 1BR/1BA Laundry In Unit Bay Window Pet Friendly | $4175/mo | hayes valley",
-      "extractor": "craigslist_html_jsonld",
-      "gate_decision": "PASS",
-      "auto_watchouts": [],
-      "adjusted_all_in_rent": 4175,
-      "neighborhood_tier": "Tier 1",
-      "move_in_date": "Now",
-      "year_built": 1924,
-      "rent_control": "Yes (built 1924 - pre-1979 SF Rent Ordinance)",
-      "score": 77,
-      "score_breakdown": {
-        "neighborhood": 37,
-        "neighborhood_base": 33,
-        "neighborhood_tier": "tier1a",
-        "spatial_bonus": 4,
-        "price": 20,
-        "character_era_light": 20.0,
-        "pre_1979": true,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
-        "boutique_loft": false,
-        "livability": 0.0,
-        "provenance": 0,
-        "known_sqft_bonus": 0,
-        "photo_count": 6,
-        "raw_score": 77.0,
-        "final_score": 77
-      },
-      "dedup_key": "addr:520 buchanan st",
-      "id": "addr:520 buchanan st",
-      "is_new": true,
-      "summary": "Bright Updated 1BR/1BA Laundry In Unit Bay Window Pet Friendly | $4175/mo | hayes valley",
-      "rank": 58,
-      "urls": [
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-bright-updated-1br-1ba/1L1eJF9eLuDhMMtNspCmND"
-        }
-      ],
-      "price_drop_amount": null,
-      "eas_nhood": "Hayes Valley",
-      "legacy_ids": [
-        "url:https://craigslist.org/view/d/san-francisco-bright-updated-1br-1ba/1L1eJF9eLuDhMMtNspCmND"
-      ],
-      "first_seen": "2026-12-01",
-      "last_seen": "2026-12-04",
-      "is_new_today": false,
-      "image_url": "https://images.craigslist.org/00M0M_bqZcWii4nRf_0CI0lM_1200x900.jpg",
-      "why_ranked_here": "$4,175/mo 1BR/1BA in Tier 1 Hayes Valley with verified rent control and target-range monthly rent.",
-      "status": "NEW"
     },
     {
       "address": "2361 California St #8, San Francisco, CA 94115",
@@ -5883,7 +5883,7 @@
       "rent_control": "No (built 2000 - post-1979 Costa-Hawkins)",
       "parking": "1 dedicated parking space included",
       "watchouts": "Upper budget tier ($5,295) and non-rent-controlled (built 2000) Listing notes photos are digitally staged; Bryant & 16th sits on the eastern Mission edge bordering Potrero Hill",
-      "source": "Craigslist SF",
+      "source": "Rentler SF",
       "urls": [
         {
           "source": "Rentler SF",
@@ -5892,10 +5892,6 @@
         {
           "source": "Dwellsy SF",
           "url": "https://www.dwellsy.com/details/21714359"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-stunning-top-floor-loft/hjqLuCzv8RG1h66j1L7Lbw"
         }
       ],
       "images": [
@@ -6197,6 +6193,81 @@
       "status": "NEW"
     },
     {
+      "source": "Craigslist SF",
+      "source_id": "craigslist_sf",
+      "title": "Updated Spacious Bright 1BR/1BA Laundry In Unit Pets OK",
+      "address": "78 Buchanan",
+      "neighborhood": "Hayes Valley",
+      "price": 5440,
+      "beds": 1,
+      "baths": 1,
+      "sqft": 727,
+      "url": "https://www.craigslist.org/view/d/san-francisco-updated-spacious-bright/poqgF5aYVdtD6zqFpfnJoR",
+      "image": "https://images.craigslist.org/00v0v_hokzcFZeeHL_0CI0lM_1200x900.jpg",
+      "images": [
+        "https://images.craigslist.org/00v0v_hokzcFZeeHL_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00t0t_1ScP7OBLVLJ_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00a0a_cOxWG3msn7W_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00h0h_dbj7FGWnN9p_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00F0F_7h8HSeVkXu_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00y0y_azfWpb65oqo_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00G0G_5qQXOkTU96J_0CI0lM_1200x900.jpg",
+        "https://images.craigslist.org/00S0S_ewK9zlhSmp2_0CI0lM_1200x900.jpg"
+      ],
+      "lat": 37.770441,
+      "lng": -122.426688,
+      "snippet": "Updated Spacious Bright 1BR/1BA Laundry In Unit Pets OK | $5440/mo | hayes valley",
+      "extractor": "craigslist_html_jsonld",
+      "gate_decision": "PASS",
+      "auto_watchouts": [],
+      "adjusted_all_in_rent": 5440,
+      "neighborhood_tier": "Tier 1",
+      "move_in_date": "Now",
+      "year_built": 1929,
+      "rent_control": "Yes (built 1929 - pre-1979 SF Rent Ordinance)",
+      "score": 75,
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 12,
+        "character_era_light": 17.0,
+        "pre_1979": true,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 5.0,
+        "provenance": 2,
+        "known_sqft_bonus": 2,
+        "photo_count": 8,
+        "raw_score": 75.0,
+        "final_score": 75
+      },
+      "dedup_key": "addr:78 buchanan st",
+      "id": "addr:78 buchanan st",
+      "is_new": true,
+      "summary": "Updated Spacious Bright 1BR/1BA Laundry In Unit Pets OK | $5440/mo | hayes valley",
+      "rank": 73,
+      "urls": [
+        {
+          "source": "Craigslist SF",
+          "url": "https://www.craigslist.org/view/d/san-francisco-updated-spacious-bright/poqgF5aYVdtD6zqFpfnJoR"
+        }
+      ],
+      "price_drop_amount": null,
+      "eas_nhood": "Hayes Valley",
+      "legacy_ids": [
+        "url:https://craigslist.org/view/d/san-francisco-updated-spacious-bright/poqgF5aYVdtD6zqFpfnJoR"
+      ],
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-04",
+      "is_new_today": false,
+      "image_url": "https://images.craigslist.org/00v0v_hokzcFZeeHL_0CI0lM_1200x900.jpg",
+      "why_ranked_here": "$5,440/mo 727 sq ft 1BR/1BA in Tier 1 Hayes Valley with verified rent control, offset by higher monthly rent.",
+      "status": "NEW"
+    },
+    {
       "source": "3512 21st St - Dolores Heights (ApartmentList)",
       "source_id": "al_3512_21st_street",
       "title": "3512 21st Street",
@@ -6257,7 +6328,7 @@
       "id": "addr:3512 21st st",
       "is_new": true,
       "summary": "3512 21st Street, San Francisco, CA 94114 (Dolores Heights) | $3700/mo (12m) | 1bd/1ba",
-      "rank": 73,
+      "rank": 74,
       "urls": [
         {
           "source": "3512 21st St - Dolores Heights (ApartmentList)",
@@ -6348,7 +6419,7 @@
         "raw_score": 74.0,
         "final_score": 74
       },
-      "rank": 74,
+      "rank": 75,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-modern-nopa-one-bedroom/2bv9yzDi6UxpozN1nJj3SV",
@@ -6431,7 +6502,7 @@
       "summary": "1945 Broadway #204, San Francisco, CA 94109 (Pacific Heights) | $4100/mo (12m) | 1bd/1ba",
       "year_built": 1929,
       "rent_control": "Yes (built 1929 - pre-1979 SF Rent Ordinance)",
-      "rank": 75,
+      "rank": 76,
       "urls": [
         {
           "source": "1945 Broadway #204 - Pacific Heights (ApartmentList)",
@@ -6507,7 +6578,7 @@
       "id": "addr:2664 california st #5",
       "is_new": true,
       "summary": "2664 California Street #5, San Francisco, CA 94115 (Pacific Heights) | $4200/mo (12m) | 1bd/1ba",
-      "rank": 76,
+      "rank": 77,
       "urls": [
         {
           "source": "2664 California St #5 - Pacific Heights (ApartmentList)",
@@ -6599,7 +6670,7 @@
         "raw_score": 74.0,
         "final_score": 74
       },
-      "rank": 77,
+      "rank": 78,
       "eas_nhood": "Haight Ashbury",
       "id": "addr:1855 oak st",
       "first_seen": "2026-12-03",
@@ -6686,7 +6757,7 @@
         "raw_score": 73.5,
         "final_score": 74
       },
-      "rank": 78,
+      "rank": 79,
       "watchouts": "Move-in date 2027-02-01 is 60 days out; confirm whether an earlier unit is open. Move-in date 2027-02-01 is 59 days out; confirm whether an earlier unit is open.",
       "eas_nhood": "Pacific Heights",
       "id": "addr:2021 california st",
@@ -6744,7 +6815,7 @@
       ],
       "last_seen": "2026-12-04",
       "year_built": 1938,
-      "rank": 79,
+      "rank": 80,
       "image_url": "https://photos.zillowstatic.com/fp/33950dea83f203e96b41a5d7d4d59167-cc_ft_1536.jpg",
       "score_breakdown": {
         "neighborhood": 37,
@@ -6766,7 +6837,7 @@
       }
     },
     {
-      "rank": 80,
+      "rank": 81,
       "score": 74,
       "status": "NEW",
       "price_drop_amount": null,
@@ -6906,7 +6977,7 @@
       "id": "addr:29a hemway ter #a",
       "is_new": true,
       "summary": "29A Hemway Ter #A, San Francisco, CA 94117 | $3400/mo | 1bd/1ba | 430 sqft",
-      "rank": 81,
+      "rank": 82,
       "neighborhood": "NoPa",
       "neighborhood_tier": "Tier 1",
       "urls": [
@@ -6925,7 +6996,7 @@
       "status": "NEW"
     },
     {
-      "rank": 82,
+      "rank": 83,
       "score": 73,
       "status": "NEW",
       "price_drop_amount": null,
@@ -7096,7 +7167,7 @@
       ],
       "first_seen": "2026-11-30",
       "last_seen": "2026-12-04",
-      "rank": 83
+      "rank": 84
     },
     {
       "source": "Cybus Management",
@@ -7162,7 +7233,7 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "rank": 84,
+      "rank": 85,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://cybus.appfolio.com/listings/detail/57d1ddef-74aa-4c31-8c26-4df513b184f1",
@@ -7219,7 +7290,7 @@
       ],
       "dedup_key": "addr:1250 grove st #9",
       "first_seen": "2026-11-30",
-      "rank": 85,
+      "rank": 86,
       "id": "addr:1250 grove st #9",
       "lat": 37.776256,
       "lng": -122.437246,
@@ -7317,7 +7388,7 @@
       "is_new_today": false,
       "dedup_key": "addr:2110 market st #411",
       "id": "addr:2110 market st #411",
-      "rank": 86,
+      "rank": 87,
       "price_drop_amount": null,
       "lat": 37.767369,
       "lng": -122.429324,
@@ -7347,81 +7418,6 @@
         "final_score": 73
       },
       "year_built": 1955
-    },
-    {
-      "source": "Craigslist SF",
-      "source_id": "craigslist_sf",
-      "title": "Updated Spacious Bright 1BR/1BA Laundry In Unit Pets OK",
-      "address": "78 Buchanan",
-      "neighborhood": "Hayes Valley",
-      "price": 5440,
-      "beds": 1,
-      "baths": 1,
-      "sqft": 727,
-      "url": "https://www.craigslist.org/view/d/san-francisco-updated-spacious-bright/poqgF5aYVdtD6zqFpfnJoR",
-      "image": "https://images.craigslist.org/00v0v_hokzcFZeeHL_0CI0lM_1200x900.jpg",
-      "images": [
-        "https://images.craigslist.org/00v0v_hokzcFZeeHL_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00t0t_1ScP7OBLVLJ_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00a0a_cOxWG3msn7W_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00h0h_dbj7FGWnN9p_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00F0F_7h8HSeVkXu_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00y0y_azfWpb65oqo_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00G0G_5qQXOkTU96J_0CI0lM_1200x900.jpg",
-        "https://images.craigslist.org/00S0S_ewK9zlhSmp2_0CI0lM_1200x900.jpg"
-      ],
-      "lat": 37.770441,
-      "lng": -122.426688,
-      "snippet": "Updated Spacious Bright 1BR/1BA Laundry In Unit Pets OK | $5440/mo | hayes valley",
-      "extractor": "craigslist_html_jsonld",
-      "gate_decision": "PASS",
-      "auto_watchouts": [],
-      "adjusted_all_in_rent": 5440,
-      "neighborhood_tier": "Tier 1",
-      "move_in_date": "Now",
-      "year_built": 1929,
-      "rent_control": "Yes (built 1929 - pre-1979 SF Rent Ordinance)",
-      "score": 73,
-      "score_breakdown": {
-        "neighborhood": 37,
-        "neighborhood_base": 33,
-        "neighborhood_tier": "tier1a",
-        "spatial_bonus": 4,
-        "price": 12,
-        "character_era_light": 17.0,
-        "pre_1979": true,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
-        "boutique_loft": false,
-        "livability": 3.0,
-        "provenance": 2,
-        "known_sqft_bonus": 2,
-        "photo_count": 8,
-        "raw_score": 73.0,
-        "final_score": 73
-      },
-      "dedup_key": "addr:78 buchanan st",
-      "id": "addr:78 buchanan st",
-      "is_new": true,
-      "summary": "Updated Spacious Bright 1BR/1BA Laundry In Unit Pets OK | $5440/mo | hayes valley",
-      "rank": 87,
-      "urls": [
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-updated-spacious-bright/poqgF5aYVdtD6zqFpfnJoR"
-        }
-      ],
-      "price_drop_amount": null,
-      "eas_nhood": "Hayes Valley",
-      "legacy_ids": [
-        "url:https://craigslist.org/view/d/san-francisco-updated-spacious-bright/poqgF5aYVdtD6zqFpfnJoR"
-      ],
-      "first_seen": "2026-12-03",
-      "last_seen": "2026-12-04",
-      "is_new_today": false,
-      "image_url": "https://images.craigslist.org/00v0v_hokzcFZeeHL_0CI0lM_1200x900.jpg",
-      "why_ranked_here": "$5,440/mo 727 sq ft 1BR/1BA in Tier 1 Hayes Valley with verified rent control, offset by higher monthly rent.",
-      "status": "NEW"
     },
     {
       "status": "NEW",
@@ -16003,7 +15999,8 @@
       "is_new_today": false,
       "image_url": "https://media.mlslmedia.com/property/MLSL/82067798/28e0469f06ab48f8914145ab8d5a96c3/2/1",
       "why_ranked_here": "$4,400/mo 800 sq ft 2BR/1BA in Tier 3 Bernal Heights with target-range monthly rent, offset by non-rent-controlled status and secondary neighborhood tier.",
-      "status": "NEW"
+      "status": "NEW",
+      "move_in_date": "Now"
     },
     {
       "dedup_key": "addr:31 29th st #a",
