@@ -786,8 +786,8 @@ function applyFilters(refitMap = false) {
     if (item.price && Number(item.price) > state.maxPrice) return false;
     if (!matchesBeds(item, state.beds)) return false;
 
-    if (state.tier === "Tier 1" && item.neighborhood_tier !== "Tier 1") return false;
-    if (state.tier === "Tier 2" && !["Tier 1", "Tier 2"].includes(item.neighborhood_tier)) return false;
+    if (state.tier === "Tier 1" && getTierNum(item) !== 1) return false;
+    if (state.tier === "Tier 2" && getTierNum(item) > 2) return false;
 
     if (state.neighborhood !== "all" && String(item.neighborhood || "").trim() !== state.neighborhood) {
       return false;
@@ -1736,6 +1736,12 @@ function renderDrawer() {
         .join("")}</ul></div>`
     : "";
 
+  const watchoutsText = Array.isArray(item.watchouts)
+    ? item.watchouts.map((w) => String(w ?? "").trim()).filter(Boolean).join(" · ")
+    : typeof item.watchouts === "string"
+      ? item.watchouts.trim()
+      : "";
+
   document.getElementById("drawer-body").innerHTML = `
     ${galleryHtml}
     <div class="drawer-price-row">
@@ -1749,7 +1755,7 @@ function renderDrawer() {
     <p class="drawer-sub">${specs}</p>
     <div class="drawer-cta-row">${linksHtml}</div>
     ${item.why_ranked_here ? `<div class="drawer-section"><h2>Summary</h2><p>${esc(item.why_ranked_here)}</p></div>` : ""}
-    ${item.watchouts ? `<div class="drawer-section"><h2>Watchout</h2><p>${esc(item.watchouts)}</p></div>` : ""}
+    ${watchoutsText ? `<div class="drawer-section"><h2>Watchout</h2><p>${esc(watchoutsText)}</p></div>` : ""}
     ${factsHtml}
     <p class="drawer-kbd-hint">Keys: ← → photos · J/K next/prev · S save · H hide</p>
   `;

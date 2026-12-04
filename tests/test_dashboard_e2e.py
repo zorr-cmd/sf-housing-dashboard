@@ -2267,6 +2267,143 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertIn("5 new & not seen (10 total)", page.locator("#result-summary").text_content())
         self.assert_clean_runtime()
 
+    def test_15_13_null_tier_renders_tier2_pin_and_matches_top_and_nearby_filter(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "tier-1-item",
+                    "score": 94,
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "address": "2240 Jackson St #4, San Francisco, CA 94115",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "lat": 37.7925,
+                    "lng": -122.4355,
+                    "images": [],
+                },
+                {
+                    "id": "tier-null-item",
+                    "score": 90,
+                    "price": 4200,
+                    "beds": 1,
+                    "baths": 1,
+                    "address": "441 Hoffman Ave, San Francisco, CA 94114",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": None,
+                    "lat": 37.7535,
+                    "lng": -122.4395,
+                    "images": [],
+                },
+                {
+                    "id": "tier-3-item",
+                    "score": 82,
+                    "price": 3800,
+                    "beds": 1,
+                    "baths": 1,
+                    "address": "1420 9th Ave, San Francisco, CA 94122",
+                    "neighborhood": "Inner Sunset",
+                    "neighborhood_tier": "Tier 3",
+                    "lat": 37.7615,
+                    "lng": -122.4665,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+
+        null_pin = page.locator(".sf-pin", has_text="$4.2K")
+        self.assertEqual(null_pin.count(), 1)
+        self.assertTrue(null_pin.evaluate("el => el.classList.contains('tier-2')"))
+
+        page.locator("#filters-btn").click()
+        page.locator("#tier-select").select_option("Tier 2")
+        self.assertEqual(self.card_ids(page), ["tier-1-item", "tier-null-item"])
+        self.assertEqual(page.locator(".sf-pin.tier-2", has_text="$4.2K").count(), 1)
+        self.assertEqual(page.locator(".sf-pin", has_text="$3.8K").count(), 0)
+
+        page.locator("#tier-select").select_option("Tier 1")
+        self.assertEqual(self.card_ids(page), ["tier-1-item"])
+        self.assertEqual(page.locator(".sf-pin", has_text="$4.2K").count(), 0)
+
+        page.locator("#tier-select").select_option("all")
+        self.assertEqual(set(self.card_ids(page)), {"tier-1-item", "tier-null-item", "tier-3-item"})
+        self.assert_clean_runtime()
+
+    def test_15_14_drawer_watchouts_empty_array_and_null_guard(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "watchout-empty-arr",
+                    "score": 92,
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "address": "100 Steiner St, San Francisco, CA 94117",
+                    "neighborhood": "Lower Haight",
+                    "neighborhood_tier": "Tier 2",
+                    "why_ranked_here": "Bright corner unit",
+                    "watchouts": [],
+                    "lat": 37.771,
+                    "lng": -122.432,
+                    "images": [],
+                },
+                {
+                    "id": "watchout-null",
+                    "score": 89,
+                    "price": 4200,
+                    "beds": 1,
+                    "baths": 1,
+                    "address": "200 Page St, San Francisco, CA 94102",
+                    "neighborhood": "Lower Haight",
+                    "neighborhood_tier": "Tier 2",
+                    "why_ranked_here": "Quiet rear unit",
+                    "watchouts": None,
+                    "lat": 37.773,
+                    "lng": -122.426,
+                    "images": [],
+                },
+                {
+                    "id": "watchout-nonempty-arr",
+                    "score": 86,
+                    "price": 4300,
+                    "beds": 1,
+                    "baths": 1,
+                    "address": "300 Fell St, San Francisco, CA 94102",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "why_ranked_here": "Near Alamo Square",
+                    "watchouts": ["Top floor walk-up", "Street parking"],
+                    "lat": 37.776,
+                    "lng": -122.424,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+
+        page.locator(".card[data-id='watchout-empty-arr']").click()
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.locator("#drawer-body .drawer-section h2", has_text="Watchout").count(), 0)
+        self.assertEqual(page.locator("#drawer-body .drawer-section h2", has_text="Summary").count(), 1)
+        page.locator("#drawer-close").click()
+
+        page.locator(".card[data-id='watchout-null']").click()
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.locator("#drawer-body .drawer-section h2", has_text="Watchout").count(), 0)
+        page.locator("#drawer-close").click()
+
+        page.locator(".card[data-id='watchout-nonempty-arr']").click()
+        watchout_heading = page.locator("#drawer-body .drawer-section h2", has_text="Watchout")
+        self.assertEqual(watchout_heading.count(), 1)
+        watchout_text = page.locator("#drawer-body .drawer-section", has=page.locator("h2", has_text="Watchout")).locator("p").text_content()
+        self.assertIn("Top floor walk-up", watchout_text)
+        self.assertIn("Street parking", watchout_text)
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
