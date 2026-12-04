@@ -4245,6 +4245,285 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertTrue(page.evaluate("() => document.getElementById('detail-drawer').contains(document.activeElement)"))
         self.assert_clean_runtime()
 
+    def test_18_05_drawer_photo_error_recovery_restores_counter_and_arrows(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "recover-unit",
+                    "score": 93,
+                    "title": "Recoverable Multi-Photo Unit",
+                    "address": "120 Steiner St, San Francisco, CA 94117",
+                    "neighborhood": "Lower Haight",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.771,
+                    "lng": -122.432,
+                    "images": [
+                        "https://img.test/rec-0.jpg",
+                        "https://img.test/rec-1.jpg",
+                        "https://img.test/rec-2.jpg",
+                    ],
+                }
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        page.locator(".card[data-id='recover-unit']").click()
+
+        count_el = page.locator("#drawer-body .gallery-count")
+        prev_btn = page.locator("#d-prev")
+        next_btn = page.locator("#d-next")
+        expand_btn = page.locator("#d-expand")
+        empty_el = page.locator("#drawer-body .photo-empty")
+
+        self.assertEqual(count_el.text_content().strip(), "1 / 3")
+        self.assertFalse(count_el.evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(prev_btn.evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(next_btn.evaluate("el => el.classList.contains('hidden')"))
+
+        # Simulate all-photo error branch on #drawer-main-img (hides arrows, counter, and #d-expand)
+        page.evaluate(
+            """() => {
+              const img = document.getElementById('drawer-main-img');
+              img._triedIdx = new Set([1, 2]);
+              handleBrokenImage(img);
+            }"""
+        )
+        self.assertTrue(count_el.evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(prev_btn.evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(next_btn.evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(expand_btn.evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(empty_el.evaluate("el => el.classList.contains('hidden')"))
+
+        # Selecting a working thumbnail restores .gallery-count, .photo-arrow, and #d-expand
+        page.locator("#drawer-body .gallery-thumb[data-thumb='1']").click()
+        self.assertEqual(page.locator("#drawer-main-img").get_attribute("src"), "https://img.test/rec-1.jpg")
+        self.assertTrue(empty_el.evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(expand_btn.evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(count_el.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(count_el.text_content().strip(), "1 / 2")
+        self.assertFalse(prev_btn.evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(next_btn.evaluate("el => el.classList.contains('hidden')"))
+
+        # If only 1 working photo remains, selecting it keeps .gallery-count visible and .photo-arrow hidden
+        page.evaluate("() => { state.failedPhotos.get('recover-unit').add(2); updateDrawerPhoto(1); }")
+        self.assertFalse(count_el.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(count_el.text_content().strip(), "1 / 1")
+        self.assertTrue(prev_btn.evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(next_btn.evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
+    def test_18_06_lightbox_last_photo_failure_hides_expand_and_moves_focus_to_drawer_close(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "lb-last-fail",
+                    "score": 92,
+                    "title": "Lightbox Last Photo Failure",
+                    "address": "250 Page St, San Francisco, CA 94102",
+                    "neighborhood": "Lower Haight",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4050,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.773,
+                    "lng": -122.425,
+                    "images": [
+                        "https://img.test/only-working.jpg",
+                        "https://broken.test/thumb-404.jpg",
+                    ],
+                }
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        page.locator(".card[data-id='lb-last-fail']").click()
+
+        count_el = page.locator("#drawer-body .gallery-count")
+        self.wait_until(lambda: count_el.text_content().strip() == "1 / 1", timeout=3.0)
+
+        # Open lightbox from #d-expand so lastLightboxFocusEl is #d-expand
+        expand_btn = page.locator("#d-expand")
+        expand_btn.focus()
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "d-expand")
+        expand_btn.click()
+        self.assertFalse(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "lightbox-close")
+
+        # Fail the last remaining photo inside #lightbox-img
+        page.evaluate("() => handleBrokenImage(document.getElementById('lightbox-img'))")
+
+        self.assertTrue(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(expand_btn.evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(count_el.evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(page.locator("#drawer-body .photo-empty").evaluate("el => el.classList.contains('hidden')"))
+
+        # Focus must move cleanly to #drawer-close, never stranded on hidden #d-expand
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "drawer-close")
+        page.keyboard.press("Tab")
+        self.assertTrue(
+            page.evaluate(
+                "() => { const d = document.getElementById('detail-drawer'); const a = document.activeElement; return d.contains(a) && !a.disabled && getComputedStyle(a).display !== 'none'; }"
+            )
+        )
+        self.assertEqual(self.page_errors, [])
+        self.assertEqual(self.failed_local_requests, [])
+        non_404_console = [e for e in self.console_errors if "404" not in e]
+        self.assertEqual(non_404_console, [])
+
+    def test_18_07_inplace_render_cards_syncs_card_thumbnail_and_dots_from_drawer(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "sync-thumb-unit",
+                    "score": 94,
+                    "title": "Thumbnail Sync Unit",
+                    "address": "310 Octavia St, San Francisco, CA 94102",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4300,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.775,
+                    "lng": -122.424,
+                    "images": [
+                        "https://img.test/s-0.jpg",
+                        "https://img.test/s-1.jpg",
+                        "https://img.test/s-2.jpg",
+                    ],
+                }
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        page.evaluate(
+            """() => {
+              const card = document.querySelector(".card[data-id='sync-thumb-unit']");
+              window.__origCard = card;
+              window.__origImg = card.querySelector("img[data-card-img]");
+            }"""
+        )
+        self.assertEqual(page.locator(".card[data-id='sync-thumb-unit'] img[data-card-img]").get_attribute("data-img-idx"), "0")
+        self.assertTrue(
+            page.locator(".card[data-id='sync-thumb-unit'] .photo-dot[data-photo-idx='0']").evaluate(
+                "el => el.classList.contains('active')"
+            )
+        )
+
+        # Open drawer, step to photo #2, and close drawer
+        page.locator(".card[data-id='sync-thumb-unit']").click()
+        page.keyboard.press("ArrowRight")
+        self.assertEqual(page.locator("#drawer-body .gallery-count").text_content().strip(), "2 / 3")
+        page.locator("#drawer-close").click()
+
+        # Click Save on card -> triggers in-place renderCards(false) patch
+        page.locator(".card[data-id='sync-thumb-unit'] button[data-action='save']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.flush_sync_queues(page)
+
+        synced = page.evaluate(
+            """() => {
+              const card = document.querySelector(".card[data-id='sync-thumb-unit']");
+              const img = card.querySelector("img[data-card-img]");
+              const d0 = card.querySelector(".photo-dot[data-photo-idx='0']");
+              const d1 = card.querySelector(".photo-dot[data-photo-idx='1']");
+              const d2 = card.querySelector(".photo-dot[data-photo-idx='2']");
+              return {
+                sameCard: card === window.__origCard,
+                sameImg: img === window.__origImg,
+                imgIdx: img.dataset.imgIdx,
+                src: img.getAttribute('src'),
+                d0Active: d0.classList.contains('active'),
+                d1Active: d1.classList.contains('active'),
+                d2Active: d2.classList.contains('active'),
+              };
+            }"""
+        )
+        self.assertTrue(synced["sameCard"])
+        self.assertTrue(synced["sameImg"])
+        self.assertEqual(synced["imgIdx"], "1")
+        self.assertEqual(synced["src"], "https://img.test/s-1.jpg")
+        self.assertFalse(synced["d0Active"])
+        self.assertTrue(synced["d1Active"])
+        self.assertFalse(synced["d2Active"])
+        self.assert_clean_runtime()
+
+    def test_18_08_drawer_prev_next_disabled_moves_focus_and_preserves_tab_trap(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        ids = self.card_ids(page)
+        self.assertGreaterEqual(len(ids), 3)
+
+        # 1. Step from second-to-last listing to last listing via focused #drawer-next -> #drawer-next becomes disabled
+        page.locator(f".card[data-id='{ids[-2]}']").click()
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), f"{len(ids) - 1} / {len(ids)}")
+
+        next_btn = page.locator("#drawer-next")
+        next_btn.focus()
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "drawer-next")
+        page.keyboard.press("Enter")
+
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), f"{len(ids)} / {len(ids)}")
+        self.assertTrue(next_btn.is_disabled())
+        end_focus = page.evaluate(
+            """() => {
+              const drawer = document.getElementById('detail-drawer');
+              const active = document.activeElement;
+              return {
+                id: active?.id || '',
+                disabled: Boolean(active?.disabled),
+                inDrawer: drawer.contains(active),
+              };
+            }"""
+        )
+        self.assertTrue(end_focus["inDrawer"])
+        self.assertFalse(end_focus["disabled"])
+        self.assertNotEqual(end_focus["id"], "drawer-next")
+        self.assertEqual(end_focus["id"], "drawer-close")
+
+        for _ in range(15):
+            page.keyboard.press("Tab")
+            self.assertTrue(
+                page.evaluate("() => document.getElementById('detail-drawer').contains(document.activeElement)"),
+                "Tab escaped #detail-drawer after #drawer-next became disabled",
+            )
+
+        # 2. Step from second listing to first listing via focused #drawer-prev -> #drawer-prev becomes disabled
+        page.evaluate(f"() => openDrawer({json.dumps(ids[1])})")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), f"2 / {len(ids)}")
+
+        prev_btn = page.locator("#drawer-prev")
+        prev_btn.focus()
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "drawer-prev")
+        page.keyboard.press("Enter")
+
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), f"1 / {len(ids)}")
+        self.assertTrue(prev_btn.is_disabled())
+        start_focus = page.evaluate(
+            """() => {
+              const drawer = document.getElementById('detail-drawer');
+              const active = document.activeElement;
+              return {
+                id: active?.id || '',
+                disabled: Boolean(active?.disabled),
+                inDrawer: drawer.contains(active),
+              };
+            }"""
+        )
+        self.assertTrue(start_focus["inDrawer"])
+        self.assertFalse(start_focus["disabled"])
+        self.assertNotEqual(start_focus["id"], "drawer-prev")
+        self.assertEqual(start_focus["id"], "drawer-close")
+
+        for _ in range(10):
+            page.keyboard.press("Shift+Tab")
+            self.assertTrue(
+                page.evaluate("() => document.getElementById('detail-drawer').contains(document.activeElement)"),
+                "Shift+Tab escaped #detail-drawer after #drawer-prev became disabled",
+            )
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1288,6 +1288,46 @@ function renderCards(forceRebuild = false) {
           hideBtn.setAttribute("aria-label", hideLabel);
           hideBtn.title = hideLabel;
         }
+
+        const photos = getPhotos(item);
+        const preferredIdx = photos.length ? (state.photoIdx.get(id) || 0) % photos.length : 0;
+        const curIdx = findNextWorkingPhotoIdx(item, preferredIdx, 1);
+        if (curIdx >= 0) state.photoIdx.set(id, curIdx);
+        const img = card.querySelector(".photo-frame img[data-card-img]");
+        if (img) {
+          if (curIdx >= 0) {
+            if (img.dataset.imgIdx !== String(curIdx)) {
+              img.dataset.imgIdx = String(curIdx);
+              img.src = photos[curIdx];
+            }
+            if (img.style.display === "none") img.style.display = "block";
+            const altText = shortAddress(item.address);
+            if (img.alt !== altText) img.alt = altText;
+            const fb = card.querySelector(".photo-empty");
+            if (fb) fb.classList.add("hidden");
+          } else {
+            img.style.display = "none";
+            const fb = card.querySelector(".photo-empty");
+            if (fb) fb.classList.remove("hidden");
+          }
+        }
+        const dotsWrap = card.querySelector(".photo-dots");
+        if (dotsWrap) {
+          const failed = state.failedPhotos.get(id);
+          let workingCount = 0;
+          for (let i = 0; i < photos.length; i += 1) {
+            if (!failed || !failed.has(i)) workingCount += 1;
+          }
+          dotsWrap.querySelectorAll(".photo-dot").forEach((d) => {
+            const pi = Number(d.dataset.photoIdx);
+            const isFailed = Boolean(failed && failed.has(pi));
+            d.classList.toggle("hidden", isFailed);
+            d.classList.toggle("active", !isFailed && pi === curIdx);
+          });
+          dotsWrap.classList.toggle("is-dense", workingCount > 14);
+          const hideMulti = curIdx < 0 || workingCount <= 1;
+          card.querySelectorAll(".photo-arrow, .photo-dots").forEach((el) => el.classList.toggle("hidden", hideMulti));
+        }
       }
       return;
     }
@@ -1442,6 +1482,10 @@ function renderMarkers(refit = false) {
 
       const pinEl = marker.getElement()?.querySelector(".sf-pin");
       if (pinEl) {
+        pinEl.classList.toggle("tier-1", tierNum === 1);
+        pinEl.classList.toggle("tier-2", tierNum === 2);
+        pinEl.classList.toggle("tier-3", tierNum === 3);
+        pinEl.classList.toggle("tier-4", tierNum === 4);
         pinEl.classList.toggle("is-saved", itemSaved);
         pinEl.classList.toggle("is-viewed", itemViewed);
         pinEl.classList.toggle("is-active", isActive);
@@ -1573,8 +1617,12 @@ function showMapBeacon(id) {
   let ll = null;
   let item = null;
   if (entry) {
-    ll = entry.marker.getLatLng();
     item = entry.item;
+    const rawLat = Number(item?.lat);
+    const rawLng = Number(item?.lng);
+    ll = item?.lat && item?.lng && Number.isFinite(rawLat) && Number.isFinite(rawLng)
+      ? [rawLat, rawLng]
+      : entry.marker.getLatLng();
   } else if (id === state.drawerId) {
     const listing = state.listingById.get(id);
     if (listing && listing.lat && listing.lng) {
@@ -1924,7 +1972,6 @@ function handleBrokenImage(img) {
         });
       }
     } else {
-      closeLightbox();
       const drawerImg = document.getElementById("drawer-main-img");
       if (drawerImg && drawerImg.dataset.imgId === id) {
         drawerImg.style.display = "none";
@@ -1935,6 +1982,7 @@ function handleBrokenImage(img) {
           wrap.querySelectorAll(".photo-arrow, .gallery-count, #d-expand").forEach((el) => el.classList.add("hidden"));
         }
       }
+      closeLightbox();
       showToast("Photos unavailable");
     }
   }
@@ -1995,7 +2043,13 @@ function updateDrawerPhoto(nextIdx) {
   const workingIndices = photos.map((_, i) => i).filter((i) => !failed || !failed.has(i));
   const pos = Math.max(0, workingIndices.indexOf(nextIdx));
   const countEl = document.querySelector("#drawer-body .gallery-count");
-  if (countEl) countEl.textContent = `${pos + 1} / ${workingIndices.length}`;
+  if (countEl) {
+    countEl.textContent = `${pos + 1} / ${workingIndices.length}`;
+    countEl.classList.toggle("hidden", workingIndices.length === 0);
+  }
+  document.querySelectorAll("#drawer-body .photo-arrow").forEach((el) => {
+    el.classList.toggle("hidden", workingIndices.length <= 1);
+  });
 
   let activeThumb = null;
   document.querySelectorAll("#drawer-body .gallery-thumb").forEach((t) => {
@@ -2054,6 +2108,21 @@ function updateDrawerNav() {
     prevBtn.disabled = total === 0 || anchor <= 0;
     nextBtn.disabled = total === 0 || anchor >= total;
   }
+
+  const drawerEl = document.getElementById("detail-drawer");
+  const active = document.activeElement;
+  if (
+    drawerEl &&
+    !drawerEl.classList.contains("hidden") &&
+    active &&
+    (active === prevBtn || active === nextBtn) &&
+    active.disabled
+  ) {
+    const drawerClose = document.getElementById("drawer-close");
+    if (drawerClose && typeof drawerClose.focus === "function") {
+      drawerClose.focus({ preventScroll: true });
+    }
+  }
 }
 
 function stepDrawerListing(delta) {
@@ -2099,14 +2168,15 @@ function openDrawer(id) {
   if (drawerEl) drawerEl.classList.remove("hidden");
   const active = document.activeElement;
   if (
-    active &&
-    (active.tagName === "INPUT" ||
-      active.tagName === "SELECT" ||
-      active.tagName === "TEXTAREA" ||
-      active.isContentEditable ||
-      (drawerEl && !drawerEl.contains(active)))
+    !active ||
+    active.tagName === "INPUT" ||
+    active.tagName === "SELECT" ||
+    active.tagName === "TEXTAREA" ||
+    active.isContentEditable ||
+    active.disabled ||
+    (drawerEl && !drawerEl.contains(active))
   ) {
-    if (typeof active.blur === "function") active.blur();
+    if (active && typeof active.blur === "function") active.blur();
     const drawerClose = document.getElementById("drawer-close");
     if (drawerClose && typeof drawerClose.focus === "function") {
       drawerClose.focus({ preventScroll: true });
@@ -2322,8 +2392,20 @@ function closeLightbox(restoreFocus = true) {
   }
   const target = lastLightboxFocusEl;
   lastLightboxFocusEl = null;
-  if (restoreFocus && wasOpen && target && target.isConnected && typeof target.focus === "function") {
-    target.focus({ preventScroll: true });
+  if (restoreFocus && wasOpen) {
+    const isTargetUsable =
+      target &&
+      target.isConnected &&
+      !target.disabled &&
+      target.getAttribute("aria-hidden") !== "true" &&
+      getComputedStyle(target).display !== "none" &&
+      getComputedStyle(target).visibility !== "hidden" &&
+      target.getClientRects().length > 0;
+    const fallback = document.getElementById("drawer-close");
+    const focusTarget = isTargetUsable ? target : fallback;
+    if (focusTarget && focusTarget.isConnected && typeof focusTarget.focus === "function") {
+      focusTarget.focus({ preventScroll: true });
+    }
   }
 }
 
@@ -2886,11 +2968,11 @@ function bindEvents() {
         const last = focusables[focusables.length - 1];
         const active = document.activeElement;
         if (e.shiftKey) {
-          if (!modalEl.contains(active) || active === first) {
+          if (!modalEl.contains(active) || active.disabled || active === first) {
             e.preventDefault();
             last.focus({ preventScroll: true });
           }
-        } else if (!modalEl.contains(active) || active === last) {
+        } else if (!modalEl.contains(active) || active.disabled || active === last) {
           e.preventDefault();
           first.focus({ preventScroll: true });
         }
