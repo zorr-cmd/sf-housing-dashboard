@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-04T18:20:55.961081+00:00",
+  "updated_at": "2026-12-04T18:21:07.440272+00:00",
   "headline": "",
   "sources_scanned": 211,
   "sources_with_hits": 115,
@@ -15314,7 +15314,7 @@
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-04",
       "is_new_today": false,
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "url": "https://www.craigslist.org/view/d/san-francisco-fully-remodeletop-floor/wRzFbUbf2rPsSTofs4ZLfy",
       "image_url": "https://images.craigslist.org/00303_hoOCVsgFbka_0d40hq_1200x900.jpg",
       "score_breakdown": {
