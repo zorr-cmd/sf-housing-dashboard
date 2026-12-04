@@ -2175,9 +2175,11 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         page = self.new_page(listings_payload=payload)
         card = page.locator(".card[data-id='all-broken-js-url']")
 
-        # Card javascript: URL must be sanitized to "#"
-        self.assertEqual(card.locator(".card-ext-link").get_attribute("href"), "#")
-        self.assertEqual(card.locator(".card-ext-chip").get_attribute("href"), "https://zillow.test/valid-unit")
+        # Card javascript: URL must be filtered out by dedupListingLinks while safeHref sanitizes it to "#"
+        self.assertEqual(page.evaluate("() => safeHref('javascript:window.__xss_hit=99')"), "#")
+        self.assertEqual(card.locator(".card-ext-link").get_attribute("href"), "https://zillow.test/valid-unit")
+        self.assertEqual(card.locator(".card-ext-chip").count(), 0)
+        self.assertNotIn("Evil", card.locator(".card-links").text_content())
 
         # Open drawer -> when all photos fail, #d-expand must be hidden alongside arrows/count
         # Reset failedPhotos for drawer test so #drawer-main-img actually runs the all-failed fallback path
@@ -2189,7 +2191,8 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         )
         self.assertFalse(page.locator("#drawer-body .photo-empty").evaluate("el => el.classList.contains('hidden')"))
         self.assertTrue(page.locator("#d-expand").evaluate("el => el.classList.contains('hidden')"))
-        self.assertEqual(page.locator("#drawer-body .drawer-primary-link").get_attribute("href"), "#")
+        self.assertEqual(page.locator("#drawer-body .drawer-primary-link").get_attribute("href"), "https://zillow.test/valid-unit")
+        self.assertNotIn("Evil", page.locator("#drawer-body .drawer-cta-row").text_content())
         self.assertIsNone(page.evaluate("() => window.__xss_hit"))
         self.assertEqual(self.page_errors, [])
 
@@ -2232,12 +2235,21 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertIn("Sunny Loft Near Park ($4,100)", clip)
         self.assertIn("SF Listing ($3,900)", clip)
 
-        # Simulate clipboard rejection -> shows "Clipboard unavailable" toast cleanly
+        # Simulate clipboard.writeText rejection -> execCommand('copy') fallback succeeds cleanly
         page.evaluate(
             "() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('denied')) } }); }"
         )
         page.locator("#copy-starred-btn").click()
+        self.wait_until(lambda: "Copied 2 saved links" in page.locator("#toast").text_content(), timeout=3.0)
+        self.assertIn("Copied 2 saved links", page.locator("#toast").text_content())
+
+        # Simulate BOTH clipboard.writeText rejection AND execCommand failure -> shows "Clipboard unavailable"
+        page.evaluate(
+            "() => { document.execCommand = () => false; }"
+        )
+        page.locator("#copy-starred-btn").click()
         self.wait_until(lambda: "Clipboard unavailable" in page.locator("#toast").text_content(), timeout=3.0)
+        self.assertIn("Clipboard unavailable", page.locator("#toast").text_content())
         self.assert_clean_runtime()
 
     def test_15_11_listings_json_http_500_error_state(self):
@@ -3385,6 +3397,309 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         page.keyboard.press("h")
         self.assertIsNone(page.evaluate("() => state.drawerId"))
         self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
+    # =========================================================================
+    # ITERATION 16: Cycle 68 Mobile Layout, Escape Stack, Dedup/Copy & Filters
+    # =========================================================================
+
+    def test_16_01_mobile_390_popover_no_header_overlap_and_card_specs_no_overflow(self):
+        page = self.new_page(viewport={"width": 390, "height": 844})
+        page.locator("#filters-btn").click()
+        popover = page.locator("#filters-popover")
+        self.assertFalse(popover.evaluate("el => el.classList.contains('hidden')"))
+
+        layout = page.evaluate(
+            """() => {
+              const hdr = document.querySelector('.header').getBoundingClientRect();
+              const pop = document.getElementById('filters-popover').getBoundingClientRect();
+              const card = document.querySelector(".card[data-id='fix-t2-drop-2bd']");
+              const info = card.querySelector('.card-info').getBoundingClientRect();
+              const specs = card.querySelector('.card-specs').getBoundingClientRect();
+              const specsCs = getComputedStyle(card.querySelector('.card-specs'));
+              return {
+                hdrBottom: hdr.bottom,
+                popTop: pop.top,
+                popBottom: pop.bottom,
+                vh: window.innerHeight,
+                infoRight: info.right,
+                specsRight: specs.right,
+                specsOverflow: specsCs.overflow,
+                specsEllipsis: specsCs.textOverflow,
+                docOverflow: document.documentElement.scrollWidth > window.innerWidth,
+              };
+            }"""
+        )
+        self.assertGreaterEqual(layout["popTop"], layout["hdrBottom"] - 0.5, f"Popover overlapped header: {layout}")
+        self.assertLessEqual(layout["popBottom"], layout["vh"], f"Popover overflowed viewport bottom: {layout}")
+        self.assertLessEqual(layout["specsRight"], layout["infoRight"] + 1.0, f"Card specs overflowed card-info: {layout}")
+        self.assertEqual(layout["specsOverflow"], "hidden")
+        self.assertEqual(layout["specsEllipsis"], "ellipsis")
+        self.assertFalse(layout["docOverflow"])
+
+        # Resizing to desktop clears mobile inline top/maxHeight cleanly
+        page.set_viewport_size({"width": 1520, "height": 940})
+        page.wait_for_timeout(100)
+        self.assertEqual(page.evaluate("() => document.getElementById('filters-popover').style.top"), "")
+        self.assert_clean_runtime()
+
+    def test_16_02_lightbox_zoomed_all_four_edges_scrollable(self):
+        page = self.new_page(viewport={"width": 390, "height": 844})
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        page.locator("#d-expand").click()
+        lb_img = page.locator("#lightbox-img")
+        lb_img.click()
+        self.assertTrue(lb_img.evaluate("el => el.classList.contains('is-zoomed')"))
+
+        top_left = page.evaluate(
+            """() => {
+              const stage = document.querySelector('.lightbox-stage');
+              const sRect = stage.getBoundingClientRect();
+              const iRect = document.getElementById('lightbox-img').getBoundingClientRect();
+              return {
+                scrollTop: stage.scrollTop,
+                scrollLeft: stage.scrollLeft,
+                scrollWidth: stage.scrollWidth,
+                clientWidth: stage.clientWidth,
+                scrollHeight: stage.scrollHeight,
+                clientHeight: stage.clientHeight,
+                imgTop: iRect.top,
+                imgLeft: iRect.left,
+                stageTop: sRect.top,
+                stageLeft: sRect.left,
+              };
+            }"""
+        )
+        self.assertEqual(top_left["scrollTop"], 0)
+        self.assertEqual(top_left["scrollLeft"], 0)
+        self.assertGreaterEqual(top_left["imgTop"], top_left["stageTop"] - 0.5)
+        self.assertGreaterEqual(top_left["imgLeft"], top_left["stageLeft"] - 0.5)
+        self.assertGreater(top_left["scrollWidth"], top_left["clientWidth"])
+
+        bottom_right = page.evaluate(
+            """() => {
+              const stage = document.querySelector('.lightbox-stage');
+              stage.scrollLeft = stage.scrollWidth;
+              stage.scrollTop = stage.scrollHeight;
+              const sRect = stage.getBoundingClientRect();
+              const iRect = document.getElementById('lightbox-img').getBoundingClientRect();
+              return {
+                scrollLeft: stage.scrollLeft,
+                scrollTop: stage.scrollTop,
+                imgRight: iRect.right,
+                stageRight: sRect.right,
+                imgBottom: iRect.bottom,
+                stageBottom: sRect.bottom,
+              };
+            }"""
+        )
+        self.assertGreater(bottom_right["scrollLeft"], 0)
+        self.assertLessEqual(bottom_right["imgRight"], bottom_right["stageRight"] + 2.0)
+        self.assertLessEqual(bottom_right["imgBottom"], bottom_right["stageBottom"] + 2.0)
+        self.assert_clean_runtime()
+
+    def test_16_03_escape_topmost_layer_precedence_and_focus_restoration(self):
+        page = self.new_page()
+        # Open a Leaflet marker popup and click its focusable "Photos & notes" button to open the drawer
+        page.evaluate("() => markersById.get('fix-t1-new-1bd').marker.openPopup()")
+        popup_btn = page.locator(".leaflet-popup-content button[data-open-drawer='fix-t1-new-1bd']")
+        popup_btn.wait_for(state="visible", timeout=2000)
+        popup_btn.click()
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "drawer-close")
+
+        # Open lightbox from #d-expand, and also ensure filters popover is open underneath
+        page.locator("#d-expand").focus()
+        page.locator("#d-expand").click()
+        page.evaluate("() => { document.getElementById('filters-popover').classList.remove('hidden'); positionFiltersPopover(); }")
+        self.assertFalse(page.locator("#filters-popover").evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "lightbox-close")
+
+        # 1st Escape: closes ONLY lightbox, restores focus to #d-expand; popover & drawer stay open
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(page.locator("#filters-popover").evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "d-expand")
+
+        # 2nd Escape: closes ONLY filters-popover; drawer stays open
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#filters-popover").evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+
+        # 3rd Escape: closes drawer and restores focus to the popup trigger button
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(
+            page.evaluate("() => document.activeElement?.dataset?.openDrawer"),
+            "fix-t1-new-1bd",
+        )
+        self.assert_clean_runtime()
+
+    def test_16_04_dedup_listing_links_malformed_first_url_and_execcommand_copy_fallback(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "malformed-then-valid-cl",
+                    "score": 92,
+                    "title": "Valid CL After Malformed CL",
+                    "address": "777 Baker St, San Francisco, CA 94115",
+                    "neighborhood": "NoPa",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4200,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.778,
+                    "lng": -122.441,
+                    "images": [],
+                    "urls": [
+                        {"source": "Craigslist SF", "url": "javascript:alert(1)"},
+                        {"source": "Craigslist", "url": "https://sfbay.craigslist.org/sfc/apa/12345.html"},
+                    ],
+                }
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        card = page.locator(".card[data-id='malformed-then-valid-cl']")
+        self.assertEqual(
+            card.locator(".card-ext-link").get_attribute("href"),
+            "https://sfbay.craigslist.org/sfc/apa/12345.html",
+        )
+
+        # Save listing, remove navigator.clipboard completely (simulating non-HTTPS HTTP origin), verify execCommand fallback
+        card.locator("button[data-action='save']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        page.evaluate(
+            """() => {
+              Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+              const orig = document.execCommand.bind(document);
+              window.__execCalls = [];
+              document.execCommand = (cmd) => {
+                window.__execCalls.push(cmd);
+                return orig(cmd);
+              };
+            }"""
+        )
+        page.locator("#copy-starred-btn").click()
+        self.wait_until(lambda: "Copied 1 saved link" in page.locator("#toast").text_content(), timeout=3.0)
+        self.assertEqual(page.evaluate("() => window.__execCalls"), ["copy"])
+        self.assertEqual(page.locator("textarea").count(), 0)
+        self.assert_clean_runtime()
+
+    def test_16_05_empty_state_new_unseen_preserves_user_filters_and_show_hidden_summary_consistent(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "new-mission-exp",
+                    "is_new_today": True,
+                    "score": 90,
+                    "title": "Expensive New Mission",
+                    "address": "100 Valencia St, San Francisco, CA 94103",
+                    "neighborhood": "Mission",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 5200,
+                    "beds": 2,
+                    "baths": 1,
+                    "lat": 37.768,
+                    "lng": -122.421,
+                    "images": [],
+                },
+                {
+                    "id": "old-mission-cheap",
+                    "is_new_today": False,
+                    "score": 85,
+                    "title": "Affordable Active Mission",
+                    "address": "200 Valencia St, San Francisco, CA 94103",
+                    "neighborhood": "Mission",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 3800,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.767,
+                    "lng": -122.421,
+                    "images": [],
+                },
+                {
+                    "id": "new-pac-cheap",
+                    "is_new_today": True,
+                    "score": 88,
+                    "title": "Affordable New Pac Heights",
+                    "address": "300 Jackson St, San Francisco, CA 94115",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 3900,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.791,
+                    "lng": -122.435,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+
+        # User sets maxPrice=4000 and neighborhood="Mission", then clicks "New only" -> 0 results, but 1 Mission <=4000 exists!
+        page.locator("#price-select").select_option("4000")
+        page.locator("#filters-btn").click()
+        page.locator("#neighborhood-select").select_option("Mission")
+        page.locator("#close-filters-btn").click()
+        page.locator("#new-only-btn").click()
+
+        self.assertFalse(page.locator("#empty-state").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.locator("#empty-reset-btn").text_content().strip(), "Show all 1 apartment")
+        page.locator("#empty-reset-btn").click()
+
+        # Price and neighborhood MUST be preserved, only newOnly cleared
+        self.assertEqual(page.locator("#price-select").input_value(), "4000")
+        self.assertEqual(page.locator("#neighborhood-select").input_value(), "Mission")
+        self.assertEqual(page.locator("#new-only-btn").get_attribute("aria-pressed"), "false")
+        self.assertEqual(self.card_ids(page), ["old-mission-cheap"])
+
+        # Summary consistency when show_dismissed + newOnly are both active
+        page.locator("#filters-btn").click()
+        page.locator("#reset-filters-btn").click()
+        page.locator("#close-filters-btn").click()
+        page.locator(".card[data-id='new-mission-exp'] button[data-action='hide']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        page.locator("#filters-btn").click()
+        page.locator("input[data-filter='show_dismissed']").check()
+        page.locator("#close-filters-btn").click()
+        page.locator("#new-only-btn").click()
+        summary = page.locator("#result-summary").text_content().strip()
+        # 2 new items (1 hidden + 1 active) out of 3 total -> filtered (2) <= totalVisible (3), never "2 new ... (2 total)" with wrong cap or "3 new (2 total)"
+        self.assertTrue(summary.startswith("2 new from last scan (3 total)"), f"Unexpected summary: {summary}")
+        self.assert_clean_runtime()
+
+    def test_16_06_focus_marker_list_view_guard_and_drawer_delegation(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        page.locator("#drawer-body .gallery-thumb[data-thumb='1']").click()
+        self.assertEqual(page.locator("#drawer-main-img").get_attribute("data-img-idx"), "1")
+        page.locator("#drawer-close").click()
+
+        # Switch to list view and simulate focusMarker with clustered/zoomToShowLayer path -> guarded cleanly
+        page.locator("#view-toggle button[data-view='list']").click()
+        res = page.evaluate(
+            """() => {
+              let cbCalled = false;
+              const entry = markersById.get('fix-t1-new-1bd');
+              const origGetParent = markersLayer.getVisibleParent;
+              const origZoom = markersLayer.zoomToShowLayer;
+              markersLayer.getVisibleParent = () => ({ fakeCluster: true });
+              markersLayer.zoomToShowLayer = (_m, cb) => {
+                cbCalled = true;
+                setTimeout(cb, 20);
+              };
+              focusMarker('fix-t1-new-1bd');
+              markersLayer.getVisibleParent = origGetParent;
+              markersLayer.zoomToShowLayer = origZoom;
+              return { cbCalled, suppressMapFilter };
+            }"""
+        )
+        self.assertFalse(res["cbCalled"])
+        self.assertFalse(res["suppressMapFilter"])
         self.assert_clean_runtime()
 
 

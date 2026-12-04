@@ -523,12 +523,14 @@ button, input, select {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
+  min-width: 0;
 }
 
 .card-price-group {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex: 0 0 auto;
   min-width: 0;
 }
 
@@ -556,6 +558,10 @@ button, input, select {
 }
 
 .card-specs {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: var(--text-sm);
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
@@ -1128,6 +1134,8 @@ button, input, select {
 }
 
 #lightbox-img.is-zoomed {
+  margin: 0;
+  align-self: flex-start;
   max-width: none;
   max-height: none;
   width: 165%;
@@ -1579,12 +1587,12 @@ button, input, select {
   }
   .popover {
     position: fixed;
-    top: 108px;
+    top: 124px;
     left: 14px;
     right: 14px;
     width: auto;
     max-width: none;
-    max-height: calc(100dvh - 124px);
+    max-height: calc(100dvh - 140px);
   }
   .workspace.view-split {
     grid-template-columns: 1fr;
