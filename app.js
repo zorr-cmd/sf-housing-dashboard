@@ -46,9 +46,9 @@ const state = {
   flags: new Set(),
   filterByMap: false,
   lastValidMapBounds: null,
-  saved: new Set(loadJson(STORAGE_SAVED, [])),
-  hidden: new Set(loadJson(STORAGE_HIDDEN, [])),
-  viewed: new Set(loadJson(STORAGE_VIEWED, [])),
+  saved: new Set(loadJson(STORAGE_SAVED, []).filter((x) => typeof x === "string")),
+  hidden: new Set(loadJson(STORAGE_HIDDEN, []).filter((x) => typeof x === "string")),
+  viewed: new Set(loadJson(STORAGE_VIEWED, []).filter((x) => typeof x === "string")),
   photoIdx: new Map(),
   failedPhotos: new Map(),
   activeId: null,
@@ -74,6 +74,7 @@ let searchTimer = null;
 let sharedWriteQueue = Promise.resolve();
 let sharedPendingOpsCount = 0;
 let pullInFlight = false;
+let localUpdatedAt = 0;
 let pendingSyncOps = loadJson(STORAGE_PENDING_OPS, []);
 if (!Array.isArray(pendingSyncOps)) pendingSyncOps = [];
 
@@ -143,7 +144,12 @@ function prefersReducedMotion() {
 function loadJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(fallback)) {
+      return Array.isArray(parsed) ? parsed : fallback;
+    }
+    return parsed ?? fallback;
   } catch {
     return fallback;
   }
@@ -206,10 +212,18 @@ async function fetchRemoteSharedState() {
   const res = await fetchWithTimeout(`${SHARED_STATE_URL}?t=${Date.now()}`, { cache: "no-store" }, 8000);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const txt = (await res.text()).trim();
-  if (!txt) return { saved: [], hidden: [], updated_at: 0 };
-  let data = JSON.parse(txt);
-  if (!data || typeof data !== "object" || Array.isArray(data)) data = {};
+  if (!txt) return { _empty: true, saved: [], hidden: [], updated_at: 0 };
+  let data;
+  try {
+    data = JSON.parse(txt);
+  } catch {
+    return { _empty: true, saved: [], hidden: [], updated_at: 0 };
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return { _empty: true, saved: [], hidden: [], updated_at: 0 };
+  }
   return {
+    _empty: false,
     saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string") : [],
     hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string") : [],
     updated_at: Number(data.updated_at) || 0,
@@ -217,10 +231,11 @@ async function fetchRemoteSharedState() {
 }
 
 async function pushSharedSnapshot(savedSet, hiddenSet, maxRetries = 2) {
+  const ts = Date.now();
   const payload = JSON.stringify({
     saved: Array.from(savedSet),
     hidden: Array.from(hiddenSet),
-    updated_at: Date.now(),
+    updated_at: ts,
   });
   let lastErr = null;
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
@@ -235,6 +250,7 @@ async function pushSharedSnapshot(savedSet, hiddenSet, maxRetries = 2) {
         8000
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      localUpdatedAt = Math.max(localUpdatedAt, ts);
       return;
     } catch (err) {
       lastErr = err;
@@ -255,8 +271,13 @@ function pullSharedState(isInitial = false) {
       try {
         const remote = await fetchRemoteSharedState();
         if (sharedPendingOpsCount > 0) return;
+        if (!remote || remote._empty) {
+          // Transient empty/unparseable 200 OK from textdb.dev: fail closed and keep local state intact
+          return;
+        }
         const remoteSaved = new Set(remote.saved);
         const remoteHidden = new Set(remote.hidden);
+        const remoteUpdatedAt = Number(remote.updated_at) || 0;
 
         if (pendingSyncOps.length > 0) {
           const opsSnapshot = pendingSyncOps.slice();
@@ -286,14 +307,28 @@ function pullSharedState(isInitial = false) {
           isInitial &&
           remoteSaved.size === 0 &&
           remoteHidden.size === 0 &&
-          (remote.updated_at || 0) === 0 &&
+          remoteUpdatedAt === 0 &&
           (state.saved.size > 0 || state.hidden.size > 0)
         ) {
           await pushSharedSnapshot(state.saved, state.hidden);
           return;
         }
 
+        // Never wipe non-empty local state on an empty/uninitialized or stale empty response;
+        // only apply an intentional remote clear when remote.updated_at > localUpdatedAt with explicit JSON
+        if (
+          remoteSaved.size === 0 &&
+          remoteHidden.size === 0 &&
+          (state.saved.size > 0 || state.hidden.size > 0) &&
+          (remoteUpdatedAt === 0 || remoteUpdatedAt <= localUpdatedAt)
+        ) {
+          return;
+        }
+
         if (sharedPendingOpsCount > 0 || pendingSyncOps.length > 0) return;
+        if (remoteUpdatedAt > 0) {
+          localUpdatedAt = Math.max(localUpdatedAt, remoteUpdatedAt);
+        }
         const changed = !setsEqual(state.saved, remoteSaved) || !setsEqual(state.hidden, remoteHidden);
         if (changed) {
           state.saved = remoteSaved;
@@ -339,8 +374,13 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
         return;
       }
 
-      const nextSaved = new Set(remote.saved);
-      const nextHidden = new Set(remote.hidden);
+      if (!remote || (remote._empty && localUpdatedAt > 0)) {
+        showToast("Offline - saved locally, will sync");
+        return;
+      }
+
+      const nextSaved = remote._empty ? new Set(state.saved) : new Set(remote.saved);
+      const nextHidden = remote._empty ? new Set(state.hidden) : new Set(remote.hidden);
       const opIdx = pendingSyncOps.indexOf(op);
       const opsSnapshot = opIdx >= 0 ? pendingSyncOps.slice(0, opIdx + 1) : pendingSyncOps.slice();
       if (opsSnapshot.length > 0) {
@@ -633,6 +673,8 @@ function initMap() {
     if (state.filterByMap) applyFilters(false);
   });
   map.on("zoomend", syncActivePin);
+  map.on("click", closeFiltersPopover);
+  map.on("dragstart", closeFiltersPopover);
 
   const mapEl = document.getElementById("map");
   if (typeof ResizeObserver !== "undefined") {
@@ -2081,6 +2123,18 @@ function bindEvents() {
       closeFiltersPopover();
     }
   });
+  const mapContainer = document.getElementById("map");
+  if (mapContainer) {
+    mapContainer.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (!popover.classList.contains("hidden") && !popover.contains(e.target) && e.target !== filtersBtn) {
+          closeFiltersPopover();
+        }
+      },
+      true
+    );
+  }
 
   document.getElementById("tier-select").addEventListener("change", (e) => {
     state.tier = e.target.value;

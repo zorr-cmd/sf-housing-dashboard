@@ -2876,6 +2876,98 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(set(self.card_ids(page)), {"unseen-a", "unseen-b"})
         self.assert_clean_runtime()
 
+    def test_15_24_corrupt_non_array_localstorage_does_not_brick_boot(self):
+        page = self.new_page()
+        page.evaluate(
+            """() => {
+              localStorage.setItem('sf_housing_starred_v1', '{}');
+              localStorage.setItem('sf_housing_dismissed_v1', '123');
+              localStorage.setItem('sf_housing_viewed_v1', 'null');
+              localStorage.setItem('sf_housing_pending_ops_v1', '{"bad":true}');
+            }"""
+        )
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assert_clean_runtime()
+
+    def test_15_25_empty_200_textdb_poll_never_wipes_saved_state(self):
+        page = self.new_page(
+            initial_textdb={
+                "saved": ["fix-t1-new-1bd"],
+                "hidden": ["fix-t2-drop-2bd"],
+                "updated_at": 1000,
+            }
+        )
+        self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
+        self.assertEqual(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')")),
+            ["fix-t1-new-1bd"],
+        )
+
+        # 1. Transient empty 200 OK ("") on background focus & visibility poll must NEVER wipe local state
+        self.textdb_raw_get_body = ""
+        gets_before = len(self.textdb_gets)
+        page.evaluate("() => window.dispatchEvent(new Event('focus'))")
+        self.wait_until(lambda: len(self.textdb_gets) > gets_before, timeout=3.0)
+        page.wait_for_timeout(150)
+        self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
+        self.assertEqual(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')")),
+            ["fix-t1-new-1bd"],
+        )
+        self.assertEqual(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_dismissed_v1')")),
+            ["fix-t2-drop-2bd"],
+        )
+
+        # 2. Uninitialized JSON ({saved:[], hidden:[], updated_at:0}) on poll also must NOT wipe local state
+        self.textdb_raw_get_body = json.dumps({"saved": [], "hidden": [], "updated_at": 0})
+        gets_before = len(self.textdb_gets)
+        page.evaluate("() => document.dispatchEvent(new Event('visibilitychange'))")
+        self.wait_until(lambda: len(self.textdb_gets) > gets_before, timeout=3.0)
+        page.wait_for_timeout(150)
+        self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
+        self.assertEqual(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')")),
+            ["fix-t1-new-1bd"],
+        )
+
+        # 3. Intentional remote clear with newer updated_at > localUpdatedAt DOES apply cleanly
+        self.textdb_raw_get_body = json.dumps({"saved": [], "hidden": [], "updated_at": 2000})
+        gets_before = len(self.textdb_gets)
+        page.evaluate("() => window.dispatchEvent(new Event('focus'))")
+        self.wait_until(lambda: len(self.textdb_gets) > gets_before, timeout=3.0)
+        self.wait_until(
+            lambda: page.locator("#starred-count").evaluate("el => el.classList.contains('hidden')"),
+            timeout=3.0,
+        )
+        self.assertEqual(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')")),
+            [],
+        )
+        self.assert_clean_runtime()
+
+    def test_15_26_clicking_map_closes_open_filters_popover(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        filters_btn = page.locator("#filters-btn")
+        popover = page.locator("#filters-popover")
+
+        filters_btn.click()
+        self.assertFalse(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(filters_btn.get_attribute("aria-expanded"), "true")
+
+        box = page.locator("#map").bounding_box()
+        self.assertIsNotNone(box)
+        # Click #map well below #filters-popover (which overlays the upper-center of #map)
+        click_x = box["x"] + box["width"] * 0.5
+        click_y = box["y"] + box["height"] * 0.75
+        page.mouse.click(click_x, click_y)
+
+        self.assertTrue(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(filters_btn.get_attribute("aria-expanded"), "false")
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
