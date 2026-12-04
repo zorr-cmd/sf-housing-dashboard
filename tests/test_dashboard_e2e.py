@@ -2968,6 +2968,169 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(filters_btn.get_attribute("aria-expanded"), "false")
         self.assert_clean_runtime()
 
+    def test_15_27_mutate_after_failed_boot_pull_and_empty_200_never_clobbers_remote(self):
+        # 1. Hydrate from remote with partner's saved item -> persists localUpdatedAt to localStorage
+        page = self.new_page(
+            initial_textdb={
+                "saved": ["fix-t2-drop-2bd"],
+                "hidden": [],
+                "updated_at": 5000,
+            }
+        )
+        self.assertEqual(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_shared_updated_at_v1')")),
+            5000,
+        )
+
+        # 2. Reload while boot pull fails (HTTP 500) -> localUpdatedAt survives reload
+        self.textdb_status = 500
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.assertEqual(page.evaluate("() => localUpdatedAt"), 5000)
+
+        # 3. textdb.dev now returns transient empty 200 OK "{}" -> clicking Save must queue offline, NOT clobber remote
+        self.textdb_status = 200
+        self.textdb_raw_get_body = "{}"
+        page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click()
+        self.wait_until(lambda: page.evaluate("() => sharedPendingOpsCount === 0"), timeout=3.0)
+        self.assertEqual(len(self.textdb_posts), 0)
+        self.assertEqual(self.textdb_state["saved"], ["fix-t2-drop-2bd"])
+        pending_ls = json.loads(page.evaluate("() => localStorage.getItem('sf_housing_pending_ops_v1')"))
+        self.assertTrue(any(op.get("id") == "fix-t1-new-1bd" for op in pending_ls))
+
+        # 4. Also verify legacy pre-existing localStorage (no shared_updated_at) + failed boot + empty 200 "" never clobbers
+        page.evaluate(
+            """() => {
+              localStorage.removeItem('sf_housing_shared_updated_at_v1');
+              localStorage.setItem('sf_housing_starred_v1', JSON.stringify(['fix-t2-drop-2bd']));
+              localStorage.setItem('sf_housing_pending_ops_v1', JSON.stringify([]));
+            }"""
+        )
+        self.textdb_status = 500
+        self.textdb_raw_get_body = None
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.assertEqual(page.evaluate("() => localUpdatedAt"), 0)
+
+        self.textdb_status = 200
+        self.textdb_raw_get_body = ""
+        page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click()
+        self.wait_until(lambda: page.evaluate("() => sharedPendingOpsCount === 0"), timeout=3.0)
+        self.assertEqual(len(self.textdb_posts), 0)
+        self.assertEqual(self.textdb_state["saved"], ["fix-t2-drop-2bd"])
+
+        # 5. Once remote recovers with real JSON, focus sync merges cleanly without losing partner save
+        self.textdb_raw_get_body = None
+        posts_before = len(self.textdb_posts)
+        page.evaluate("() => window.dispatchEvent(new Event('focus'))")
+        self.wait_until(lambda: len(self.textdb_posts) > posts_before, timeout=3.0)
+        self.assertEqual(set(self.textdb_state["saved"]), {"fix-t2-drop-2bd", "fix-t1-new-1bd"})
+        self.assertEqual(json.loads(page.evaluate("() => localStorage.getItem('sf_housing_pending_ops_v1')")), [])
+        self.assertEqual(self.page_errors, [])
+        self.assertEqual(self.failed_local_requests, [])
+
+    def test_15_28_pull_flushes_pending_ops_on_genuinely_new_empty_bucket_without_wiping_hydrated_saves(self):
+        # Part A: Corrupt HTML 200 OK must fail closed even with localUpdatedAt === 0 and pendingSyncOps
+        self.textdb_raw_get_body = "<html>502 Bad Gateway</html>"
+        page = self.new_page()
+        page.evaluate(
+            """() => {
+              localStorage.setItem('sf_housing_starred_v1', JSON.stringify(['fix-t1-new-1bd']));
+              localStorage.setItem('sf_housing_pending_ops_v1', JSON.stringify([
+                { field: 'saved', id: 'fix-t1-new-1bd', keys: ['fix-t1-new-1bd'], add: true, ts: 100 }
+              ]));
+              localStorage.removeItem('sf_housing_shared_updated_at_v1');
+            }"""
+        )
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.wait_until(lambda: len(self.textdb_gets) >= 2, timeout=3.0)
+        page.wait_for_timeout(150)
+        self.assertEqual(len(self.textdb_posts), 0)
+        self.assertEqual(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')")),
+            ["fix-t1-new-1bd"],
+        )
+
+        # Part B: Genuinely new/empty bucket ("{}") with localUpdatedAt === 0 flushes pendingSyncOps cleanly
+        self.textdb_raw_get_body = "{}"
+        posts_before = len(self.textdb_posts)
+        page.evaluate("() => window.dispatchEvent(new Event('focus'))")
+        self.wait_until(lambda: len(self.textdb_posts) > posts_before, timeout=3.0)
+        self.assertEqual(self.textdb_posts[-1]["saved"], ["fix-t1-new-1bd"])
+        self.assertEqual(json.loads(page.evaluate("() => localStorage.getItem('sf_housing_pending_ops_v1')")), [])
+        self.assertGreater(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_shared_updated_at_v1')")),
+            0,
+        )
+        self.assert_clean_runtime()
+
+        # Part C: Hydrated saves (localUpdatedAt > 0) + pending op must NEVER be wiped by transient "" or "{}"
+        self.textdb_raw_get_body = None
+        page2 = self.new_page(
+            initial_textdb={
+                "saved": ["fix-t1-new-1bd"],
+                "hidden": [],
+                "updated_at": 1000,
+            }
+        )
+        self.textdb_status = 500
+        page2.locator(".card[data-id='fix-t2-drop-2bd'] button[data-action='save']").click()
+        self.wait_until(lambda: page2.evaluate("() => sharedPendingOpsCount === 0"), timeout=3.0)
+        self.assertEqual(page2.locator("#starred-count").text_content().strip(), "(2)")
+
+        self.textdb_status = 200
+        self.textdb_raw_get_body = ""
+        posts_before2 = len(self.textdb_posts)
+        page2.reload(wait_until="domcontentloaded")
+        page2.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        gets_before2 = len(self.textdb_gets)
+        page2.evaluate("() => window.dispatchEvent(new Event('focus'))")
+        self.wait_until(lambda: len(self.textdb_gets) > gets_before2, timeout=3.0)
+        page2.wait_for_timeout(150)
+
+        self.assertEqual(len(self.textdb_posts), posts_before2)
+        self.assertEqual(page2.locator("#starred-count").text_content().strip(), "(2)")
+        self.assertEqual(
+            set(json.loads(page2.evaluate("() => localStorage.getItem('sf_housing_starred_v1')"))),
+            {"fix-t1-new-1bd", "fix-t2-drop-2bd"},
+        )
+        self.assertEqual(self.page_errors, [])
+        self.assertEqual(self.failed_local_requests, [])
+
+    def test_15_29_drawer_keyboard_h_restore_in_show_hidden_stays_on_card(self):
+        page = self.new_page(
+            initial_textdb={
+                "saved": [],
+                "hidden": ["fix-t1-new-1bd"],
+                "updated_at": 1000,
+            }
+        )
+        self.assertNotIn("fix-t1-new-1bd", self.card_ids(page))
+
+        page.locator("#filters-btn").click()
+        page.locator("input[data-filter='show_dismissed']").check()
+        self.assertIn("fix-t1-new-1bd", self.card_ids(page))
+        hidden_card = page.locator(".card[data-id='fix-t1-new-1bd']")
+        self.assertTrue(hidden_card.evaluate("el => el.classList.contains('is-hidden-item')"))
+
+        # Open drawer on hidden card -> header button shows "Restore"
+        hidden_card.click()
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => state.drawerId"), "fix-t1-new-1bd")
+        self.assertEqual(page.locator("#drawer-hide").text_content().strip(), "Restore")
+
+        # Press 'h' to restore -> card stays in filtered list and drawer stays on the restored card
+        page.keyboard.press("h")
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertEqual(self.textdb_state["hidden"], [])
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => state.drawerId"), "fix-t1-new-1bd")
+        self.assertEqual(page.locator("#drawer-hide").text_content().strip(), "Hide")
+        self.assertIn("fix-t1-new-1bd", self.card_ids(page))
+        self.assertFalse(hidden_card.evaluate("el => el.classList.contains('is-hidden-item')"))
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

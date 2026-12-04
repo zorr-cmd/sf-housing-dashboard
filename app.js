@@ -5,6 +5,7 @@ const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
 const STORAGE_VIEWED = "sf_housing_viewed_v1";
 const STORAGE_PENDING_OPS = "sf_housing_pending_ops_v1";
 const STORAGE_SHARED_BUCKET = "sf_housing_shared_bucket";
+const STORAGE_SHARED_UPDATED_AT = "sf_housing_shared_updated_at_v1";
 const DEFAULT_SHARED_BUCKET = "sfh_shared_35326e6c765ce93bc828a66a";
 
 function resolveSharedStateUrl() {
@@ -74,7 +75,7 @@ let searchTimer = null;
 let sharedWriteQueue = Promise.resolve();
 let sharedPendingOpsCount = 0;
 let pullInFlight = false;
-let localUpdatedAt = 0;
+let localUpdatedAt = loadUpdatedAt();
 let pendingSyncOps = loadJson(STORAGE_PENDING_OPS, []);
 if (!Array.isArray(pendingSyncOps)) pendingSyncOps = [];
 
@@ -161,6 +162,21 @@ function saveSet(key, setObj) {
   } catch {}
 }
 
+function loadUpdatedAt() {
+  const val = loadJson(STORAGE_SHARED_UPDATED_AT, 0);
+  const num = typeof val === "number" ? val : typeof val === "string" ? Number(val) : 0;
+  return Number.isFinite(num) && num > 0 ? num : 0;
+}
+
+function persistLocalUpdatedAt(ts) {
+  const num = Number(ts);
+  if (!Number.isFinite(num) || num <= 0) return;
+  localUpdatedAt = Math.max(localUpdatedAt, num);
+  try {
+    localStorage.setItem(STORAGE_SHARED_UPDATED_AT, JSON.stringify(localUpdatedAt));
+  } catch {}
+}
+
 function setsEqual(a, b) {
   if (a.size !== b.size) return false;
   for (const v of a) {
@@ -212,18 +228,22 @@ async function fetchRemoteSharedState() {
   const res = await fetchWithTimeout(`${SHARED_STATE_URL}?t=${Date.now()}`, { cache: "no-store" }, 8000);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const txt = (await res.text()).trim();
-  if (!txt) return { _empty: true, saved: [], hidden: [], updated_at: 0 };
+  if (!txt) return { _empty: true, _unparseable: false, saved: [], hidden: [], updated_at: 0 };
   let data;
   try {
     data = JSON.parse(txt);
   } catch {
-    return { _empty: true, saved: [], hidden: [], updated_at: 0 };
+    return { _empty: true, _unparseable: true, saved: [], hidden: [], updated_at: 0 };
   }
   if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return { _empty: true, saved: [], hidden: [], updated_at: 0 };
+    return { _empty: true, _unparseable: true, saved: [], hidden: [], updated_at: 0 };
+  }
+  if (Object.keys(data).length === 0) {
+    return { _empty: true, _unparseable: false, saved: [], hidden: [], updated_at: 0 };
   }
   return {
     _empty: false,
+    _unparseable: false,
     saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string") : [],
     hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string") : [],
     updated_at: Number(data.updated_at) || 0,
@@ -250,7 +270,7 @@ async function pushSharedSnapshot(savedSet, hiddenSet, maxRetries = 2) {
         8000
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      localUpdatedAt = Math.max(localUpdatedAt, ts);
+      persistLocalUpdatedAt(ts);
       return;
     } catch (err) {
       lastErr = err;
@@ -271,8 +291,12 @@ function pullSharedState(isInitial = false) {
       try {
         const remote = await fetchRemoteSharedState();
         if (sharedPendingOpsCount > 0) return;
-        if (!remote || remote._empty) {
-          // Transient empty/unparseable 200 OK from textdb.dev: fail closed and keep local state intact
+        if (!remote || remote._unparseable) {
+          // Corrupt/unparseable 200 OK from textdb.dev: fail closed and keep local state intact
+          return;
+        }
+        if (remote._empty && (localUpdatedAt > 0 || pendingSyncOps.length === 0)) {
+          // Transient empty 200 OK after prior sync, or nothing queued to flush: fail closed
           return;
         }
         const remoteSaved = new Set(remote.saved);
@@ -280,6 +304,14 @@ function pullSharedState(isInitial = false) {
         const remoteUpdatedAt = Number(remote.updated_at) || 0;
 
         if (pendingSyncOps.length > 0) {
+          if (
+            remoteSaved.size === 0 &&
+            remoteHidden.size === 0 &&
+            remoteUpdatedAt === 0 &&
+            localUpdatedAt > 0
+          ) {
+            return;
+          }
           const opsSnapshot = pendingSyncOps.slice();
           applyPendingOpsToSets(remoteSaved, remoteHidden, opsSnapshot);
           await pushSharedSnapshot(remoteSaved, remoteHidden);
@@ -327,7 +359,7 @@ function pullSharedState(isInitial = false) {
 
         if (sharedPendingOpsCount > 0 || pendingSyncOps.length > 0) return;
         if (remoteUpdatedAt > 0) {
-          localUpdatedAt = Math.max(localUpdatedAt, remoteUpdatedAt);
+          persistLocalUpdatedAt(remoteUpdatedAt);
         }
         const changed = !setsEqual(state.saved, remoteSaved) || !setsEqual(state.hidden, remoteHidden);
         if (changed) {
@@ -374,7 +406,14 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
         return;
       }
 
-      if (!remote || (remote._empty && localUpdatedAt > 0)) {
+      if (
+        !remote ||
+        (remote._empty &&
+          (remote._unparseable ||
+            localUpdatedAt > 0 ||
+            state.saved.size > 0 ||
+            state.hidden.size > 0))
+      ) {
         showToast("Offline - saved locally, will sync");
         return;
       }
@@ -2405,29 +2444,34 @@ function bindEvents() {
       const idx = prevFiltered.findIndex((item) => item.id === prevId);
       const savedAnchor = state.drawerLastIdx;
       toggleHide(prevId);
-      let nextId = null;
-      if (idx >= 0) {
-        const remainingIds = new Set(state.filtered.map((item) => item.id));
-        for (let i = idx + 1; i < prevFiltered.length; i += 1) {
-          if (remainingIds.has(prevFiltered[i].id)) {
-            nextId = prevFiltered[i].id;
-            break;
-          }
-        }
-        if (!nextId) {
-          for (let i = idx - 1; i >= 0; i -= 1) {
+      const stillVisible = state.filtered.some((item) => item.id === prevId);
+      if (!stillVisible) {
+        let nextId = null;
+        if (idx >= 0) {
+          const remainingIds = new Set(state.filtered.map((item) => item.id));
+          for (let i = idx + 1; i < prevFiltered.length; i += 1) {
             if (remainingIds.has(prevFiltered[i].id)) {
               nextId = prevFiltered[i].id;
               break;
             }
           }
+          if (!nextId) {
+            for (let i = idx - 1; i >= 0; i -= 1) {
+              if (remainingIds.has(prevFiltered[i].id)) {
+                nextId = prevFiltered[i].id;
+                break;
+              }
+            }
+          }
+        } else if (state.filtered.length > 0) {
+          const targetIdx = Math.min(Math.max(savedAnchor, 0), state.filtered.length - 1);
+          nextId = state.filtered[targetIdx].id;
         }
-      } else if (state.filtered.length > 0) {
-        const targetIdx = Math.min(Math.max(savedAnchor, 0), state.filtered.length - 1);
-        nextId = state.filtered[targetIdx].id;
-      }
-      if (nextId && state.listingById.has(nextId)) {
-        openDrawer(nextId);
+        if (nextId && state.listingById.has(nextId)) {
+          openDrawer(nextId);
+        }
+      } else if (state.drawerId === prevId) {
+        updateDrawerHeaderButtons();
       }
     }
   });
