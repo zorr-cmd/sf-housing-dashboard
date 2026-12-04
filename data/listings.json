@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-04T21:39:45.657247+00:00",
+  "updated_at": "2026-12-04T22:46:31.073940+00:00",
   "headline": "",
   "sources_scanned": 211,
   "sources_with_hits": 109,
@@ -12859,7 +12859,7 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "eas_nhood": "Hayes Valley",
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "source": "The Oak SF",
       "url": "https://sightmap.com/embed/n9w60rrew71?unit=9059445",
       "image_url": "https://images.squarespace-cdn.com/content/v1/6598e767b48dd7073ae3bdae/84df0442-672b-497b-b303-aead2c60ab4a/kitchen+render+%281%29.jpg?format=2500w",
@@ -15528,7 +15528,7 @@
       "image_url": "https://sanfranciscolife.co/wp-content/uploads/2023/10/44Woodward-1Bath-1-scaled.jpg",
       "why_ranked_here": "$5,000/mo 1,200 sq ft 2BR/2BA in Tier 1 Mission with generous floor space, offset by non-rent-controlled status and higher monthly rent.",
       "status": "ALREADY_SEEN",
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "ACTIVE"
     },
     {
       "status": "ALREADY_SEEN",
