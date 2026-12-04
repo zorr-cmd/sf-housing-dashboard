@@ -1679,7 +1679,23 @@ function openDrawer(id) {
   const drawerBody = document.getElementById("drawer-body");
   if (drawerBody) drawerBody.scrollTop = 0;
   document.getElementById("drawer-backdrop").classList.remove("hidden");
-  document.getElementById("detail-drawer").classList.remove("hidden");
+  const drawerEl = document.getElementById("detail-drawer");
+  drawerEl.classList.remove("hidden");
+  const active = document.activeElement;
+  if (
+    active &&
+    (active.tagName === "INPUT" ||
+      active.tagName === "SELECT" ||
+      active.tagName === "TEXTAREA" ||
+      active.isContentEditable ||
+      (drawerEl && !drawerEl.contains(active)))
+  ) {
+    if (typeof active.blur === "function") active.blur();
+    const drawerClose = document.getElementById("drawer-close");
+    if (drawerClose && typeof drawerClose.focus === "function") {
+      drawerClose.focus({ preventScroll: true });
+    }
+  }
   focusMarker(id);
 }
 
@@ -1846,7 +1862,23 @@ function openLightbox() {
   if (!state.drawerId) return;
   state.lightboxOpen = true;
   renderLightbox();
-  document.getElementById("lightbox").classList.remove("hidden");
+  const lightboxEl = document.getElementById("lightbox");
+  lightboxEl.classList.remove("hidden");
+  const active = document.activeElement;
+  if (
+    active &&
+    (active.tagName === "INPUT" ||
+      active.tagName === "SELECT" ||
+      active.tagName === "TEXTAREA" ||
+      active.isContentEditable ||
+      (lightboxEl && !lightboxEl.contains(active)))
+  ) {
+    if (typeof active.blur === "function") active.blur();
+  }
+  const lightboxClose = document.getElementById("lightbox-close");
+  if (lightboxClose && typeof lightboxClose.focus === "function") {
+    lightboxClose.focus({ preventScroll: true });
+  }
 }
 
 function closeLightbox() {
@@ -2119,14 +2151,21 @@ function bindEvents() {
   });
 
   document.getElementById("copy-starred-btn").addEventListener("click", async () => {
-    const items = state.listings.filter((l) => isSaved(l));
+    const items = state.listings
+      .filter((l) => isSaved(l) && !isHidden(l))
+      .sort((a, b) => {
+        const sd = (Number(b.score) || 0) - (Number(a.score) || 0);
+        return sd !== 0 ? sd : (Number(a.price) || 99999) - (Number(b.price) || 99999);
+      });
     if (!items.length) return;
     const text = items
       .map((l) => {
         const label = shortAddress(l.address) || l.title || "SF Listing";
         const hood = String(l.neighborhood || "").trim();
         const meta = hood ? `${fmtPrice(l.price)}, ${hood}` : fmtPrice(l.price);
-        const link = l.urls?.[0]?.url || "";
+        const candidates = dedupListingLinks(l.urls).map((u) => safeHref(u.url));
+        if (l.url) candidates.push(safeHref(l.url));
+        const link = candidates.find((href) => href && href !== "#") || "";
         return link ? `${label} (${meta}) - ${link}` : `${label} (${meta})`;
       })
       .join("\n");

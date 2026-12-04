@@ -2624,6 +2624,140 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(page.locator("#empty-reset-btn").text_content().strip(), "Show all 3 apartments")
         self.assert_clean_runtime()
 
+    def test_15_20_open_drawer_blurs_search_input_so_drawer_shortcuts_work(self):
+        page = self.new_page()
+        search_input = page.locator("#search-input")
+        search_input.focus()
+        search_input.fill("Jackson")
+        page.wait_for_function("() => document.querySelectorAll('.card').length === 1")
+        self.assertEqual(self.card_ids(page), ["fix-t1-new-1bd"])
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "search-input")
+
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        drawer = page.locator("#detail-drawer")
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+        active_id = page.evaluate("() => document.activeElement?.id")
+        self.assertNotEqual(active_id, "search-input")
+        self.assertEqual(active_id, "drawer-close")
+
+        count_el = page.locator("#drawer-body .gallery-count")
+        self.assertEqual(count_el.text_content().strip(), "1 / 3")
+
+        page.keyboard.press("ArrowRight")
+        self.assertEqual(count_el.text_content().strip(), "2 / 3")
+
+        # Opening lightbox also moves focus off background inputs onto #lightbox-close
+        page.locator("#d-expand").click()
+        self.assertFalse(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "lightbox-close")
+        page.keyboard.press("ArrowRight")
+        self.assertEqual(page.locator("#lightbox-count").text_content().strip(), "3 / 3")
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+
+        page.keyboard.press("s")
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertEqual(page.locator("#drawer-star").text_content().strip(), "Saved")
+        self.assertEqual(search_input.input_value(), "Jackson")
+
+        page.keyboard.press("Escape")
+        self.assertTrue(drawer.evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
+    def test_15_21_copy_saved_links_excludes_hidden_and_uses_valid_safe_urls(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "saved-valid-fallback",
+                    "score": 95,
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "address": "100 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "lat": 37.791,
+                    "lng": -122.435,
+                    "urls": [
+                        {"source": "Empty", "url": ""},
+                        {"source": "Evil", "url": "javascript:alert(1)"},
+                        {"source": "Zillow", "url": "https://example.test/valid-zillow"},
+                    ],
+                    "images": [],
+                },
+                {
+                    "id": "saved-unsafe-only",
+                    "score": 88,
+                    "price": 3950,
+                    "beds": 1,
+                    "baths": 1,
+                    "address": "200 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "lat": 37.752,
+                    "lng": -122.431,
+                    "urls": [{"source": "EvilOnly", "url": "javascript:alert(2)"}],
+                    "images": [],
+                },
+                {
+                    "id": "saved-and-hidden",
+                    "score": 99,
+                    "price": 4300,
+                    "beds": 2,
+                    "baths": 1,
+                    "address": "300 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "lat": 37.776,
+                    "lng": -122.423,
+                    "urls": [{"source": "Craigslist", "url": "https://example.test/hidden-cl"}],
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(
+            initial_textdb={
+                "saved": ["saved-and-hidden"],
+                "hidden": ["saved-and-hidden"],
+                "updated_at": 1000,
+            },
+            listings_payload=payload,
+        )
+        page.locator(".card[data-id='saved-valid-fallback'] button[data-action='save']").click()
+        page.locator(".card[data-id='saved-unsafe-only'] button[data-action='save']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 2, timeout=3.0)
+
+        page.evaluate(
+            """() => {
+              window.__copiedTexts = [];
+              Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {
+                  writeText: (txt) => {
+                    window.__copiedTexts.push(txt);
+                    return Promise.resolve();
+                  },
+                },
+              });
+            }"""
+        )
+
+        page.locator("#copy-starred-btn").click()
+        self.wait_until(lambda: "Copied 2 saved links" in page.locator("#toast").text_content(), timeout=3.0)
+
+        copied = page.evaluate("() => window.__copiedTexts")
+        self.assertEqual(len(copied), 1)
+        clip = copied[0]
+        self.assertIn("100 Pine St ($4,100, Pacific Heights) - https://example.test/valid-zillow", clip)
+        self.assertIn("200 Pine St ($3,950, Noe Valley)", clip)
+        self.assertNotIn("300 Pine St", clip)
+        self.assertNotIn("https://example.test/hidden-cl", clip)
+        self.assertNotIn("undefined", clip)
+        self.assertNotIn("javascript:", clip)
+        self.assertNotIn("#", clip)
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
