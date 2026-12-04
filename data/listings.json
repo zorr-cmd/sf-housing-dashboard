@@ -842,7 +842,8 @@
         "url:https://craigslist.org/view/d/san-francisco-updated-top-floor-1br-1ba/ihqrPF3r2AG16fEZBPmi6H",
         "url:https://craigslist.org/view/d/san-francisco-updated-bright-1br-1ba/erp49S4GsRTChiCcnvf2pz",
         "url:https://craigslist.org/view/d/san-francisco-very-spacious-bright-1br/rp2Xuui8MH1mvkiRgw1v4h",
-        "url:https://redfin.com/CA/San-Francisco/950-Franklin-St-94109/apartment/1846553"
+        "url:https://redfin.com/CA/San-Francisco/950-Franklin-St-94109/apartment/1846553",
+        "addr:950 franklin st #61"
       ],
       "eas_nhood": "Western Addition",
       "liveness_status": "ACTIVE",
