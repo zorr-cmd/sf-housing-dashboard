@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-04T18:17:33.778612+00:00",
+  "updated_at": "2026-12-04T18:20:55.961081+00:00",
   "headline": "",
   "sources_scanned": 211,
   "sources_with_hits": 115,
@@ -12119,12 +12119,8 @@
       "lat": 37.74989,
       "lng": -122.43423,
       "source": "Structure Properties",
-      "url": "https://showmojo.com/l/13bca2d022/1450-castro-street-9-san-francisco-ca-94114",
+      "url": "https://spsf.appfolio.com/listings/detail/7c7578c7-6fb6-40e6-8100-92dcc0fd3406",
       "urls": [
-        {
-          "source": "Structure Properties",
-          "url": "https://showmojo.com/l/13bca2d022/1450-castro-street-9-san-francisco-ca-94114"
-        },
         {
           "source": "Structure Properties",
           "url": "https://spsf.appfolio.com/listings/detail/7c7578c7-6fb6-40e6-8100-92dcc0fd3406"
@@ -13382,8 +13378,8 @@
       "rent_control": "Verify (built 1900 - check Costa-Hawkins unit count/condo status)",
       "why_ranked_here": "$2,950/mo 1BR/1BA in Tier 2 Lower Pacific Heights with below-target monthly rent.",
       "laundry": "Shared / on-site",
-      "year_built": 1900,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "year_built": 1900
     },
     {
       "source": "Trulia SF",
