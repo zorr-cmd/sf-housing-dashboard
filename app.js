@@ -1042,7 +1042,7 @@ function itemMatchesFilters(item, { q = state.search.trim().toLowerCase(), bound
     if (!hay.includes(q)) return false;
   }
 
-  if (bounds && item.lat && item.lng && !bounds.contains([item.lat, item.lng])) {
+  if (bounds && (item.lat === null || item.lng === null || item.lat === "" || item.lng === "" || !Number.isFinite(Number(item.lat)) || !Number.isFinite(Number(item.lng)) || !bounds.contains([Number(item.lat), Number(item.lng)]))) {
     return false;
   }
 
@@ -1206,7 +1206,7 @@ function updateHeaderCounts() {
   }
 }
 
-function renderCards() {
+function renderCards(forceRebuild = false) {
   const grid = document.getElementById("cards-grid");
   const empty = document.getElementById("empty-state");
   if (!grid || !empty) return;
@@ -1244,6 +1244,54 @@ function renderCards() {
     return;
   }
   empty.classList.add("hidden");
+
+  if (!forceRebuild) {
+    const existingCards = grid.children;
+    let canPatchInPlace = existingCards.length === state.filtered.length;
+    if (canPatchInPlace) {
+      for (let idx = 0; idx < state.filtered.length; idx += 1) {
+        const el = existingCards[idx];
+        if (!el || !el.classList.contains("card") || el.dataset.id !== state.filtered[idx].id) {
+          canPatchInPlace = false;
+          break;
+        }
+      }
+    }
+    if (canPatchInPlace) {
+      for (let idx = 0; idx < state.filtered.length; idx += 1) {
+        const card = existingCards[idx];
+        const item = state.filtered[idx];
+        const id = item.id;
+        const isSel = state.activeId === id;
+        const itemSaved = isSaved(item);
+        const itemHidden = isHidden(item);
+        const itemViewed = isViewed(item);
+        card.classList.toggle("is-selected", isSel);
+        card.classList.toggle("is-hidden-item", itemHidden);
+        card.classList.toggle("is-viewed", itemViewed);
+        if (isSel) activeCardEl = card;
+
+        const saveBtn = card.querySelector('button[data-action="save"]');
+        if (saveBtn) {
+          saveBtn.classList.toggle("is-saved", itemSaved);
+          saveBtn.setAttribute("aria-pressed", String(itemSaved));
+          const saveLabel = itemSaved ? "Unsave" : "Save";
+          saveBtn.setAttribute("aria-label", saveLabel);
+          saveBtn.title = saveLabel;
+          const starChar = itemSaved ? "\u2605" : "\u2606";
+          if (saveBtn.textContent !== starChar) saveBtn.textContent = starChar;
+        }
+        const hideBtn = card.querySelector('button[data-action="hide"]');
+        if (hideBtn) {
+          hideBtn.setAttribute("aria-pressed", String(itemHidden));
+          const hideLabel = itemHidden ? "Restore" : "Hide";
+          hideBtn.setAttribute("aria-label", hideLabel);
+          hideBtn.title = hideLabel;
+        }
+      }
+      return;
+    }
+  }
 
   const htmlParts = new Array(state.filtered.length);
   for (let idx = 0; idx < state.filtered.length; idx += 1) {
@@ -1303,13 +1351,13 @@ function renderCards() {
       : "";
 
     htmlParts[idx] = `
-      <article class="card ${state.activeId === id ? "is-selected" : ""} ${itemHidden ? "is-hidden-item" : ""}" data-id="${esc(id)}">
+      <article class="card ${state.activeId === id ? "is-selected" : ""} ${itemHidden ? "is-hidden-item" : ""} ${isViewed(item) ? "is-viewed" : ""}" data-id="${esc(id)}">
         <div class="photo-frame">
           ${photoHtml}
           ${dotsHtml}
           <div class="card-tools">
-            <button type="button" class="tool-icon ${itemSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-label="${itemSaved ? "Unsave" : "Save"}" title="${itemSaved ? "Unsave" : "Save"}">${itemSaved ? "&#9733;" : "&#9734;"}</button>
-            <button type="button" class="tool-icon" data-action="hide" data-id="${esc(id)}" aria-label="${itemHidden ? "Restore" : "Hide"}" title="${itemHidden ? "Restore" : "Hide"}">&times;</button>
+            <button type="button" class="tool-icon ${itemSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-pressed="${itemSaved}" aria-label="${itemSaved ? "Unsave" : "Save"}" title="${itemSaved ? "Unsave" : "Save"}">${itemSaved ? "&#9733;" : "&#9734;"}</button>
+            <button type="button" class="tool-icon" data-action="hide" data-id="${esc(id)}" aria-pressed="${itemHidden}" aria-label="${itemHidden ? "Restore" : "Hide"}" title="${itemHidden ? "Restore" : "Hide"}">&times;</button>
           </div>
         </div>
         <div class="card-info">
@@ -1340,6 +1388,74 @@ function renderCards() {
 
 function renderMarkers(refit = false) {
   if (!map || !markersLayer) return;
+
+  const mappable = [];
+  for (let i = 0; i < state.filtered.length; i += 1) {
+    const item = state.filtered[i];
+    if (!item.lat || !item.lng) continue;
+    const lat = Number(item.lat);
+    const lng = Number(item.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    mappable.push({ item, lat, lng });
+  }
+
+  let canPatchInPlace = !refit && markersById.size > 0 && mappable.length === markersById.size;
+  if (canPatchInPlace) {
+    for (let i = 0; i < mappable.length; i += 1) {
+      if (!markersById.has(mappable[i].item.id)) {
+        canPatchInPlace = false;
+        break;
+      }
+    }
+  }
+  if (canPatchInPlace) {
+    const changedClustered = [];
+    for (let i = 0; i < mappable.length; i += 1) {
+      const { item } = mappable[i];
+      const entry = markersById.get(item.id);
+      entry.item = item;
+      const marker = entry.marker;
+      const tierNum = getTierNum(item);
+      const isTier1 = tierNum === 1;
+      const itemSaved = isSaved(item);
+      const itemViewed = isViewed(item);
+      const isActive = state.activeId === item.id;
+      const prevSaved = Boolean(marker.options._isSaved);
+      const prevViewed = Boolean(marker.options._isViewed);
+      const prevTier = marker.options._tierNum;
+
+      marker.options._isTier1 = isTier1;
+      marker.options._tierNum = tierNum;
+      marker.options._isSaved = itemSaved;
+      marker.options._isViewed = itemViewed;
+
+      const tierCls = `tier-${tierNum}`;
+      const savedCls = itemSaved ? "is-saved" : "";
+      const viewedCls = itemViewed ? "is-viewed" : "";
+      const activeCls = isActive ? "is-active" : "";
+      if (marker.options.icon && marker.options.icon.options) {
+        marker.options.icon.options.html = `<div class="sf-pin ${tierCls} ${savedCls} ${viewedCls} ${activeCls}">${fmtPinPrice(item.price)}</div>`;
+      }
+
+      const zOffset = isActive ? 1000 : itemSaved ? 300 : itemViewed ? 10 : isTier1 ? 200 : tierNum === 2 ? 60 : tierNum === 3 ? 40 : 20;
+      marker.setZIndexOffset(zOffset);
+
+      const pinEl = marker.getElement()?.querySelector(".sf-pin");
+      if (pinEl) {
+        pinEl.classList.toggle("is-saved", itemSaved);
+        pinEl.classList.toggle("is-viewed", itemViewed);
+        pinEl.classList.toggle("is-active", isActive);
+      } else if (prevSaved !== itemSaved || prevViewed !== itemViewed || prevTier !== tierNum) {
+        changedClustered.push(marker);
+      }
+    }
+    if (changedClustered.length > 0 && typeof markersLayer.refreshClusters === "function") {
+      markersLayer.refreshClusters(changedClustered);
+    }
+    syncActivePin();
+    return;
+  }
+
   markersLayer.clearLayers();
   markersById.clear();
   activeClusterEl = null;
@@ -1348,11 +1464,9 @@ function renderMarkers(refit = false) {
   const used = new Map();
   const batch = [];
 
-  state.filtered.forEach((item) => {
-    if (!item.lat || !item.lng) return;
-    let lat = Number(item.lat);
-    let lng = Number(item.lng);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+  mappable.forEach(({ item, lat: rawLat, lng: rawLng }) => {
+    let lat = rawLat;
+    let lng = rawLng;
 
     // Separate co-located / same-building units so they cluster cleanly at <=19 and fan out without overlap at zoom 20
     const cell = `${Math.round(lat / 0.00025)},${Math.round(lng / 0.00025)}`;
@@ -1549,6 +1663,8 @@ function markViewed(id) {
       markersLayer.refreshClusters(entry.marker);
     }
   }
+  const cardEl = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+  if (cardEl) cardEl.classList.add("is-viewed");
   updateHeaderCounts();
 }
 
@@ -1958,6 +2074,7 @@ function stepDrawerListing(delta) {
 function openDrawer(id) {
   const item = state.listingById.get(id);
   if (!item) return;
+  closeFiltersPopover();
   const drawerEl = document.getElementById("detail-drawer");
   const wasClosed = !state.drawerId || (drawerEl && drawerEl.classList.contains("hidden"));
   if (wasClosed) {
@@ -2745,6 +2862,41 @@ function bindEvents() {
       }
       return;
     }
+    if (e.key === "Tab" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const modalEl = state.lightboxOpen
+        ? document.getElementById("lightbox")
+        : state.drawerId
+          ? document.getElementById("detail-drawer")
+          : null;
+      if (modalEl && !modalEl.classList.contains("hidden")) {
+        const focusables = Array.from(
+          modalEl.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => {
+          if (el.disabled || el.getAttribute("aria-hidden") === "true") return false;
+          const cs = getComputedStyle(el);
+          return cs.display !== "none" && cs.visibility !== "hidden" && el.getClientRects().length > 0;
+        });
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey) {
+          if (!modalEl.contains(active) || active === first) {
+            e.preventDefault();
+            last.focus({ preventScroll: true });
+          }
+        } else if (!modalEl.contains(active) || active === last) {
+          e.preventDefault();
+          first.focus({ preventScroll: true });
+        }
+      }
+      return;
+    }
     if (!state.drawerId) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const active = document.activeElement;
@@ -2826,7 +2978,7 @@ function bindEvents() {
       if (state.listings.length > 0) {
         const scroller = document.querySelector(".feed-pane");
         const prevTop = scroller ? scroller.scrollTop : 0;
-        renderCards();
+        renderCards(true);
         if (scroller && prevTop > 0) scroller.scrollTop = prevTop;
         if (state.drawerId) renderDrawer();
       }

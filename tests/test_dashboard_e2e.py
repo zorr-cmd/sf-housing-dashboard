@@ -310,6 +310,26 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
                 time.sleep(interval)
         return predicate()
 
+    def wait_animation_frames(self, page, frames=2):
+        page.evaluate(
+            f"""() => new Promise((resolve) => {{
+              let left = {int(frames)};
+              const step = () => {{
+                left -= 1;
+                if (left <= 0) resolve();
+                else requestAnimationFrame(step);
+              }};
+              requestAnimationFrame(step);
+            }})"""
+        )
+
+    def flush_sync_queues(self, page):
+        page.evaluate("() => sharedWriteQueue")
+        self.wait_until(
+            lambda: page.evaluate("() => !pullInFlight && sharedPendingOpsCount === 0"),
+            timeout=3.0,
+        )
+
     def assert_clean_runtime(self):
         self.assertEqual(self.console_errors, [], f"Console errors: {self.console_errors}")
         self.assertEqual(self.page_errors, [], f"Uncaught page errors: {self.page_errors}")
@@ -1209,7 +1229,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
         # While GET/POST returns 500, saving locally must NEVER issue a clobbering POST
         page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click()
-        page.wait_for_timeout(300)
+        self.flush_sync_queues(page)
         self.assertEqual(len(self.textdb_posts), 0)
         self.assertEqual(self.textdb_state["saved"], ["existing-saved-unit"])
         self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
@@ -1507,7 +1527,11 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
         # Standard single discrete mouse-wheel notch (deltaY = -120) must zoom by 1x, not 2x
         page.mouse.wheel(0, -120)
-        page.wait_for_timeout(450)
+        self.wait_until(
+            lambda: page.evaluate(f"() => map.getZoom() > {zoom_before} && !map._animatingZoom"),
+            timeout=3.0,
+        )
+        self.wait_animation_frames(page, 2)
         zoom_after = page.evaluate("() => map.getZoom()")
         self.assertEqual(zoom_after - zoom_before, 1)
         self.assert_clean_runtime()
@@ -1665,14 +1689,19 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         page.locator(".leaflet-control-zoom-in").click()
         self.wait_until(lambda: page.evaluate("() => map.getZoom()") == zoom_before + 2, timeout=3.0)
         self.wait_until(lambda: page.locator(".card").count() < 10, timeout=3.0)
-        page.wait_for_timeout(150)
+        self.wait_until(lambda: page.evaluate("() => !map._animatingZoom && !suppressMapFilter"), timeout=3.0)
+        self.wait_animation_frames(page, 2)
         zoomed_ids = self.card_ids(page)
         self.assertGreater(len(zoomed_ids), 0)
         self.assertLess(len(zoomed_ids), 10)
 
         # Switching Split -> List hides .map-pane (0x0); ResizeObserver must NOT wipe cards to 0
         page.locator("#view-toggle button[data-view='list']").click()
-        page.wait_for_timeout(250)
+        self.wait_until(
+            lambda: page.evaluate("() => document.querySelector('.map-pane').offsetWidth === 0 && !suppressMapFilter"),
+            timeout=3.0,
+        )
+        self.wait_animation_frames(page, 2)
         self.assertEqual(self.card_ids(page), zoomed_ids)
 
         # Applying another filter/sort in List view keeps using lastValidMapBounds
@@ -1682,7 +1711,13 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
         # Switching back to Split keeps the same filtered cards
         page.locator("#view-toggle button[data-view='split']").click()
-        page.wait_for_timeout(250)
+        self.wait_until(
+            lambda: page.evaluate(
+                "() => { const el = document.getElementById('map'); const sz = map.getSize(); return el.clientWidth > 0 && sz.x === el.clientWidth && !suppressMapFilter; }"
+            ),
+            timeout=3.0,
+        )
+        self.wait_animation_frames(page, 2)
         self.assertEqual(set(self.card_ids(page)), set(zoomed_ids))
         self.assert_clean_runtime()
 
@@ -1923,7 +1958,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         page.locator(".sf-pin", has_text="$4.5K").click()
         popup = page.locator(".leaflet-popup-content")
         popup.wait_for(state="visible", timeout=2000)
-        page.wait_for_timeout(250)
+        self.wait_until(lambda: page.evaluate("() => map.getCenter().lat") > center_before["lat"], timeout=3.0)
         center_after = page.evaluate("() => ({ lat: map.getCenter().lat, lng: map.getCenter().lng })")
         self.assertGreater(center_after["lat"], center_before["lat"], "Expected Leaflet autoPan to pan north for top-edge pin")
         self.assertTrue(popup.is_visible(), "Edge pin popup must not be destroyed by Search this area autoPan")
@@ -2922,7 +2957,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         gets_before = len(self.textdb_gets)
         page.evaluate("() => window.dispatchEvent(new Event('focus'))")
         self.wait_until(lambda: len(self.textdb_gets) > gets_before, timeout=3.0)
-        page.wait_for_timeout(150)
+        self.flush_sync_queues(page)
         self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
         self.assertEqual(
             json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')")),
@@ -2938,7 +2973,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         gets_before = len(self.textdb_gets)
         page.evaluate("() => document.dispatchEvent(new Event('visibilitychange'))")
         self.wait_until(lambda: len(self.textdb_gets) > gets_before, timeout=3.0)
-        page.wait_for_timeout(150)
+        self.flush_sync_queues(page)
         self.assertEqual(page.locator("#starred-count").text_content().strip(), "(1)")
         self.assertEqual(
             json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')")),
@@ -3057,7 +3092,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         page.reload(wait_until="domcontentloaded")
         page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
         self.wait_until(lambda: len(self.textdb_gets) >= 2, timeout=3.0)
-        page.wait_for_timeout(150)
+        self.flush_sync_queues(page)
         self.assertEqual(len(self.textdb_posts), 0)
         self.assertEqual(
             json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')")),
@@ -3099,7 +3134,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         gets_before2 = len(self.textdb_gets)
         page2.evaluate("() => window.dispatchEvent(new Event('focus'))")
         self.wait_until(lambda: len(self.textdb_gets) > gets_before2, timeout=3.0)
-        page2.wait_for_timeout(150)
+        self.flush_sync_queues(page2)
 
         self.assertEqual(len(self.textdb_posts), posts_before2)
         self.assertEqual(page2.locator("#starred-count").text_content().strip(), "(2)")
@@ -3192,7 +3227,13 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
         # Trigger ResizeObserver by shrinking/expanding viewport while Search this area is checked
         page.set_viewport_size({"width": 1240, "height": 820})
-        page.wait_for_timeout(200)
+        self.wait_until(
+            lambda: page.evaluate(
+                "() => { const el = document.getElementById('map'); const sz = map.getSize(); return el.clientWidth > 0 && sz.x === el.clientWidth && !suppressMapFilter; }"
+            ),
+            timeout=3.0,
+        )
+        self.wait_animation_frames(page, 2)
         self.assertEqual(page.locator("#map-bounds-checkbox").is_checked(), True)
         self.assertFalse(page.evaluate("() => suppressMapFilter"))
 
@@ -3244,8 +3285,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
         # Let mutateSharedState finish with identical merged state -> popup MUST remain open!
         page.evaluate("() => window.__releaseSyncPost()")
-        self.wait_until(lambda: page.evaluate("() => sharedPendingOpsCount === 0"), timeout=3.0)
-        page.wait_for_timeout(150)
+        self.flush_sync_queues(page)
         self.assertTrue(popup.is_visible(), "Identical merge in mutateSharedState must not destroy open Leaflet popup")
         self.assertEqual(self.textdb_state["saved"], ["fix-t1-new-1bd"])
         self.assert_clean_runtime()
@@ -3439,7 +3479,10 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
         # Resizing to desktop clears mobile inline top/maxHeight cleanly
         page.set_viewport_size({"width": 1520, "height": 940})
-        page.wait_for_timeout(100)
+        self.wait_until(
+            lambda: page.evaluate("() => document.getElementById('filters-popover').style.top") == "",
+            timeout=3.0,
+        )
         self.assertEqual(page.evaluate("() => document.getElementById('filters-popover').style.top"), "")
         self.assert_clean_runtime()
 
@@ -3921,7 +3964,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
             lambda: page.evaluate("() => sharedPendingOpsCount === 0") and len(self.textdb_posts) > posts_before,
             timeout=3.0,
         )
-        page.wait_for_timeout(100)
+        self.flush_sync_queues(page)
 
         self.assertEqual(len(self.textdb_gets) - gets_before, 1)
         self.assertEqual(len(self.textdb_posts) - posts_before, 1)
@@ -3940,17 +3983,266 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         count_in_bounds = page.locator(".card").count()
 
         page.locator("#view-toggle button[data-view='map']").click()
-        page.wait_for_timeout(160)
+        self.wait_until(
+            lambda: page.evaluate(
+                "() => { const el = document.getElementById('map'); const sz = map.getSize(); return el.clientWidth > 0 && sz.x === el.clientWidth && !suppressMapFilter; }"
+            ),
+            timeout=3.0,
+        )
+        self.wait_animation_frames(page, 2)
         self.assertFalse(page.evaluate("() => suppressMapFilter"))
 
         page.locator("#view-toggle button[data-view='split']").click()
-        page.wait_for_timeout(160)
+        self.wait_until(
+            lambda: page.evaluate(
+                "() => { const el = document.getElementById('map'); const sz = map.getSize(); return el.clientWidth > 0 && sz.x === el.clientWidth && !suppressMapFilter; }"
+            ),
+            timeout=3.0,
+        )
+        self.wait_animation_frames(page, 2)
         self.assertFalse(page.evaluate("() => suppressMapFilter"))
 
         # Immediate pan away within the old 500ms window must filter immediately
         page.evaluate("() => map.panBy([1600, 1600], { animate: false })")
         self.wait_until(lambda: page.locator(".card").count() != count_in_bounds, timeout=3.0)
         self.assertEqual(page.locator(".card[data-id='fix-t1-new-1bd']").count(), 0)
+        self.assert_clean_runtime()
+
+    # =========================================================================
+    # ITERATION 18: Cycle 72 In-Place DOM/Marker Sync, Map Nulls & Modal Traps
+    # =========================================================================
+
+    def test_18_01_inplace_card_and_marker_update_preserves_dom_nodes_scroll_and_popup(self):
+        page = self.new_page(viewport={"width": 1520, "height": 540})
+        ids = self.card_ids(page)
+        mid_id = ids[2]
+        scroll_top = page.evaluate(
+            f"""() => {{
+              const fp = document.querySelector('.feed-pane');
+              const midCard = document.querySelector(".card[data-id='{mid_id}']");
+              fp.scrollTop = 180;
+              window.__origCard = document.querySelector(".card[data-id='fix-t1-new-1bd']");
+              window.__origImg = window.__origCard.querySelector("img[data-card-img]");
+              window.__midCard = midCard;
+              window.__midImg = midCard.querySelector("img[data-card-img]");
+              markersById.get('fix-t2-drop-2bd').marker.openPopup();
+              return fp.scrollTop;
+            }}"""
+        )
+        self.assertGreater(scroll_top, 100)
+        popup = page.locator(".leaflet-popup-content")
+        popup.wait_for(state="visible", timeout=2000)
+
+        # 1. Local Save updates card/marker in place without replacing DOM nodes, losing scroll, or closing popup
+        page.locator(f".card[data-id='{mid_id}'] button[data-action='save']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.flush_sync_queues(page)
+
+        state_after_save = page.evaluate(
+            f"""() => {{
+              const card = document.querySelector(".card[data-id='{mid_id}']");
+              const img = card.querySelector("img[data-card-img]");
+              const saveBtn = card.querySelector("button[data-action='save']");
+              return {{
+                sameCard: card === window.__midCard,
+                sameFirstCard: document.querySelector(".card[data-id='fix-t1-new-1bd']") === window.__origCard,
+                sameImg: !window.__midImg || img === window.__midImg,
+                scrollTop: document.querySelector('.feed-pane').scrollTop,
+                savePressed: saveBtn.getAttribute('aria-pressed'),
+                saveLabel: saveBtn.getAttribute('aria-label'),
+                saveHasClass: saveBtn.classList.contains('is-saved'),
+              }};
+            }}"""
+        )
+        self.assertTrue(state_after_save["sameCard"], "renderCards() replaced <article> node on Save")
+        self.assertTrue(state_after_save["sameFirstCard"], "renderCards() replaced sibling <article> node on Save")
+        self.assertTrue(state_after_save["sameImg"], "renderCards() replaced <img> node on Save")
+        self.assertLessEqual(abs(state_after_save["scrollTop"] - scroll_top), 6)
+        self.assertEqual(state_after_save["savePressed"], "true")
+        self.assertEqual(state_after_save["saveLabel"], "Unsave")
+        self.assertTrue(state_after_save["saveHasClass"])
+        self.assertTrue(popup.is_visible(), "renderMarkers() destroyed open Leaflet popup on Save")
+
+        # 2. Remote pullSharedState delta also patches in place and preserves open popup + exact scrollTop + DOM identity
+        scroll_before_pull = state_after_save["scrollTop"]
+        self.textdb_state = {
+            "saved": [mid_id, "fix-t1-new-1bd", "fix-t2-drop-2bd"],
+            "hidden": [],
+            "updated_at": int(time.time() * 1000) + 10000,
+        }
+        gets_before = len(self.textdb_gets)
+        page.evaluate("() => window.dispatchEvent(new Event('focus'))")
+        self.wait_until(lambda: len(self.textdb_gets) > gets_before, timeout=3.0)
+        self.flush_sync_queues(page)
+
+        self.assertEqual(page.locator("#starred-count").text_content().strip(), "(3)")
+        self.assertEqual(page.evaluate("() => document.querySelector('.feed-pane').scrollTop"), scroll_before_pull)
+        self.assertTrue(page.evaluate("() => document.querySelector(\".card[data-id='fix-t1-new-1bd']\") === window.__origCard"))
+        self.assertTrue(page.evaluate("() => document.querySelector(\".card[data-id='fix-t1-new-1bd'] img[data-card-img]\") === window.__origImg"))
+        self.assertTrue(popup.is_visible(), "pullSharedState() destroyed open Leaflet popup on partner sync")
+        self.assertTrue(page.locator(".sf-pin", has_text="$4.5K").evaluate("el => el.classList.contains('is-saved')"))
+        self.assertTrue(page.locator(".sf-pin", has_text="$4.8K").evaluate("el => el.classList.contains('is-saved')"))
+
+        # 3. Toggling Hide while show_dismissed is active preserves DOM nodes and updates aria-pressed/label in place
+        page.locator("#filters-btn").click()
+        page.locator("input[data-filter='show_dismissed']").check()
+        page.locator("#close-filters-btn").click()
+        page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='hide']").click()
+        self.flush_sync_queues(page)
+
+        hide_res = page.evaluate(
+            """() => {
+              const card = document.querySelector(".card[data-id='fix-t1-new-1bd']");
+              const hideBtn = card.querySelector("button[data-action='hide']");
+              return {
+                sameCard: card === window.__origCard,
+                isHiddenItem: card.classList.contains('is-hidden-item'),
+                hidePressed: hideBtn.getAttribute('aria-pressed'),
+                hideLabel: hideBtn.getAttribute('aria-label'),
+              };
+            }"""
+        )
+        self.assertTrue(hide_res["sameCard"])
+        self.assertTrue(hide_res["isHiddenItem"])
+        self.assertEqual(hide_res["hidePressed"], "true")
+        self.assertEqual(hide_res["hideLabel"], "Restore")
+        self.assert_clean_runtime()
+
+    def test_18_02_search_this_area_excludes_missing_coord_listings(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "has-coords",
+                    "score": 95,
+                    "title": "Mapped Pacific Heights Unit",
+                    "address": "2240 Jackson St #4, San Francisco, CA 94115",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4400,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7925,
+                    "lng": -122.4355,
+                    "images": [],
+                },
+                {
+                    "id": "missing-coords-null",
+                    "score": 92,
+                    "title": "Ungeocoded Null Lat/Lng",
+                    "address": "1550 Mission St, San Francisco, CA 94103",
+                    "neighborhood": "SoMa",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": None,
+                    "lng": None,
+                    "images": [],
+                },
+                {
+                    "id": "missing-coords-omitted",
+                    "score": 88,
+                    "title": "Ungeocoded Omitted Coords",
+                    "address": "971 Eddy St, San Francisco, CA 94109",
+                    "neighborhood": "Cathedral Hill",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 3900,
+                    "beds": 1,
+                    "baths": 1,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        self.assertEqual(set(self.card_ids(page)), {"has-coords", "missing-coords-null", "missing-coords-omitted"})
+
+        # Enabling Search this area must immediately exclude lat:null and missing-coord items
+        page.locator("#map-bounds-checkbox").check()
+        self.assertEqual(self.card_ids(page), ["has-coords"])
+
+        # Disabling Search this area restores all 3 cards
+        page.locator("#map-bounds-checkbox").uncheck()
+        self.assertEqual(set(self.card_ids(page)), {"has-coords", "missing-coords-null", "missing-coords-omitted"})
+        self.assert_clean_runtime()
+
+    def test_18_03_open_drawer_closes_open_filters_popover(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        filters_btn = page.locator("#filters-btn")
+        popover = page.locator("#filters-popover")
+        drawer = page.locator("#detail-drawer")
+
+        filters_btn.click()
+        self.assertFalse(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(filters_btn.get_attribute("aria-expanded"), "true")
+
+        # Open drawer via openDrawer -> popover must close automatically
+        page.evaluate("() => openDrawer('fix-t1-new-1bd')")
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(filters_btn.get_attribute("aria-expanded"), "false")
+
+        # Re-open popover programmatically while drawer is open and step next via #drawer-next -> also closes popover
+        page.evaluate("() => { document.getElementById('filters-popover').classList.remove('hidden'); positionFiltersPopover(); document.getElementById('filters-btn').setAttribute('aria-expanded', 'true'); }")
+        self.assertFalse(popover.evaluate("el => el.classList.contains('hidden')"))
+        page.locator("#drawer-next").click()
+        self.assertTrue(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(filters_btn.get_attribute("aria-expanded"), "false")
+        self.assert_clean_runtime()
+
+    def test_18_04_tab_focus_trapping_inside_detail_drawer_and_lightbox(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        drawer = page.locator("#detail-drawer")
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "drawer-close")
+
+        # Shift+Tab from first focusable (#drawer-close) wraps to last focusable inside #detail-drawer
+        page.keyboard.press("Shift+Tab")
+        shift_wrap = page.evaluate(
+            """() => {
+              const drawer = document.getElementById('detail-drawer');
+              const active = document.activeElement;
+              return { inDrawer: drawer.contains(active), id: active?.id || '', tag: active?.tagName || '' };
+            }"""
+        )
+        self.assertTrue(shift_wrap["inDrawer"], f"Shift+Tab escaped drawer: {shift_wrap}")
+        self.assertNotEqual(shift_wrap["id"], "drawer-close")
+
+        # Tab from last wraps back to #drawer-close, and 25 sequential Tabs never escape #detail-drawer
+        page.keyboard.press("Tab")
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "drawer-close")
+        for _ in range(25):
+            page.keyboard.press("Tab")
+            in_drawer = page.evaluate("() => document.getElementById('detail-drawer').contains(document.activeElement)")
+            self.assertTrue(in_drawer, "Tab escaped #detail-drawer")
+
+        # Open #lightbox -> Tab / Shift+Tab cycle strictly across visible controls inside #lightbox
+        page.locator("#d-expand").click()
+        self.assertFalse(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "lightbox-close")
+
+        visited_lb_ids = []
+        for _ in range(4):
+            page.keyboard.press("Tab")
+            info = page.evaluate(
+                """() => ({
+                  inLightbox: document.getElementById('lightbox').contains(document.activeElement),
+                  id: document.activeElement?.id || '',
+                })"""
+            )
+            self.assertTrue(info["inLightbox"], f"Tab escaped #lightbox: {info}")
+            visited_lb_ids.append(info["id"])
+        self.assertEqual(visited_lb_ids, ["lightbox-prev", "lightbox-next", "lightbox-close", "lightbox-prev"])
+
+        page.keyboard.press("Shift+Tab")
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "lightbox-close")
+        page.keyboard.press("Shift+Tab")
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "lightbox-next")
+
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(page.evaluate("() => document.getElementById('detail-drawer').contains(document.activeElement)"))
         self.assert_clean_runtime()
 
 
