@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-04T11:11:41.108177+00:00",
+  "updated_at": "2026-12-04T11:28:05.450801+00:00",
   "headline": "",
   "sources_scanned": 215,
   "sources_with_hits": 116,
@@ -10986,7 +10986,7 @@
       ],
       "neighborhood": "NoPa",
       "neighborhood_tier": "Tier 1",
-      "why_ranked_here": "NoPa 1BR (725 sq ft, $4,395/mo, 12 photos)",
+      "why_ranked_here": "NoPa 1BR (built 1985, $4,395/mo, 12 photos)",
       "price_drop_amount": null,
       "score": 66,
       "score_breakdown": {
@@ -10998,7 +10998,7 @@
         "character_era_light": 0.0,
         "pre_1979": false,
         "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
+        "explicit_post_1979": true,
         "boutique_loft": false,
         "livability": 3.0,
         "provenance": 4,
@@ -11012,7 +11012,9 @@
         "url:https://trulia.com/home/2101-turk-st-4-san-francisco-ca-94115-466679218"
       ],
       "last_seen": "2026-12-04",
-      "rank": 132
+      "rank": 132,
+      "rent_control": "No (built 1985 - post-1979 Costa-Hawkins)",
+      "year_built": 1985
     },
     {
       "address": "85 Henry St #8, San Francisco, CA 94114",
