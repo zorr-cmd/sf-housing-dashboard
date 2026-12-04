@@ -2758,6 +2758,124 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertNotIn("#", clip)
         self.assert_clean_runtime()
 
+    def test_15_22_unseen_filter_result_summary_stays_synced_on_drawer_open(self):
+        page = self.new_page()
+        page.locator("#unseen-only-btn").click()
+        ids = self.card_ids(page)
+        self.assertEqual(len(ids), 10)
+        self.assertEqual(page.locator("#unseen-only-count").text_content(), "(10)")
+        self.assertTrue(page.locator("#result-summary").text_content().startswith("10 not seen (10 total)"))
+
+        # Opening a card in drawer marks it viewed: both #unseen-only-count and #result-summary decrement to 9
+        # while keeping cards in DOM so J/K drawer navigation continues smoothly
+        page.locator(f".card[data-id='{ids[0]}']").click()
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "1 / 10")
+        self.assertEqual(page.locator(".card").count(), 10)
+        self.assertEqual(page.locator("#unseen-only-count").text_content(), "(9)")
+        self.assertTrue(page.locator("#result-summary").text_content().startswith("9 not seen (10 total)"))
+
+        # J advances to next listing and ticks both counters down to 8
+        page.keyboard.press("j")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "2 / 10")
+        self.assertEqual(page.evaluate("() => state.drawerId"), ids[1])
+        self.assertEqual(page.locator("#unseen-only-count").text_content(), "(8)")
+        self.assertTrue(page.locator("#result-summary").text_content().startswith("8 not seen (10 total)"))
+
+        # K returns to first listing cleanly without losing position
+        page.keyboard.press("k")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "1 / 10")
+        self.assertEqual(page.evaluate("() => state.drawerId"), ids[0])
+        self.assertEqual(page.locator("#unseen-only-count").text_content(), "(8)")
+        self.assertTrue(page.locator("#result-summary").text_content().startswith("8 not seen (10 total)"))
+
+        page.locator("#drawer-close").click()
+        self.assert_clean_runtime()
+
+    def test_15_23_unseen_filter_zero_remaining_shows_reset_all_apartments_button(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "unseen-a",
+                    "status": "ACTIVE",
+                    "is_new_today": False,
+                    "score": 92,
+                    "title": "Unit A",
+                    "address": "101 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.791,
+                    "lng": -122.435,
+                    "images": [],
+                },
+                {
+                    "id": "unseen-b",
+                    "status": "ACTIVE",
+                    "is_new_today": False,
+                    "score": 88,
+                    "title": "Unit B",
+                    "address": "202 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 3950,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.752,
+                    "lng": -122.431,
+                    "images": [],
+                },
+                {
+                    "id": "hidden-c",
+                    "status": "ACTIVE",
+                    "is_new_today": False,
+                    "score": 85,
+                    "title": "Hidden Unit C",
+                    "address": "303 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4050,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.776,
+                    "lng": -122.423,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(
+            initial_textdb={"saved": [], "hidden": ["hidden-c"], "updated_at": 1000},
+            listings_payload=payload,
+        )
+        self.assertEqual(set(self.card_ids(page)), {"unseen-a", "unseen-b"})
+
+        # Mark both visible apartments as seen (one viewed via drawer, one saved)
+        page.locator(".card[data-id='unseen-a']").click()
+        page.locator("#drawer-close").click()
+        page.locator(".card[data-id='unseen-b'] button[data-action='save']").click()
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+
+        # Toggle Not seen ON -> 0 remaining unseen -> actionable empty-state & button counting 2 visible
+        page.locator("#unseen-only-btn").click()
+        self.assertEqual(page.locator("#unseen-only-btn").get_attribute("aria-pressed"), "true")
+        self.assertEqual(page.locator(".card").count(), 0)
+        self.assertFalse(page.locator("#empty-state").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(
+            page.locator("#empty-state .empty-title").text_content().strip(),
+            "You've seen all matching apartments.",
+        )
+        self.assertEqual(page.locator("#empty-reset-btn").text_content().strip(), "Show all 2 apartments")
+
+        # Clicking the reset button clears Not seen and shows all 2 visible apartments
+        page.locator("#empty-reset-btn").click()
+        self.assertEqual(page.locator("#unseen-only-btn").get_attribute("aria-pressed"), "false")
+        self.assertTrue(page.locator("#empty-state").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(set(self.card_ids(page)), {"unseen-a", "unseen-b"})
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

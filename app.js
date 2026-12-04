@@ -956,14 +956,16 @@ function updateHeaderCounts() {
   const totalVisible = state.listings.filter((item) => !isHidden(item)).length;
   const updated = state.meta.updated_date ? ` · Updated ${state.meta.updated_date}` : "";
   if (state.newOnly && state.unseenOnly && !state.savedOnly) {
+    const remainingUnseen = state.filtered.filter((item) => !isSeenOrInteracted(item)).length;
     document.getElementById("result-summary").textContent =
-      `${state.filtered.length} new & not seen (${totalVisible} total)${updated}`;
+      `${remainingUnseen} new & not seen (${totalVisible} total)${updated}`;
   } else if (state.newOnly && !state.savedOnly) {
     document.getElementById("result-summary").textContent =
       `${state.filtered.length} new from last scan (${totalVisible} total)${updated}`;
   } else if (state.unseenOnly && !state.savedOnly) {
+    const remainingUnseen = state.filtered.filter((item) => !isSeenOrInteracted(item)).length;
     document.getElementById("result-summary").textContent =
-      `${state.filtered.length} not seen (${totalVisible} total)${updated}`;
+      `${remainingUnseen} not seen (${totalVisible} total)${updated}`;
   } else {
     document.getElementById("result-summary").textContent =
       `${state.filtered.length} apartment${state.filtered.length === 1 ? "" : "s"}${updated}`;
@@ -983,6 +985,9 @@ function renderCards() {
       const totalVisible = state.listings.filter((item) => !isHidden(item)).length;
       if (state.newOnly && !state.savedOnly && totalVisible > 0) {
         emptyTitle.textContent = "No new apartments match from the last scan.";
+        emptyBtn.textContent = `Show all ${totalVisible} apartments`;
+      } else if (state.unseenOnly && !state.savedOnly && totalVisible > 0) {
+        emptyTitle.textContent = "You've seen all matching apartments.";
         emptyBtn.textContent = `Show all ${totalVisible} apartments`;
       } else {
         emptyTitle.textContent = "No apartments match these filters.";
