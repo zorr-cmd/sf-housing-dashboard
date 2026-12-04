@@ -3131,6 +3131,262 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertFalse(hidden_card.evaluate("el => el.classList.contains('is-hidden-item')"))
         self.assert_clean_runtime()
 
+    def test_15_30_pull_empty_bucket_with_pending_ops_preserves_preexisting_local_saves(self):
+        self.textdb_raw_get_body = "{}"
+        page = self.new_page()
+        page.evaluate(
+            """() => {
+              localStorage.setItem('sf_housing_starred_v1', JSON.stringify(['fix-t1-new-1bd', 'fix-t2-drop-2bd']));
+              localStorage.setItem('sf_housing_dismissed_v1', JSON.stringify(['fix-t3-new-1bd-cheap']));
+              localStorage.setItem('sf_housing_pending_ops_v1', JSON.stringify([
+                { field: 'saved', id: 'fix-t2-drop-2bd', keys: ['fix-t2-drop-2bd'], add: true, ts: 100 }
+              ]));
+              localStorage.removeItem('sf_housing_shared_updated_at_v1');
+            }"""
+        )
+        posts_before = len(self.textdb_posts)
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.wait_until(lambda: len(self.textdb_posts) > posts_before, timeout=3.0)
+
+        self.assertEqual(
+            set(self.textdb_posts[-1]["saved"]),
+            {"fix-t1-new-1bd", "fix-t2-drop-2bd"},
+        )
+        self.assertEqual(self.textdb_posts[-1]["hidden"], ["fix-t3-new-1bd-cheap"])
+        self.assertEqual(
+            set(json.loads(page.evaluate("() => localStorage.getItem('sf_housing_starred_v1')"))),
+            {"fix-t1-new-1bd", "fix-t2-drop-2bd"},
+        )
+        self.assertEqual(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_dismissed_v1')")),
+            ["fix-t3-new-1bd-cheap"],
+        )
+        self.assert_clean_runtime()
+
+    def test_15_31_resize_observer_and_centered_focus_marker_preserve_map_filter_and_pan(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        page.locator("#map-bounds-checkbox").check()
+
+        # Center map tightly on fix-t1-new-1bd so only a subset of listings is in bounds
+        page.evaluate(
+            """() => {
+              const ll = markersById.get('fix-t1-new-1bd').marker.getLatLng();
+              map.setView([ll.lat, ll.lng], 15, { animate: false });
+            }"""
+        )
+        self.wait_until(lambda: page.locator(".card").count() < 10, timeout=3.0)
+        count_in_bounds = page.locator(".card").count()
+
+        # Trigger ResizeObserver by shrinking/expanding viewport while Search this area is checked
+        page.set_viewport_size({"width": 1240, "height": 820})
+        page.wait_for_timeout(200)
+        self.assertEqual(page.locator("#map-bounds-checkbox").is_checked(), True)
+        self.assertFalse(page.evaluate("() => suppressMapFilter"))
+
+        # Re-center on fix-t1-new-1bd (< 2px from center) and open drawer -> focusMarker must NOT leave suppressMapFilter armed
+        page.evaluate(
+            """() => {
+              const ll = markersById.get('fix-t1-new-1bd').marker.getLatLng();
+              map.setView([ll.lat, ll.lng], 15, { animate: false });
+            }"""
+        )
+        self.wait_until(lambda: page.locator(".card[data-id='fix-t1-new-1bd']").count() == 1, timeout=3.0)
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        self.assertFalse(page.evaluate("() => suppressMapFilter"))
+
+        # Immediate user pan away must filter immediately (not swallowed by lingering 700ms suppression)
+        page.evaluate("() => map.panBy([1600, 1600], { animate: false })")
+        self.wait_until(lambda: page.locator(".card").count() != count_in_bounds, timeout=3.0)
+        self.assertEqual(page.locator(".card[data-id='fix-t1-new-1bd']").count(), 0)
+        self.assert_clean_runtime()
+
+    def test_15_32_mutate_shared_state_identical_merge_keeps_open_leaflet_popup(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        # Delay textdb POST in the browser so we can open a Leaflet popup before mutateSharedState resolves
+        page.evaluate(
+            """() => {
+              const origFetch = window.fetch;
+              window.__releaseSyncPost = null;
+              window.__syncPostStarted = false;
+              window.fetch = function(url, opts) {
+                if (String(url).includes('textdb.dev') && opts && opts.method === 'POST') {
+                  window.__syncPostStarted = true;
+                  return new Promise((resolve) => {
+                    window.__releaseSyncPost = () => resolve(origFetch(url, opts));
+                  });
+                }
+                return origFetch(url, opts);
+              };
+            }"""
+        )
+
+        # Save fix-t1-new-1bd -> starts async mutateSharedState
+        page.locator(".card[data-id='fix-t1-new-1bd'] button[data-action='save']").click()
+        self.wait_until(lambda: page.evaluate("() => window.__syncPostStarted"), timeout=3.0)
+
+        # Open a Leaflet marker popup for fix-t2-drop-2bd while mutateSharedState is still in flight
+        page.evaluate("() => markersById.get('fix-t2-drop-2bd').marker.openPopup()")
+        popup = page.locator(".leaflet-popup-content")
+        popup.wait_for(state="visible", timeout=2000)
+
+        # Let mutateSharedState finish with identical merged state -> popup MUST remain open!
+        page.evaluate("() => window.__releaseSyncPost()")
+        self.wait_until(lambda: page.evaluate("() => sharedPendingOpsCount === 0"), timeout=3.0)
+        page.wait_for_timeout(150)
+        self.assertTrue(popup.is_visible(), "Identical merge in mutateSharedState must not destroy open Leaflet popup")
+        self.assertEqual(self.textdb_state["saved"], ["fix-t1-new-1bd"])
+        self.assert_clean_runtime()
+
+    def test_15_33_saved_hidden_overlap_and_orphan_empty_multikey_evicted_ids(self):
+        payload = json.loads(json.dumps(self.fixture_data))
+        payload["evicted_delisted_ids"] = [
+            "addr:1763 golden gate ave",
+            "addr:1763 golden gate ave #12",
+        ]
+        page = self.new_page(
+            initial_textdb={
+                "saved": [
+                    "fix-t1-new-1bd",
+                    "",
+                    "   ",
+                    "addr:1763 golden gate ave",
+                    "addr:1763 golden gate ave #12",
+                    "url:https://showmojo.com/l/abc",
+                    "url:https://showmojo.com/l/abc?g=2",
+                ],
+                "hidden": ["fix-t1-new-1bd", ""],
+                "updated_at": 1000,
+            },
+            listings_payload=payload,
+        )
+        # Boot must store evictedDelistedIds without mutating textdb.dev
+        self.assertEqual(len(self.textdb_posts), 0)
+        self.assertEqual(
+            set(page.evaluate("() => Array.from(state.evictedDelistedIds)")),
+            {"addr:1763 golden gate ave", "addr:1763 golden gate ave #12"},
+        )
+        # Empty/whitespace strings stripped from state.saved and state.hidden
+        saved_list = page.evaluate("() => Array.from(state.saved)")
+        hidden_list = page.evaluate("() => Array.from(state.hidden)")
+        self.assertNotIn("", saved_list)
+        self.assertNotIn("   ", saved_list)
+        self.assertNotIn("", hidden_list)
+
+        # fix-t1-new-1bd is in both saved & hidden -> activeSavedCount and Copy button MUST both be 0 / hidden
+        self.assertTrue(page.locator("#starred-count").evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(page.locator("#copy-starred-btn").evaluate("el => el.classList.contains('hidden')"))
+
+        # countOrphanSavedIds ignores empty strings & avoids double-counting addr/url multi-keys (expect 2, not 4)
+        self.assertEqual(page.evaluate("() => countOrphanSavedIds()"), 2)
+        self.assertEqual(
+            page.locator("#starred-btn").get_attribute("title"),
+            "0 active saved (2 delisted)",
+        )
+        self.assert_clean_runtime()
+
+    def test_15_34_broken_thumb_lightbox_sync_photo_idx_zoom_and_h_key_no_flash(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "unit-thumb-lb",
+                    "score": 95,
+                    "title": "Thumb Lightbox Sync",
+                    "address": "100 Gough St, San Francisco, CA 94102",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.775,
+                    "lng": -122.422,
+                    "images": [
+                        "https://img.test/working-1.jpg",
+                        "https://img.test/thumb-later-err.jpg",
+                    ],
+                },
+                {
+                    "id": "unit-multi-photo",
+                    "score": 90,
+                    "title": "Multi Photo Persist",
+                    "address": "200 Gough St, San Francisco, CA 94102",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4300,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.776,
+                    "lng": -122.423,
+                    "images": [
+                        "https://img.test/m-0.jpg",
+                        "https://img.test/m-1.jpg",
+                        "https://img.test/m-2.jpg",
+                    ],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+
+        # 1. Open drawer on unit-thumb-lb, open lightbox, then simulate broken .gallery-thumb error
+        page.locator(".card[data-id='unit-thumb-lb']").click()
+        page.locator("#d-expand").click()
+        self.assertEqual(page.locator("#lightbox-count").text_content().strip(), "1 / 2")
+        self.assertFalse(page.locator("#lightbox-next").evaluate("el => el.classList.contains('hidden')"))
+
+        page.evaluate(
+            """() => {
+              const thumb = document.querySelector("#drawer-body .gallery-thumb[data-thumb='1']");
+              handleBrokenImage(thumb);
+            }"""
+        )
+        self.assertEqual(page.locator("#lightbox-count").text_content().strip(), "1 / 1")
+        self.assertTrue(page.locator("#lightbox-prev").evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(page.locator("#lightbox-next").evaluate("el => el.classList.contains('hidden')"))
+
+        # 2. Zoom 1-photo lightbox and press ArrowRight/ArrowLeft -> zoom MUST NOT be reset
+        lb_img = page.locator("#lightbox-img")
+        lb_img.click()
+        self.assertTrue(lb_img.evaluate("el => el.classList.contains('is-zoomed')"))
+        page.keyboard.press("ArrowRight")
+        page.keyboard.press("ArrowLeft")
+        self.assertTrue(lb_img.evaluate("el => el.classList.contains('is-zoomed')"))
+        page.keyboard.press("Escape")
+        page.locator("#drawer-close").click()
+
+        # 3. Clicking thumb 2 persists state.photoIdx across close/reopen
+        page.locator(".card[data-id='unit-multi-photo']").click()
+        page.locator("#drawer-body .gallery-thumb[data-thumb='2']").click()
+        self.assertEqual(page.evaluate("() => state.photoIdx.get('unit-multi-photo')"), 2)
+        page.locator("#drawer-close").click()
+        page.locator(".card[data-id='unit-multi-photo']").click()
+        self.assertEqual(page.locator("#drawer-main-img").get_attribute("data-img-idx"), "2")
+        self.assertEqual(page.locator("#drawer-body .gallery-count").text_content().strip(), "3 / 3")
+
+        # 4. Pressing 'h' in drawer advances without adding .hidden flash to #detail-drawer
+        page.locator("#drawer-close").click()
+        page.locator(".card[data-id='unit-thumb-lb']").click()
+        page.evaluate(
+            """() => {
+              window.__drawerHiddenFlashes = 0;
+              const el = document.getElementById('detail-drawer');
+              window.__drawerObs = new MutationObserver(() => {
+                if (el.classList.contains('hidden')) window.__drawerHiddenFlashes += 1;
+              });
+              window.__drawerObs.observe(el, { attributes: true, attributeFilter: ['class'] });
+            }"""
+        )
+        page.keyboard.press("h")
+        self.assertEqual(page.evaluate("() => state.drawerId"), "unit-multi-photo")
+        self.assertEqual(page.evaluate("() => window.__drawerHiddenFlashes"), 0)
+        page.evaluate("() => window.__drawerObs.disconnect()")
+
+        # Hiding last remaining listing via 'h' closes drawer cleanly
+        page.keyboard.press("h")
+        self.assertIsNone(page.evaluate("() => state.drawerId"))
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

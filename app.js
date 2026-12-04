@@ -47,9 +47,10 @@ const state = {
   flags: new Set(),
   filterByMap: false,
   lastValidMapBounds: null,
-  saved: new Set(loadJson(STORAGE_SAVED, []).filter((x) => typeof x === "string")),
-  hidden: new Set(loadJson(STORAGE_HIDDEN, []).filter((x) => typeof x === "string")),
-  viewed: new Set(loadJson(STORAGE_VIEWED, []).filter((x) => typeof x === "string")),
+  evictedDelistedIds: new Set(),
+  saved: new Set(loadJson(STORAGE_SAVED, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
+  hidden: new Set(loadJson(STORAGE_HIDDEN, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
+  viewed: new Set(loadJson(STORAGE_VIEWED, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   photoIdx: new Map(),
   failedPhotos: new Map(),
   activeId: null,
@@ -129,11 +130,32 @@ function countOrphanSavedIds() {
   for (const item of state.listings) {
     for (const k of getItemKeys(item)) known.add(k);
   }
-  let orphans = 0;
-  for (const id of state.saved) {
-    if (!known.has(id)) orphans += 1;
+  const rawOrphans = [];
+  for (const rawId of state.saved) {
+    if (typeof rawId !== "string") continue;
+    const id = rawId.trim();
+    if (!id || known.has(id) || state.hidden.has(id)) continue;
+    rawOrphans.push(id);
   }
-  return orphans;
+  if (!rawOrphans.length) return 0;
+  const deduped = new Set();
+  const specificAddrPrefixes = new Set();
+  for (const id of rawOrphans) {
+    if (id.startsWith("addr:")) {
+      const hashIdx = id.indexOf(" #");
+      if (hashIdx > 5) specificAddrPrefixes.add(id.slice(0, hashIdx));
+    }
+  }
+  for (const id of rawOrphans) {
+    if (id.startsWith("url:")) {
+      deduped.add(id.split("?")[0].split("#")[0]);
+    } else if (id.startsWith("addr:") && !id.includes(" #") && specificAddrPrefixes.has(id)) {
+      continue;
+    } else {
+      deduped.add(id);
+    }
+  }
+  return deduped.size;
 }
 
 function prefersReducedMotion() {
@@ -244,8 +266,8 @@ async function fetchRemoteSharedState() {
   return {
     _empty: false,
     _unparseable: false,
-    saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string") : [],
-    hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string") : [],
+    saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
+    hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
     updated_at: Number(data.updated_at) || 0,
   };
 }
@@ -299,8 +321,8 @@ function pullSharedState(isInitial = false) {
           // Transient empty 200 OK after prior sync, or nothing queued to flush: fail closed
           return;
         }
-        const remoteSaved = new Set(remote.saved);
-        const remoteHidden = new Set(remote.hidden);
+        const remoteSaved = remote._empty ? new Set(state.saved) : new Set(remote.saved);
+        const remoteHidden = remote._empty ? new Set(state.hidden) : new Set(remote.hidden);
         const remoteUpdatedAt = Number(remote.updated_at) || 0;
 
         if (pendingSyncOps.length > 0) {
@@ -323,11 +345,12 @@ function pullSharedState(isInitial = false) {
             applyPendingOpsToSets(mergedSaved, mergedHidden, pendingSyncOps);
           }
           if (sharedPendingOpsCount > 0) return;
+          const changed = !setsEqual(state.saved, mergedSaved) || !setsEqual(state.hidden, mergedHidden);
           state.saved = mergedSaved;
           state.hidden = mergedHidden;
           saveSet(STORAGE_SAVED, state.saved);
           saveSet(STORAGE_HIDDEN, state.hidden);
-          if (state.listings.length) {
+          if (changed && state.listings.length) {
             applyFilters(false);
             if (state.drawerId) updateDrawerHeaderButtons();
           }
@@ -437,12 +460,18 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
         if (pendingSyncOps.length > 0) {
           applyPendingOpsToSets(mergedSaved, mergedHidden, pendingSyncOps);
         }
+        const changed = !setsEqual(state.saved, mergedSaved) || !setsEqual(state.hidden, mergedHidden);
         state.saved = mergedSaved;
         state.hidden = mergedHidden;
         saveSet(STORAGE_SAVED, state.saved);
         saveSet(STORAGE_HIDDEN, state.hidden);
-        applyFilters(false);
-        if (state.drawerId) updateDrawerHeaderButtons();
+        if (changed) {
+          applyFilters(false);
+          if (state.drawerId) updateDrawerHeaderButtons();
+        } else {
+          updateHeaderCounts();
+          if (state.drawerId) updateDrawerHeaderButtons();
+        }
       } catch {
         showToast("Sync error - saved locally, will retry");
       }
@@ -720,7 +749,11 @@ function initMap() {
     new ResizeObserver(() => {
       if (!map || state.view === "list") return;
       if (mapEl.offsetWidth === 0 || mapEl.offsetHeight === 0) return;
-      map.invalidateSize(false);
+      const prevSize = typeof map.getSize === "function" ? map.getSize() : null;
+      if (prevSize && prevSize.x === mapEl.clientWidth && prevSize.y === mapEl.clientHeight) return;
+      runWithSuppressedMapFilter(() => {
+        map.invalidateSize(false);
+      }, 500, "once");
       captureValidMapBounds();
     }).observe(mapEl);
   }
@@ -1008,7 +1041,7 @@ function updateHeaderCounts() {
     unseenOnlyBadge.classList.toggle("hidden", activeUnseenCount === 0);
   }
 
-  const activeSavedCount = state.listings.filter((item) => isSaved(item)).length;
+  const activeSavedCount = state.listings.filter((item) => isSaved(item) && !isHidden(item)).length;
   const orphanSavedCount = countOrphanSavedIds();
   const savedBtn = document.getElementById("starred-btn");
   const savedBadge = document.getElementById("starred-count");
@@ -1462,9 +1495,15 @@ function focusMarker(id) {
     }
   }
 
-  runWithSuppressedMapFilter(() => {
-    map.panTo(entry.marker.getLatLng(), { animate });
-  }, 700, "once");
+  const targetLatLng = entry.marker.getLatLng();
+  const centerPt = typeof map.latLngToContainerPoint === "function" ? map.latLngToContainerPoint(map.getCenter()) : null;
+  const targetPt = typeof map.latLngToContainerPoint === "function" ? map.latLngToContainerPoint(targetLatLng) : null;
+  const pixelDist = centerPt && targetPt ? centerPt.distanceTo(targetPt) : Infinity;
+  if (pixelDist >= 2) {
+    runWithSuppressedMapFilter(() => {
+      map.panTo(targetLatLng, { animate });
+    }, 700, "once");
+  }
   syncActivePin();
 }
 
@@ -1482,7 +1521,7 @@ function handleBrokenImage(img) {
     getFailedSet(id).add(failedIdx);
   }
 
-  // Thumbnail in drawer: hide broken thumbnail and update drawer counter/arrows
+  // Thumbnail in drawer: hide broken thumbnail and update drawer/lightbox counter/arrows
   if (img.classList.contains("gallery-thumb")) {
     img.classList.add("hidden");
     const failed = state.failedPhotos.get(id);
@@ -1501,6 +1540,29 @@ function handleBrokenImage(img) {
       }
       if (workingIndices.length <= 1) {
         document.querySelectorAll("#drawer-body .photo-arrow").forEach((el) => el.classList.add("hidden"));
+      }
+      if (workingIndices.length === 0) {
+        drawerImg.closest(".gallery-main")?.querySelector("#d-expand")?.classList.add("hidden");
+      }
+    }
+    if (state.lightboxOpen) {
+      const lbImg = document.getElementById("lightbox-img");
+      if (lbImg && lbImg.dataset.imgId === id) {
+        if (workingIndices.length === 0) {
+          closeLightbox();
+        } else {
+          const lbCurIdx = Number(lbImg.dataset.imgIdx);
+          if (failed && failed.has(lbCurIdx)) {
+            renderLightbox();
+          } else {
+            const lbPos = Math.max(0, workingIndices.indexOf(lbCurIdx));
+            const lbCountEl = document.getElementById("lightbox-count");
+            if (lbCountEl) lbCountEl.textContent = `${lbPos + 1} / ${workingIndices.length}`;
+            const hasMulti = workingIndices.length > 1;
+            document.getElementById("lightbox-prev")?.classList.toggle("hidden", !hasMulti);
+            document.getElementById("lightbox-next")?.classList.toggle("hidden", !hasMulti);
+          }
+        }
       }
     }
     return;
@@ -1658,6 +1720,7 @@ function updateDrawerPhoto(nextIdx) {
   if (!item || !photos.length || nextIdx < 0 || nextIdx >= photos.length) return;
 
   state.drawerPhotoIdx = nextIdx;
+  state.photoIdx.set(item.id, nextIdx);
   const img = document.getElementById("drawer-main-img");
   if (!img) {
     renderDrawer();
@@ -1699,12 +1762,17 @@ function updateDrawerPhoto(nextIdx) {
 function stepDrawerPhoto(delta) {
   const item = state.listingById.get(state.drawerId);
   const photos = getPhotos(item);
-  if (!item || photos.length <= 1) return;
+  if (!item || photos.length <= 1) return false;
+  const failed = state.failedPhotos.get(item.id);
+  const workingCount = photos.reduce((acc, _, i) => acc + (failed && failed.has(i) ? 0 : 1), 0);
+  if (workingCount <= 1) return false;
   const step = delta >= 0 ? 1 : -1;
   const next = findNextWorkingPhotoIdx(item, state.drawerPhotoIdx + step, step);
-  if (next >= 0) {
+  if (next >= 0 && next !== state.drawerPhotoIdx) {
     updateDrawerPhoto(next);
+    return true;
   }
+  return false;
 }
 
 function updateDrawerNav() {
@@ -2042,7 +2110,7 @@ function toggleSave(id) {
   mutateSharedState("saved", id, willAdd, keys);
 }
 
-function toggleHide(id) {
+function toggleHide(id, keepDrawerOpen = false) {
   const item = state.listingById.get(id);
   const keys = item ? getItemKeys(item) : [id];
   const willHide = item ? !isHidden(item) : !state.hidden.has(id);
@@ -2051,7 +2119,7 @@ function toggleHide(id) {
     keys.forEach((k) => state.saved.delete(k));
     saveSet(STORAGE_SAVED, state.saved);
     showToast("Hidden for both of you");
-    if (state.drawerId === id) closeDrawer();
+    if (state.drawerId === id && !keepDrawerOpen) closeDrawer();
   } else {
     keys.forEach((k) => state.hidden.delete(k));
     showToast("Restored apartment");
@@ -2374,13 +2442,11 @@ function bindEvents() {
   document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
   document.getElementById("lightbox-prev").addEventListener("click", (e) => {
     e.stopPropagation();
-    stepDrawerPhoto(-1);
-    renderLightbox();
+    if (stepDrawerPhoto(-1)) renderLightbox();
   });
   document.getElementById("lightbox-next").addEventListener("click", (e) => {
     e.stopPropagation();
-    stepDrawerPhoto(1);
-    renderLightbox();
+    if (stepDrawerPhoto(1)) renderLightbox();
   });
   document.getElementById("lightbox-img").addEventListener("click", (e) => {
     e.stopPropagation();
@@ -2416,14 +2482,12 @@ function bindEvents() {
     }
     if (e.key === "ArrowLeft") {
       e.preventDefault();
-      stepDrawerPhoto(-1);
-      if (state.lightboxOpen) renderLightbox();
+      if (stepDrawerPhoto(-1) && state.lightboxOpen) renderLightbox();
       return;
     }
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      stepDrawerPhoto(1);
-      if (state.lightboxOpen) renderLightbox();
+      if (stepDrawerPhoto(1) && state.lightboxOpen) renderLightbox();
       return;
     }
     if (state.lightboxOpen) return;
@@ -2443,7 +2507,7 @@ function bindEvents() {
       const prevFiltered = state.filtered.slice();
       const idx = prevFiltered.findIndex((item) => item.id === prevId);
       const savedAnchor = state.drawerLastIdx;
-      toggleHide(prevId);
+      toggleHide(prevId, true);
       const stillVisible = state.filtered.some((item) => item.id === prevId);
       if (!stillVisible) {
         let nextId = null;
@@ -2469,6 +2533,8 @@ function bindEvents() {
         }
         if (nextId && state.listingById.has(nextId)) {
           openDrawer(nextId);
+        } else {
+          closeDrawer();
         }
       } else if (state.drawerId === prevId) {
         updateDrawerHeaderButtons();
@@ -2494,6 +2560,11 @@ async function boot() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const payload = await res.json();
     state.meta = payload;
+    state.evictedDelistedIds = new Set(
+      Array.isArray(payload.evicted_delisted_ids)
+        ? payload.evicted_delisted_ids.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())
+        : []
+    );
     state.listingById.clear();
     state.listings = (payload.listings || []).map((item, i) => {
       const canonicalId = item.dedup_key || item.id || `listing_${i}`;
