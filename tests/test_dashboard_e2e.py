@@ -4524,6 +4524,123 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
             )
         self.assert_clean_runtime()
 
+    def test_18_09_inplace_hidden_photo_dot_does_not_keep_arrows_visible_after_subsequent_error(self):
+        payload = {
+            "updated_date": "2026-12-04",
+            "listings": [
+                {
+                    "id": "three-photo-unit",
+                    "score": 95,
+                    "title": "Three Photo In-Place Unit",
+                    "address": "110 Page St, San Francisco, CA 94102",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.774,
+                    "lng": -122.423,
+                    "images": [
+                        "https://img.test/p3-0.jpg",
+                        "https://img.test/p3-1.jpg",
+                        "https://img.test/p3-2.jpg",
+                    ],
+                },
+                {
+                    "id": "sixteen-photo-unit",
+                    "score": 90,
+                    "title": "Sixteen Photo Dense Dot Unit",
+                    "address": "220 Page St, San Francisco, CA 94102",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4300,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.775,
+                    "lng": -122.424,
+                    "images": [f"https://img.test/p16-{i}.jpg" for i in range(16)],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+
+        # Part A: 3-photo card -> fail photo 0 in drawer, trigger canPatchInPlace via Save (1 .photo-dot gets .hidden),
+        # then fail photo 1 on the card -> only 1 working photo remains, so .photo-arrow and .photo-dots must hide.
+        card3 = page.locator(".card[data-id='three-photo-unit']")
+        card3.click()
+        page.evaluate(
+            """() => {
+              const thumb = document.querySelector("#drawer-body .gallery-thumb[data-thumb='0']");
+              thumb.dispatchEvent(new Event('error'));
+            }"""
+        )
+        page.locator("#drawer-close").click()
+
+        card3.locator("button[data-action='save']").click()
+        page.wait_for_function(
+            """() => {
+              const c = document.querySelector(".card[data-id='three-photo-unit']");
+              return c && c.querySelectorAll(".photo-dot.hidden").length === 1;
+            }"""
+        )
+        self.assertEqual(card3.locator(".photo-dot:not(.hidden)").count(), 2)
+        self.assertFalse(card3.locator(".photo-dots").evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(card3.locator(".photo-arrow").first.evaluate("el => el.classList.contains('hidden')"))
+
+        # Current card img is at idx 1; fail it so only idx 2 remains
+        self.assertEqual(card3.locator("img[data-card-img]").get_attribute("data-img-idx"), "1")
+        page.evaluate(
+            """() => {
+              const img = document.querySelector(".card[data-id='three-photo-unit'] img[data-card-img]");
+              img.dispatchEvent(new Event('error'));
+            }"""
+        )
+        self.assertEqual(card3.locator("img[data-card-img]").get_attribute("data-img-idx"), "2")
+        self.assertEqual(card3.locator("img[data-card-img]").get_attribute("src"), "https://img.test/p3-2.jpg")
+        self.assertEqual(card3.locator(".photo-dot:not(.hidden)").count(), 1)
+        self.assertTrue(card3.locator(".photo-dots").evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(
+            card3.locator(".photo-arrow").evaluate_all("els => els.every(el => el.classList.contains('hidden'))")
+        )
+
+        # Part B: 16-photo card -> fail photo 0 in drawer, trigger canPatchInPlace via Save (15 visible -> is-dense true),
+        # then fail photo 1 on the card -> 14 visible dots remain (15 total in DOM including .hidden), so is-dense must clear.
+        card16 = page.locator(".card[data-id='sixteen-photo-unit']")
+        self.assertTrue(card16.locator(".photo-dots").evaluate("el => el.classList.contains('is-dense')"))
+        card16.click()
+        page.evaluate(
+            """() => {
+              const thumb = document.querySelector("#drawer-body .gallery-thumb[data-thumb='0']");
+              thumb.dispatchEvent(new Event('error'));
+            }"""
+        )
+        page.locator("#drawer-close").click()
+
+        card16.locator("button[data-action='save']").click()
+        page.wait_for_function(
+            """() => {
+              const c = document.querySelector(".card[data-id='sixteen-photo-unit']");
+              return c && c.querySelectorAll(".photo-dot.hidden").length === 1;
+            }"""
+        )
+        self.assertEqual(card16.locator(".photo-dot:not(.hidden)").count(), 15)
+        self.assertTrue(card16.locator(".photo-dots").evaluate("el => el.classList.contains('is-dense')"))
+
+        self.assertEqual(card16.locator("img[data-card-img]").get_attribute("data-img-idx"), "1")
+        page.evaluate(
+            """() => {
+              const img = document.querySelector(".card[data-id='sixteen-photo-unit'] img[data-card-img]");
+              img.dispatchEvent(new Event('error'));
+            }"""
+        )
+        self.assertEqual(card16.locator("img[data-card-img]").get_attribute("data-img-idx"), "2")
+        self.assertEqual(card16.locator(".photo-dot:not(.hidden)").count(), 14)
+        self.assertEqual(card16.locator(".photo-dot.hidden").count(), 1)
+        self.assertFalse(card16.locator(".photo-dots").evaluate("el => el.classList.contains('is-dense')"))
+
+        page.wait_for_function("() => !pullInFlight && sharedPendingOpsCount === 0")
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

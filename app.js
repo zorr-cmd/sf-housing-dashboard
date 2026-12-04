@@ -1880,7 +1880,7 @@ function handleBrokenImage(img) {
       if (card) {
         const failedDot = card.querySelector(`.photo-dot[data-photo-idx="${failedIdx}"]`);
         if (failedDot) failedDot.remove();
-        const dots = card.querySelectorAll(".photo-dot");
+        const dots = card.querySelectorAll(".photo-dot:not(.hidden)");
         const dotsWrap = card.querySelector(".photo-dots");
         if (dotsWrap) dotsWrap.classList.toggle("is-dense", dots.length > 14);
         if (dots.length <= 1) {
