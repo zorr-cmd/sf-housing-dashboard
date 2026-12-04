@@ -1538,6 +1538,96 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(page.locator(".card").count(), 10)
         self.assert_clean_runtime()
 
+    def test_14_08_card_links_dedup_same_source_and_never_overflow(self):
+        payload = {
+            "updated_date": "2026-12-03",
+            "listings": [
+                {
+                    "id": "golden-gate-12",
+                    "status": "ACTIVE",
+                    "score": 94,
+                    "title": "1763 Golden Gate Ave #12",
+                    "address": "1763 Golden Gate Ave #12, San Francisco, CA 94115",
+                    "neighborhood": "Lower Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4300,
+                    "beds": 2,
+                    "baths": 1,
+                    "sqft": 950,
+                    "laundry": "In-unit laundry",
+                    "move_in_date": "Now",
+                    "images": ["https://img.test/gg1.jpg"],
+                    "lat": 37.7785,
+                    "lng": -122.4395,
+                    "urls": [
+                        {"source": "Barsha Properties", "url": "https://barsha.test/unit-12-a"},
+                        {"source": "barsha properties", "url": "https://barsha.test/unit-12-b"},
+                        {"source": "Barsha Properties", "url": "https://barsha.test/unit-12-c"},
+                        {"source": "Craigslist SF", "url": "https://sfbay.craigslist.org/sfc/apa/123.html"},
+                        {"source": "Zillow", "url": "https://zillow.com/homedetails/123"},
+                        {"source": "Apartments.com", "url": "https://apartments.com/1763-golden-gate/12"},
+                    ],
+                },
+                {
+                    "id": "neighbor-card",
+                    "status": "ACTIVE",
+                    "score": 90,
+                    "title": "1800 Sutter St #4",
+                    "address": "1800 Sutter St #4, San Francisco, CA 94115",
+                    "neighborhood": "Lower Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "images": ["https://img.test/sutter1.jpg"],
+                    "lat": 37.7860,
+                    "lng": -122.4300,
+                    "urls": [
+                        {"source": "Meridian Management Group", "url": "https://meridian.test/1"},
+                        {"source": "Craigslist", "url": "https://sfbay.craigslist.org/sfc/apa/456.html"},
+                        {"source": "Corcoran SF Rentals", "url": "https://corcoran.test/456"},
+                    ],
+                },
+            ],
+        }
+        page = self.new_page(viewport={"width": 1180, "height": 900}, listings_payload=payload)
+        card = page.locator(".card[data-id='golden-gate-12']")
+        self.assertEqual(card.count(), 1)
+
+        # Card shows 1 primary link + at most 2 distinct extra chips (3 links total), no duplicate sources
+        card_links = card.locator(".card-links a")
+        self.assertEqual(card_links.count(), 3)
+        link_texts = [t.strip() for t in card_links.all_text_contents()]
+        barsha_links = [t for t in link_texts if "barsha properties" in t.lower()]
+        self.assertEqual(len(barsha_links), 1, f"Expected exactly 1 Barsha Properties link, got {link_texts}")
+        self.assertEqual(
+            card.locator(".card-ext-link").get_attribute("href"),
+            "https://barsha.test/unit-12-a",
+        )
+        self.assertEqual(card.locator(".card-ext-chip").count(), 2)
+
+        # Every .card-links bounding box stays strictly inside its parent .card bounding box
+        for cid in ("golden-gate-12", "neighbor-card"):
+            c = page.locator(f".card[data-id='{cid}']")
+            card_box = c.bounding_box()
+            links_box = c.locator(".card-links").bounding_box()
+            self.assertIsNotNone(card_box)
+            self.assertIsNotNone(links_box)
+            self.assertLessEqual(
+                links_box["x"] + links_box["width"],
+                card_box["x"] + card_box["width"] + 1,
+                f"Card links overflowed parent card for {cid}: links={links_box}, card={card_box}",
+            )
+
+        # Drawer CTA links also deduplicate repeated same-source URLs
+        card.click()
+        drawer_links = page.locator("#detail-drawer .drawer-cta-row a")
+        drawer_texts = [t.strip() for t in drawer_links.all_text_contents()]
+        drawer_barsha = [t for t in drawer_texts if "barsha properties" in t.lower()]
+        self.assertEqual(len(drawer_barsha), 1, f"Expected 1 Barsha CTA in drawer, got {drawer_texts}")
+        self.assertEqual(drawer_links.count(), 4)
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

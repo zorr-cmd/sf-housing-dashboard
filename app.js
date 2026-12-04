@@ -410,6 +410,20 @@ function normalizeSource(raw) {
   return s;
 }
 
+function dedupListingLinks(urls) {
+  const out = [];
+  const seen = new Set();
+  for (const u of urls || []) {
+    if (!u || !u.url) continue;
+    const label = normalizeSource(u.source) || "Link";
+    const key = label.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ ...u, label });
+  }
+  return out;
+}
+
 function getListingSources(item) {
   const sources = [];
   const seen = new Set();
@@ -871,7 +885,7 @@ function renderCards() {
 
     const itemSaved = isSaved(item);
     const itemHidden = isHidden(item);
-    const validLinks = (item.urls || []).filter((u) => u && u.url);
+    const validLinks = dedupListingLinks(item.urls);
     const primaryLink = validLinks[0] || null;
     const extraLinks = validLinks.slice(1, 3);
     const dropAmt = Number(item.price_drop_amount);
@@ -912,8 +926,8 @@ function renderCards() {
     const note = conciseCardNote(item);
     const linksHtml = primaryLink || extraLinks.length
       ? `<div class="card-links">
-           ${primaryLink ? `<a class="card-ext-link" href="${esc(safeHref(primaryLink.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.source)} &#8599;</a>` : ""}
-           ${extraLinks.map((u) => `<a class="card-ext-chip" href="${esc(safeHref(u.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(normalizeSource(u.source) || "Link")} &#8599;</a>`).join("")}
+           ${primaryLink ? `<a class="card-ext-link" href="${esc(safeHref(primaryLink.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.label)} &#8599;</a>` : ""}
+           ${extraLinks.map((u) => `<a class="card-ext-chip" href="${esc(safeHref(u.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(u.label)} &#8599;</a>`).join("")}
          </div>`
       : "";
 
@@ -1477,10 +1491,10 @@ function renderDrawer() {
     .filter(Boolean)
     .join(" · ");
 
-  const links = (item.urls || []).filter((u) => u && u.url);
+  const links = dedupListingLinks(item.urls);
   const linksHtml = links
     .map((u, i) =>
-      `<a class="${i === 0 ? "drawer-primary-link" : "drawer-secondary-link"}" href="${esc(safeHref(u.url))}" target="_blank" rel="noopener noreferrer">Open on ${esc(u.source)} &#8599;</a>`
+      `<a class="${i === 0 ? "drawer-primary-link" : "drawer-secondary-link"}" href="${esc(safeHref(u.url))}" target="_blank" rel="noopener noreferrer">Open on ${esc(u.label)} &#8599;</a>`
     )
     .join("");
 
