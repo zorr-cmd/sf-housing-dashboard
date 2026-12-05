@@ -619,9 +619,9 @@ function shortAddress(addr) {
 function safePhotoSrc(url) {
   const s = String(url ?? "").replace(/[\u0000-\u001F\u007F]+/g, "").trim();
   if (!s) return "";
-  if (/^https?:\/\//i.test(s)) return s;
+  if (/^https?:\/\/[^/\s]/i.test(s)) return s;
   if (/^data:image\/(?:png|jpe?g|webp|gif|avif);base64,[a-z0-9+/=\s]+$/i.test(s)) return s;
-  if (!s.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(s)) return s;
+  if (!/^[/\\]{2}/.test(s) && !s.startsWith("\\") && !/^[a-z][a-z0-9+.-]*:/i.test(s)) return s;
   return "";
 }
 
@@ -654,8 +654,8 @@ function findNextWorkingPhotoIdx(item, startIdx, step = 1, extraTried = null) {
 }
 
 function safeHref(url) {
-  const s = String(url || "").trim();
-  return /^https?:\/\//i.test(s) ? s : "#";
+  const s = String(url ?? "").replace(/[\u0000-\u001F\u007F]+/g, "").trim();
+  return /^https?:\/\/[^/\s]/i.test(s) ? s : "#";
 }
 
 function normalizeSource(raw) {

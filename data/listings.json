@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T07:40:43.356555+00:00",
+  "updated_at": "2026-12-05T08:18:06.347370+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -2822,10 +2822,7 @@
         "https://images.cdn.appfolio.com/chandlerproperties/images/19eaca58-a9d5-4d5c-8fd8-adf55cb43cef/large.png",
         "https://images.cdn.appfolio.com/chandlerproperties/images/52608000-34d9-4cb5-99c5-def04641c51c/large.png",
         "https://images.cdn.appfolio.com/chandlerproperties/images/79b8115c-73d7-4e58-96b0-1b3bd7c7ff1a/large.png",
-        "https://images.cdn.appfolio.com/chandlerproperties/images/a1550f4b-597d-49f8-8687-fc45cf228c25/large.png",
-        "https://img.zumpercdn.com/939807449/1280x960",
-        "https://img.zumpercdn.com/939807450/1280x960",
-        "https://img.zumpercdn.com/939807451/1280x960"
+        "https://images.cdn.appfolio.com/chandlerproperties/images/a1550f4b-597d-49f8-8687-fc45cf228c25/large.png"
       ],
       "rank": 29,
       "price_drop_amount": null,
@@ -2859,7 +2856,7 @@
         "livability": 2.0,
         "provenance": 7,
         "known_sqft_bonus": 0,
-        "photo_count": 18,
+        "photo_count": 15,
         "raw_score": 82.0,
         "final_score": 82
       },
@@ -6341,7 +6338,7 @@
         "final_score": 76
       },
       "rank": 66,
-      "watchouts": "Move-in date 2027-02-01 is 60 days out; confirm whether an earlier unit is open. Move-in date 2027-02-01 is 59 days out; confirm whether an earlier unit is open.",
+      "watchouts": "Move-in date 2027-02-01 is 60 days out; confirm whether an earlier unit is open. Move-in date 2027-02-01 is 59 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 58 days out; confirm whether an earlier unit is open.",
       "eas_nhood": "Pacific Heights",
       "id": "addr:2021 california st",
       "first_seen": "2026-12-03",
@@ -14596,7 +14593,7 @@
         "livability": 2.0,
         "provenance": 7,
         "known_sqft_bonus": 0,
-        "photo_count": 24,
+        "photo_count": 23,
         "raw_score": 60.0,
         "final_score": 60
       },
@@ -16272,13 +16269,7 @@
         "https://images.cdn.appfolio.com/hppm/images/b4ebf5b4-ee74-4ea9-84ee-dbbf9e5a8374/large.png",
         "https://images.cdn.appfolio.com/hppm/images/0ef1f7e2-23d0-49ff-a36c-0591a02a9d4e/large.png",
         "https://images.cdn.appfolio.com/hppm/images/e3660490-b66f-4155-b77e-2a144f56f439/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/178ad079-4329-4efd-b3a1-32a0fb36c202/large.png",
-        "https://ssl.cdn-redfin.com/photo/rent/c6e9c76d-3f18-41d3-8991-f483cba51e4f/bigphoto/0_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c6e9c76d-3f18-41d3-8991-f483cba51e4f/bigphoto/1_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c6e9c76d-3f18-41d3-8991-f483cba51e4f/bigphoto/2_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c6e9c76d-3f18-41d3-8991-f483cba51e4f/bigphoto/3_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c6e9c76d-3f18-41d3-8991-f483cba51e4f/bigphoto/4_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c6e9c76d-3f18-41d3-8991-f483cba51e4f/bigphoto/5_2.jpg"
+        "https://images.cdn.appfolio.com/hppm/images/178ad079-4329-4efd-b3a1-32a0fb36c202/large.png"
       ],
       "first_seen": "2026-12-02",
       "last_seen": "2026-12-04",
@@ -16314,7 +16305,7 @@
         "livability": 8.0,
         "provenance": 7,
         "known_sqft_bonus": 2,
-        "photo_count": 23,
+        "photo_count": 17,
         "raw_score": 53.0,
         "final_score": 53
       },

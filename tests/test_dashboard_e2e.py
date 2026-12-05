@@ -5572,6 +5572,76 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertNotEqual(page.evaluate("() => document.activeElement?.id"), "filters-btn")
         self.assert_clean_runtime()
 
+    def test_18_24_href_and_backslash_photo_url_sanitized(self):
+        data_png = "data:image/png;base64," + base64.b64encode(TINY_PNG).decode("ascii")
+        payload = {
+            "updated_date": "2026-12-05",
+            "listings": [
+                {
+                    "id": "url-sink-guard",
+                    "score": 91,
+                    "title": "URL Sink Hardening",
+                    "address": "417 Steiner St, San Francisco, CA 94117",
+                    "neighborhood": "Lower Haight",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4200,
+                    "beds": 2,
+                    "baths": 1,
+                    "lat": 37.7725,
+                    "lng": -122.4325,
+                    "images": [
+                        "/\\evil.example.com/slash-backslash.jpg",
+                        "\\\\evil.example.com\\unc.jpg",
+                        "https://",
+                        "https:///nohost.jpg",
+                        data_png,
+                    ],
+                    "urls": [
+                        {"label": "BadCtrl", "url": "java\tscript:alert(1)"},
+                        {"label": "BareScheme", "url": "https://"},
+                        {"label": "TripleSlash", "url": "https:///evil.com"},
+                        {"label": "Craigslist", "url": "https://sfbay.craigslist.org/valid.html"},
+                    ],
+                }
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        card = page.locator(".card[data-id='url-sink-guard']")
+        self.assertEqual(card.count(), 1)
+        imgs = card.locator("img")
+        self.assertEqual(imgs.count(), 1)
+        self.assertEqual(imgs.first.get_attribute("src"), data_png)
+
+        card_hrefs = card.locator("a").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+        self.assertEqual(card_hrefs, ["https://sfbay.craigslist.org/valid.html"])
+
+        card.click()
+        drawer_hrefs = page.locator("#drawer-body .drawer-cta-row a").evaluate_all(
+            "els => els.map(e => e.getAttribute('href'))"
+        )
+        self.assertEqual(drawer_hrefs, ["https://sfbay.craigslist.org/valid.html"])
+        direct_checks = page.evaluate(
+            """() => ({
+                ctrlHref: safeHref("java\\tscript:alert(1)"),
+                bareHref: safeHref("https://"),
+                tripleHref: safeHref("https:///evil.com"),
+                okHref: safeHref("https://sfbay.craigslist.org/valid.html"),
+                slashBackPhoto: safePhotoSrc("/\\\\evil.example.com/a.jpg"),
+                uncPhoto: safePhotoSrc("\\\\\\\\evil.example.com\\\\b.jpg"),
+                barePhoto: safePhotoSrc("https://"),
+            })"""
+        )
+        self.assertEqual(direct_checks["ctrlHref"], "#")
+        self.assertEqual(direct_checks["bareHref"], "#")
+        self.assertEqual(direct_checks["tripleHref"], "#")
+        self.assertEqual(direct_checks["okHref"], "https://sfbay.craigslist.org/valid.html")
+        self.assertEqual(direct_checks["slashBackPhoto"], "")
+        self.assertEqual(direct_checks["uncPhoto"], "")
+        self.assertEqual(direct_checks["barePhoto"], "")
+        self.assertEqual(page.locator("#drawer-main-img").get_attribute("src"), data_png)
+        self.assertEqual(page.locator("#drawer-body .gallery-strip img").count(), 0)
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
