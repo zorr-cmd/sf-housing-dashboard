@@ -5235,6 +5235,123 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(page.evaluate("() => map.getZoom()"), z_before_input)
         self.assert_clean_runtime()
 
+    def test_18_18_wheel_zoom_at_max_boundary_allows_immediate_reverse_and_48px_notch(self):
+        # 1. At maxZoom, scrolling further in must NOT arm the 200ms cooldown against immediate reverse
+        page = self.new_page()
+        page.wait_for_selector("#map .leaflet-control-zoom-in")
+        box = page.locator("#map").bounding_box()
+        self.assertIsNotNone(box)
+        max_z = page.evaluate("() => map.getMaxZoom()")
+        min_z = page.evaluate("() => map.getMinZoom()")
+        page.evaluate(f"() => map.setZoom({max_z}, {{ animate: false }})")
+        self.assertEqual(page.evaluate("() => map.getZoom()"), max_z)
+
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        page.mouse.wheel(0, -120)
+        self.assertEqual(page.evaluate("() => map.getZoom()"), max_z)
+        page.mouse.wheel(0, 120)
+        self.wait_until(
+            lambda: page.evaluate(f"() => map.getZoom() === {max_z - 1} && !map._animatingZoom"),
+            timeout=2.0,
+        )
+
+        # At minZoom, scrolling further out must NOT arm cooldown against immediate zoom-in
+        page2 = self.new_page()
+        page2.wait_for_selector("#map .leaflet-control-zoom-in")
+        box2 = page2.locator("#map").bounding_box()
+        self.assertIsNotNone(box2)
+        page2.evaluate(f"() => map.setZoom({min_z}, {{ animate: false }})")
+        self.assertEqual(page2.evaluate("() => map.getZoom()"), min_z)
+        page2.mouse.move(box2["x"] + box2["width"] / 2, box2["y"] + box2["height"] / 2)
+        page2.mouse.wheel(0, 120)
+        self.assertEqual(page2.evaluate("() => map.getZoom()"), min_z)
+        page2.mouse.wheel(0, -120)
+        self.wait_until(
+            lambda: page2.evaluate(f"() => map.getZoom() === {min_z + 1} && !map._animatingZoom"),
+            timeout=2.0,
+        )
+
+        # 2. Trackpad ticks <48px require accumulated >= 100px, while 48px discrete notch zooms immediately
+        page3 = self.new_page()
+        page3.wait_for_selector("#map .leaflet-control-zoom-in")
+        box3 = page3.locator("#map").bounding_box()
+        self.assertIsNotNone(box3)
+        z3 = page3.evaluate("() => map.getZoom()")
+        page3.mouse.move(box3["x"] + box3["width"] / 2, box3["y"] + box3["height"] / 2)
+        page3.mouse.wheel(0, -40)
+        self.assertEqual(page3.evaluate("() => map.getZoom()"), z3)
+        page3.mouse.wheel(0, -40)
+        self.assertEqual(page3.evaluate("() => map.getZoom()"), z3)
+        page3.mouse.wheel(0, -20)
+        self.wait_until(
+            lambda: page3.evaluate(f"() => map.getZoom() === {z3 + 1}"),
+            timeout=2.0,
+        )
+
+        page4 = self.new_page()
+        page4.wait_for_selector("#map .leaflet-control-zoom-in")
+        box4 = page4.locator("#map").bounding_box()
+        self.assertIsNotNone(box4)
+        z4 = page4.evaluate("() => map.getZoom()")
+        page4.mouse.move(box4["x"] + box4["width"] / 2, box4["y"] + box4["height"] / 2)
+        page4.mouse.wheel(0, -48)
+        self.wait_until(
+            lambda: page4.evaluate(f"() => map.getZoom() === {z4 + 1} && !map._animatingZoom"),
+            timeout=2.0,
+        )
+        self.assert_clean_runtime()
+
+    def test_18_19_list_view_drawer_backdrop_covers_viewport_at_tablet_width(self):
+        page = self.new_page(viewport={"width": 960, "height": 800})
+
+        # Split view at tablet width: backdrop stays transparent and pointer-events: none
+        page.locator(".card").first.click()
+        drawer = page.locator("#detail-drawer")
+        backdrop = page.locator("#drawer-backdrop")
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+        split_styles = backdrop.evaluate(
+            "el => { const cs = getComputedStyle(el); return { pe: cs.pointerEvents, bg: cs.backgroundColor }; }"
+        )
+        self.assertEqual(split_styles["pe"], "none")
+        self.assertEqual(split_styles["bg"], "rgba(0, 0, 0, 0)")
+        page.locator("#drawer-close").click()
+        self.assertTrue(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        # List view at 960x800: drawer & backdrop both cover full viewport starting at y=0 (no 60px top gap)
+        page.locator("#view-toggle button[data-view='list']").click()
+        page.locator(".card").first.click()
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        drawer_box = drawer.bounding_box()
+        backdrop_box = backdrop.bounding_box()
+        self.assertIsNotNone(drawer_box)
+        self.assertIsNotNone(backdrop_box)
+        self.assertEqual(drawer_box["y"], 0)
+        self.assertEqual(backdrop_box["x"], 0)
+        self.assertEqual(backdrop_box["y"], 0)
+        self.assertEqual(backdrop_box["width"], 960)
+        self.assertEqual(backdrop_box["height"], 800)
+
+        list_styles = backdrop.evaluate(
+            "el => { const cs = getComputedStyle(el); return { pe: cs.pointerEvents, bg: cs.backgroundColor }; }"
+        )
+        self.assertEqual(list_styles["pe"], "auto")
+        self.assertNotEqual(list_styles["bg"], "rgba(0, 0, 0, 0)")
+
+        # Clicking in the top strip (y=20) to the right of the drawer closes the drawer via backdrop
+        page.mouse.click(940, 20)
+        self.assertTrue(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        # Desktop 1520x940 list view keeps top: 60px below single-line header
+        page.set_viewport_size({"width": 1520, "height": 940})
+        page.locator(".card").first.click()
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+        desktop_drawer_box = drawer.bounding_box()
+        desktop_backdrop_box = backdrop.bounding_box()
+        self.assertEqual(desktop_drawer_box["y"], 60)
+        self.assertEqual(desktop_backdrop_box["y"], 60)
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

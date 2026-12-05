@@ -1496,6 +1496,9 @@ button, input, select {
     flex-wrap: wrap;
     gap: 6px;
   }
+  body:has(.workspace.view-list) .drawer-backdrop {
+    top: 0;
+  }
   .drawer {
     top: 0;
     height: 100dvh;

@@ -887,20 +887,19 @@ function initMap() {
         if (now - lastZoomAt < 200) return;
 
         accumDelta += dy;
-        const isDiscreteNotch = Math.abs(dy) >= 60;
+        const isDiscreteNotch = Math.abs(dy) >= 48;
         if (isDiscreteNotch || Math.abs(accumDelta) >= 100) {
           const step = accumDelta < 0 ? 1 : -1;
           const minZ = typeof map.getMinZoom === "function" ? map.getMinZoom() : 0;
           const maxZ = typeof map.getMaxZoom === "function" ? map.getMaxZoom() : 20;
           const currentZoom = map.getZoom();
           const targetZoom = Math.max(minZ, Math.min(maxZ, currentZoom + step));
-          if (targetZoom !== currentZoom) {
-            const pt = map.mouseEventToContainerPoint(e);
-            const latLng = map.containerPointToLatLng(pt);
-            map.setZoomAround(latLng, targetZoom, { animate: false });
-          }
-          lastZoomAt = now;
           accumDelta = 0;
+          if (targetZoom === currentZoom) return;
+          const pt = map.mouseEventToContainerPoint(e);
+          const latLng = map.containerPointToLatLng(pt);
+          map.setZoomAround(latLng, targetZoom, { animate: false });
+          lastZoomAt = now;
         }
       },
       { passive: false }
