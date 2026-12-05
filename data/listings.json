@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T09:34:26.455363+00:00",
+  "updated_at": "2026-12-05T10:53:03.900784+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -3304,10 +3304,6 @@
           "url": "https://www.weichert.com/139263978/"
         },
         {
-          "source": "MLSListings.com SF Rentals",
-          "url": "https://www.mlslistings.com/property/ml82066820/327-san-jose-ave-san-francisco-ca-94110/18046070"
-        },
-        {
           "source": "RentHop SF",
           "url": "https://www.renthop.com/listings/327-san-jose-avenue/na/77429359"
         },
@@ -5676,10 +5672,6 @@
         {
           "source": "Vanguard Properties SF",
           "url": "https://vanguardproperties.com/properties/1511-gough-street-102-san-francisco-ca-us-94109-426177733"
-        },
-        {
-          "source": "MLSListings.com SF Rentals",
-          "url": "https://www.mlslistings.com/property/sf426177733/1511-gough-st-102-san-francisco-ca-94109/18076020"
         },
         {
           "source": "ApartmentList",
@@ -8689,7 +8681,7 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "laundry": "In-unit W/D",
       "image": "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/11/26/c9f69f8b-7d36-4008-ac66-b7fde7386f06.jpg"
     },
@@ -17597,7 +17589,7 @@
       "liveness_status": "ACTIVE"
     },
     {
-      "source": "MLSListings.com SF Rentals",
+      "source": "Weichert SF MLS Rentals",
       "source_id": "mlslistings_sf_failover",
       "title": "140 Kingston St, San Francisco, CA 94110",
       "address": "140 Kingston St, San Francisco, CA 94110",
@@ -17644,10 +17636,6 @@
         {
           "source": "Weichert SF MLS Rentals",
           "url": "https://www.weichert.com/139561395/"
-        },
-        {
-          "source": "MLSListings.com SF Rentals",
-          "url": "https://www.mlslistings.com/property/ml82067798/140-kingston-st-san-francisco-ca-94110/18069787"
         },
         {
           "source": "RentHop SF",
@@ -17853,7 +17841,7 @@
       "score": 48,
       "rank": 197,
       "url": "https://www.mlslistings.com/property/sf426178737/970-duncan-st-304f-san-francisco-ca-94131/18100386",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
         "url:https://redfin.com/CA/San-Francisco/970-Duncan-St-94131/unit-304F/home/1793812",
         "url:https://mlslistings.com/property/sf426178737/970-duncan-st-304f-san-francisco-ca-94131/18100386"
@@ -21676,10 +21664,6 @@
         {
           "source": "Craigslist SF",
           "url": "https://www.craigslist.org/view/d/san-francisco-2br-2ba-inner-sunset-amsi/udmW6YqjPtUj9a8F4oLG3F"
-        },
-        {
-          "source": "MLSListings.com SF Rentals",
-          "url": "https://www.mlslistings.com/property/ml82037711/1377-9th-ave-san-francisco-ca-94122/17557444"
         }
       ],
       "images": [
