@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T21:00:15.646686+00:00",
+  "updated_at": "2026-12-05T23:02:13.518215+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -7533,10 +7533,6 @@
           "url": "https://www.greystar.com/240-dolores-san-francisco-ca/p_20668?unit=10038833"
         },
         {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-walk-score-99/fcEbdA1YVKAJufaq25c6ds"
-        },
-        {
           "source": "Rent.com SF",
           "url": "https://www.rent.com/apartment/the-mission-san-francisco-ca-lc5898731"
         },
@@ -7597,7 +7593,6 @@
       ],
       "id": "addr:240 dolores st",
       "sources": [
-        "Craigslist SF",
         "Greystar 240 Dolores St"
       ],
       "year_built": 1968,
