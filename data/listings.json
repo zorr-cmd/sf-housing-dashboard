@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T04:07:05.153044+00:00",
+  "updated_at": "2026-12-05T04:25:41.120730+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 115,
@@ -379,7 +379,7 @@
       "wfh_fit": "595 sq ft 1BR with walk-in closet",
       "light_and_character": "Upper-floor unit with views, large windows, dishwasher, and elevator",
       "why_ranked_here": "Upper-floor 1BR under $4,750 featuring true in-unit washer/dryer, dishwasher, views, and walk-in closet near Fillmore and Hayes Valley.",
-      "watchouts": "smaller 595 sq ft footprint than sister units in the building and busy Franklin St frontage. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,865/mo (base $4,740 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)). | Van Ness West Edge corridor - verify immediate block feel.",
+      "watchouts": "Smaller 595 sq ft footprint than sister units in the building and busy Franklin St frontage. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,865/mo (base $4,740 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)). | Van Ness West Edge corridor - verify immediate block feel.",
       "images": [
         "https://dam.getresi.co/i/full/1920/222834/950-Franklin-Unit-76-Living-Room_1.jpg",
         "https://dam.getresi.co/i/full/1920/222836/950-Franklin-Unit-76-Living-Room.jpg",
@@ -786,7 +786,7 @@
       "laundry": "In-building (coin-operated)",
       "rent_control": "Yes (built 1960)",
       "parking": "No parking",
-      "watchouts": "Soft preferences: new electric stove and wood laminate floors (not real hardwood) No pets allowed; verify exact street number before touring",
+      "watchouts": "Soft preferences: new electric stove and wood laminate floors (not real hardwood) | No pets allowed; verify exact street number before touring",
       "source": "Craigslist SF",
       "urls": [
         {
@@ -1157,7 +1157,7 @@
       "laundry": "In-building",
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
       "parking": "Street parking",
-      "watchouts": "Mosser Companies corporate landlord (check recent tenant reviews, confirm exact unit sq ft, and verify utility/fee add-ons) Ad states photos and images may vary from actual apartment",
+      "watchouts": "Mosser Companies corporate landlord (check recent tenant reviews, confirm exact unit sq ft, and verify utility/fee add-ons) | Ad states photos and images may vary from actual apartment",
       "source": "Craigslist SF",
       "urls": [
         {
@@ -1669,7 +1669,7 @@
       "wfh_fit": "Compact 563 sq ft 1BR with walk-in closet",
       "light_and_character": "Third-floor unit in elevator courtyard building steps from Duboce Park and N-Judah",
       "why_ranked_here": "Prime Tier 1 Duboce Triangle location at $4,340/mo with a walk-in closet, landscaped courtyard, elevator, and garage option.",
-      "watchouts": "compact 563 sq ft for the price, shared laundry, and no dishwasher listed. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,465/mo (base $4,340 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
+      "watchouts": "Compact 563 sq ft for the price, shared laundry, and no dishwasher listed. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,465/mo (base $4,340 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
       "images": [
         "https://dam.getresi.co/i/full/1920/73112/400-Duboce-Unit-320-Bedroom_1_3_.jpg",
         "https://dam.getresi.co/i/full/1920/73116/400-Duboce-Unit-320-Bedroom_1_.jpg",
@@ -1969,7 +1969,7 @@
       "wfh_fit": "Generous 726 sq ft 1BR with walk-in closets",
       "light_and_character": "Hardwood floors on prime Pierce St block between Lower Haight and Alamo Square",
       "why_ranked_here": "Spacious 726 sq ft 1BR with hardwood floors and walk-in closets on a prime Tier 1 Pierce St block between Lower Haight, Alamo Square, and Duboce Park.",
-      "watchouts": "shared laundry at $4,795 for a 1BR. | Mosser Companies corporate landlord (check recent tenant reviews, confirm exact unit sq ft vs building range, and verify utility/fee add-ons).",
+      "watchouts": "Shared laundry at $4,795 for a 1BR. | Mosser Companies corporate landlord (check recent tenant reviews, confirm exact unit sq ft vs building range, and verify utility/fee add-ons).",
       "images": [
         "https://img.zumpercdn.com/466650237/1280x960?auto=format",
         "https://img.zumpercdn.com/466650238/1280x960?auto=format",
@@ -2510,7 +2510,7 @@
       "wfh_fit": "620 sq ft 1BR with walk-in closet",
       "light_and_character": "Elevator building two blocks north of Alamo Square with gas stove and dishwasher",
       "why_ranked_here": "Well-priced $4,140/mo Tier 1 1BR right off Fillmore St and Alamo Square with gas stove, dishwasher, walk-in closet, and elevator.",
-      "watchouts": "moderate 620 sq ft footprint and shared building laundry. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,265/mo (base $4,140 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
+      "watchouts": "Moderate 620 sq ft footprint and shared building laundry. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,265/mo (base $4,140 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
       "images": [
         "https://dam.getresi.co/i/full/1920/21433/1395-Golden-Gate-Ave-Unit-207-Staged-Living-Room(1).jpg",
         "https://dam.getresi.co/i/full/1920/21437/1395-Golden-Gate-Ave-Unit-207-Staged-Bedroom-2(1).jpg",
@@ -2828,7 +2828,7 @@
       "wfh_fit": "Generous 894 sf 1BR with separated dining room that works cleanly as a WFH desk zone",
       "light_and_character": "Bright updated pre-1979 rent-controlled unit with separate dining area, dishwasher, and Matterport 3D tour available",
       "why_ranked_here": "Large 894 sf rent-controlled 1BR in Cathedral Hill near Hayes Valley and Fillmore with rare in-unit laundry and separated dining space under $4,650",
-      "watchouts": "no on-site parking | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,725/mo (base $4,600 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)). | Van Ness West Edge corridor - verify immediate block feel.",
+      "watchouts": "No on-site parking | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,725/mo (base $4,600 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)). | Van Ness West Edge corridor - verify immediate block feel.",
       "source": "Craigslist SF",
       "urls": [
         {
@@ -3009,7 +3009,7 @@
       "laundry": "In-building",
       "rent_control": "Yes (built 1918 - pre-1979 SF Rent Ordinance)",
       "parking": "Street parking",
-      "watchouts": "Square footage is not listed on Trulia; verify room dimensions and natural light (Unit #B with back patio may be rear/ground level) Confirm which utilities are included and stove type",
+      "watchouts": "Square footage is not listed on Trulia; verify room dimensions and natural light (Unit #B with back patio may be rear/ground level) | Confirm which utilities are included and stove type",
       "source": "Trulia SF",
       "urls": [
         {
@@ -3430,7 +3430,7 @@
       "wfh_fit": "700 sq ft 1BR with generous storage",
       "light_and_character": "Remodeled 1915 classic SF building with stainless appliances and dishwasher",
       "why_ranked_here": "$4,200/mo 700 sq ft 1BR/1BA in Tier 1 Hayes Valley with target-range monthly rent, offset by non-rent-controlled status.",
-      "watchouts": "shared building laundry and Oak St carries commuter traffic. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,325/mo (base $4,200 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)). | Van Ness West Edge corridor - verify immediate block feel.",
+      "watchouts": "Shared building laundry and Oak St carries commuter traffic. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,325/mo (base $4,200 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)). | Van Ness West Edge corridor - verify immediate block feel.",
       "images": [
         "https://dam.getresi.co/i/full/1920/192641/249-Oak-Unit-152-4-Living-Room_1.jpg",
         "https://dam.getresi.co/i/full/1920/192644/249-Oak-Unit-152-4-Bedroom_1.jpg",
@@ -5312,7 +5312,7 @@
       "wfh_fit": "700 sq ft 1BR with walk-in closet and extra building storage",
       "light_and_character": "Hardwood floors, stainless kitchen with gas range, bathtub/shower",
       "why_ranked_here": "Prime Tier 1 Duboce Triangle block near Duboce Park and Castro transit with 700 sq ft, hardwood floors, gas range, and a walk-in closet.",
-      "watchouts": "shared laundry, no parking, and $5,300 is steep for a 1BR. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $5,425/mo (base $5,300 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
+      "watchouts": "Shared laundry, no parking, and $5,300 is steep for a 1BR. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $5,425/mo (base $5,300 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
       "images": [
         "https://dam.getresi.co/i/full/1920/83737/106-Sanchez-Unit-2-Bedroom_3.jpg",
         "https://dam.getresi.co/i/full/1920/83742/106-Sanchez-Unit-2-Bedroom_2_1_.jpg",
@@ -5765,7 +5765,7 @@
       "laundry": "In-building",
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
       "parking": "Street parking",
-      "watchouts": "Mosser Companies corporate landlord (check recent tenant reviews, confirm exact unit sq ft, and verify utility/fee add-ons) Ad states photos and finishes may vary by apartment",
+      "watchouts": "Mosser Companies corporate landlord (check recent tenant reviews, confirm exact unit sq ft, and verify utility/fee add-ons) | Ad states photos and finishes may vary by apartment",
       "source": "Craigslist SF",
       "urls": [
         {
@@ -6417,7 +6417,7 @@
       "wfh_fit": "600 sq ft 1BR with open layout",
       "light_and_character": "Fifth-floor Grosvenor Atrium unit with elevators, gated garages, fitness center, and sauna",
       "why_ranked_here": "$4,500/mo 600 sq ft 1BR/1BA in Tier 1 Pacific Heights with verified rent control and a $240 price drop.",
-      "watchouts": "shared laundry, verify unit-level dishwasher, and busy Broadway/Franklin intersection. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,625/mo (base $4,500 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
+      "watchouts": "Shared laundry, verify unit-level dishwasher, and busy Broadway/Franklin intersection. | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,625/mo (base $4,500 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
       "images": [
         "https://dam.getresi.co/i/full/1920/192472/1690-Broadway-unit-512-Bedroom_1.jpg",
         "https://dam.getresi.co/i/full/1920/192477/1690-Broadway-unit-512-Bedroom.jpg",
@@ -7090,7 +7090,7 @@
       "laundry": "In-unit W/D",
       "rent_control": "No (built 2000 - post-1979 Costa-Hawkins)",
       "parking": "1 dedicated parking space included",
-      "watchouts": "Upper budget tier ($5,295) and non-rent-controlled (built 2000) Listing notes photos are digitally staged; Bryant & 16th sits on the eastern Mission edge bordering Potrero Hill",
+      "watchouts": "Upper budget tier ($5,295) and non-rent-controlled (built 2000) | Listing notes photos are digitally staged; Bryant & 16th sits on the eastern Mission edge bordering Potrero Hill",
       "source": "Rentler SF",
       "urls": [
         {
@@ -7202,7 +7202,7 @@
       "laundry": "In-building (large laundry room + free bike parking)",
       "rent_control": "Yes (built 1959 - pre-1979 SF Rent Ordinance)",
       "parking": "Gated carport available (+$275/mo)",
-      "watchouts": "No pets allowed; South Van Ness & 26th is the southern edge of the Mission (verify block feel) Unit #1 is lower/front street-facing; check traffic sound on South Van Ness during the Dec 5-6 open houses",
+      "watchouts": "No pets allowed; South Van Ness & 26th is the southern edge of the Mission (verify block feel) | Unit #1 is lower/front street-facing; check traffic sound on South Van Ness during the Dec 5-6 open houses",
       "source": "Craigslist SF",
       "urls": [
         {
@@ -8217,7 +8217,7 @@
       "wfh_fit": "True 2BR layout gives dedicated second room for two-person WFH two blocks from Whole Foods and Dolores Park",
       "light_and_character": "Spanish-inspired courtyard building with private patio, generous closet space, dishwasher, and luxury vinyl plank flooring (not hardwood)",
       "why_ranked_here": "Rare rent-controlled 2BR in prime Mission Dolores right at Dolores and 15th with private patio, dishwasher, generous closets, and Walk Score 99",
-      "watchouts": "luxury vinyl flooring instead of hardwood | luxury vinyl flooring, no pets allowed, unlisted sq ft, and asterisked features (W/D, dishwasher, patio) limited to select units. | Greystar-managed pre-1979 SF Rent Ordinance building (former Trinity SF; 0 Veritas/Brick+Timber/RentSFNow overlap). Covered by SF Rent Control; verify exact 12-mo term in rentMatrix (+$2.46/mo fixed fees) and variable RUBS utilities.",
+      "watchouts": "Luxury vinyl flooring, no pets allowed, unlisted sq ft, and asterisked features (W/D, dishwasher, patio) limited to select units. | Greystar-managed pre-1979 SF Rent Ordinance building (former Trinity SF; 0 Veritas/Brick+Timber/RentSFNow overlap). Covered by SF Rent Control; verify exact 12-mo term in rentMatrix (+$2.46/mo fixed fees) and variable RUBS utilities.",
       "source": "Craigslist SF",
       "urls": [
         {
@@ -9193,7 +9193,7 @@
       "laundry": "No on-site laundry (laundromat next door)",
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
       "parking": "No parking",
-      "watchouts": "Right at the $5,500 budget ceiling with no on-site laundry (laundromat next door) and no parking Faux wood floors and no dishwasher mentioned; gas wall heater",
+      "watchouts": "Right at the $5,500 budget ceiling with no on-site laundry (laundromat next door) and no parking | Faux wood floors and no dishwasher mentioned; gas wall heater",
       "source": "Craigslist SF",
       "urls": [
         {
@@ -10504,7 +10504,7 @@
       "laundry": "In-building",
       "rent_control": "Yes (built 1964 - pre-1979 SF Rent Ordinance)",
       "parking": "Attached garage available (confirm monthly fee)",
-      "watchouts": "650 sq ft is quite small for a 2BR; verify whether both bedrooms and closets are usable Verify Capp St block feel near 20th/21st St before touring",
+      "watchouts": "650 sq ft is quite small for a 2BR; verify whether both bedrooms and closets are usable | Verify Capp St block feel near 20th/21st St before touring",
       "source": "Realtor.com (Gaetani Real Estate)",
       "urls": [
         {
@@ -11794,7 +11794,7 @@
         "In-unit laundry, dishwasher, gas range, and bright corner windows",
         "Pet-friendly 1-year lease directly from private landlord"
       ],
-      "watchouts": "No parking; utilities not included Exact Lexington St house number given when texting Dave for tour",
+      "watchouts": "No parking; utilities not included | Exact Lexington St house number given when texting Dave for tour",
       "images": [
         "data/img/e4f86d49a0dd/00_999b37273e.jpg",
         "data/img/e4f86d49a0dd/01_409122bb2a.jpg",
@@ -12690,7 +12690,7 @@
       "laundry": "In-building",
       "rent_control": "No (built 1907 SFH/condo - Costa-Hawkins exempt)",
       "parking": "Attached garage available (extra monthly fee)",
-      "watchouts": "Listing notes photos are older and current tenant's furniture differs; allow 24h notice and text Theresa only (no email) Exact sq ft not stated in ad; confirm garage parking fee and dishwasher/stove type during tour",
+      "watchouts": "Listing notes photos are older and current tenant's furniture differs; allow 24h notice and text Theresa only (no email) | Exact sq ft not stated in ad; confirm garage parking fee and dishwasher/stove type during tour",
       "source": "Craigslist SF",
       "urls": [
         {
@@ -12766,7 +12766,7 @@
       "laundry": "Verify (listed as 'Other' on Rentler)",
       "rent_control": "Yes (built 1906 - pre-1979 SF Rent Ordinance)",
       "parking": "Verify (listed as 'Other')",
-      "watchouts": "Last updated Sep 12, 2026 on Rentler (82 days ago) - confirm unit is still actually available before scheduling Minimal description, undisclosed sq ft, and location near 25th/Capp & US-101/Garfield Square",
+      "watchouts": "Last updated Sep 12, 2026 on Rentler (82 days ago) - confirm unit is still actually available before scheduling | Minimal description, undisclosed sq ft, and location near 25th/Capp & US-101/Garfield Square",
       "source": "Rentler SF",
       "urls": [
         {
@@ -15226,7 +15226,7 @@
       ],
       "move_in_date": "Now",
       "laundry": "In-unit W/D (private laundry room)",
-      "watchouts": "Tier 3 southern boundary (Noe Valley) is nice and quiet but further from NoPa/Hayes/Mission core Compact 550 sq ft footprint; confirm bedroom and closet size"
+      "watchouts": "Tier 3 southern boundary (Noe Valley) is nice and quiet but further from NoPa/Hayes/Mission core | Compact 550 sq ft footprint; confirm bedroom and closet size"
     },
     {
       "status": "NEW",
@@ -15337,7 +15337,7 @@
       "wfh_fit": "705 sf 1BR in central Fillmore right by Japantown and transit corridors",
       "light_and_character": "Large institutional Fillmore complex with pet-friendly policy and multiple layouts; verify natural light and finishes on #T20301",
       "why_ranked_here": "705 sf 1BR in central Fillmore available now (verified real 1BR - filtered out the $3,838 Marina studio mislabeled as 1BR on Redfin)",
-      "watchouts": "Over $5,000 for a 1BR in a large post-1979 corporate complex (The Fillmore Center); verify RUBS and parking cost Fillmore Center (institutional): verify 12-mo vs 14/15-mo lease pricing (+$34/mo) and $28.12/mo mandatory fees. Lease-term bait: quoted 15-month lease; verify 12-month all-in rate before applying. | Adjusted all-in rent est. $5,237/mo (base $5,175 + $62 mandatory fees/RUBS/12m uplift: Fillmore Center mandatory monthly fees ($28.12/mo if base-only); Quoted 15-month lease; added +$34/mo 12-month term uplift).",
+      "watchouts": "Over $5,000 for a 1BR in a large post-1979 corporate complex (The Fillmore Center); verify RUBS and parking cost | Fillmore Center (institutional): verify 12-mo vs 14/15-mo lease pricing (+$34/mo) and $28.12/mo mandatory fees. Lease-term bait: quoted 15-month lease; verify 12-month all-in rate before applying. | Adjusted all-in rent est. $5,237/mo (base $5,175 + $62 mandatory fees/RUBS/12m uplift: Fillmore Center mandatory monthly fees ($28.12/mo if base-only); Quoted 15-month lease; added +$34/mo 12-month term uplift).",
       "source": "The Fillmore Center (SightMap)",
       "urls": [
         {
@@ -16106,7 +16106,7 @@
       "laundry": "No on-site laundry (laundromat half a block away)",
       "rent_control": "Yes (built 1908 - pre-1979 SF Rent Ordinance)",
       "parking": "Street parking",
-      "watchouts": "No on-site laundry (laundromat is half a block away near Safeway) Inner Richmond (8th Ave & Cabrillo/Balboa) is slightly west of core NoPa/Panhandle corridors",
+      "watchouts": "No on-site laundry (laundromat is half a block away near Safeway) | Inner Richmond (8th Ave & Cabrillo/Balboa) is slightly west of core NoPa/Panhandle corridors",
       "source": "Craigslist SF",
       "urls": [
         {
@@ -16457,7 +16457,7 @@
       "wfh_fit": "Spacious 800 sf 1BR with rare 1.5 baths for two-person living and WFH in North Mission",
       "light_and_character": "Modern Vara apartment with dishwasher, in-unit laundry, 1.5 baths, and pet-friendly building amenities",
       "why_ranked_here": "800 sf North Mission 1BR with 1.5 baths and in-unit W/D, now down $97 to $5,037 total monthly price",
-      "watchouts": "over $5,000 for a 1BR | Greystar post-1979 non-rent-controlled institutional operator (DRE #01525765). Exempt from local SF rent control (AB 1482 / Costa-Hawkins applies); verify 12-mo vs 14-mo teaser matrix (e.g. Alchemy #287 $5,489 14-mo vs $7,130 12-mo), fixed monthly fees (+$28.12-$47.50/mo), and renewal increases.",
+      "watchouts": "Over $5,000 for a 1BR | Greystar post-1979 non-rent-controlled institutional operator (DRE #01525765). Exempt from local SF rent control (AB 1482 / Costa-Hawkins applies); verify 12-mo vs 14-mo teaser matrix (e.g. Alchemy #287 $5,489 14-mo vs $7,130 12-mo), fixed monthly fees (+$28.12-$47.50/mo), and renewal increases.",
       "source": "Greystar",
       "urls": [
         {
@@ -17061,7 +17061,7 @@
       "wfh_fit": "Light-filled 700 sf layout with explicit space for dining and a home office facing panoramic downtown SF & Bay views",
       "light_and_character": "Large picture windows with sweeping downtown SF & Bay skyline views, private outdoor view deck, wood flooring, cozy fireplace, stainless kitchen with gas range",
       "why_ranked_here": "Standout hillside 1BR with private panoramic skyline deck, picture windows, wood floors, fireplace, gas range, and water/garbage included (direct HP Property Management listing)",
-      "watchouts": "Steep Twin Peaks hillside location (farther from flat core-neighborhood walkability); no pets allowed; verify on-site laundry availability Hunter Peyton, Inc. (#02072041) shows DRE expiration 10/23/26 pending renewal alongside 1-star Birdeye/Google complaints over after-hours responsiveness and utility shutoffs.",
+      "watchouts": "Steep Twin Peaks hillside location (farther from flat core-neighborhood walkability); no pets allowed; verify on-site laundry availability | Hunter Peyton, Inc. (#02072041) shows DRE expiration 10/23/26 pending renewal alongside 1-star Birdeye/Google complaints over after-hours responsiveness and utility shutoffs.",
       "source": "HP Property Management",
       "urls": [
         {
@@ -22636,7 +22636,7 @@
         "Views of Noe Valley & Glen Park hills plus shared backyard garden",
         "Steps to Cortland Ave cafes & shops"
       ],
-      "watchouts": "3rd-floor walk-up; street parking only; no pets Exact street number provided when scheduling tour",
+      "watchouts": "3rd-floor walk-up; street parking only; no pets | Exact street number provided when scheduling tour",
       "images": [
         "data/img/43c0f37b849a/00_36ed5d25a7.jpg",
         "data/img/43c0f37b849a/01_cadfa33cec.jpg",
