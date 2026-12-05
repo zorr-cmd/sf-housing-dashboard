@@ -729,9 +729,10 @@ function createClusterIcon(cluster) {
   const count = cluster.getChildCount();
   const children = cluster.getAllChildMarkers();
   const hasSaved = children.some((m) => m.options && m.options._isSaved);
-  const allViewed = children.length > 0 && children.every((m) => m.options && m.options._isViewed);
-  const bestTier = children.length > 0
-    ? children.reduce((min, m) => Math.min(min, (m.options && m.options._tierNum) || (m.options && m.options._isTier1 ? 1 : 2)), 4)
+  const unviewed = children.filter((m) => !(m.options && m.options._isViewed));
+  const allViewed = children.length > 0 && unviewed.length === 0;
+  const bestTier = unviewed.length > 0
+    ? unviewed.reduce((min, m) => Math.min(min, (m.options && m.options._tierNum) || (m.options && m.options._isTier1 ? 1 : 2)), 4)
     : 2;
   let isSameBuilding = false;
   if (children.length > 1) {
@@ -788,8 +789,11 @@ function initMap() {
     zoomControl: true,
     zoomDelta: 1,
     zoomSnap: 1,
+    zoomAnimation: false,
+    fadeAnimation: false,
+    markerZoomAnimation: false,
     wheelPxPerZoomLevel: 140,
-    wheelDebounceTime: 80,
+    wheelDebounceTime: 16,
     preferCanvas: false,
   });
 
@@ -799,6 +803,8 @@ function initMap() {
       attribution: "Tiles &copy; Esri",
       maxNativeZoom: 19,
       maxZoom: 20,
+      keepBuffer: 4,
+      updateWhenZooming: false,
     }
   );
 
@@ -813,6 +819,8 @@ function initMap() {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxNativeZoom: 19,
         maxZoom: 20,
+        keepBuffer: 4,
+        updateWhenZooming: false,
       }).addTo(map);
     }
   });
@@ -825,7 +833,8 @@ function initMap() {
       spiderfyOnMaxZoom: true,
       disableClusteringAtZoom: 20,
       spiderfyDistanceMultiplier: 1.8,
-      animate: !prefersReducedMotion(),
+      animate: false,
+      animateAddingMarkers: false,
       iconCreateFunction: createClusterIcon,
     });
     markersLayer.on("animationend", syncActivePin);
@@ -1489,7 +1498,8 @@ function renderMarkers(refit = false) {
         pinEl.classList.toggle("is-saved", itemSaved);
         pinEl.classList.toggle("is-viewed", itemViewed);
         pinEl.classList.toggle("is-active", isActive);
-      } else if (prevSaved !== itemSaved || prevViewed !== itemViewed || prevTier !== tierNum) {
+      }
+      if (prevSaved !== itemSaved || prevViewed !== itemViewed || prevTier !== tierNum) {
         changedClustered.push(marker);
       }
     }
@@ -1602,7 +1612,7 @@ function renderMarkers(refit = false) {
   }
 
   if (refit && coords.length > 0 && !state.filterByMap && isMapVisible()) {
-    map.fitBounds(coords, { padding: [36, 36], maxZoom: 15 });
+    map.fitBounds(coords, { padding: [36, 36], maxZoom: 15, animate: false });
     captureValidMapBounds();
   }
   syncActivePin();
@@ -1707,7 +1717,8 @@ function markViewed(id) {
     const pinEl = entry.marker.getElement()?.querySelector(".sf-pin");
     if (pinEl) {
       pinEl.classList.add("is-viewed");
-    } else if (markersLayer && typeof markersLayer.refreshClusters === "function") {
+    }
+    if (markersLayer && typeof markersLayer.refreshClusters === "function") {
       markersLayer.refreshClusters(entry.marker);
     }
   }
@@ -1773,8 +1784,6 @@ function focusMarker(id) {
   const entry = markersById.get(id);
   if (!entry || !map || state.view === "list") return;
 
-  const animate = !prefersReducedMotion();
-
   if (markersLayer && typeof markersLayer.getVisibleParent === "function" && typeof markersLayer.zoomToShowLayer === "function") {
     const parent = markersLayer.getVisibleParent(entry.marker);
     if (parent && parent !== entry.marker) {
@@ -1802,7 +1811,7 @@ function focusMarker(id) {
   const pixelDist = centerPt && targetPt ? centerPt.distanceTo(targetPt) : Infinity;
   if (pixelDist >= 2) {
     runWithSuppressedMapFilter(() => {
-      map.panTo(targetLatLng, { animate });
+      map.panTo(targetLatLng, { animate: false });
     }, 700, "once");
   }
   syncActivePin();

@@ -824,13 +824,13 @@ button, input, select {
 
 .leaflet-cluster-anim .leaflet-marker-icon,
 .leaflet-cluster-anim .leaflet-marker-shadow {
-  transition: transform 220ms var(--ease), opacity 220ms var(--ease);
+  transition: none;
 }
 
 .leaflet-cluster-spider-leg {
   stroke: var(--ink-muted);
   stroke-opacity: 0.45;
-  transition: stroke-dashoffset 220ms var(--ease), stroke-opacity 220ms var(--ease);
+  transition: none;
 }
 
 /* Map popup */

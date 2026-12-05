@@ -4641,6 +4641,190 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         page.wait_for_function("() => !pullInFlight && sharedPendingOpsCount === 0")
         self.assert_clean_runtime()
 
+    def test_18_10_cluster_recolors_grey_and_drops_blue_after_zoomed_in_views(self):
+        payload = {
+            "updated_date": "2026-12-05",
+            "listings": [
+                {
+                    "id": "ca-1",
+                    "score": 96,
+                    "title": "Cluster A Unit 1",
+                    "address": "2240 Jackson St #1, San Francisco, CA 94115",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7920,
+                    "lng": -122.4350,
+                    "images": [],
+                },
+                {
+                    "id": "ca-2",
+                    "score": 95,
+                    "title": "Cluster A Unit 2",
+                    "address": "2240 Jackson St #2, San Francisco, CA 94115",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4200,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7920,
+                    "lng": -122.4350,
+                    "images": [],
+                },
+                {
+                    "id": "ca-3",
+                    "score": 94,
+                    "title": "Cluster A Unit 3",
+                    "address": "2240 Jackson St #3, San Francisco, CA 94115",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4300,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7920,
+                    "lng": -122.4350,
+                    "images": [],
+                },
+                {
+                    "id": "cb-1",
+                    "score": 92,
+                    "title": "Cluster B Tier 1",
+                    "address": "441 Hoffman Ave #1, San Francisco, CA 94114",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4500,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7520,
+                    "lng": -122.4350,
+                    "images": [],
+                },
+                {
+                    "id": "cb-2",
+                    "score": 88,
+                    "title": "Cluster B Tier 2",
+                    "address": "441 Hoffman Ave #2, San Francisco, CA 94114",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 3800,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7520,
+                    "lng": -122.4350,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+
+        # Zoomed-out overview: Cluster A (3) and Cluster B (2) both start blue (.tier-1)
+        page.evaluate("() => map.setView([37.7720, -122.4350], 13, { animate: false })")
+        self.wait_until(lambda: page.locator(".sf-cluster").count() == 2, timeout=3.0)
+        cluster_a = page.locator(".sf-cluster", has_text="3")
+        cluster_b = page.locator(".sf-cluster", has_text="2")
+        self.assertTrue(cluster_a.evaluate("el => el.classList.contains('tier-1') && !el.classList.contains('is-viewed')"))
+        self.assertTrue(cluster_b.evaluate("el => el.classList.contains('tier-1') && !el.classList.contains('is-viewed')"))
+
+        # Zoom IN so Cluster A's 3 pins uncluster (live pinEl) and click all 3
+        page.evaluate("() => map.setView([37.7920, -122.4350], 20, { animate: false })")
+        self.wait_until(lambda: page.locator(".sf-pin").count() == 3, timeout=3.0)
+        for price_label in ("$4.1K", "$4.2K", "$4.3K"):
+            pin = page.locator(".sf-pin", has_text=price_label)
+            pin.click()
+            popup = page.locator(".leaflet-popup-content")
+            popup.wait_for(state="visible", timeout=2000)
+            self.wait_animation_frames(page, 1)
+            self.assertTrue(popup.is_visible())
+            self.assertTrue(pin.evaluate("el => el.classList.contains('is-viewed')"))
+            page.locator(".leaflet-popup-close-button").click()
+            popup.wait_for(state="hidden", timeout=2000)
+
+        # Zoom back OUT: Cluster A must now be grey (.is-viewed), NOT blue (.tier-1)
+        page.evaluate("() => map.setView([37.7720, -122.4350], 13, { animate: false })")
+        self.wait_until(lambda: page.locator(".sf-cluster").count() == 2, timeout=3.0)
+        cluster_a = page.locator(".sf-cluster", has_text="3")
+        cluster_b = page.locator(".sf-cluster", has_text="2")
+        self.assertTrue(cluster_a.evaluate("el => el.classList.contains('is-viewed') && !el.classList.contains('tier-1')"))
+        self.assertTrue(cluster_b.evaluate("el => el.classList.contains('tier-1') && !el.classList.contains('is-viewed')"))
+
+        # Zoom IN on Cluster B and click ONLY the Tier-1 pin ($4.5K)
+        page.evaluate("() => map.setView([37.7520, -122.4350], 20, { animate: false })")
+        self.wait_until(lambda: page.locator(".sf-pin").count() == 2, timeout=3.0)
+        t1_pin = page.locator(".sf-pin", has_text="$4.5K")
+        t1_pin.click()
+        popup = page.locator(".leaflet-popup-content")
+        popup.wait_for(state="visible", timeout=2000)
+        self.wait_animation_frames(page, 1)
+        self.assertTrue(popup.is_visible())
+        self.assertTrue(t1_pin.evaluate("el => el.classList.contains('is-viewed')"))
+
+        # Zoom back OUT: Cluster B must now drop to .tier-2 (neither .tier-1 blue nor .is-viewed grey)
+        page.evaluate("() => map.setView([37.7720, -122.4350], 13, { animate: false })")
+        self.wait_until(lambda: page.locator(".sf-cluster").count() == 2, timeout=3.0)
+        cluster_a = page.locator(".sf-cluster", has_text="3")
+        cluster_b = page.locator(".sf-cluster", has_text="2")
+        self.assertTrue(cluster_a.evaluate("el => el.classList.contains('is-viewed') && !el.classList.contains('tier-1')"))
+        self.assertTrue(
+            cluster_b.evaluate(
+                "el => el.classList.contains('tier-2') && !el.classList.contains('tier-1') && !el.classList.contains('is-viewed')"
+            )
+        )
+        self.assert_clean_runtime()
+
+    def test_18_11_instant_zoom_disables_animations_and_preserves_1x_wheel(self):
+        page = self.new_page()
+        page.wait_for_selector("#map .leaflet-control-zoom-in")
+
+        opts = page.evaluate(
+            """() => ({
+              zoomAnimation: map.options.zoomAnimation,
+              fadeAnimation: map.options.fadeAnimation,
+              markerZoomAnimation: map.options.markerZoomAnimation,
+              wheelDebounceTime: map.options.wheelDebounceTime,
+              clusterAnimate: markersLayer.options.animate,
+              clusterAnimateAdd: markersLayer.options.animateAddingMarkers,
+            })"""
+        )
+        self.assertIs(opts["zoomAnimation"], False)
+        self.assertIs(opts["fadeAnimation"], False)
+        self.assertIs(opts["markerZoomAnimation"], False)
+        self.assertLessEqual(opts["wheelDebounceTime"], 20)
+        self.assertIs(opts["clusterAnimate"], False)
+        self.assertIs(opts["clusterAnimateAdd"], False)
+
+        zoom_in = page.locator("#map .leaflet-control-zoom-in")
+        zoom_out = page.locator("#map .leaflet-control-zoom-out")
+        z0 = page.evaluate("() => map.getZoom()")
+
+        zoom_in.click()
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 1)
+        self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
+
+        zoom_in.click()
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 2)
+        self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
+
+        zoom_out.click()
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 1)
+        self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
+
+        box = page.locator("#map").bounding_box()
+        self.assertIsNotNone(box)
+        zoom_before = page.evaluate("() => map.getZoom()")
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        page.mouse.wheel(0, -120)
+        self.wait_until(
+            lambda: page.evaluate(f"() => map.getZoom() > {zoom_before} && !map._animatingZoom"),
+            timeout=3.0,
+        )
+        self.wait_animation_frames(page, 2)
+        zoom_after = page.evaluate("() => map.getZoom()")
+        self.assertEqual(zoom_after - zoom_before, 1)
+        self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
