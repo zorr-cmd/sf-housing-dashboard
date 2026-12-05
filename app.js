@@ -616,8 +616,18 @@ function shortAddress(addr) {
     .trim();
 }
 
+function safePhotoSrc(url) {
+  const s = String(url ?? "").replace(/[\u0000-\u001F\u007F]+/g, "").trim();
+  if (!s) return "";
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^data:image\/(?:png|jpe?g|webp|gif|avif);base64,[a-z0-9+/=\s]+$/i.test(s)) return s;
+  if (!s.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(s)) return s;
+  return "";
+}
+
 function getPhotos(item) {
-  return item && Array.isArray(item.images) ? item.images.filter(Boolean) : [];
+  if (!item || !Array.isArray(item.images)) return [];
+  return item.images.map(safePhotoSrc).filter(Boolean);
 }
 
 function getFailedSet(id) {
@@ -969,8 +979,9 @@ function matchesBeds(item, target) {
 
 function conciseCardNote(item) {
   const parts = [];
-  if (item.status === "PRICE_DROP" && item.price_drop_amount) {
-    parts.push(`Price drop -$${Number(item.price_drop_amount).toLocaleString()}`);
+  const dropAmt = Number(item.price_drop_amount);
+  if (item.status === "PRICE_DROP" && Number.isFinite(dropAmt) && dropAmt > 0) {
+    parts.push(`Price drop -$${dropAmt.toLocaleString()}`);
   }
   if (item.move_in_date) {
     parts.push(`Avail ${item.move_in_date}`);
@@ -1405,10 +1416,11 @@ function renderCards(forceRebuild = false) {
       : "";
 
     const hasBeds = item.beds !== null && item.beds !== undefined && item.beds !== "";
+    const sqftNum = Number(item.sqft);
     const specs = [
       hasBeds ? `${esc(item.beds)} bd` : null,
       item.baths ? `${esc(item.baths)} ba` : null,
-      item.sqft ? `${Number(item.sqft).toLocaleString()} sf` : null,
+      Number.isFinite(sqftNum) && sqftNum > 0 ? `${sqftNum.toLocaleString()} sf` : null,
     ]
       .filter(Boolean)
       .join(" · ");
@@ -2281,7 +2293,7 @@ function renderDrawer() {
   const specs = [
     hasBeds ? `${esc(item.beds)} bd` : null,
     item.baths ? `${esc(item.baths)} ba` : null,
-    item.sqft ? `${sqftNum.toLocaleString()} sq ft` : null,
+    Number.isFinite(sqftNum) && sqftNum > 0 ? `${sqftNum.toLocaleString()} sq ft` : null,
     item.neighborhood ? esc(item.neighborhood) : null,
     ppsf,
   ]
@@ -2350,6 +2362,7 @@ function renderDrawer() {
       ? item.watchouts.trim()
       : "";
 
+  const scoreNum = Number(item.score);
   const drawerBody = document.getElementById("drawer-body");
   if (!drawerBody) return;
   drawerBody.innerHTML = `
@@ -2359,7 +2372,7 @@ function renderDrawer() {
         <span class="drawer-price">${fmtPrice(item.price)}/mo</span>
         ${dropBadgeHtml}
       </span>
-      <span class="drawer-score">Match ${esc(item.score)}/100</span>
+      <span class="drawer-score">${Number.isFinite(scoreNum) ? `Match ${esc(scoreNum)}/100` : "Match --/100"}</span>
     </div>
     <h2 class="drawer-address">${esc(shortAddress(item.address) || item.title)}</h2>
     <p class="drawer-sub">${specs}</p>
@@ -2536,12 +2549,16 @@ function closeFiltersPopover() {
   const popover = document.getElementById("filters-popover");
   const filtersBtn = document.getElementById("filters-btn");
   if (popover && !popover.classList.contains("hidden")) {
+    const hadFocusInside = popover.contains(document.activeElement);
     popover.classList.add("hidden");
     popover.style.left = "";
     popover.style.right = "";
     popover.style.top = "";
     popover.style.maxHeight = "";
-    if (filtersBtn) filtersBtn.setAttribute("aria-expanded", "false");
+    if (filtersBtn) {
+      filtersBtn.setAttribute("aria-expanded", "false");
+      if (hadFocusInside) filtersBtn.focus();
+    }
     return true;
   }
   return false;
@@ -3234,10 +3251,11 @@ async function boot() {
     );
     state.listingById.clear();
     state.listings = (payload.listings || []).map((item, i) => {
-      const canonicalId = item.dedup_key || item.id || `listing_${i}`;
+      const canonicalId = String(item.dedup_key || item.id || `listing_${i}`).trim() || `listing_${i}`;
       const legacy = Array.isArray(item.legacy_ids) ? [...item.legacy_ids] : [];
-      if (item.id && item.id !== canonicalId && !legacy.includes(item.id)) {
-        legacy.push(item.id);
+      const rawIdStr = item.id !== null && item.id !== undefined ? String(item.id).trim() : "";
+      if (rawIdStr && rawIdStr !== canonicalId && !legacy.includes(rawIdStr)) {
+        legacy.push(rawIdStr);
       }
       const normalized = {
         ...item,

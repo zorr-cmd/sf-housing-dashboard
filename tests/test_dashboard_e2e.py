@@ -1,3 +1,4 @@
+import base64
 import functools
 import http.server
 import json
@@ -5489,6 +5490,86 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(save_btn.get_attribute("aria-pressed"), "false")
         self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
         self.assertIsNone(page.evaluate("() => state.drawerId"))
+        self.assert_clean_runtime()
+
+    def test_18_22_xss_image_schemes_filtered_and_malformed_numbers_no_nan(self):
+        data_png = "data:image/png;base64," + base64.b64encode(TINY_PNG).decode("ascii")
+        payload = {
+            "updated_date": "2026-12-05",
+            "listings": [
+                {
+                    "id": "xss-nan-guard",
+                    "score": "oops",
+                    "status": "PRICE_DROP",
+                    "price_drop_amount": "bad",
+                    "sqft": "TBD",
+                    "title": "Sanitized Listing",
+                    "address": "415 Steiner St, San Francisco, CA 94117",
+                    "neighborhood": "Lower Haight",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4150,
+                    "beds": 2,
+                    "baths": 1,
+                    "lat": 37.772,
+                    "lng": -122.432,
+                    "images": [
+                        "javascript:alert(1)",
+                        "java\tscript:alert(2)",
+                        "data:image/svg+xml;base64,PHN2Zz4=",
+                        "//evil.example.com/leak.jpg",
+                        "   ",
+                        data_png,
+                    ],
+                    "urls": [{"label": "Craigslist", "url": "https://sfbay.craigslist.org/xss.html"}],
+                }
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        card = page.locator(".card[data-id='xss-nan-guard']")
+        self.assertEqual(card.count(), 1)
+        imgs = card.locator("img")
+        self.assertEqual(imgs.count(), 1)
+        self.assertEqual(imgs.first.get_attribute("src"), data_png)
+
+        card_text = card.inner_text()
+        self.assertNotIn("NaN", card_text)
+        self.assertNotIn(" sf", card_text)
+
+        card.click()
+        drawer_text = page.locator("#detail-drawer").inner_text()
+        self.assertNotIn("NaN", drawer_text)
+        self.assertNotIn("sq ft", drawer_text)
+        self.assertIn("Match --/100", drawer_text)
+        self.assertEqual(page.locator("#drawer-body .gallery-strip img").count(), 0)
+        self.assertEqual(page.locator("#drawer-main-img").get_attribute("src"), data_png)
+        self.assert_clean_runtime()
+
+    def test_18_23_filters_popover_focus_restores_on_escape_and_done_without_stealing_outside_click(self):
+        page = self.new_page()
+        filters_btn = page.locator("#filters-btn")
+        popover = page.locator("#filters-popover")
+
+        # 1. Close via #close-filters-btn while focus is inside -> restores focus to #filters-btn
+        filters_btn.click()
+        self.assertFalse(popover.evaluate("el => el.classList.contains('hidden')"))
+        done_btn = page.locator("#close-filters-btn")
+        done_btn.click()
+        self.assertTrue(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "filters-btn")
+
+        # 2. Close via Escape while focus is inside -> restores focus to #filters-btn
+        filters_btn.click()
+        page.locator("#tier-select").focus()
+        page.keyboard.press("Escape")
+        self.assertTrue(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "filters-btn")
+
+        # 3. Click outside on another control -> closes popover WITHOUT stealing focus back to #filters-btn
+        filters_btn.click()
+        page.locator("#search-input").focus()
+        page.locator("#map").click(position={"x": 20, "y": 20})
+        self.assertTrue(popover.evaluate("el => el.classList.contains('hidden')"))
+        self.assertNotEqual(page.evaluate("() => document.activeElement?.id"), "filters-btn")
         self.assert_clean_runtime()
 
 
