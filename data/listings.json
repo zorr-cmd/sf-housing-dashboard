@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T11:30:53.760586+00:00",
+  "updated_at": "2026-12-05T11:43:09.877498+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -8678,7 +8678,7 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "laundry": "In-unit W/D",
       "image": "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/11/26/c9f69f8b-7d36-4008-ac66-b7fde7386f06.jpg"
     },
@@ -17836,7 +17836,7 @@
       "score": 48,
       "rank": 197,
       "url": "https://www.mlslistings.com/property/sf426178737/970-duncan-st-304f-san-francisco-ca-94131/18100386",
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "legacy_ids": [
         "url:https://redfin.com/CA/San-Francisco/970-Duncan-St-94131/unit-304F/home/1793812",
         "url:https://mlslistings.com/property/sf426178737/970-duncan-st-304f-san-francisco-ca-94131/18100386"
