@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T11:43:09.877498+00:00",
+  "updated_at": "2026-12-05T11:59:04.872620+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -14009,6 +14009,111 @@
       "watchouts": "Verify live status (WAF/rate-limit prevented automated probe)."
     },
     {
+      "status": "ALREADY_SEEN",
+      "price_drop_amount": null,
+      "title": "Twin Peaks Panoramic Skyline-View 700 sf 1BR w/ Private Deck, Fireplace & Gas Range",
+      "address": "137 Crown Ct #8, San Francisco, CA 94114",
+      "neighborhood": "Twin Peaks",
+      "neighborhood_tier": "Tier 3",
+      "price": 4700,
+      "all_in_note": "$4,700/mo; water & garbage included; optional parking $300/mo; $28 app fee; no pets",
+      "beds": 1,
+      "baths": 1,
+      "sqft": 700,
+      "move_in_date": "Now",
+      "laundry": "Laundry on-site",
+      "rent_control": "Yes (built 1951 - pre-1979 SF Rent Ordinance)",
+      "parking": "Optional garage/assigned parking $300/mo",
+      "wfh_fit": "Light-filled 700 sf layout with explicit space for dining and a home office facing panoramic downtown SF & Bay views",
+      "light_and_character": "Large picture windows with sweeping downtown SF & Bay skyline views, private outdoor view deck, wood flooring, cozy fireplace, stainless kitchen with gas range",
+      "why_ranked_here": "Standout hillside 1BR with private panoramic skyline deck, picture windows, wood floors, fireplace, gas range, and water/garbage included (direct HP Property Management listing)",
+      "watchouts": "Steep Twin Peaks hillside location (farther from flat core-neighborhood walkability); no pets allowed; verify on-site laundry availability | Hunter Peyton, Inc. (#02072041) shows DRE expiration 10/23/26 pending renewal alongside 1-star Birdeye/Google complaints over after-hours responsiveness and utility shutoffs.",
+      "source": "HP Property Management",
+      "urls": [
+        {
+          "source": "HP Property Management",
+          "url": "https://hppm.appfolio.com/listings/detail/db8f8356-229a-4041-b948-f681b83d6952"
+        },
+        {
+          "source": "Trulia SF",
+          "url": "https://www.trulia.com/home/130-graystone-terrace-137-crown-ct-8-san-francisco-ca-94114-466662204"
+        },
+        {
+          "source": "ShowMeTheRent San Francisco Portal",
+          "url": "https://www.showmetherent.com/listing/details/130-Graystone-Terrace-137-Crown-Ct-8-San-Francisco-CA-94114/0f4c0b4e-ada6-11ed-87de-02f40adbe32b-414c02e8-c5eb-11f1-9086-06817f19b929"
+        },
+        {
+          "source": "Redfin",
+          "url": "https://www.redfin.com/CA/San-Francisco/130-Graystone-Ter-94114/unit-137/home/206212684"
+        },
+        {
+          "source": "Zumper",
+          "url": "https://www.zumper.com/listings/30141830p/1-bedroom-castro-san-francisco-ca"
+        }
+      ],
+      "dedup_key": "addr:137 crown ct #8",
+      "images": [
+        "https://images.cdn.appfolio.com/hppm/images/bf0f35f8-ee1e-4a8d-8da6-3112f49a1383/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/84a24bc7-5565-45a5-9515-1aac791f4030/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/2d5550b4-95fa-4297-b7fe-65bf1e24a4d7/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/1cc3513d-f611-4072-b59b-b6f5f4e4cceb/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/cf884f23-f1a8-4cce-a617-c129124edb59/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/409f673c-1c8f-4c5d-9560-1663fac3e0c5/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/3450b422-c97d-4f9f-be7f-662e2573657d/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/78edc791-880b-4002-bd74-5ae47c1c9301/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/53b51b60-a328-492d-a03a-0859de7d0a9b/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/c0b2eeb6-d9d5-45b5-9e22-e53fcdcbed57/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/91898d15-2adf-4410-8e2b-89adedb74ee4/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/af131987-8124-42a1-b12c-2f24c244b0f8/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/933bd229-9fa7-48ec-b42d-adf3c2989384/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/b4ebf5b4-ee74-4ea9-84ee-dbbf9e5a8374/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/0ef1f7e2-23d0-49ff-a36c-0591a02a9d4e/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/e3660490-b66f-4155-b77e-2a144f56f439/large.png",
+        "https://images.cdn.appfolio.com/hppm/images/178ad079-4329-4efd-b3a1-32a0fb36c202/large.png"
+      ],
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-04",
+      "is_new_today": false,
+      "lat": 37.757701,
+      "lng": -122.446996,
+      "score": 61,
+      "rank": 155,
+      "url": "https://hppm.appfolio.com/listings/detail/db8f8356-229a-4041-b948-f681b83d6952",
+      "liveness_status": "ACTIVE",
+      "legacy_ids": [
+        "url:https://hppm.appfolio.com/listings/detail/db8f8356-229a-4041-b948-f681b83d6952",
+        "url:https://zumper.com/listings/30141830p/1-bedroom-castro-san-francisco-ca",
+        "url:https://trulia.com/home/130-graystone-terrace-137-crown-ct-8-san-francisco-ca-94114-466662204",
+        "url:https://showmetherent.com/listing/details/130-Graystone-Terrace-137-Crown-Ct-8-San-Francisco-CA-94114/0f4c0b4e-ada6-11ed-87de-02f40adbe32b-414c02e8-c5eb-11f1-9086-06817f19b929",
+        "url:https://redfin.com/CA/San-Francisco/130-Graystone-Ter-94114/unit-137/home/206212684"
+      ],
+      "id": "addr:137 crown ct #8",
+      "sources": [
+        "HP Property Management"
+      ],
+      "score_breakdown": {
+        "neighborhood": 8,
+        "neighborhood_base": 4,
+        "neighborhood_tier": "tier3",
+        "spatial_bonus": 4,
+        "price": 16,
+        "character_era_light": 20.0,
+        "pre_1979": true,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 8.0,
+        "provenance": 7,
+        "known_sqft_bonus": 2,
+        "photo_count": 17,
+        "raw_score": 61.0,
+        "final_score": 61
+      },
+      "image_url": "https://images.cdn.appfolio.com/hppm/images/bf0f35f8-ee1e-4a8d-8da6-3112f49a1383/large.png",
+      "image": "https://images.cdn.appfolio.com/hppm/images/bf0f35f8-ee1e-4a8d-8da6-3112f49a1383/large.png",
+      "year_built": 1951
+    },
+    {
       "source": "ApartmentList",
       "source_id": "al_574_castro_street",
       "title": "574 Castro Street",
@@ -14081,7 +14186,7 @@
       "summary": "574 Castro Street, San Francisco, CA 94114 (Castro) | $5000/mo (12m) | 2bd/1ba",
       "year_built": 1900,
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
-      "rank": 155,
+      "rank": 156,
       "urls": [
         {
           "source": "ApartmentList",
@@ -14160,7 +14265,7 @@
       "lat": 37.766502,
       "lng": -122.429865,
       "score": 61,
-      "rank": 156,
+      "rank": 157,
       "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market#unit-503",
       "liveness_status": "ACTIVE",
       "id": "addr:2175 market st #503",
@@ -14240,7 +14345,7 @@
       "first_seen": "2026-12-03",
       "neighborhood_tier": "Tier 1",
       "score": 61,
-      "rank": 157,
+      "rank": 158,
       "price_drop_amount": null,
       "last_seen": "2026-12-04",
       "is_new_today": false,
@@ -14341,7 +14446,7 @@
         "final_score": 60
       },
       "image_url": "https://img.zumpercdn.com/940089945/1280x960",
-      "rank": 158,
+      "rank": 159,
       "liveness_status": "UNKNOWN_WAF",
       "image": "https://img.zumpercdn.com/940089945/1280x960"
     },
@@ -14409,7 +14514,7 @@
       "id": "addr:743a elizabeth st",
       "is_new": true,
       "summary": "743A Elizabeth St #743A, San Francisco, CA 94114 | $4200/mo | 1bd/1ba | 550 sqft",
-      "rank": 159,
+      "rank": 160,
       "neighborhood": "Noe Valley",
       "neighborhood_tier": "Tier 2",
       "urls": [
@@ -14504,7 +14609,7 @@
       "lat": 37.773723,
       "lng": -122.418134,
       "score": 60,
-      "rank": 160,
+      "rank": 161,
       "url": "https://www.relatedrentals.com/apartment-rentals/san-francisco/van-mission/fifteen-fifty/1-bedroom-1-bath-44068",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
@@ -14591,7 +14696,7 @@
       "lat": 37.782618,
       "lng": -122.433318,
       "score": 60,
-      "rank": 161,
+      "rank": 162,
       "adjusted_all_in_rent": 5237,
       "url": "https://sightmap.com/embed/gow3ok11w2m?unit=11702862",
       "liveness_status": "ACTIVE",
@@ -14691,7 +14796,7 @@
       "summary": "1310 Fulton Street #307, San Francisco, CA 94117 (Alamo Square / NOPA) | $3350/mo (12m) | 1bd/1ba",
       "year_built": 1989,
       "rent_control": "No (built 1989 - post-1979 Costa-Hawkins)",
-      "rank": 162,
+      "rank": 163,
       "urls": [
         {
           "source": "ApartmentList",
@@ -14760,7 +14865,7 @@
       "lat": 37.743877,
       "lng": -122.421587,
       "score": 58,
-      "rank": 163,
+      "rank": 164,
       "url": "https://www.zumper.com/listings/17400749p/2-bedroom-bernal-heights-san-francisco-ca",
       "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
@@ -14846,7 +14951,7 @@
       "lat": 37.76676,
       "lng": -122.420495,
       "score": 58,
-      "rank": 164,
+      "rank": 165,
       "url": "https://www.greystar.com/vara-apartments-san-francisco-ca/p_14994?unit=3200186",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
@@ -14954,7 +15059,7 @@
         "raw_score": 58.0,
         "final_score": 58
       },
-      "rank": 165,
+      "rank": 166,
       "eas_nhood": "Lone Mountain/USF",
       "id": "addr:22 terra vista ave",
       "first_seen": "2026-12-03",
@@ -15004,7 +15109,7 @@
       "rent_control": "Yes (built 1964 - pre-1979 SF Rent Ordinance)",
       "neighborhood_tier": "Tier 2",
       "score": 58,
-      "rank": 166,
+      "rank": 167,
       "price_drop_amount": null,
       "eas_nhood": "Western Addition",
       "legacy_ids": [
@@ -15099,7 +15204,7 @@
       "id": "addr:45 ord ct",
       "is_new": true,
       "summary": "For more information and a tour, please give us a call at OMarshall, Inc. 650.873.6844 45 Ord Court San Francisco, CA 94114 Welcome to this cozy and quaint rental property situated in the heart of San Francisco! This inviting 1-bedroom home features a spacious layout with a large bonus room that offers versatile space for your needs. The single bathroom is designed for comfort, complete ...",
-      "rank": 167,
+      "rank": 168,
       "watchouts": "Omarshall, Inc. (#02066937) maintains A+ BBB standing, but DO Anne Elizabeth Oliva (#00980260) had her broker license revoked July 2018 (H-12043 SF) for trust-fund handling violations before Dec 2022 reinstatement.",
       "urls": [
         {
@@ -15189,7 +15294,7 @@
       "dedup_key": "addr:670 8th ave #4",
       "lat": 37.779859,
       "lng": -122.46399,
-      "rank": 168,
+      "rank": 169,
       "price_drop_amount": null,
       "legacy_ids": [
         "addr:670 8th ave",
@@ -15301,7 +15406,7 @@
         "raw_score": 57.0,
         "final_score": 57
       },
-      "rank": 169,
+      "rank": 170,
       "neighborhood_tier": "Tier 1",
       "price_drop_amount": null,
       "legacy_ids": [
@@ -15380,7 +15485,7 @@
       "summary": "1700 California St, San Francisco, CA 94109 | Pacific Heights | $3525/mo | 1bd/1.0ba | feed=yardi | 1 Bedroom - Plan 10",
       "year_built": 1987,
       "rent_control": "No (built 1987 - post-1979 Costa-Hawkins)",
-      "rank": 170,
+      "rank": 171,
       "urls": [
         {
           "source": "Zumper",
@@ -15463,7 +15568,7 @@
         "raw_score": 56.0,
         "final_score": 56
       },
-      "rank": 171,
+      "rank": 172,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://jwavro.com/rentals/3309096/san-francisco-2br-harrison",
@@ -15553,7 +15658,7 @@
       "summary": "Rental term: yearly | Address: 44 Woodward St.#1 Neighborhood: Mission City: San Francisco 2 BR 2 BA Style: Condo Parking: Included Lease Term: 1 year/1 month security deposit Located near Valencia Street, this bottom floor unit in a three unit building is in one of the Mission\u2019s hottest locations. Enjoy all that San Francisco has to offer and the vibrant Mission at your doorstep. BART, Muni, tech shuttles, and freeways are all very accessible. Close to shops, parks, restaurants, and coffee shops, the location has a Walk Score of 97, a Transit Score of 100, and a Bike Score of 98. Now you can truly have it all in one of San Francisco s most dynamic and vibrant locations. Cats & Dogs are negotiable. Home Features: 2 BR, 2.5 bathroom Open floor plan allows for flexible living Living area fea",
       "year_built": 2018,
       "rent_control": "No (built 2018 - post-1979 Costa-Hawkins)",
-      "rank": 172,
+      "rank": 173,
       "neighborhood": "Mission",
       "neighborhood_tier": "Tier 1",
       "urls": [
@@ -15642,7 +15747,7 @@
       "lat": 37.76676,
       "lng": -122.420495,
       "score": 56,
-      "rank": 173,
+      "rank": 174,
       "url": "https://www.greystar.com/vara-apartments-san-francisco-ca/p_14994?unit=319",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
@@ -15743,7 +15848,7 @@
       "id": "addr:285 30th st #a",
       "is_new": true,
       "summary": "285 30th St Unit A, San Francisco, CA 94131 | $4750/mo | 2bd/1.0ba | 790 sqft | feed=AVAIL | Open House this Sunday 11/22 from 11-11:30am PST. Enjoy classic San Francisco living in the heart of Noe Valley, one of the city's most sought-after neighborhoods. This 2-bedroom, 1-bath rental puts...",
-      "rank": 174,
+      "rank": 175,
       "neighborhood_tier": "Tier 3",
       "urls": [
         {
@@ -15839,7 +15944,7 @@
       "id": "addr:1347 minna st",
       "is_new": true,
       "summary": "1347 Minna Street, San Francisco, CA 94103 (Mission District) | $5495/mo (12m) | 2bd/2ba",
-      "rank": 175,
+      "rank": 176,
       "urls": [
         {
           "source": "ApartmentList",
@@ -15918,7 +16023,7 @@
         "https://photos.zillowstatic.com/fp/ed38925d9b1a67151cbcb8b4eda3cd40-cc_ft_1536.jpg",
         "https://ssl.cdn-redfin.com/photo/rent/fd14d689-7e71-470c-808d-380c96d60c0e/bigphoto/0_1.jpg"
       ],
-      "rank": 176,
+      "rank": 177,
       "price_drop_amount": null,
       "dedup_key": "addr:2950 fulton st #7",
       "id": "addr:2950 fulton st #7",
@@ -16018,7 +16123,7 @@
         "https://img.zumpercdn.com/932838189/1280x960",
         "https://img.zumpercdn.com/932838190/1280x960"
       ],
-      "rank": 177,
+      "rank": 178,
       "adjusted_all_in_rent": 4220,
       "price_drop_amount": null,
       "dedup_key": "addr:310 6th ave #25",
@@ -16100,7 +16205,7 @@
       "lat": 37.785187,
       "lng": -122.460547,
       "score": 53,
-      "rank": 178,
+      "rank": 179,
       "url": "https://www.trulia.com/home/195-2nd-ave-6-san-francisco-ca-94118-466641406",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
@@ -16128,110 +16233,6 @@
       },
       "image_url": "https://photos.zillowstatic.com/fp/e3c3b9c3c097b6789b14835bf450cffa-cc_ft_1536.jpg",
       "image": "https://photos.zillowstatic.com/fp/e3c3b9c3c097b6789b14835bf450cffa-cc_ft_1536.jpg"
-    },
-    {
-      "status": "ALREADY_SEEN",
-      "price_drop_amount": null,
-      "title": "Twin Peaks Panoramic Skyline-View 700 sf 1BR w/ Private Deck, Fireplace & Gas Range",
-      "address": "137 Crown Ct #8, San Francisco, CA 94114",
-      "neighborhood": "Twin Peaks",
-      "neighborhood_tier": "Tier 3",
-      "price": 4700,
-      "all_in_note": "$4,700/mo; water & garbage included; optional parking $300/mo; $28 app fee; no pets",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 700,
-      "move_in_date": "Now",
-      "laundry": "Laundry on-site",
-      "rent_control": "Likely Yes (verify building year built at 130 Graystone Ter / 137 Crown Ct)",
-      "parking": "Optional garage/assigned parking $300/mo",
-      "wfh_fit": "Light-filled 700 sf layout with explicit space for dining and a home office facing panoramic downtown SF & Bay views",
-      "light_and_character": "Large picture windows with sweeping downtown SF & Bay skyline views, private outdoor view deck, wood flooring, cozy fireplace, stainless kitchen with gas range",
-      "why_ranked_here": "Standout hillside 1BR with private panoramic skyline deck, picture windows, wood floors, fireplace, gas range, and water/garbage included (direct HP Property Management listing)",
-      "watchouts": "Steep Twin Peaks hillside location (farther from flat core-neighborhood walkability); no pets allowed; verify on-site laundry availability | Hunter Peyton, Inc. (#02072041) shows DRE expiration 10/23/26 pending renewal alongside 1-star Birdeye/Google complaints over after-hours responsiveness and utility shutoffs.",
-      "source": "HP Property Management",
-      "urls": [
-        {
-          "source": "HP Property Management",
-          "url": "https://hppm.appfolio.com/listings/detail/db8f8356-229a-4041-b948-f681b83d6952"
-        },
-        {
-          "source": "Trulia SF",
-          "url": "https://www.trulia.com/home/130-graystone-terrace-137-crown-ct-8-san-francisco-ca-94114-466662204"
-        },
-        {
-          "source": "ShowMeTheRent San Francisco Portal",
-          "url": "https://www.showmetherent.com/listing/details/130-Graystone-Terrace-137-Crown-Ct-8-San-Francisco-CA-94114/0f4c0b4e-ada6-11ed-87de-02f40adbe32b-414c02e8-c5eb-11f1-9086-06817f19b929"
-        },
-        {
-          "source": "Redfin",
-          "url": "https://www.redfin.com/CA/San-Francisco/130-Graystone-Ter-94114/unit-137/home/206212684"
-        },
-        {
-          "source": "Zumper",
-          "url": "https://www.zumper.com/listings/30141830p/1-bedroom-castro-san-francisco-ca"
-        }
-      ],
-      "dedup_key": "addr:137 crown ct #8",
-      "images": [
-        "https://images.cdn.appfolio.com/hppm/images/bf0f35f8-ee1e-4a8d-8da6-3112f49a1383/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/84a24bc7-5565-45a5-9515-1aac791f4030/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/2d5550b4-95fa-4297-b7fe-65bf1e24a4d7/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/1cc3513d-f611-4072-b59b-b6f5f4e4cceb/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/cf884f23-f1a8-4cce-a617-c129124edb59/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/409f673c-1c8f-4c5d-9560-1663fac3e0c5/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/3450b422-c97d-4f9f-be7f-662e2573657d/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/78edc791-880b-4002-bd74-5ae47c1c9301/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/53b51b60-a328-492d-a03a-0859de7d0a9b/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/c0b2eeb6-d9d5-45b5-9e22-e53fcdcbed57/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/91898d15-2adf-4410-8e2b-89adedb74ee4/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/af131987-8124-42a1-b12c-2f24c244b0f8/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/933bd229-9fa7-48ec-b42d-adf3c2989384/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/b4ebf5b4-ee74-4ea9-84ee-dbbf9e5a8374/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/0ef1f7e2-23d0-49ff-a36c-0591a02a9d4e/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/e3660490-b66f-4155-b77e-2a144f56f439/large.png",
-        "https://images.cdn.appfolio.com/hppm/images/178ad079-4329-4efd-b3a1-32a0fb36c202/large.png"
-      ],
-      "first_seen": "2026-12-02",
-      "last_seen": "2026-12-04",
-      "is_new_today": false,
-      "lat": 37.757701,
-      "lng": -122.446996,
-      "score": 53,
-      "rank": 179,
-      "url": "https://hppm.appfolio.com/listings/detail/db8f8356-229a-4041-b948-f681b83d6952",
-      "liveness_status": "ACTIVE",
-      "legacy_ids": [
-        "url:https://hppm.appfolio.com/listings/detail/db8f8356-229a-4041-b948-f681b83d6952",
-        "url:https://zumper.com/listings/30141830p/1-bedroom-castro-san-francisco-ca",
-        "url:https://trulia.com/home/130-graystone-terrace-137-crown-ct-8-san-francisco-ca-94114-466662204",
-        "url:https://showmetherent.com/listing/details/130-Graystone-Terrace-137-Crown-Ct-8-San-Francisco-CA-94114/0f4c0b4e-ada6-11ed-87de-02f40adbe32b-414c02e8-c5eb-11f1-9086-06817f19b929",
-        "url:https://redfin.com/CA/San-Francisco/130-Graystone-Ter-94114/unit-137/home/206212684"
-      ],
-      "id": "addr:137 crown ct #8",
-      "sources": [
-        "HP Property Management"
-      ],
-      "score_breakdown": {
-        "neighborhood": 8,
-        "neighborhood_base": 4,
-        "neighborhood_tier": "tier3",
-        "spatial_bonus": 4,
-        "price": 16,
-        "character_era_light": 12.0,
-        "pre_1979": false,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
-        "boutique_loft": false,
-        "livability": 8.0,
-        "provenance": 7,
-        "known_sqft_bonus": 2,
-        "photo_count": 17,
-        "raw_score": 53.0,
-        "final_score": 53
-      },
-      "image_url": "https://images.cdn.appfolio.com/hppm/images/bf0f35f8-ee1e-4a8d-8da6-3112f49a1383/large.png",
-      "image": "https://images.cdn.appfolio.com/hppm/images/bf0f35f8-ee1e-4a8d-8da6-3112f49a1383/large.png"
     },
     {
       "id": "addr:181 sanchez st",
