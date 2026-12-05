@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T08:33:38.377860+00:00",
+  "updated_at": "2026-12-05T09:02:59.342715+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -419,9 +419,7 @@
       "adjusted_all_in_rent": 4865,
       "legacy_ids": [
         "url:https://rentbt.com/listing/950-franklin-street-unit-76",
-        "addr:950 franklin st",
         "url:https://craigslist.org/view/d/san-francisco-updated-top-floor-1br-1ba/ihqrPF3r2AG16fEZBPmi6H",
-        "url:https://craigslist.org/view/d/san-francisco-updated-bright-1br-1ba/erp49S4GsRTChiCcnvf2pz",
         "url:https://craigslist.org/view/d/san-francisco-very-spacious-bright-1br/rp2Xuui8MH1mvkiRgw1v4h"
       ],
       "eas_nhood": "Western Addition",
@@ -755,8 +753,7 @@
       "eas_nhood": "Hayes Valley",
       "legacy_ids": [
         "addr:410 pierce st",
-        "url:https://craigslist.org/view/d/san-francisco-spacious-bedroom-near/1mFUSNLhZEqLUP9xNzS5BS",
-        "url:https://rentable.co/san-francisco-ca/410-pierce-street"
+        "url:https://craigslist.org/view/d/san-francisco-spacious-bedroom-near/1mFUSNLhZEqLUP9xNzS5BS"
       ],
       "id": "addr:410 pierce st #4",
       "first_seen": "2026-12-03",
@@ -1928,7 +1925,6 @@
       "adjusted_all_in_rent": 5445,
       "legacy_ids": [
         "url:https://rentbt.com/listing/500-stanyan-street-unit-306",
-        "addr:500 stanyan st",
         "url:https://irisrents.com/apartments/7596"
       ],
       "eas_nhood": "Lone Mountain/USF",
@@ -2940,8 +2936,7 @@
         "url:https://irisrents.com/apartments/7703",
         "url:https://trulia.com/home/2110-market-st-506-san-francisco-ca-94114-466641591",
         "url:https://rentler.com/places-for-rent/ca/san-francisco/2110-market-st/13971967",
-        "url:https://rentduck.com/2110-market-st-san-francisco-ca/residential/multi-family/for-lease/251582",
-        "addr:2110 market st"
+        "url:https://rentduck.com/2110-market-st-san-francisco-ca/residential/multi-family/for-lease/251582"
       ],
       "liveness_status": "ACTIVE",
       "url": "https://www.rentalsinc.com/listings/2110-market-st-506-san-francisco-0229d000b5",
@@ -4720,9 +4715,6 @@
       "rank": 49,
       "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market#unit-604",
       "liveness_status": "ACTIVE",
-      "legacy_ids": [
-        "url:https://rentable.co/san-francisco-ca/2175-market"
-      ],
       "id": "addr:2175 market st #604",
       "year_built": 2015,
       "score_breakdown": {
@@ -5234,8 +5226,7 @@
       "eas_nhood": "Hayes Valley",
       "legacy_ids": [
         "addr:870 oak st",
-        "url:https://craigslist.org/view/d/san-francisco-upgraded-apartment/iiq7nMBzafkmUAW4xe5trb",
-        "url:https://rentable.co/san-francisco-ca/870-oak-st"
+        "url:https://craigslist.org/view/d/san-francisco-upgraded-apartment/iiq7nMBzafkmUAW4xe5trb"
       ],
       "id": "addr:870 oak st #8",
       "first_seen": "2026-12-03",
@@ -5946,7 +5937,6 @@
       "legacy_ids": [
         "url:https://twobliving.appfolio.com/listings/detail/4db3ebdf-4c68-4bfe-b19c-2d09b2846d84",
         "url:https://redfin.com/CA/San-Francisco/295-Buchanan-St-94102/unit-105/apartment/200187278",
-        "url:https://rentable.co/san-francisco-ca/295-buchanan-st",
         "addr:295 buchanan st"
       ],
       "eas_nhood": "Hayes Valley",
@@ -6043,7 +6033,6 @@
       "legacy_ids": [
         "addr:1690 broadway st #512",
         "url:https://rentbt.com/listing/1690-broadway-street-unit-512",
-        "addr:1690 broadway",
         "url:https://irisrents.com/apartments/6628"
       ],
       "eas_nhood": "Pacific Heights",
@@ -6227,9 +6216,6 @@
       "rank": 65,
       "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market#unit-104",
       "liveness_status": "ACTIVE",
-      "legacy_ids": [
-        "addr:2175 market st"
-      ],
       "id": "addr:2175 market st #104",
       "sources": [
         "ApartmentList",
@@ -6786,8 +6772,7 @@
       "liveness_status": "ACTIVE",
       "legacy_ids": [
         "url:https://rentbt.com/listing/1690-broadway-street-unit-303",
-        "url:https://irisrents.com/apartments/6840",
-        "addr:1690 broadway"
+        "url:https://irisrents.com/apartments/6840"
       ],
       "id": "addr:1690 broadway #303",
       "status_updated": "2026-12-04",
@@ -7251,9 +7236,6 @@
       ],
       "price_drop_amount": null,
       "eas_nhood": "Mission",
-      "legacy_ids": [
-        "url:https://apartmentlist.com/ca/san-francisco/615-guerrero-street"
-      ],
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "is_new_today": false,
@@ -8264,7 +8246,6 @@
         "url:https://dwellsy.com/details/5721383",
         "url:https://redfin.com/CA/San-Francisco/1230-Clayton-St-94114/unit-7/apartment/194941428",
         "url:https://rentler.com/places-for-rent/ca/san-francisco/1230-clayton-street/13618753",
-        "addr:1230 clayton st",
         "url:https://redfin.com/CA/San-Francisco/1230-Clayton-St-94114/unit-7/apartment/194941428?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1zYXZlZF9zZWFyY2gmdD1hZGRyZXNzJmVtYWlsX2lkPTEwNTk3ODQ2OV8xNzk2MjY0MDIzXzE1JnNhdmVkX3NlYXJjaF9pZD0zZjA5YzYxMi0xNmJkLTRlYjYtOWQ2MS0xN2YxODIyYTIzZjQmej0w"
       ],
       "dedup_key": "addr:1230 clayton st #7",
@@ -8340,9 +8321,6 @@
       "rank": 88,
       "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market#unit-509",
       "liveness_status": "ACTIVE",
-      "legacy_ids": [
-        "url:https://rentable.co/san-francisco-ca/2175-market"
-      ],
       "id": "addr:2175 market st #509",
       "status_updated": "2026-12-04",
       "sources": [
@@ -9210,8 +9188,7 @@
       "eas_nhood": "Pacific Heights",
       "legacy_ids": [
         "url:https://irisrents.com/apartments/6631",
-        "url:https://rentbt.com/listing/2055-sacramento-street-unit-404",
-        "addr:2055 sacramento st"
+        "url:https://rentbt.com/listing/2055-sacramento-street-unit-404"
       ],
       "last_seen": "2026-12-04",
       "rank": 98,
@@ -9243,7 +9220,6 @@
       "dedup_key": "addr:500 stanyan st #101",
       "legacy_ids": [
         "url:https://rentbt.com/listing/500-stanyan-street-unit-101",
-        "addr:500 stanyan st",
         "url:https://irisrents.com/apartments/7933"
       ],
       "address": "500 stanyan st #101",
@@ -9677,9 +9653,6 @@
       ],
       "price_drop_amount": null,
       "eas_nhood": "Hayes Valley",
-      "legacy_ids": [
-        "url:https://apartmentlist.com/ca/san-francisco/1430-hayes-street"
-      ],
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "is_new_today": false,
@@ -9765,9 +9738,6 @@
       "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/44bf72fd565b34138aebb2e9705691b1.jpg",
       "why_ranked_here": "$2,950/mo 1BR/1BA in Tier 1 Pacific Heights with verified rent control and below-target monthly rent.",
       "status": "ALREADY_SEEN",
-      "legacy_ids": [
-        "url:https://apartmentlist.com/ca/san-francisco/1701-vallejo-street--1"
-      ],
       "liveness_status": "ACTIVE"
     },
     {
@@ -10288,17 +10258,12 @@
       "lng": -122.446173,
       "legacy_ids": [
         "url:https://cybus.appfolio.com/listings/detail/10ebd29b-9602-492d-8307-df5f3fddbfb9",
-        "url:https://cybus.appfolio.com/listings/detail/57d1ddef-74aa-4c31-8c26-4df513b184f1",
-        "addr:1230 clayton st",
         "url:https://dwellsy.com/details/15893461",
         "url:https://redfin.com/CA/San-Francisco/1230-Clayton-St-94114/unit-4/apartment/194800007?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1zYXZlZF9zZWFyY2gmdD1hZGRyZXNzJmVtYWlsX2lkPTEwNTk3ODQ2OV8xNzk2MjY0MDIzXzE1JnNhdmVkX3NlYXJjaF9pZD0zZjA5YzYxMi0xNmJkLTRlYjYtOWQ2MS0xN2YxODIyYTIzZjQmej0w",
         "url:https://realtor.com/rentals/details/1230-Clayton-St_San-Francisco_CA_94114_M16088-99093?cid=eml__1946%3A6a25b9ac9f46141cbb88eb02%3Arm202612031400_Alerts_Renter_Daily_SavedSearch_alertDailyRenterNewListings&deeplinkIdentityId=0b12f0ea-0c9a-4580-b3b2-c5be5c562416",
-        "url:https://dwellsy.com/details/5721383",
         "url:https://rentler.com/places-for-rent/ca/san-francisco/1230-clayton-street/14042422",
-        "url:https://rentler.com/places-for-rent/ca/san-francisco/1230-clayton-street/13618753",
         "url:https://redfin.com/CA/San-Francisco/1230-Clayton-St-94114/unit-4/apartment/194800007",
         "url:https://showmetherent.com/listing/details/1230-Clayton-Street-San-Francisco-CA-94114/0a4e488c-ef7f-11e9-95ce-1866da72af90",
-        "url:https://rentable.co/san-francisco-ca/1230-clayton-st",
         "url:https://realtor.com/rentals/details/1230-Clayton-St_San-Francisco_CA_94114_M16088-99093"
       ],
       "liveness_status": "ACTIVE",
@@ -11357,9 +11322,6 @@
       "rank": 123,
       "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market#unit-205",
       "liveness_status": "ACTIVE",
-      "legacy_ids": [
-        "url:https://rentable.co/san-francisco-ca/2175-market"
-      ],
       "id": "addr:2175 market st #205",
       "year_built": 2015,
       "score_breakdown": {
@@ -11694,12 +11656,8 @@
         "Rent.com SF",
         "IRIS Rents (Brick + Timber)"
       ],
-      "url": "https://rentbt.com/listing/2055-sacramento-street-unit-404/",
+      "url": "https://www.irisrents.com/apartments/6633",
       "urls": [
-        {
-          "source": "Brick + Timber",
-          "url": "https://rentbt.com/listing/2055-sacramento-street-unit-404/"
-        },
         {
           "source": "IRIS Rents (Brick + Timber)",
           "url": "https://www.irisrents.com/apartments/6633"
@@ -11748,9 +11706,7 @@
       "eas_nhood": "Pacific Heights",
       "legacy_ids": [
         "url:https://irisrents.com/apartments/6633",
-        "addr:2055 sacramento st",
-        "url:https://rentbt.com/listing/2055-sacramento-street-unit-805",
-        "url:https://rentbt.com/listing/2055-sacramento-street-unit-404"
+        "url:https://rentbt.com/listing/2055-sacramento-street-unit-805"
       ],
       "last_seen": "2026-12-04",
       "is_new_today": false,
@@ -13214,9 +13170,6 @@
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
       "year_built": 1900,
       "status": "ALREADY_SEEN",
-      "legacy_ids": [
-        "url:https://apartmentlist.com/ca/san-francisco/1635-pierce-street--1"
-      ],
       "liveness_status": "ACTIVE"
     },
     {
@@ -14223,9 +14176,6 @@
       "rank": 156,
       "url": "https://www.apartmentlist.com/ca/san-francisco/2175-market#unit-503",
       "liveness_status": "ACTIVE",
-      "legacy_ids": [
-        "url:https://rentable.co/san-francisco-ca/2175-market"
-      ],
       "id": "addr:2175 market st #503",
       "year_built": 2015,
       "score_breakdown": {
@@ -14769,9 +14719,6 @@
       "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/6a3759a24dc4628f3b195fbe0cb9c8e0.jpg",
       "why_ranked_here": "$3,350/mo 1BR/1BA in Tier 1 Alamo Square / NOPA with below-target monthly rent, offset by non-rent-controlled status.",
       "status": "ALREADY_SEEN",
-      "legacy_ids": [
-        "url:https://apartmentlist.com/ca/san-francisco/1310-fulton-st--4"
-      ],
       "liveness_status": "ACTIVE"
     },
     {
@@ -14916,8 +14863,6 @@
       "url": "https://www.greystar.com/vara-apartments-san-francisco-ca/p_14994?unit=3200186",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
-        "addr:1600 15th st",
-        "url:https://redfin.com/CA/San-Francisco/1600-15th-St-94103/home/184090318?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1zYXZlZF9zZWFyY2gmdD1hZGRyZXNzJmVtYWlsX2lkPTEwNTk3ODQ2OV8xNzk1OTY4ODE4XzE1JnNhdmVkX3NlYXJjaF9pZD0zZjA5YzYxMi0xNmJkLTRlYjYtOWQ2MS0xN2YxODIyYTIzZjQmej0w",
         "url:https://greystar.com/vara-apartments-san-francisco-ca/p_14994?unit=3200186"
       ],
       "id": "addr:1600 15th st #514",
@@ -15715,13 +15660,11 @@
       "liveness_status": "ACTIVE",
       "legacy_ids": [
         "url:https://greystar.com/vara-apartments-san-francisco-ca/p_14994?unit=319",
-        "addr:1600 15th st",
         "url:https://redfin.com/CA/San-Francisco/1600-15th-St-94103/home/184090318"
       ],
       "id": "addr:1600 15th st #319",
       "status_updated": "2026-12-04",
       "sources": [
-        "Greystar",
         "Greystar (Vara)"
       ],
       "year_built": 2013,
@@ -15999,8 +15942,7 @@
         "url:https://redfin.com/CA/San-Francisco/2950-Fulton-St-94118/unit-07/apartment/192620172",
         "addr:2950 fulton st",
         "url:https://showmetherent.com/listing/details/2950-Fulton-Street-San-Francisco-CA-94118/99c0c216-004a-11ec-83c1-066ac3331cce",
-        "url:https://craigslist.org/view/d/san-francisco-spacious-bedroom-across/vxqL7KvYfFJmftx2CjVg4M",
-        "url:https://rentable.co/san-francisco-ca/2950-fulton-st"
+        "url:https://craigslist.org/view/d/san-francisco-spacious-bedroom-across/vxqL7KvYfFJmftx2CjVg4M"
       ],
       "eas_nhood": "Inner Richmond",
       "liveness_status": "ACTIVE",
@@ -16778,8 +16720,7 @@
       "year_built": 1900,
       "sources": [
         "E&M Investments SF",
-        "Redfin",
-        "Craigslist SF"
+        "Redfin"
       ],
       "image": "https://img.zumpercdn.com/939191755/1280x960"
     },
@@ -17319,9 +17260,6 @@
       ],
       "price_drop_amount": null,
       "eas_nhood": "Mission",
-      "legacy_ids": [
-        "url:https://apartmentlist.com/ca/san-francisco/725-florida-street"
-      ],
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "is_new_today": false,
@@ -19247,9 +19185,7 @@
       ],
       "price_drop_amount": null,
       "legacy_ids": [
-        "url:https://relatedrentals.com/apartment-rentals/san-francisco/van-mission/fifteen-fifty/1-bedroom-1-bath-43989",
-        "url:https://rentable.co/san-francisco-ca/fifteen-fifty",
-        "addr:1550 mission st"
+        "url:https://relatedrentals.com/apartment-rentals/san-francisco/van-mission/fifteen-fifty/1-bedroom-1-bath-43989"
       ],
       "id": "addr:1550 mission st #907",
       "first_seen": "2026-12-03",
@@ -19265,7 +19201,6 @@
       "dedup_key": "addr:31 29th st #a",
       "legacy_ids": [
         "url:https://facebook.com/marketplace/item/1141247931843704",
-        "addr:31 29th st",
         "url:https://myintellirent.com/listings/1571720",
         "url:https://redfin.com/CA/San-Francisco/31-29th-St-94110/unit-A/home/207133867",
         "url:https://redfin.com/CA/San-Francisco/31-29th-St-94110/unit-A/home/207133867?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1zYXZlZF9zZWFyY2gmdD1hZGRyZXNzJmVtYWlsX2lkPTEwNTk3ODQ2OV8xNzk2MTg0ODE4XzE1JnNhdmVkX3NlYXJjaF9pZD0zZjA5YzYxMi0xNmJkLTRlYjYtOWQ2MS0xN2YxODIyYTIzZjQmej0w"
@@ -20942,9 +20877,6 @@
       ],
       "price_drop_amount": null,
       "eas_nhood": "Noe Valley",
-      "legacy_ids": [
-        "url:https://apartmentlist.com/ca/san-francisco/3763-cesar-chavez-street"
-      ],
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "is_new_today": false,
@@ -21110,9 +21042,6 @@
       ],
       "price_drop_amount": null,
       "eas_nhood": "Noe Valley",
-      "legacy_ids": [
-        "url:https://apartmentlist.com/ca/san-francisco/4138-26th-street"
-      ],
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "is_new_today": false,
@@ -21648,7 +21577,7 @@
       "light_and_character": "21 photos captured via Redfin API; full text was behind Redfin CAPTCHA so inspect directly on Redfin",
       "why_ranked_here": "Noe Valley 1BR right at the $5,500 ceiling with 21 API photos (scored conservatively because full description was CAPTCHA-gated)",
       "watchouts": "Top of budget ($5,500 for a 1BR with unverified sq ft/laundry/rent control because Redfin web detail page required human verification)",
-      "source": "Redfin API",
+      "source": "Redfin",
       "urls": [
         {
           "source": "Redfin",
