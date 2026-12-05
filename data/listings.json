@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T09:17:34.391946+00:00",
+  "updated_at": "2026-12-05T09:34:26.455363+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -1194,7 +1194,114 @@
       "image": "https://www.rentsfnow.com/wp-content/uploads/2026/10/veritas-305-oak-unit-5-01.jpg"
     },
     {
+      "score": 86,
+      "status": "ALREADY_SEEN",
+      "price_drop_amount": null,
+      "title": "Rent-Controlled North Mission 2BR at 292 14th St #4",
+      "address": "292 14th St #4, San Francisco, CA 94103",
+      "neighborhood": "North Mission",
+      "neighborhood_tier": "Tier 1",
+      "price": 3495,
+      "all_in_note": "$3,495/mo + RUBS water/sewer/trash and PG&E",
+      "beds": 2,
+      "baths": 1,
+      "sqft": null,
+      "laundry": "None listed on site",
+      "rent_control": "Yes (built 1907 - pre-1979 SF Rent Ordinance)",
+      "parking": "Street parking",
+      "wfh_fit": "2BR layout plus separate living and dining rooms",
+      "light_and_character": "High ceilings, bay windows, gas stove, and wood-style floors",
+      "why_ranked_here": "Strong $3,495 value for a rent-controlled 2BR with bay windows, high ceilings, gas range, and pet-friendly terms ($0 pet deposit) near Valencia St and 16th St BART.",
+      "watchouts": "14th St block near Mission St can be gritty, no on-site laundry or dishwasher is listed, and utilities are billed extra via RUBS.",
+      "images": [
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/7d711bba-6490-41eb-93ba-c8b208b17213/large.jpeg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/e06e12e3-066a-46a0-a4a0-c6cd91ac57aa/large.jpeg",
+        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/2_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/3_4.jpg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/65f680e4-a978-4c2a-afea-37e918651897/large.jpeg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/31326213-b7cb-46a9-a4a6-cc8695967844/large.jpeg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/07503d6e-1f1d-407c-b984-0599fecac8cb/large.jpeg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/873774aa-8d1d-4c57-a158-36190572695c/large.jpeg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/da50eff5-5e3f-4479-afbd-285202c3d82c/large.jpeg",
+        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/9_6.jpg",
+        "https://images.cdn.appfolio.com/gaetanirealestate/images/3605344b-85f4-4759-afde-88a293908f02/large.jpeg",
+        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/11_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/12_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/13_2.jpg"
+      ],
+      "urls": [
+        {
+          "source": "Gaetani Real Estate",
+          "url": "https://gaetanirealestate.appfolio.com/listings/detail/7ebf758b-7766-45b5-a96e-edcafb924749"
+        },
+        {
+          "source": "ShowMeTheRent San Francisco Portal",
+          "url": "https://www.showmetherent.com/listing/details/290-292-14th-St-San-Francisco-CA-94103/eecfe4df-5138-11f0-a7ce-0225c3533ff5"
+        },
+        {
+          "source": "HotPads",
+          "url": "https://hotpads.com/290-292-14th-street-%287036rc%29-san-francisco-ca-94103-24nsf7u/pad"
+        },
+        {
+          "source": "Redfin",
+          "url": "https://www.redfin.com/CA/San-Francisco/292-14th-St-94103/unit-4/home/206972234"
+        },
+        {
+          "source": "Zumper",
+          "url": "https://www.zumper.com/apartment-buildings/p1717082/290-292-14th-street-mission-san-francisco-ca"
+        }
+      ],
+      "dedup_key": "addr:292 14th st #4",
+      "first_seen": "2026-11-30",
       "rank": 13,
+      "id": "addr:292 14th st #4",
+      "lat": 37.768369,
+      "lng": -122.419774,
+      "last_seen": "2026-12-04",
+      "is_new_today": false,
+      "move_in_date": "Now",
+      "legacy_ids": [
+        "url:https://gaetanirealestate.appfolio.com/listings/detail/7ebf758b-7766-45b5-a96e-edcafb924749",
+        "addr:290-292 14th st",
+        "url:https://redfin.com/CA/San-Francisco/292-14th-St-94103/unit-4/home/206972234",
+        "url:https://showmetherent.com/listing/details/290-292-14th-St-San-Francisco-CA-94103/eecfe4df-5138-11f0-a7ce-0225c3533ff5",
+        "addr:290 14th st"
+      ],
+      "eas_nhood": "Mission",
+      "liveness_status": "ACTIVE",
+      "source": "Gaetani Real Estate",
+      "url": "https://gaetanirealestate.appfolio.com/listings/detail/7ebf758b-7766-45b5-a96e-edcafb924749",
+      "image_url": "https://images.cdn.appfolio.com/gaetanirealestate/images/7d711bba-6490-41eb-93ba-c8b208b17213/large.jpeg",
+      "score_breakdown": {
+        "neighborhood": 37,
+        "neighborhood_base": 33,
+        "neighborhood_tier": "tier1a",
+        "spatial_bonus": 4,
+        "price": 17,
+        "character_era_light": 20.0,
+        "pre_1979": true,
+        "pre_1979_exempt_era": false,
+        "explicit_post_1979": false,
+        "boutique_loft": false,
+        "livability": 5.5,
+        "provenance": 7,
+        "known_sqft_bonus": 0,
+        "photo_count": 14,
+        "raw_score": 86.5,
+        "final_score": 86
+      },
+      "year_built": 1907,
+      "sources": [
+        "Gaetani Real Estate",
+        "Zumper",
+        "ShowMeTheRent San Francisco Portal",
+        "HotPads",
+        "Redfin"
+      ],
+      "image": "https://images.cdn.appfolio.com/gaetanirealestate/images/7d711bba-6490-41eb-93ba-c8b208b17213/large.jpeg"
+    },
+    {
+      "rank": 14,
       "score": 86,
       "status": "ALREADY_SEEN",
       "price_drop_amount": null,
@@ -1343,7 +1450,7 @@
       ],
       "dedup_key": "addr:106 fair oaks st #6",
       "first_seen": "2026-11-30",
-      "rank": 14,
+      "rank": 15,
       "id": "addr:106 fair oaks st #6",
       "lat": 37.754877,
       "lng": -122.424549,
@@ -1429,7 +1536,7 @@
       ],
       "dedup_key": "addr:350 gough st #14",
       "first_seen": "2026-11-30",
-      "rank": 15,
+      "rank": 16,
       "id": "addr:350 gough st #14",
       "lat": 37.776644,
       "lng": -122.422824,
@@ -1535,7 +1642,7 @@
       ],
       "dedup_key": "addr:400 duboce ave #320",
       "first_seen": "2026-11-30",
-      "rank": 16,
+      "rank": 17,
       "id": "addr:400 duboce ave #320",
       "lat": 37.769787,
       "lng": -122.429457,
@@ -1622,7 +1729,7 @@
         "https://cdn.rentcafe.com/dmslivecafe/3/514705/rentsfnow-312-baker-unit-314a-13(1).jpg",
         "https://cdn.rentcafe.com/dmslivecafe/3/514705/rentsfnow-312-baker-unit-314a-14(1).jpg"
       ],
-      "rank": 17,
+      "rank": 18,
       "adjusted_all_in_rent": 4820,
       "price_drop_amount": null,
       "dedup_key": "addr:312 baker st #314a",
@@ -1725,7 +1832,7 @@
         "https://photos.zillowstatic.com/fp/a715e01a7942b1802f0ef6547e0e1a00-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/df46927784d705c7d2cb084f89c14e1e-cc_ft_1536.jpg"
       ],
-      "rank": 18,
+      "rank": 19,
       "adjusted_all_in_rent": 4620,
       "price_drop_amount": null,
       "dedup_key": "addr:1750 golden gate ave #1",
@@ -1819,7 +1926,7 @@
       ],
       "dedup_key": "addr:419 pierce st",
       "first_seen": "2026-12-01",
-      "rank": 19,
+      "rank": 20,
       "id": "addr:419 pierce st",
       "lat": 37.773783,
       "lng": -122.434261,
@@ -1915,7 +2022,7 @@
       ],
       "dedup_key": "addr:500 stanyan st #306",
       "first_seen": "2026-12-01",
-      "rank": 20,
+      "rank": 21,
       "id": "addr:500 stanyan st #306",
       "lat": 37.772801,
       "lng": -122.453943,
@@ -2033,118 +2140,11 @@
         "url:https://craigslist.org/view/d/san-francisco-welcome-home-to-2211/rRNzBn6Aik1aV7vJQqUuu2"
       ],
       "last_seen": "2026-12-04",
-      "rank": 21,
+      "rank": 22,
       "rent_control": "No (built 1911 SFH/condo - Costa-Hawkins exempt)",
       "year_built": 1911,
       "eas_nhood": "Pacific Heights",
       "liveness_status": "ACTIVE"
-    },
-    {
-      "score": 84,
-      "status": "ALREADY_SEEN",
-      "price_drop_amount": null,
-      "title": "Rent-Controlled North Mission 2BR at 292 14th St #4",
-      "address": "292 14th St #4, San Francisco, CA 94103",
-      "neighborhood": "North Mission",
-      "neighborhood_tier": "Tier 1",
-      "price": 3495,
-      "all_in_note": "$3,495/mo + RUBS water/sewer/trash and PG&E",
-      "beds": 2,
-      "baths": 1,
-      "sqft": null,
-      "laundry": "None listed on site",
-      "rent_control": "Yes (built 1907 - pre-1979 SF Rent Ordinance)",
-      "parking": "Street parking",
-      "wfh_fit": "2BR layout plus separate living and dining rooms",
-      "light_and_character": "High ceilings, bay windows, gas stove, and wood-style floors",
-      "why_ranked_here": "Strong $3,495 value for a rent-controlled 2BR with bay windows, high ceilings, gas range, and pet-friendly terms ($0 pet deposit) near Valencia St and 16th St BART.",
-      "watchouts": "14th St block near Mission St can be gritty, no on-site laundry or dishwasher is listed, and utilities are billed extra via RUBS.",
-      "images": [
-        "https://images.cdn.appfolio.com/gaetanirealestate/images/7d711bba-6490-41eb-93ba-c8b208b17213/large.jpeg",
-        "https://images.cdn.appfolio.com/gaetanirealestate/images/e06e12e3-066a-46a0-a4a0-c6cd91ac57aa/large.jpeg",
-        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/2_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/3_4.jpg",
-        "https://images.cdn.appfolio.com/gaetanirealestate/images/65f680e4-a978-4c2a-afea-37e918651897/large.jpeg",
-        "https://images.cdn.appfolio.com/gaetanirealestate/images/31326213-b7cb-46a9-a4a6-cc8695967844/large.jpeg",
-        "https://images.cdn.appfolio.com/gaetanirealestate/images/07503d6e-1f1d-407c-b984-0599fecac8cb/large.jpeg",
-        "https://images.cdn.appfolio.com/gaetanirealestate/images/873774aa-8d1d-4c57-a158-36190572695c/large.jpeg",
-        "https://images.cdn.appfolio.com/gaetanirealestate/images/da50eff5-5e3f-4479-afbd-285202c3d82c/large.jpeg",
-        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/9_6.jpg",
-        "https://images.cdn.appfolio.com/gaetanirealestate/images/3605344b-85f4-4759-afde-88a293908f02/large.jpeg",
-        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/11_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/12_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/13_2.jpg"
-      ],
-      "urls": [
-        {
-          "source": "Gaetani Real Estate",
-          "url": "https://gaetanirealestate.appfolio.com/listings/detail/7ebf758b-7766-45b5-a96e-edcafb924749"
-        },
-        {
-          "source": "ShowMeTheRent San Francisco Portal",
-          "url": "https://www.showmetherent.com/listing/details/290-292-14th-St-San-Francisco-CA-94103/eecfe4df-5138-11f0-a7ce-0225c3533ff5"
-        },
-        {
-          "source": "HotPads",
-          "url": "https://hotpads.com/290-292-14th-street-%287036rc%29-san-francisco-ca-94103-24nsf7u/pad"
-        },
-        {
-          "source": "Redfin",
-          "url": "https://www.redfin.com/CA/San-Francisco/292-14th-St-94103/unit-4/home/206972234"
-        },
-        {
-          "source": "Zumper",
-          "url": "https://www.zumper.com/apartment-buildings/p1717082/290-292-14th-street-mission-san-francisco-ca"
-        }
-      ],
-      "dedup_key": "addr:292 14th st #4",
-      "first_seen": "2026-11-30",
-      "rank": 22,
-      "id": "addr:292 14th st #4",
-      "lat": 37.768369,
-      "lng": -122.419774,
-      "last_seen": "2026-12-04",
-      "is_new_today": false,
-      "move_in_date": "Now",
-      "legacy_ids": [
-        "url:https://gaetanirealestate.appfolio.com/listings/detail/7ebf758b-7766-45b5-a96e-edcafb924749",
-        "addr:290-292 14th st",
-        "url:https://redfin.com/CA/San-Francisco/292-14th-St-94103/unit-4/home/206972234",
-        "url:https://showmetherent.com/listing/details/290-292-14th-St-San-Francisco-CA-94103/eecfe4df-5138-11f0-a7ce-0225c3533ff5",
-        "addr:290 14th st"
-      ],
-      "eas_nhood": "Mission",
-      "liveness_status": "ACTIVE",
-      "source": "Gaetani Real Estate",
-      "url": "https://gaetanirealestate.appfolio.com/listings/detail/7ebf758b-7766-45b5-a96e-edcafb924749",
-      "image_url": "https://images.cdn.appfolio.com/gaetanirealestate/images/7d711bba-6490-41eb-93ba-c8b208b17213/large.jpeg",
-      "score_breakdown": {
-        "neighborhood": 37,
-        "neighborhood_base": 33,
-        "neighborhood_tier": "tier1a",
-        "spatial_bonus": 4,
-        "price": 17,
-        "character_era_light": 20.0,
-        "pre_1979": true,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
-        "boutique_loft": false,
-        "livability": 3.5,
-        "provenance": 7,
-        "known_sqft_bonus": 0,
-        "photo_count": 14,
-        "raw_score": 84.5,
-        "final_score": 84
-      },
-      "year_built": 1907,
-      "sources": [
-        "Gaetani Real Estate",
-        "Zumper",
-        "ShowMeTheRent San Francisco Portal",
-        "HotPads",
-        "Redfin"
-      ],
-      "image": "https://images.cdn.appfolio.com/gaetanirealestate/images/7d711bba-6490-41eb-93ba-c8b208b17213/large.jpeg"
     },
     {
       "score": 84,
