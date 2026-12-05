@@ -1,11 +1,11 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T01:13:06.333623+00:00",
+  "updated_at": "2026-12-05T01:24:44.527962+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 115,
-  "new_today_count": 31,
-  "total_active_count": 243,
+  "new_today_count": 30,
+  "total_active_count": 242,
   "evicted_delisted_ids": [
     "addr:1326 valencia st #1",
     "addr:1763 golden gate ave",
@@ -133,10 +133,11 @@
         "final_score": 92
       },
       "year_built": 1900,
-      "status_updated": "2026-12-04"
+      "status_updated": "2026-12-04",
+      "image": "data/img/b4d3397c0db8/00_405c0fe7d0.jpg"
     },
     {
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Alamo Square 750 sf 1BR at 860 Fell St",
       "address": "860 Fell St, San Francisco, CA 94117",
@@ -249,7 +250,8 @@
         "raw_score": 91.0,
         "final_score": 91
       },
-      "image_url": "https://img.zumpercdn.com/939261592/1280x960?auto=format"
+      "image_url": "https://img.zumpercdn.com/939261592/1280x960?auto=format",
+      "image": "https://img.zumpercdn.com/939261592/1280x960?auto=format"
     },
     {
       "rank": 3,
@@ -355,7 +357,8 @@
         "raw_score": 89.5,
         "final_score": 90
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://photos.zillowstatic.com/fp/6d72ae8f1e5bc94c1cc7c5b722572ccb-cc_ft_1536.jpg"
     },
     {
       "score": 90,
@@ -462,7 +465,8 @@
         "raw_score": 89.5,
         "final_score": 90
       },
-      "year_built": 1931
+      "year_built": 1931,
+      "image": "https://dam.getresi.co/i/full/1920/222834/950-Franklin-Unit-76-Living-Room_1.jpg"
     },
     {
       "score": 89,
@@ -551,7 +555,8 @@
         "raw_score": 89.0,
         "final_score": 89
       },
-      "year_built": 1926
+      "year_built": 1926,
+      "image": "https://images.cdn.appfolio.com/twobliving/images/6fe8b4e9-d906-483c-b315-ad793fd1cb06/large.jpeg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -641,7 +646,8 @@
         "raw_score": 89.0,
         "final_score": 89
       },
-      "year_built": 1925
+      "year_built": 1925,
+      "image": "data/img/0a4bd42c7859/00_91a134a9f4.jpg"
     },
     {
       "rank": 7,
@@ -758,7 +764,8 @@
         "Citibrokers Real Estate",
         "Zumper"
       ],
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://images.cdn.appfolio.com/citibrokersrealestate/images/0c3c25be-ba44-471f-88b0-65ee848acbae/large.jpeg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -836,7 +843,8 @@
         "raw_score": 88.5,
         "final_score": 88
       },
-      "year_built": 1960
+      "year_built": 1960,
+      "image": "https://images.craigslist.org/01414_hBCMWPDWtyp_0x20oM_1200x900.jpg"
     },
     {
       "score": 88,
@@ -936,7 +944,8 @@
         "photo_count": 25,
         "raw_score": 88.0,
         "final_score": 88
-      }
+      },
+      "image": "https://ssl.cdn-redfin.com/photo/rent/225918b4-2dae-4e36-b321-2ad778f1760d/bigphoto/0_4.jpg"
     },
     {
       "score": 88,
@@ -1036,11 +1045,12 @@
         "raw_score": 88.0,
         "final_score": 88
       },
-      "year_built": 1911
+      "year_built": 1911,
+      "image": "https://ssl.cdn-redfin.com/photo/rent/4874b581-5727-423b-9f5f-0f8f6d894e80/bigphoto/0_4.jpg"
     },
     {
       "score": 88,
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Hayes Valley Flat at 417 Fulton St #1",
       "address": "417 Fulton St #1, San Francisco, CA 94102",
@@ -1125,7 +1135,8 @@
         "raw_score": 88.0,
         "final_score": 88
       },
-      "year_built": 1909
+      "year_built": 1909,
+      "image": "https://photos.zillowstatic.com/fp/945962454e8d3fe5c8e209c9f5226598-cc_ft_1536.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -1214,7 +1225,8 @@
         "raw_score": 87.5,
         "final_score": 88
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://img.zumpercdn.com/577573322/1280x960"
     },
     {
       "address": "744 Guerrero St #12, San Francisco, CA 94110",
@@ -1309,7 +1321,8 @@
         "raw_score": 87.5,
         "final_score": 88
       },
-      "year_built": 1914
+      "year_built": 1914,
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/a5978229ae4b49909d6737b1a33ca596_1200w.webp?"
     },
     {
       "rank": 14,
@@ -1415,7 +1428,8 @@
         "raw_score": 88.5,
         "final_score": 88
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://ssl.cdn-redfin.com/photo/rent/61b5bd00-fc1b-4174-aa41-ad959a7b7f7b/bigphoto/0_1.jpg"
     },
     {
       "score": 87,
@@ -1535,7 +1549,8 @@
         "Gaetani Real Estate",
         "Zumper"
       ],
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://ssl.cdn-redfin.com/photo/rent/ed19c2c9-b16a-49ad-a768-e5dbc98375ee/bigphoto/0_20.jpg"
     },
     {
       "address": "305 Oak #5, San Francisco, CA",
@@ -1632,7 +1647,8 @@
         "raw_score": 87.0,
         "final_score": 87
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://www.rentsfnow.com/wp-content/uploads/2026/10/veritas-305-oak-unit-5-01.jpg"
     },
     {
       "score": 86,
@@ -1743,7 +1759,8 @@
         "raw_score": 85.5,
         "final_score": 86
       },
-      "year_built": 1905
+      "year_built": 1905,
+      "image": "https://dam.getresi.co/i/full/1920/73112/400-Duboce-Unit-320-Bedroom_1_3_.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -1823,7 +1840,8 @@
         "raw_score": 86.0,
         "final_score": 86
       },
-      "year_built": 1905
+      "year_built": 1905,
+      "image": "https://cdn.rentcafe.com/dmslivecafe/3/514705/rentsfnow-312-baker-unit-314a-1.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -1929,7 +1947,8 @@
         "raw_score": 85.0,
         "final_score": 85
       },
-      "year_built": 1926
+      "year_built": 1926,
+      "image": "https://cdn.rentcafe.com/dmslivecafe/3/211285/rentsfnow-1750-golden-gate-unit-1-01.jpg"
     },
     {
       "score": 85,
@@ -2028,7 +2047,8 @@
         "final_score": 85
       },
       "year_built": 1900,
-      "status_updated": "2026-12-04"
+      "status_updated": "2026-12-04",
+      "image": "https://img.zumpercdn.com/466650237/1280x960?auto=format"
     },
     {
       "score": 85,
@@ -2129,7 +2149,8 @@
         "raw_score": 85.0,
         "final_score": 85
       },
-      "year_built": 1928
+      "year_built": 1928,
+      "image": "https://photos.zillowstatic.com/fp/1feed13b1fea9bbca3b91f4a47df8775-cc_ft_1536.jpg"
     },
     {
       "score": 84,
@@ -2246,7 +2267,8 @@
         "ShowMeTheRent San Francisco Portal",
         "HotPads",
         "Redfin"
-      ]
+      ],
+      "image": "https://ssl.cdn-redfin.com/photo/rent/bd6878dc-bffc-4d6d-ba8f-3f6fa05f1d61/bigphoto/0_8.jpg"
     },
     {
       "score": 84,
@@ -2380,7 +2402,8 @@
         "final_score": 84
       },
       "year_built": 1974,
-      "status_updated": "2026-12-04"
+      "status_updated": "2026-12-04",
+      "image": "https://photos.zillowstatic.com/fp/26defea1e9084ac790eebdabb863d6c5-cc_ft_1536.jpg"
     },
     {
       "score": 84,
@@ -2494,7 +2517,8 @@
         "raw_score": 84.0,
         "final_score": 84
       },
-      "year_built": 1929
+      "year_built": 1929,
+      "image": "https://dam.getresi.co/i/full/1920/21433/1395-Golden-Gate-Ave-Unit-207-Staged-Living-Room(1).jpg"
     },
     {
       "rank": 25,
@@ -2610,7 +2634,8 @@
         "final_score": 84
       },
       "year_built": 1906,
-      "status_updated": "2026-12-04"
+      "status_updated": "2026-12-04",
+      "image": "https://photos.zillowstatic.com/fp/76767786fcfdf159ff014e10bcffb4b6-cc_ft_1536.jpg"
     },
     {
       "rank": 26,
@@ -2695,10 +2720,11 @@
         "raw_score": 83.5,
         "final_score": 84
       },
-      "year_built": 1909
+      "year_built": 1909,
+      "image": "https://images.cdn.appfolio.com/grm/images/80969a00-4ae9-405c-8180-cf8f96949f43/large.jpg"
     },
     {
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Updated 894 sf 1BR w/ In-Unit Laundry & Separate Dining at 950 Franklin #61",
       "address": "950 Franklin St #61, San Francisco, CA 94109",
@@ -2775,7 +2801,8 @@
         "raw_score": 83.0,
         "final_score": 83
       },
-      "image_url": "https://images.craigslist.org/00V0V_Q3hhwXKTqe_0uY0hq_1200x900.jpg"
+      "image_url": "https://images.craigslist.org/00V0V_Q3hhwXKTqe_0uY0hq_1200x900.jpg",
+      "image": "https://images.craigslist.org/00V0V_Q3hhwXKTqe_0uY0hq_1200x900.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -2874,7 +2901,8 @@
         "raw_score": 82.5,
         "final_score": 82
       },
-      "year_built": 1968
+      "year_built": 1968,
+      "image": "https://photos.zillowstatic.com/fp/3ce53a2bf003328f3f3477691627c32d-cc_ft_1536.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -2955,7 +2983,8 @@
         "raw_score": 82.5,
         "final_score": 82
       },
-      "year_built": 1918
+      "year_built": 1918,
+      "image": "https://photos.zillowstatic.com/fp/9abeb2446c22e1e29407f5236f92074d-cc_ft_1536.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -3070,7 +3099,8 @@
         "raw_score": 82.0,
         "final_score": 82
       },
-      "year_built": 1928
+      "year_built": 1928,
+      "image": "https://images.cdn.appfolio.com/chandlerproperties/images/746839b8-2e98-4b7b-a1e2-1b041dcb1f60/large.png"
     },
     {
       "status": "ALREADY_SEEN",
@@ -3180,7 +3210,8 @@
         "raw_score": 82.0,
         "final_score": 82
       },
-      "year_built": 1955
+      "year_built": 1955,
+      "image": "https://photos.zillowstatic.com/fp/ca9532b375634a4407d7153d9a520a9d-cc_ft_1536.jpg"
     },
     {
       "id": "addr:1405 franklin st #606",
@@ -3291,7 +3322,8 @@
         "final_score": 81
       },
       "laundry": "In-unit W/D",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://cdn.rentcafe.com/dmslivecafe/3/184122/veritas-1405-franklin-unit-606-01a(1).jpg"
     },
     {
       "score": 81,
@@ -3393,7 +3425,8 @@
         "photo_count": 25,
         "raw_score": 81.0,
         "final_score": 81
-      }
+      },
+      "image": "https://dam.getresi.co/i/full/1920/192641/249-Oak-Unit-152-4-Living-Room_1.jpg"
     },
     {
       "rank": 34,
@@ -3507,7 +3540,8 @@
         "raw_score": 81.0,
         "final_score": 81
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://media.mlslmedia.com/property/MLSL/82066820/94a1ae12eb8f48fbaf866b116a558a35/2/1"
     },
     {
       "source": "Ralston Management",
@@ -3519,7 +3553,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://ralstonmgmt.appfolio.com/listings/detail/5df8f1c6-5b52-427b-8f55-ab8ab0219d2e",
-      "image": "https://images.cdn.appfolio.com/ralstonmgmt/images/bcdb625c-79f7-4a7c-ae9f-68f1240534e5/large.jpg",
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/7c57ebcb0aac446197fd6c3fa563cc4f_1620w.webp?",
       "images": [
         "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/7c57ebcb0aac446197fd6c3fa563cc4f_1620w.webp?",
         "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/a1dd7fed4a02490ba864762a99ac7128_1620w.webp?",
@@ -3686,7 +3720,8 @@
         "raw_score": 80.5,
         "final_score": 80
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://photos.zillowstatic.com/fp/e238129e742f08dfd7d795a35d985af2-cc_ft_1536.jpg"
     },
     {
       "score": 80,
@@ -3783,7 +3818,8 @@
         "raw_score": 79.5,
         "final_score": 80
       },
-      "year_built": 1963
+      "year_built": 1963,
+      "image": "https://dam.getresi.co/i/full/1920/214523/600-Oak-Unit-11-Living-Room_3_.jpg"
     },
     {
       "rank": 38,
@@ -3898,7 +3934,8 @@
         "raw_score": 80.0,
         "final_score": 80
       },
-      "year_built": 1925
+      "year_built": 1925,
+      "image": "https://photos.zillowstatic.com/fp/ddd2bf433422e35284c554534da1149f-cc_ft_1536.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -3979,7 +4016,8 @@
         "raw_score": 80.5,
         "final_score": 80
       },
-      "year_built": 1922
+      "year_built": 1922,
+      "image": "https://cdn.rentcafe.com/dmslivecafe/3/600128/veritas-3201-23rd-street-unit-302-02(1).jpg"
     },
     {
       "id": "addr:365 guerrero st #4",
@@ -4098,7 +4136,8 @@
         "final_score": 80
       },
       "year_built": 1939,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://images.cdn.appfolio.com/abacus/images/df1bc435-02e5-4777-b367-b988efb8d22e/large.jpeg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -4193,7 +4232,8 @@
         "raw_score": 79.5,
         "final_score": 80
       },
-      "year_built": 1927
+      "year_built": 1927,
+      "image": "data/img/7e3995cf6919/00_5a308a4565.jpg"
     },
     {
       "score": 80,
@@ -4295,7 +4335,8 @@
         "raw_score": 79.5,
         "final_score": 80
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://img.zumpercdn.com/919646281/1280x960"
     },
     {
       "status": "PRICE_DROP",
@@ -4398,7 +4439,8 @@
         "final_score": 79
       },
       "year_built": 1974,
-      "status_updated": "2026-12-04"
+      "status_updated": "2026-12-04",
+      "image": "https://cdn.sightmap.com/assets/60/p7/60p7qxexw7n/8b/16/8b160c2bb6d2823201042171d8f32d15.jpg"
     },
     {
       "score": 79,
@@ -4492,7 +4534,8 @@
         "raw_score": 79.0,
         "final_score": 79
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://photos.zillowstatic.com/fp/79e3d6745a4da9beaa7f3877e1468676-cc_ft_1536.jpg"
     },
     {
       "address": "250 Fell St #24, San Francisco, CA 94102",
@@ -4603,7 +4646,8 @@
         "raw_score": 79.0,
         "final_score": 79
       },
-      "year_built": 1926
+      "year_built": 1926,
+      "image": "https://cdn.rentcafe.com/dmslivecafe/3/869489/veritas-250-fell-unit-24-01.jpg"
     },
     {
       "rank": 46,
@@ -4693,7 +4737,8 @@
         "raw_score": 78.0,
         "final_score": 78
       },
-      "year_built": 1927
+      "year_built": 1927,
+      "image": "data/img/51e09777cc1b/00_6e00cbb680.jpg"
     },
     {
       "address": "970 Hayes St #A, San Francisco, CA 94117",
@@ -4770,7 +4815,8 @@
         "raw_score": 77.5,
         "final_score": 78
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://photos.zillowstatic.com/fp/56dfca0f14f3c6a0d09036fcd07e7228-cc_ft_1536.jpg"
     },
     {
       "score": 78,
@@ -4871,11 +4917,12 @@
         "raw_score": 78.0,
         "final_score": 78
       },
-      "year_built": 1962
+      "year_built": 1962,
+      "image": "https://images.cdn.appfolio.com/twobliving/images/87e75177-14cf-4e37-8241-8a92f0ef5b7d/large.jpg"
     },
     {
       "score": 78,
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Sunlit 1BR + Office Alcove Condo w/ Shared Yard on Cul-de-Sac",
       "address": "243A Henry St, San Francisco, CA 94114",
@@ -4956,7 +5003,8 @@
         "raw_score": 77.5,
         "final_score": 78
       },
-      "year_built": 1902
+      "year_built": 1902,
+      "image": "https://images.craigslist.org/00e0e_bZrRkSpTq5c_0x20m1_1200x900.jpg"
     },
     {
       "status": "NEW",
@@ -5001,7 +5049,7 @@
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/fabeae4a5dba500a087b6197f8b7f86f.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/f90a6844b2118a00714066e8c4f73bbd.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/3a0165779c1f65c03ef9da78b7885a2b.jpg",
-        "https://cdn.apartmentlist.com/video/upload/so_auto,c_fill,dpr_auto,f_auto,g_center,h_415,q_auto,w_640/v1675101642/21a2f1fa-6b73-461a-8af0-06b141c28eb9.jpg",
+        "https://cdn.apartmentlist.com/video/upload/so_auto,f_auto,q_auto/v1675101642/21a2f1fa-6b73-461a-8af0-06b141c28eb9.jpg",
         "https://my.matterport.com/api/v1/player/models/5pDTwEfUxMp/thumb?width=640",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/27e20e8c4e7b0bf08ed3e2ef5b0c5a3a.jpg",
         "https://cdn.apartmentlist.com/image/upload/t_cashback_nav_widget/web/cashback/hero.webp",
@@ -5050,7 +5098,8 @@
         "raw_score": 78.0,
         "final_score": 78
       },
-      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
+      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
     },
     {
       "source": "Craigslist SF",
@@ -5063,7 +5112,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.craigslist.org/view/d/san-francisco-top-floor-spacious-bd-ba/tZA9et7a2kwq7uhkmTsC9R",
-      "image": "https://images.craigslist.org/01616_1LPBrA47XHe_0CI0pO_1200x900.jpg",
+      "image": "https://photos.zillowstatic.com/fp/0b91a4ebbef648cf618c475f9ce3c6ca-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/0b91a4ebbef648cf618c475f9ce3c6ca-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/4fff1729f517528c90ceac79999b71ab-cc_ft_1536.jpg",
@@ -5268,7 +5317,8 @@
         "raw_score": 77.5,
         "final_score": 78
       },
-      "year_built": 1924
+      "year_built": 1924,
+      "image": "https://dam.getresi.co/i/full/1920/83737/106-Sanchez-Unit-2-Bedroom_3.jpg"
     },
     {
       "address": "622-624 Shrader St #2, San Francisco, CA 94117",
@@ -5366,7 +5416,8 @@
         "raw_score": 77.0,
         "final_score": 77
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://photos.zillowstatic.com/fp/dbba213bb78a43c716b5a2b51918467d-cc_ft_1536.jpg"
     },
     {
       "source": "Craigslist SF",
@@ -5379,7 +5430,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://showmojo.com/l/23eb99f0cc/1743-golden-gate-ave-14-san-francisco-ca-94115",
-      "image": "https://images.craigslist.org/00808_g7rZP9NkEAU_0hp0t2_1200x900.jpg",
+      "image": "https://photos.zillowstatic.com/fp/c3c89e2920179547cb30a5dc360ff2e0-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/c3c89e2920179547cb30a5dc360ff2e0-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/dfba9cbfd3111ab9e09d50111ae3e886-cc_ft_1536.jpg",
@@ -5606,7 +5657,8 @@
         "raw_score": 77.0,
         "final_score": 77
       },
-      "year_built": 1978
+      "year_built": 1978,
+      "image": "https://images.cdn.appfolio.com/citibrokersrealestate/images/25d3f87e-4315-43be-9ca0-bdaba473c809/large.jpeg"
     },
     {
       "status": "PRICE_INCREASE",
@@ -5691,7 +5743,8 @@
         "raw_score": 77.0,
         "final_score": 77
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://images.craigslist.org/00p0p_9leICCruvKg_0fu0dI_1200x900.jpg"
     },
     {
       "source": "ApartmentList",
@@ -5704,7 +5757,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://frontdoor.myintellirent.com/listings/49998",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/c2eea2319062b642e4b69396d874924f.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/c2eea2319062b642e4b69396d874924f.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/c2eea2319062b642e4b69396d874924f.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/17237961aa1d4477e0b032224af531d3.jpg",
@@ -5884,7 +5937,8 @@
         "raw_score": 77.0,
         "final_score": 77
       },
-      "year_built": 1910
+      "year_built": 1910,
+      "image": "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/8d1bbe5b-2a0f-458d-9f60-f9e778e14579/2361California8-bath.jpg"
     },
     {
       "source": "ApartmentList",
@@ -5897,7 +5951,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://charitysmart.myintellirent.com/listings/235413",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/d7e2dbe20e9c253ad838a029f9e6d95f.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d7e2dbe20e9c253ad838a029f9e6d95f.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d7e2dbe20e9c253ad838a029f9e6d95f.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/189879bf0350c08cf5a26e1c9b224238.jpg",
@@ -6068,7 +6122,8 @@
         "raw_score": 77.0,
         "final_score": 77
       },
-      "year_built": 1912
+      "year_built": 1912,
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/7dc45c93cc41b92d4e8c499592515512.jpg"
     },
     {
       "score": 77,
@@ -6182,7 +6237,8 @@
         "raw_score": 77.0,
         "final_score": 77
       },
-      "year_built": 1965
+      "year_built": 1965,
+      "image": "data/img/98a1c68495a8/00_82e1a5f1a4.jpg"
     },
     {
       "id": "addr:780 page st #4",
@@ -6253,7 +6309,8 @@
         "raw_score": 76.0,
         "final_score": 76
       },
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://photos.zillowstatic.com/fp/bebfd0843624b5d21546daf3f8d1aecf-cc_ft_1536.jpg"
     },
     {
       "score": 76,
@@ -6352,7 +6409,8 @@
         "raw_score": 76.5,
         "final_score": 76
       },
-      "status_updated": "2026-12-04"
+      "status_updated": "2026-12-04",
+      "image": "https://dam.getresi.co/i/full/1920/192472/1690-Broadway-unit-512-Bedroom_1.jpg"
     },
     {
       "source": "Craigslist SF",
@@ -6539,7 +6597,8 @@
         "raw_score": 76.0,
         "final_score": 76
       },
-      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
+      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
     },
     {
       "dedup_key": "addr:2021 california st",
@@ -6595,7 +6654,7 @@
       "lat": 37.789372,
       "lng": -122.427883,
       "extractor": "parse_redfin_rentals_v1_json",
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "previous_price": null,
       "price_drop_amount": null,
       "last_seen": "2026-12-04",
@@ -6630,7 +6689,8 @@
       "why_ranked_here": "$4,700/mo 588 sq ft 1BR/1BA in a Tier 1 area with verified rent control, offset by compact footprint.",
       "neighborhood_tier": "Tier 1",
       "laundry": "In-unit W/D",
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "UNKNOWN_WAF",
+      "image": "https://ssl.cdn-redfin.com/photo/rent/12db59cc-0b71-4962-8c39-f4736381420e/bigphoto/0_8.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -6744,11 +6804,12 @@
         "photo_count": 25,
         "raw_score": 76.5,
         "final_score": 76
-      }
+      },
+      "image": "https://s3.amazonaws.com/ShowMojo-Dev/68543910/original/924Fulton103_1Bath.jpg"
     },
     {
       "score": 76,
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Duboce Triangle 2BR/1BA Steps from Duboce Park",
       "address": "811 14th St #4, San Francisco, CA 94114",
@@ -6826,7 +6887,8 @@
         "raw_score": 75.5,
         "final_score": 76
       },
-      "year_built": 1923
+      "year_built": 1923,
+      "image": "https://photos.zillowstatic.com/fp/ba2e6b948288e487ee393355786e4d70-cc_ft_1536.jpg"
     },
     {
       "rank": 69,
@@ -6920,7 +6982,8 @@
         "raw_score": 75.5,
         "final_score": 76
       },
-      "year_built": 1955
+      "year_built": 1955,
+      "image": "https://s3.amazonaws.com/ShowMojo-Dev/68303094/original/2112_Market_St__305-10.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -7031,7 +7094,8 @@
         "photo_count": 25,
         "raw_score": 75.5,
         "final_score": 76
-      }
+      },
+      "image": "https://cdn.turbotenant.com/uploads/photo/picture/22775505/ModernLoftLivingandDiningSpace--2048x2048.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -7108,7 +7172,8 @@
         "raw_score": 75.0,
         "final_score": 75
       },
-      "year_built": 1959
+      "year_built": 1959,
+      "image": "https://images.craigslist.org/00Q0Q_Oamj6fym3k_0CI0t2_1200x900.jpg"
     },
     {
       "status": "PRICE_DROP",
@@ -7214,7 +7279,8 @@
         "raw_score": 75.0,
         "final_score": 75
       },
-      "image_url": "https://dam.getresi.co/i/full/1920/101700/1690-Broadway-Unit-303-Photo-1.jpg"
+      "image_url": "https://dam.getresi.co/i/full/1920/101700/1690-Broadway-Unit-303-Photo-1.jpg",
+      "image": "https://dam.getresi.co/i/full/1920/101700/1690-Broadway-Unit-303-Photo-1.jpg"
     },
     {
       "source": "Craigslist SF",
@@ -7304,7 +7370,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://frontdoor.myintellirent.com/listings/47103",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/2c7d40e31d4e5db05b3d506e5e45ec30.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/2c7d40e31d4e5db05b3d506e5e45ec30.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/2c7d40e31d4e5db05b3d506e5e45ec30.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/9438b35ac3e9cbecb4fa41759684f8b2.jpg",
@@ -7481,7 +7547,8 @@
         "raw_score": 74.0,
         "final_score": 74
       },
-      "year_built": 1926
+      "year_built": 1926,
+      "image": "https://photos.zillowstatic.com/fp/2b152b95641e14d92f0fdf57d9ed1bed-cc_ft_1536.jpg"
     },
     {
       "source": "ApartmentList",
@@ -7494,7 +7561,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/3512-21st-street#unit-1%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/31215098ada4db2aee5831ef60dd6bfe.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/31215098ada4db2aee5831ef60dd6bfe.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/31215098ada4db2aee5831ef60dd6bfe.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/b499a44e33e8254fb746d0c9825720ab.jpg",
@@ -7587,7 +7654,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/615-guerrero-street#unit-3",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/002e877ae9f8ef8fd052ed79b2eee4af.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/002e877ae9f8ef8fd052ed79b2eee4af.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/002e877ae9f8ef8fd052ed79b2eee4af.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/121445d7facd9fc37d080b56ebd282c4.jpg",
@@ -7758,7 +7825,8 @@
       "is_new_today": false,
       "why_ranked_here": "$4,550/mo 1BR/1BA in Tier 1 Haight-Ashbury with verified rent control and target-range monthly rent.",
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://photos.zillowstatic.com/fp/12679128766aad586b6c2724798d1d89-cc_ft_1536.jpg"
     },
     {
       "id": "addr:855-857 valencia st #1",
@@ -7829,7 +7897,8 @@
         "raw_score": 73.5,
         "final_score": 74
       },
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://photos.zillowstatic.com/fp/33950dea83f203e96b41a5d7d4d59167-cc_ft_1536.jpg"
     },
     {
       "rank": 80,
@@ -7928,10 +7997,11 @@
         "raw_score": 74.0,
         "final_score": 74
       },
-      "year_built": 1926
+      "year_built": 1926,
+      "image": "data/img/2c88c0b956bc/00_95e6d52387.jpg"
     },
     {
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Mission Dolores Rent-Controlled 2BR w/ Private Patio & Laundry at 240 Dolores",
       "address": "240 Dolores St (2BR), San Francisco, CA 94103",
@@ -8046,7 +8116,8 @@
         "raw_score": 74.0,
         "final_score": 74
       },
-      "image_url": "https://images.craigslist.org/00R0R_ghGK8hAHS6V_09a05a_1200x900.jpg"
+      "image_url": "https://images.craigslist.org/00R0R_ghGK8hAHS6V_09a05a_1200x900.jpg",
+      "image": "https://images.craigslist.org/00R0R_ghGK8hAHS6V_09a05a_1200x900.jpg"
     },
     {
       "source": "Trulia SF",
@@ -8058,7 +8129,7 @@
       "baths": 1,
       "sqft": 430,
       "url": "https://www.trulia.com/home/29a-hemway-ter-a-san-francisco-ca-94117-2052943946",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/d60f71a870b88e763561baac8c25dd7e-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/d60f71a870b88e763561baac8c25dd7e-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/d60f71a870b88e763561baac8c25dd7e-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/cc6698414bbb360657eef6c021a4ba6c-cc_ft_1536.jpg",
@@ -8101,8 +8172,8 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "dedup_key": "addr:29a hemway ter #a",
-      "id": "addr:29a hemway ter #a",
+      "dedup_key": "addr:29 hemway ter #a",
+      "id": "addr:29 hemway ter #a",
       "is_new": true,
       "summary": "29A Hemway Ter #A, San Francisco, CA 94117 | $3400/mo | 1bd/1ba | 430 sqft",
       "rank": 82,
@@ -8123,7 +8194,8 @@
       "why_ranked_here": "$3,400/mo 430 sq ft 1BR/1BA in Tier 1 NoPa with verified rent control, offset by compact footprint.",
       "status": "ALREADY_SEEN",
       "legacy_ids": [
-        "url:https://trulia.com/home/29a-hemway-ter-a-san-francisco-ca-94117-2052943946"
+        "url:https://trulia.com/home/29a-hemway-ter-a-san-francisco-ca-94117-2052943946",
+        "addr:29a hemway ter #a"
       ],
       "liveness_status": "ACTIVE"
     },
@@ -8231,7 +8303,8 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "year_built": 1909
+      "year_built": 1909,
+      "image": "data/img/ffa388a48612/00_fcec0716e2.jpg"
     },
     {
       "rank": 84,
@@ -8327,7 +8400,8 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "year_built": 1962
+      "year_built": 1962,
+      "image": "https://images.cdn.appfolio.com/questrealestate/images/8f395bd1-9dff-4514-b5dd-818e6c0de343/large.png"
     },
     {
       "source": "Brick + Timber",
@@ -8424,7 +8498,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://cybus.appfolio.com/listings/detail/57d1ddef-74aa-4c31-8c26-4df513b184f1",
-      "image": "https://images.cdn.appfolio.com/cybus/images/f0fd286e-8c3c-4c2a-abf8-ac356ff41098/large.jpg",
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/aa0dd5d84a764311928f4814ce48e3f2_1620w.webp?",
       "images": [
         "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/aa0dd5d84a764311928f4814ce48e3f2_1620w.webp?",
         "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/0af999718aca4172bf23e39428a23e17_1620w.webp?",
@@ -8565,7 +8639,7 @@
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/fabeae4a5dba500a087b6197f8b7f86f.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/f90a6844b2118a00714066e8c4f73bbd.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/3a0165779c1f65c03ef9da78b7885a2b.jpg",
-        "https://cdn.apartmentlist.com/video/upload/so_auto,c_fill,dpr_auto,f_auto,g_center,h_415,q_auto,w_640/v1675101642/21a2f1fa-6b73-461a-8af0-06b141c28eb9.jpg",
+        "https://cdn.apartmentlist.com/video/upload/so_auto,f_auto,q_auto/v1675101642/21a2f1fa-6b73-461a-8af0-06b141c28eb9.jpg",
         "https://my.matterport.com/api/v1/player/models/5pDTwEfUxMp/thumb?width=640",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/27e20e8c4e7b0bf08ed3e2ef5b0c5a3a.jpg",
         "https://cdn.apartmentlist.com/image/upload/t_cashback_nav_widget/web/cashback/hero.webp",
@@ -8618,7 +8692,8 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
+      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
     },
     {
       "score": 73,
@@ -8695,7 +8770,8 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "year_built": 1926
+      "year_built": 1926,
+      "image": "https://photos.zillowstatic.com/fp/3fd3e18641399e4eb40d35095fec6e1a-cc_ft_1536.jpg"
     },
     {
       "address": "2110 Market St #411, San Francisco, CA 94114",
@@ -8794,7 +8870,8 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "year_built": 1955
+      "year_built": 1955,
+      "image": "https://s3.amazonaws.com/ShowMojo-Dev/68288901/original/2112_Market_St__411-1b.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -8882,7 +8959,8 @@
         "raw_score": 73.0,
         "final_score": 73
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://images.craigslist.org/00G0G_luORYzFyGLq_07K0ak_1200x900.jpg"
     },
     {
       "id": "addr:1814 broadway",
@@ -8983,7 +9061,8 @@
         "final_score": 73
       },
       "liveness_status": "ACTIVE",
-      "laundry": "In-unit W/D"
+      "laundry": "In-unit W/D",
+      "image": "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/11/26/c9f69f8b-7d36-4008-ac66-b7fde7386f06.jpg"
     },
     {
       "source": "Craigslist SF",
@@ -9156,7 +9235,8 @@
         "raw_score": 72.5,
         "final_score": 72
       },
-      "year_built": 1962
+      "year_built": 1962,
+      "image": "https://img.zumpercdn.com/477305995/1280x960?auto=format"
     },
     {
       "dedup_key": "addr:119 haight st #27",
@@ -9232,7 +9312,8 @@
       "legacy_ids": [
         "addr:119 haight st"
       ],
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://img.zumpercdn.com/813704332/1280x960"
     },
     {
       "source": "Ralston Management",
@@ -9244,7 +9325,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://ralstonmgmt.appfolio.com/listings/detail/7322d561-07a6-46fe-9aeb-07902447fa0d",
-      "image": "https://images.cdn.appfolio.com/ralstonmgmt/images/33859cd6-b5c8-45bb-8fe4-836764518804/large.jpg",
+      "image": "https://photos.zillowstatic.com/fp/14396103416556d109eec35811a95e73-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/14396103416556d109eec35811a95e73-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/018ba72208792eaec45375cbea933976-cc_ft_1536.jpg",
@@ -9411,7 +9492,8 @@
         "raw_score": 72.0,
         "final_score": 72
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://photos.zillowstatic.com/fp/e4c2669f62b8f242aa80434d36892783-cc_ft_1536.jpg"
     },
     {
       "id": "addr:2055 sacramento st #404",
@@ -9494,7 +9576,8 @@
       },
       "year_built": 1975,
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/a8b46618588447459ac221310962d033_1920w.webp?"
     },
     {
       "dedup_key": "addr:500 stanyan st #101",
@@ -9611,7 +9694,8 @@
       },
       "image_url": "https://dam.getresi.co/i/full/1920/228108/500-Stanyan-Unit-101-Living-Room_1.jpg",
       "rank": 98,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://dam.getresi.co/i/full/1920/228108/500-Stanyan-Unit-101-Living-Room_1.jpg"
     },
     {
       "source": "Trulia SF",
@@ -9623,7 +9707,7 @@
       "baths": 1,
       "sqft": 655,
       "url": "https://www.trulia.com/home/386-ivy-st-san-francisco-ca-94102-466804412",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/cc0e2b69ee1b478446b67a091f625a9e-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/cc0e2b69ee1b478446b67a091f625a9e-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/cc0e2b69ee1b478446b67a091f625a9e-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/131ad1abddd66b4ee81b7470906e6b80-cc_ft_1536.jpg",
@@ -9702,7 +9786,7 @@
       "baths": 1.5,
       "sqft": null,
       "url": "https://www.trulia.com/home/126-fillmore-st-g-san-francisco-ca-94117-464824730",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/c9c8a8e6c0b948fef5358fd682d6e96b-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/c9c8a8e6c0b948fef5358fd682d6e96b-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/c9c8a8e6c0b948fef5358fd682d6e96b-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/1ac1245a78ab0d375d87a87fa8b1bacd-cc_ft_1536.jpg",
@@ -9782,7 +9866,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1015-masonic-avenue--2#unit-1%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/9c84a6a87fd64afef5ceca93143edd33.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/9c84a6a87fd64afef5ceca93143edd33.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/9c84a6a87fd64afef5ceca93143edd33.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/4da1f697ca0e9d2dc51dc32175206db9.jpg",
@@ -9874,7 +9958,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1430-hayes-street#unit-B",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/ef21b7262030957e745a637af95bbafa.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/ef21b7262030957e745a637af95bbafa.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/ef21b7262030957e745a637af95bbafa.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/aa07a5769afb76b755e736a3dcea1dc4.jpg",
@@ -9960,7 +10044,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1701-vallejo-street--1#unit-106",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/44bf72fd565b34138aebb2e9705691b1.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/44bf72fd565b34138aebb2e9705691b1.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/44bf72fd565b34138aebb2e9705691b1.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/01f0777a4393e63c5e54838240961a6a.jpg",
@@ -10041,7 +10125,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.trulia.com/home/514-hayes-st-2-san-francisco-ca-94102-2061707779",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/c5f2ab442b822a78fca2a81b4263404d-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/c5f2ab442b822a78fca2a81b4263404d-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/c5f2ab442b822a78fca2a81b4263404d-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/b73b02ee4c2d1e1e31724b4a22dc6564-cc_ft_1536.jpg",
@@ -10118,7 +10202,7 @@
       "baths": 1,
       "sqft": 500,
       "url": "https://www.trulia.com/home/1335-stevenson-st-1335f-san-francisco-ca-94103-466825614",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/e5f12d8711582a361d7d7d9fb3c93587-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/e5f12d8711582a361d7d7d9fb3c93587-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/e5f12d8711582a361d7d7d9fb3c93587-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/a4a3ead7e6aab842ae122b90bba88c93-cc_ft_1536.jpg",
@@ -10284,7 +10368,8 @@
         "raw_score": 71.0,
         "final_score": 71
       },
-      "year_built": 1964
+      "year_built": 1964,
+      "image": "https://ssl.cdn-redfin.com/photo/rent/539e0554-12b5-4b65-8f5b-9c64f93b6eac/bigphoto/0_2.jpg"
     },
     {
       "source": "Rentable SF",
@@ -10296,7 +10381,7 @@
       "baths": 1,
       "sqft": 909,
       "url": "https://www.rentable.co/san-francisco-ca/konrad-on-the-park",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/482b2c11bcb80cd86c61743d792e34dd-full.jpg",
+      "image": "https://i.rent.com/c1b99733d75144bbb40be8067d5542c7",
       "images": [
         "https://i.rent.com/c1b99733d75144bbb40be8067d5542c7",
         "https://i.rent.com/d0ce6baf194897022c42e27513588b36",
@@ -10516,7 +10601,8 @@
         "raw_score": 70.0,
         "final_score": 70
       },
-      "year_built": 1958
+      "year_built": 1958,
+      "image": "https://images.cdn.appfolio.com/cybus/images/8b4d45ab-a418-4916-8efc-8e2d60e37653/large.jpg"
     },
     {
       "id": "addr:1450 castro st #9",
@@ -10602,7 +10688,8 @@
         "final_score": 70
       },
       "year_built": 1912,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://s3.amazonaws.com/ShowMojo-Dev/53873075/large/large.jpg?1777050517"
     },
     {
       "source": "Brick + Timber",
@@ -10785,7 +10872,8 @@
       "year_built": 1900,
       "legacy_ids": [
         "addr:85 henry st"
-      ]
+      ],
+      "image": "https://photos.zillowstatic.com/fp/dc699e86f1e7b66a017d25fe803513aa-cc_ft_1536.jpg"
     },
     {
       "id": "addr:1835 vallejo st #604",
@@ -10891,7 +10979,8 @@
       "why_ranked_here": "$5,295/mo 542 sq ft 1BR/1BA in Tier 1 Pacific Heights with verified rent control and in-unit laundry, offset by compact footprint and higher monthly rent.",
       "move_in_date": "Now",
       "laundry": "In-unit W/D",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://cdn.rentcafe.com/dmslivecafe/3/1627725/veritas-1835-vallejo-staged-unit-604-01-wm1.jpg"
     },
     {
       "address": "56 Sanchez St #3, San Francisco, CA 94114",
@@ -10968,7 +11057,8 @@
         "raw_score": 70.0,
         "final_score": 70
       },
-      "year_built": 1908
+      "year_built": 1908,
+      "image": "https://photos.zillowstatic.com/fp/40c699ea4357d481dafecb582bce50ee-cc_ft_1536.jpg"
     },
     {
       "dedup_key": "addr:400-402 pierce st",
@@ -11046,7 +11136,8 @@
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$2,995/mo 1BR/1BA in Tier 1 Lower Haight with verified rent control and below-target monthly rent.",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://img.zumpercdn.com/432917916/1280x960"
     },
     {
       "id": "addr:1473 oak st",
@@ -11121,12 +11212,13 @@
       "why_ranked_here": "$3,495/mo 1BR/1BA in Tier 1 NoPa / Panhandle with verified rent control and below-target monthly rent.",
       "year_built": 1900,
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://images.craigslist.org/00Z0Z_2yylf8OQIyd_0t20CI_1200x900.jpg"
     },
     {
       "rank": 116,
       "score": 69,
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Duboce Triangle Value 1BR/1BA at 449 Duboce",
       "address": "449 Duboce Ave, San Francisco, CA 94117",
@@ -11192,7 +11284,8 @@
         "raw_score": 69.0,
         "final_score": 69
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://ssl.cdn-redfin.com/photo/rent/e003faf1-6ead-4c3c-a1a8-c538f76c5daf/bigphoto/0_2.jpg"
     },
     {
       "source": "Trulia SF",
@@ -11204,7 +11297,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.trulia.com/home/520-clayton-st-1-san-francisco-ca-94117-348786846",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/cc3c1ce629a31fbede63fc24463441aa-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/cc3c1ce629a31fbede63fc24463441aa-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/cc3c1ce629a31fbede63fc24463441aa-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/603730f47adfc288054ae039475e60f1-cc_ft_1536.jpg",
@@ -11289,7 +11382,7 @@
       "lat": 37.7586,
       "lng": -122.4207,
       "score": 68,
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "source": "Facebook Marketplace",
       "sources": [
         "Facebook Marketplace"
@@ -11346,7 +11439,8 @@
         "raw_score": 67.5,
         "final_score": 68
       },
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "UNKNOWN_WAF",
+      "image": "data/img/e4f86d49a0dd/00_999b37273e.jpg"
     },
     {
       "source": "Weichert SF MLS Rentals",
@@ -11358,7 +11452,7 @@
       "baths": 1,
       "sqft": 934,
       "url": "https://www.weichert.com/131353340/",
-      "image": "https://d36xftgacqn2p.cloudfront.net/listingphotos67/65319950-1.jpg",
+      "image": "https://ssl.cdn-redfin.com/photo/rent/cb45d3e8-8d39-458e-9cca-b514ce529e88/bigphoto/0_2.jpg",
       "images": [
         "https://ssl.cdn-redfin.com/photo/rent/cb45d3e8-8d39-458e-9cca-b514ce529e88/bigphoto/0_2.jpg",
         "https://ssl.cdn-redfin.com/photo/rent/cb45d3e8-8d39-458e-9cca-b514ce529e88/bigphoto/1_2.jpg",
@@ -11528,7 +11622,8 @@
       "year_built": 1968,
       "legacy_ids": [
         "url:https://greystar.com/240-dolores-san-francisco-ca/p_20668?unit=10038856"
-      ]
+      ],
+      "image": "https://cdn.sightmap.com/assets/n9/w6/n9w6n0d3p71/5c/f3/5cf37320d1e19f3b18dc37ab4581a923.jpg"
     },
     {
       "status": "NEW",
@@ -11573,7 +11668,7 @@
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/fabeae4a5dba500a087b6197f8b7f86f.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/f90a6844b2118a00714066e8c4f73bbd.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/3a0165779c1f65c03ef9da78b7885a2b.jpg",
-        "https://cdn.apartmentlist.com/video/upload/so_auto,c_fill,dpr_auto,f_auto,g_center,h_415,q_auto,w_640/v1675101642/21a2f1fa-6b73-461a-8af0-06b141c28eb9.jpg",
+        "https://cdn.apartmentlist.com/video/upload/so_auto,f_auto,q_auto/v1675101642/21a2f1fa-6b73-461a-8af0-06b141c28eb9.jpg",
         "https://my.matterport.com/api/v1/player/models/5pDTwEfUxMp/thumb?width=640",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/27e20e8c4e7b0bf08ed3e2ef5b0c5a3a.jpg",
         "https://cdn.apartmentlist.com/image/upload/t_cashback_nav_widget/web/cashback/hero.webp",
@@ -11622,7 +11717,8 @@
         "raw_score": 68.0,
         "final_score": 68
       },
-      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
+      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
     },
     {
       "dedup_key": "addr:2218 pine st",
@@ -11707,7 +11803,8 @@
       "move_in_date": "Available Now",
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
       "year_built": 1900,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://images.craigslist.org/00w0w_7hxYBtV1av7_0x20oM_1200x900.jpg"
     },
     {
       "source": "Zumper",
@@ -11918,7 +12015,8 @@
         "raw_score": 68.0,
         "final_score": 68
       },
-      "year_built": 1966
+      "year_built": 1966,
+      "image": "https://i.rent.com/1c9ecbc5f7b0cf177b68a20ed0ff5d02"
     },
     {
       "source": "ApartmentList",
@@ -11931,7 +12029,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/441-hoffman#unit-1%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/124139838139fbd5613cd93ce0be1f34.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/124139838139fbd5613cd93ce0be1f34.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/124139838139fbd5613cd93ce0be1f34.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/3ac513bd8afce0f2ee07a77c0f41c648.jpg",
@@ -12168,10 +12266,11 @@
         "raw_score": 67.0,
         "final_score": 67
       },
-      "year_built": 1955
+      "year_built": 1955,
+      "image": "https://photos.zillowstatic.com/fp/beccc51083658cbfa598ec64e5a061ea-cc_ft_1536.jpg"
     },
     {
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "score": 67,
       "title": "Remodeled Victorian 1BR with Two Walk-In Closets & Garage Option at 1330 Fell St",
       "address": "1330 Fell St, San Francisco, CA 94117",
@@ -12243,7 +12342,8 @@
         "raw_score": 67.0,
         "final_score": 67
       },
-      "year_built": 1907
+      "year_built": 1907,
+      "image": "https://images.craigslist.org/01111_4mwGKYYrG4u_0CI0t2_1200x900.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -12339,11 +12439,12 @@
         "raw_score": 65.5,
         "final_score": 66
       },
-      "year_built": 1906
+      "year_built": 1906,
+      "image": "https://ssl.cdn-redfin.com/photo/rent/7d42d39c-31e6-4ea0-918c-74a049193aa2/bigphoto/0_1.jpg"
     },
     {
       "score": 66,
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Owner-Managed 680 sq ft 1BR w/ Included Garage Parking",
       "address": "Parnassus Ave near Willard St, San Francisco, CA 94117",
@@ -12408,7 +12509,8 @@
         "photo_count": 6,
         "raw_score": 66.5,
         "final_score": 66
-      }
+      },
+      "image": "https://images.craigslist.org/00A0A_l9qM4qxDJMl_0t20CI_1200x900.jpg"
     },
     {
       "dedup_key": "addr:550 fell st #4",
@@ -12480,7 +12582,8 @@
         "final_score": 66
       },
       "liveness_status": "UNKNOWN_WAF",
-      "watchouts": "Verify live status (WAF/rate-limit prevented automated probe)."
+      "watchouts": "Verify live status (WAF/rate-limit prevented automated probe).",
+      "image": "https://ssl.cdn-redfin.com/photo/rent/821bff90-1e8b-40b2-8cf1-c20fc59e0e0f/bigphoto/0_1.jpg"
     },
     {
       "id": "addr:2562 post st #201",
@@ -12585,7 +12688,8 @@
         "url:https://rcdre.appfolio.com/listings/detail/e3c5196f-5372-45e3-bb98-60234f3f4117"
       ],
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://photos.zillowstatic.com/fp/b5c3354d7726b1b5fadabcfa6681be47-cc_ft_1536.jpg"
     },
     {
       "source": "Trulia SF",
@@ -12597,7 +12701,7 @@
       "baths": 1,
       "sqft": 725,
       "url": "https://www.trulia.com/home/2101-turk-st-4-san-francisco-ca-94115-466679218",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/59f8bff02333b1aa6e3954cac750b95c-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/59f8bff02333b1aa6e3954cac750b95c-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/59f8bff02333b1aa6e3954cac750b95c-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/4517601a048312ff8a204fc595aaaf09-cc_ft_1536.jpg",
@@ -12771,7 +12875,8 @@
       "why_ranked_here": "$5,100/mo 612 sq ft 1BR/1BA in Tier 1 Pacific Heights with verified rent control, offset by higher monthly rent.",
       "year_built": 1975,
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://i.rent.com/a40aed363814abd511b7c03f2187fb9a"
     },
     {
       "address": "4479 17th St #2, San Francisco, CA 94114",
@@ -12883,7 +12988,8 @@
         "raw_score": 65.0,
         "final_score": 65
       },
-      "year_built": 1953
+      "year_built": 1953,
+      "image": "https://photos.zillowstatic.com/fp/dba06f0b19b0d2215efb3e26d93570c2-cc_ft_1536.jpg"
     },
     {
       "id": "url:https://engelvoelkers.com/us/en/exposes/AM-5510600",
@@ -12957,7 +13063,8 @@
       },
       "why_ranked_here": "$3,400/mo 606 sq ft 1BR/1BA in Tier 1 Mission Dolores with below-target monthly rent.",
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://uploadcare.engelvoelkers.com/694a0b49-64ab-4cdf-ae21-dce08bafb20e/"
     },
     {
       "source": "Trulia SF",
@@ -12969,7 +13076,7 @@
       "baths": 1,
       "sqft": 650,
       "url": "https://www.trulia.com/home/8-buchanan-st-san-francisco-ca-94102-2106294896",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/6e77d776594e5ee2f4f0a17371b20557-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/6e77d776594e5ee2f4f0a17371b20557-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/6e77d776594e5ee2f4f0a17371b20557-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/89d9f365891c098d22a040c12be18b6b-cc_ft_1536.jpg",
@@ -13111,7 +13218,8 @@
       "legacy_ids": [
         "url:https://sightmap.com/embed/n9w60rrew71?unit=9059445"
       ],
-      "year_built": 2021
+      "year_built": 2021,
+      "image": "https://images.squarespace-cdn.com/content/v1/6598e767b48dd7073ae3bdae/84df0442-672b-497b-b303-aead2c60ab4a/kitchen+render+%281%29.jpg?format=2500w"
     },
     {
       "score": 64,
@@ -13212,7 +13320,8 @@
         "final_score": 64
       },
       "year_built": 1896,
-      "status_updated": "2026-12-04"
+      "status_updated": "2026-12-04",
+      "image": "https://photos.zillowstatic.com/fp/110112e140d81bcc83e2694ba70348df-cc_ft_1536.jpg"
     },
     {
       "source": "ApartmentList",
@@ -13225,7 +13334,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://frontdoor.myintellirent.com/listings/48227",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/1054598d4720e69cf23aba3fd7edaecd.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/1054598d4720e69cf23aba3fd7edaecd.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/1054598d4720e69cf23aba3fd7edaecd.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/c848c738c083b782e005aa69ee7282aa.jpg",
@@ -13424,7 +13533,8 @@
         "raw_score": 63.5,
         "final_score": 64
       },
-      "year_built": 1911
+      "year_built": 1911,
+      "image": "https://photos.zillowstatic.com/fp/a84055553d982499140c28dbcaa3c2f9-cc_ft_1536.jpg"
     },
     {
       "id": "addr:235 oak st #10",
@@ -13503,7 +13613,8 @@
       "why_ranked_here": "$3,200/mo 1BR/1BA in Tier 1 Hayes Valley with below-target monthly rent, offset by non-rent-controlled status.",
       "year_built": 1959,
       "liveness_status": "ACTIVE",
-      "laundry": "Shared / on-site"
+      "laundry": "Shared / on-site",
+      "image": "https://images.craigslist.org/00C0C_9f8Zn9E6Kv3_0CI0pK_1200x900.jpg"
     },
     {
       "source": "ApartmentList",
@@ -13516,7 +13627,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1635-pierce-street--1#unit-10",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/520a131fe819d34b8e2d83e04e97de0c.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/520a131fe819d34b8e2d83e04e97de0c.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/520a131fe819d34b8e2d83e04e97de0c.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/8a31af1c48d5ebb3f5d21623ae03c88a.jpg",
@@ -13604,7 +13715,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1542-baker-street#unit-1%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/bd236c98b8b50c7c30cc2c1238dbcea1.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/bd236c98b8b50c7c30cc2c1238dbcea1.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/bd236c98b8b50c7c30cc2c1238dbcea1.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/ef7f98de3ed60a497338b0134203657b.jpg",
@@ -13795,7 +13906,8 @@
       "why_ranked_here": "$2,950/mo 1BR/1BA in Tier 2 Lower Pacific Heights with below-target monthly rent.",
       "laundry": "Shared / on-site",
       "liveness_status": "ACTIVE",
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://s3.amazonaws.com/ShowMojo-Dev/68210689/80404ac0ea/WM/Sunlit_Teal_and_Terracotta_Living_Room.png"
     },
     {
       "source": "Trulia SF",
@@ -13807,7 +13919,7 @@
       "baths": 1,
       "sqft": 538,
       "url": "https://www.trulia.com/home/783-treat-ave-san-francisco-ca-94110-2091232249",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/98fcbd4f15f01d314668ec09c5e33822-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/98fcbd4f15f01d314668ec09c5e33822-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/98fcbd4f15f01d314668ec09c5e33822-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/31305244f55224bf075881ecca92908b-cc_ft_1536.jpg",
@@ -13949,7 +14061,8 @@
       "is_new_today": false,
       "why_ranked_here": "$3,186/mo 1BR/1BA in Tier 1 Mission with verified rent control and below-target monthly rent.",
       "neighborhood_tier": "Tier 1",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://img.zumpercdn.com/613731683/1280x960"
     },
     {
       "dedup_key": "addr:3448 18th st",
@@ -14026,10 +14139,11 @@
       "is_new_today": false,
       "why_ranked_here": "$4,550/mo 1BR/1BA in Tier 1 Mission with target-range monthly rent, offset by non-rent-controlled status.",
       "neighborhood_tier": "Tier 1",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://img.zumpercdn.com/933056801/1280x960"
     },
     {
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Hayes / Mission Border 621 sf 1BR w/ In-Unit W/D at Ansel Apartments (Broadway Plan)",
       "address": "1699 Market St, San Francisco, CA 94103",
@@ -14116,7 +14230,8 @@
         "raw_score": 62.5,
         "final_score": 62
       },
-      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/1d88a77e839574acd6f85bfc3d85ae39-f_b.jpg"
+      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/1d88a77e839574acd6f85bfc3d85ae39-f_b.jpg",
+      "image": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/1d88a77e839574acd6f85bfc3d85ae39-f_b.jpg"
     },
     {
       "id": "addr:1100 gough st #16c",
@@ -14205,10 +14320,11 @@
       },
       "why_ranked_here": "$5,095/mo 800 sq ft 2BR/2BA in Tier 2 Lower Pacific Heights with verified rent control, offset by higher monthly rent.",
       "year_built": 1964,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "data/img/f7b03940af60/00_33adb01f2f.jpg"
     },
     {
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Central North Mission 2BR/1.5BA w/ Garage Parking, Balcony & In-Unit Laundry",
       "address": "135 Valencia St, San Francisco, CA 94103",
@@ -14304,7 +14420,8 @@
         "raw_score": 61.5,
         "final_score": 62
       },
-      "image_url": "https://images.craigslist.org/00y0y_f8zqgR2ac4J_0wE0lM_1200x900.jpg"
+      "image_url": "https://images.craigslist.org/00y0y_f8zqgR2ac4J_0wE0lM_1200x900.jpg",
+      "image": "https://images.craigslist.org/00y0y_f8zqgR2ac4J_0wE0lM_1200x900.jpg"
     },
     {
       "dedup_key": "addr:188 octavia st",
@@ -14381,7 +14498,8 @@
       "legacy_ids": [
         "url:https://zumper.com/apartment-buildings/p479248/188-octavia-lower-haight-san-francisco-ca"
       ],
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://img.zumpercdn.com/664859848/1280x960"
     },
     {
       "status": "NEW",
@@ -14450,7 +14568,8 @@
         "raw_score": 61.0,
         "final_score": 61
       },
-      "image_url": "https://img.zumpercdn.com/936683980/1280x960?auto=format"
+      "image_url": "https://img.zumpercdn.com/936683980/1280x960?auto=format",
+      "image": "https://img.zumpercdn.com/936683980/1280x960?auto=format"
     },
     {
       "source": "Zumper",
@@ -14565,7 +14684,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/574-castro-street#unit-2%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/33b364a26f860ed282b016a29a4bb431.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/33b364a26f860ed282b016a29a4bb431.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/33b364a26f860ed282b016a29a4bb431.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/b014cc45058e0493044355230341140e.jpg",
@@ -14690,7 +14809,7 @@
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/fabeae4a5dba500a087b6197f8b7f86f.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/f90a6844b2118a00714066e8c4f73bbd.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/3a0165779c1f65c03ef9da78b7885a2b.jpg",
-        "https://cdn.apartmentlist.com/video/upload/so_auto,c_fill,dpr_auto,f_auto,g_center,h_415,q_auto,w_640/v1675101642/21a2f1fa-6b73-461a-8af0-06b141c28eb9.jpg",
+        "https://cdn.apartmentlist.com/video/upload/so_auto,f_auto,q_auto/v1675101642/21a2f1fa-6b73-461a-8af0-06b141c28eb9.jpg",
         "https://my.matterport.com/api/v1/player/models/5pDTwEfUxMp/thumb?width=640",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/27e20e8c4e7b0bf08ed3e2ef5b0c5a3a.jpg",
         "https://cdn.apartmentlist.com/image/upload/t_cashback_nav_widget/web/cashback/hero.webp",
@@ -14739,7 +14858,8 @@
         "raw_score": 61.0,
         "final_score": 61
       },
-      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
+      "image_url": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/d41df155de570692c345a00fa29bf815.jpg"
     },
     {
       "id": "url:https://engelvoelkers.com/us/en/exposes/AM-5512509",
@@ -14820,7 +14940,8 @@
       },
       "why_ranked_here": "$5,500/mo 1,500 sq ft 2BR/2BA in Tier 1 Mission Dolores with generous floor space, offset by higher monthly rent.",
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://uploadcare.engelvoelkers.com/bb302fd8-2cfa-4e75-b900-4a822a13a1b6/"
     },
     {
       "address": "1310 Fillmore St Ph 2, San Francisco, CA 94115",
@@ -14922,7 +15043,8 @@
       "image_url": "https://cdn.turbotenant.com/uploads/photo/picture/22686961/1--2048x2048.jpg",
       "why_ranked_here": "$3,000/mo 1BR/1BA in Tier 2 Western Addition with in-unit laundry, offset by non-rent-controlled status.",
       "rank": 158,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://cdn.turbotenant.com/uploads/photo/picture/22686961/1--2048x2048.jpg"
     },
     {
       "dedup_key": "addr:3019 pine st #3023a",
@@ -14998,19 +15120,20 @@
       },
       "image_url": "https://img.zumpercdn.com/940089945/1280x960",
       "rank": 159,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://img.zumpercdn.com/940089945/1280x960"
     },
     {
       "source": "Trulia SF",
       "source_id": "trulia",
-      "title": "743A Elizabeth St #743A",
-      "address": "743A Elizabeth St #743A, San Francisco, CA 94114",
+      "title": "743A Elizabeth St",
+      "address": "743A Elizabeth St, San Francisco, CA 94114",
       "price": 4200,
       "beds": 1,
       "baths": 1,
       "sqft": 550,
       "url": "https://www.trulia.com/home/743a-elizabeth-st-743a-san-francisco-ca-94114-466824178",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/cbac03af88d21feec790e5c05797f900-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/cbac03af88d21feec790e5c05797f900-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/cbac03af88d21feec790e5c05797f900-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/cbba7da364ffb11f310ecbd3194f3569-cc_ft_1536.jpg",
@@ -15192,10 +15315,11 @@
         "raw_score": 60.0,
         "final_score": 60
       },
-      "image_url": "https://www.relatedrentals.com/sites/default/files/styles/full_width_image_large/public/2020-03/FifteenFifty_1Bed_1.jpg.webp?itok=OjU1FaZn"
+      "image_url": "https://www.relatedrentals.com/sites/default/files/styles/full_width_image_large/public/2020-03/FifteenFifty_1Bed_1.jpg.webp?itok=OjU1FaZn",
+      "image": "https://www.relatedrentals.com/sites/default/files/styles/full_width_image_large/public/2020-03/FifteenFifty_1Bed_1.jpg.webp?itok=OjU1FaZn"
     },
     {
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Fillmore 705 sf 1BR (The Sunset Plan) at The Fillmore Center #T20301",
       "address": "1475 Fillmore St #T20301, San Francisco, CA 94115",
@@ -15283,7 +15407,8 @@
       "image_url": "https://cdn.sightmap.com/assets/rx/wj/rxwj6je0p1e/24/e8/24e88ea71275154dd59b9369b43fb6b8.jpg",
       "legacy_ids": [
         "url:https://sightmap.com/embed/gow3ok11w2m?unit=11702862"
-      ]
+      ],
+      "image": "https://cdn.sightmap.com/assets/rx/wj/rxwj6je0p1e/24/e8/24e88ea71275154dd59b9369b43fb6b8.jpg"
     },
     {
       "source": "ApartmentList",
@@ -15296,7 +15421,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1310-fulton-st--4#unit-307",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/6a3759a24dc4628f3b195fbe0cb9c8e0.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/6a3759a24dc4628f3b195fbe0cb9c8e0.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/6a3759a24dc4628f3b195fbe0cb9c8e0.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/a5d71f312d6326f185ea05e338d7eb2f.jpg",
@@ -15453,7 +15578,8 @@
         "raw_score": 58.5,
         "final_score": 58
       },
-      "image_url": "https://img.zumpercdn.com/931074051/1280x960?auto=format"
+      "image_url": "https://img.zumpercdn.com/931074051/1280x960?auto=format",
+      "image": "https://img.zumpercdn.com/931074051/1280x960?auto=format"
     },
     {
       "status": "PRICE_DROP",
@@ -15548,7 +15674,8 @@
         "raw_score": 58.0,
         "final_score": 58
       },
-      "image_url": "https://cdn.sightmap.com/assets/4j/lw/4jlw0k3jp2y/16/42/16426f6d0c131801d4e995696e5106dc.jpg"
+      "image_url": "https://cdn.sightmap.com/assets/4j/lw/4jlw0k3jp2y/16/42/16426f6d0c131801d4e995696e5106dc.jpg",
+      "image": "https://cdn.sightmap.com/assets/4j/lw/4jlw0k3jp2y/16/42/16426f6d0c131801d4e995696e5106dc.jpg"
     },
     {
       "dedup_key": "addr:22 terra vista ave",
@@ -15632,7 +15759,8 @@
       "is_new_today": false,
       "why_ranked_here": "$4,995/mo 1,100 sq ft 2BR/1BA in Tier 2 Lower Pacific Heights with generous floor space, offset by non-rent-controlled status.",
       "neighborhood_tier": "Tier 2",
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "UNKNOWN_WAF",
+      "image": "https://ssl.cdn-redfin.com/photo/rent/6830b2c2-4127-48eb-b26a-17a468d0d766/bigphoto/0_6.jpg"
     },
     {
       "source": "J.Wavro Associates",
@@ -15645,7 +15773,7 @@
       "baths": 1.5,
       "sqft": null,
       "url": "https://www.jwavro.com/rentals/3309096/san-francisco-2br-harrison/",
-      "image": "https://static.letsrent.com/jaguar/1796161040713-8e467205b1-1796161040468canvas3606885819751329296.png",
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/d1afa64fe89c4fdd81b9959a41edbf47_800w.webp?",
       "images": [
         "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/d1afa64fe89c4fdd81b9959a41edbf47_800w.webp?",
         "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/49c00710a48d4793b26c16d6cd79aa25_800w.webp?",
@@ -15736,7 +15864,7 @@
       "baths": 1,
       "sqft": 560,
       "url": "https://omarshall.appfolio.com/listings/detail/da5d53f0-44d6-4659-8e01-c605ec19babe",
-      "image": "https://images.cdn.appfolio.com/omarshall/images/f23032a9-9658-4d1a-8dec-26d1c7019235/large.jpg",
+      "image": "https://photos.zillowstatic.com/fp/743144147af7a2b5bff8174f42efb1c0-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/743144147af7a2b5bff8174f42efb1c0-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/f17e4d5012d87344efc61b0ff95a89f7-cc_ft_1536.jpg",
@@ -15956,7 +16084,8 @@
         "raw_score": 57.0,
         "final_score": 57
       },
-      "year_built": 1924
+      "year_built": 1924,
+      "image": "https://ssl.cdn-redfin.com/photo/rent/83681f37-af48-4cd3-a426-d732fd622774/bigphoto/0_2.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -16034,7 +16163,8 @@
         "raw_score": 57.0,
         "final_score": 57
       },
-      "year_built": 1908
+      "year_built": 1908,
+      "image": "https://images.craigslist.org/00303_hoOCVsgFbka_0d40hq_1200x900.jpg"
     },
     {
       "source": "IRIS Rents (Zillow)",
@@ -16047,7 +16177,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.trulia.com/home/117-germania-st-a-san-francisco-ca-94117-349495217",
-      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/2bb2f40a864c40718cf99fd812bd3711_1536w.webp?",
+      "image": "https://photos.zillowstatic.com/fp/4b7ed501368a961d8c7215937ce9a969-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/4b7ed501368a961d8c7215937ce9a969-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/481325ac8d179c7a1017d4c35ad7a57b-cc_ft_1536.jpg",
@@ -16226,7 +16356,7 @@
       "baths": 2,
       "sqft": 1200,
       "url": "https://sanfranciscolife.co/project/44-woodward-1/",
-      "image": "https://sanfranciscolife.co/wp-content/uploads/2023/10/44Woodward-LR1-1-scaled.jpg",
+      "image": "https://sanfranciscolife.co/wp-content/uploads/2023/10/44Woodward-1Bath-1-scaled.jpg",
       "images": [
         "https://sanfranciscolife.co/wp-content/uploads/2023/10/44Woodward-1Bath-1-scaled.jpg",
         "https://sanfranciscolife.co/wp-content/uploads/2023/10/44Woodward-2Bath-1-scaled.jpg",
@@ -16411,7 +16541,8 @@
         "raw_score": 56.0,
         "final_score": 56
       },
-      "image_url": "https://cdn.sightmap.com/assets/4j/lw/4jlw0k3jp2y/93/de/93de92f1251c14824b04b610c3e561c1.jpg"
+      "image_url": "https://cdn.sightmap.com/assets/4j/lw/4jlw0k3jp2y/93/de/93de92f1251c14824b04b610c3e561c1.jpg",
+      "image": "https://cdn.sightmap.com/assets/4j/lw/4jlw0k3jp2y/93/de/93de92f1251c14824b04b610c3e561c1.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -16526,7 +16657,8 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "year_built": 1924
+      "year_built": 1924,
+      "image": "https://photos.zillowstatic.com/fp/db3fd26bf1a24ba19288c63d30ebc3c7-cc_ft_1536.jpg"
     },
     {
       "status": "NEW",
@@ -16612,71 +16744,61 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/e3c3b9c3c097b6789b14835bf450cffa-full.jpg"
+      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/e3c3b9c3c097b6789b14835bf450cffa-full.jpg",
+      "image": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/e3c3b9c3c097b6789b14835bf450cffa-full.jpg"
     },
     {
-      "status": "NEW",
-      "price_drop_amount": null,
-      "title": "Noe Valley / Glen Park 790 sf 2BR w/ In-Unit W/D & BBQ Area at 285A 30th St #A",
-      "address": "285A 30th St #A, San Francisco, CA 94131",
+      "source": "Redfin",
+      "source_id": "redfin_rentals_v1",
+      "title": "285 30th St",
+      "address": "285 30th St Unit A, San Francisco, CA 94131",
       "neighborhood": "Noe Valley",
-      "neighborhood_tier": "Tier 3",
       "price": 4750,
-      "all_in_note": "$4,750/mo; verify utilities and parking with owner/contact Ken",
       "beds": 2,
       "baths": 1,
       "sqft": 790,
-      "move_in_date": "Now",
-      "laundry": "In-unit washer/dryer",
-      "rent_control": "Yes (built 1912 - pre-1979 SF Rent Ordinance)",
-      "parking": "Street parking / verify availability",
-      "wfh_fit": "True 2BR (790 sf) on the southern edge of Noe Valley near J-Church and 30th St cafes for dedicated home office space",
-      "light_and_character": "18-photo 2BR apartment featuring in-unit washer/dryer and shared outdoor BBQ area",
-      "why_ranked_here": "Well-priced $4,750 2BR on the Noe Valley / Glen Park border with in-unit laundry and immediate move-in",
-      "watchouts": "Zumper overview text did not expand; verify natural light, floor level (#A may be ground/lower), stove type, and rent-control status before touring",
-      "source": "Zumper",
-      "urls": [
-        {
-          "source": "Zumper",
-          "url": "https://www.zumper.com/listings/29581663p/2-bedroom-glen-park-san-francisco-ca"
-        }
-      ],
-      "dedup_key": "addr:285a 30th st #a",
+      "lat": 37.741962,
+      "lng": -122.426541,
+      "url": "https://www.redfin.com/CA/San-Francisco/285-30th-St-94131/unit-A/home/205579208",
+      "image": "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/0_6.jpg",
       "images": [
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/0_6.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/1_6.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/2_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/3_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/4_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/5_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/6_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/7_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/8_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/9_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/10_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/11_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/12_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/13_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/14_4.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/15_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/16_2.jpg",
+        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/17_2.jpg",
         "https://img.zumpercdn.com/934463150/1280x960?auto=format",
         "https://img.zumpercdn.com/924829306/1280x960?auto=format",
         "https://img.zumpercdn.com/922770994/1280x960?auto=format",
         "https://img.zumpercdn.com/922771004/1280x960?auto=format",
         "https://img.zumpercdn.com/922770993/1280x960?auto=format",
         "https://img.zumpercdn.com/922770995/1280x960?auto=format",
-        "https://img.zumpercdn.com/922770996/1280x960?auto=format",
-        "https://img.zumpercdn.com/922770997/1280x960?auto=format",
-        "https://img.zumpercdn.com/922770998/1280x960?auto=format",
-        "https://img.zumpercdn.com/922770999/1280x960?auto=format",
-        "https://img.zumpercdn.com/922771000/1280x960?auto=format",
-        "https://img.zumpercdn.com/922771001/1280x960?auto=format",
-        "https://img.zumpercdn.com/922771002/1280x960?auto=format",
-        "https://img.zumpercdn.com/922771003/1280x960?auto=format",
-        "https://img.zumpercdn.com/922771005/1280x960?auto=format",
-        "https://img.zumpercdn.com/924829307/1280x960?auto=format",
-        "https://img.zumpercdn.com/934463151/1280x960?auto=format",
-        "https://img.zumpercdn.com/934463152/1280x960?auto=format"
+        "https://img.zumpercdn.com/922770996/1280x960?auto=format"
       ],
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "is_new_today": true,
-      "eas_nhood": "Glen Park",
-      "lat": 37.741871,
-      "lng": -122.426528,
-      "score": 55,
-      "rank": 177,
-      "url": "https://www.zumper.com/listings/29581663p/2-bedroom-glen-park-san-francisco-ca",
-      "liveness_status": "ACTIVE",
-      "legacy_ids": [
-        "url:https://zumper.com/listings/29581663p/2-bedroom-glen-park-san-francisco-ca"
-      ],
-      "id": "addr:285a 30th st #a",
+      "move_in_date": "Now",
+      "last_updated": "2026-12-01T06:01:07.492443Z",
+      "feed_source": "AVAIL",
+      "snippet": "285 30th St Unit A, San Francisco, CA 94131 | $4750/mo | 2bd/1.0ba | 790 sqft | feed=AVAIL | Open House this Sunday 11/22 from 11-11:30am PST. Enjoy classic San Francisco living in the heart of Noe Valley, one of the city's most sought-after neighborhoods. This 2-bedroom, 1-bath rental puts...",
+      "extractor": "parse_redfin_rentals_v1_json",
+      "gate_decision": "PASS",
+      "auto_watchouts": [],
+      "adjusted_all_in_rent": 4750,
       "year_built": 1912,
+      "rent_control": "Yes (built 1912 - pre-1979 SF Rent Ordinance)",
+      "score": 55,
       "score_breakdown": {
         "neighborhood": 4,
         "neighborhood_base": 4,
@@ -16691,11 +16813,51 @@
         "livability": 9.0,
         "provenance": 4,
         "known_sqft_bonus": 2,
-        "photo_count": 18,
+        "photo_count": 25,
         "raw_score": 55.0,
         "final_score": 55
       },
-      "image_url": "https://img.zumpercdn.com/934463150/1280x960?auto=format"
+      "dedup_key": "addr:285 30th st #a",
+      "id": "addr:285 30th st #a",
+      "is_new": true,
+      "summary": "285 30th St Unit A, San Francisco, CA 94131 | $4750/mo | 2bd/1.0ba | 790 sqft | feed=AVAIL | Open House this Sunday 11/22 from 11-11:30am PST. Enjoy classic San Francisco living in the heart of Noe Valley, one of the city's most sought-after neighborhoods. This 2-bedroom, 1-bath rental puts...",
+      "rank": 177,
+      "neighborhood_tier": "Tier 3",
+      "urls": [
+        {
+          "source": "Redfin",
+          "url": "https://www.redfin.com/CA/San-Francisco/285-30th-St-94131/unit-A/home/205579208"
+        },
+        {
+          "source": "Zumper",
+          "url": "https://www.zumper.com/listings/29581663p/2-bedroom-glen-park-san-francisco-ca"
+        }
+      ],
+      "price_drop_amount": null,
+      "eas_nhood": "Glen Park",
+      "legacy_ids": [
+        "url:https://zumper.com/listings/29581663p/2-bedroom-glen-park-san-francisco-ca",
+        "addr:285a 30th st #a",
+        "url:https://redfin.com/CA/San-Francisco/285-30th-St-94131/unit-A/home/205579208",
+        "url:https://redfin.com/CA/San-Francisco/285-30th-St-94131/unit-A/home/205579208?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1yZWxhdGVkX2hvbWVzJnQ9YWRkcmVzcyZlbWFpbF9pZD0xMDU5Nzg0NjlfMTc5NjE4NDgxOF8xNSZwcm9wZXJ0eV9pZD1jN2JjNTFkNy0xZDI2LTQ2ODgtOGZmZC00YWJlYmUzM2E0NzUmcmVudGFsX2lkPTIwNTU3OTIwOCZ6PTA%3D"
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "is_new_today": false,
+      "image_url": "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/0_6.jpg",
+      "why_ranked_here": "$4,750/mo 790 sq ft 2BR/1BA in Tier 3 Noe Valley with verified rent control, offset by secondary neighborhood tier.",
+      "status": "ALREADY_SEEN",
+      "liveness_status": "UNKNOWN_WAF",
+      "sources": [
+        "Redfin",
+        "Zumper"
+      ],
+      "laundry": "In-unit washer/dryer",
+      "parking": "Street parking / verify availability",
+      "wfh_fit": "True 2BR (790 sf) on the southern edge of Noe Valley near J-Church and 30th St cafes for dedicated home office space",
+      "light_and_character": "18-photo 2BR apartment featuring in-unit washer/dryer and shared outdoor BBQ area",
+      "all_in_note": "$4,750/mo; verify utilities and parking with owner/contact Ken",
+      "watchouts": "Zumper overview text did not expand; verify natural light, floor level (#A may be ground/lower), stove type, and rent-control status before touring"
     },
     {
       "source": "ApartmentList",
@@ -16708,7 +16870,7 @@
       "baths": 2,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1347-minna-st#unit-2%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/c22c8d0c40fa5a6e01ee2eeea9c6c278.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/c22c8d0c40fa5a6e01ee2eeea9c6c278.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/c22c8d0c40fa5a6e01ee2eeea9c6c278.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/6b7e9102e49ad467732c5bf0d017b3ba.jpg",
@@ -16877,10 +17039,11 @@
         "raw_score": 53.0,
         "final_score": 53
       },
-      "year_built": 1961
+      "year_built": 1961,
+      "image": "https://cdn.rentcafe.com/dmslivecafe/3/540851/veritas-310-6th-avenue-staged-unit-25-01-wm.jpg"
     },
     {
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Twin Peaks Panoramic Skyline-View 700 sf 1BR w/ Private Deck, Fireplace & Gas Range",
       "address": "137 Crown Ct #8, San Francisco, CA 94114",
@@ -16988,7 +17151,8 @@
         "raw_score": 53.0,
         "final_score": 53
       },
-      "image_url": "https://images.cdn.appfolio.com/hppm/images/bf0f35f8-ee1e-4a8d-8da6-3112f49a1383/large.png"
+      "image_url": "https://images.cdn.appfolio.com/hppm/images/bf0f35f8-ee1e-4a8d-8da6-3112f49a1383/large.png",
+      "image": "https://images.cdn.appfolio.com/hppm/images/bf0f35f8-ee1e-4a8d-8da6-3112f49a1383/large.png"
     },
     {
       "score": 52,
@@ -17106,7 +17270,8 @@
         "raw_score": 52.0,
         "final_score": 52
       },
-      "year_built": 1963
+      "year_built": 1963,
+      "image": "https://photos.zillowstatic.com/fp/624a5174630cbbeb9749811a0ee198b3-cc_ft_1536.jpg"
     },
     {
       "id": "addr:181 sanchez st",
@@ -17203,7 +17368,8 @@
       },
       "year_built": 1984,
       "liveness_status": "ACTIVE",
-      "laundry": "In-unit W/D"
+      "laundry": "In-unit W/D",
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/9223ac12e53449e794543571c5cf93bd_1920w.webp?"
     },
     {
       "rank": 183,
@@ -17299,7 +17465,8 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "year_built": 1904
+      "year_built": 1904,
+      "image": "data/img/aa3590a9b072/00_d3f3089508.jpg"
     },
     {
       "status": "NEW",
@@ -17389,7 +17556,8 @@
         "raw_score": 51.0,
         "final_score": 51
       },
-      "image_url": "https://photos.renthop.com/p/s/1024x1024/74075432_7d09a542be5cebc6932ba2aa5bc9d129.webp"
+      "image_url": "https://photos.renthop.com/p/s/1024x1024/74075432_7d09a542be5cebc6932ba2aa5bc9d129.webp",
+      "image": "https://photos.renthop.com/p/s/1024x1024/74075432_7d09a542be5cebc6932ba2aa5bc9d129.webp"
     },
     {
       "status": "ALREADY_SEEN",
@@ -17500,7 +17668,8 @@
         "E&M Investments SF",
         "Redfin",
         "Craigslist SF"
-      ]
+      ],
+      "image": "https://ssl.cdn-redfin.com/photo/rent/8048acb4-551c-4257-bb17-6e6208d11144/bigphoto/0_2.jpg"
     },
     {
       "status": "NEW",
@@ -17585,7 +17754,8 @@
         "raw_score": 51.0,
         "final_score": 51
       },
-      "image_url": "data/img/925fb2ffea6f/00_f5b8b5c975.jpg"
+      "image_url": "data/img/925fb2ffea6f/00_f5b8b5c975.jpg",
+      "image": "data/img/925fb2ffea6f/00_f5b8b5c975.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -17675,7 +17845,8 @@
         "raw_score": 51.0,
         "final_score": 51
       },
-      "year_built": 1975
+      "year_built": 1975,
+      "image": "https://images.cdn.appfolio.com/baypropertygroup/images/09cbc732-1451-479d-97d0-a33af302fcea/large.jpg"
     },
     {
       "address": "289 Graystone Ter #1, San Francisco, CA 94114",
@@ -17787,7 +17958,8 @@
         "raw_score": 50.0,
         "final_score": 50
       },
-      "year_built": 1959
+      "year_built": 1959,
+      "image": "https://photos.zillowstatic.com/fp/0a5a347cec5708e2dfda3f410aa8be4d-cc_ft_1536.jpg"
     },
     {
       "score": 50,
@@ -17861,7 +18033,8 @@
         "photo_count": 11,
         "raw_score": 49.5,
         "final_score": 50
-      }
+      },
+      "image": "https://images.craigslist.org/01717_jRNJ6r31yL8_0ak07K_1200x900.jpg"
     },
     {
       "status": "NEW",
@@ -17946,7 +18119,8 @@
         "raw_score": 49.5,
         "final_score": 50
       },
-      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/befbe7b50fa42632eb9127e08b48e58b-full.jpg"
+      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/befbe7b50fa42632eb9127e08b48e58b-full.jpg",
+      "image": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/befbe7b50fa42632eb9127e08b48e58b-full.jpg"
     },
     {
       "source": "ApartmentList",
@@ -17959,7 +18133,7 @@
       "baths": 1.5,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/725-florida-street#unit-13",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/11a39bf69c3ed803ea882be78f0f641e.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/11a39bf69c3ed803ea882be78f0f641e.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/11a39bf69c3ed803ea882be78f0f641e.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/c42da1dba6457ea2a6490ad64f4fd97a.jpg",
@@ -18128,7 +18302,8 @@
         "raw_score": 50.5,
         "final_score": 50
       },
-      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/0342d75d6a45aa03f66a35cdd7c39e7c-full.jpg"
+      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/0342d75d6a45aa03f66a35cdd7c39e7c-full.jpg",
+      "image": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/0342d75d6a45aa03f66a35cdd7c39e7c-full.jpg"
     },
     {
       "source": "Trulia SF",
@@ -18140,7 +18315,7 @@
       "baths": 1,
       "sqft": 875,
       "url": "https://www.trulia.com/home/845-noe-st-3-san-francisco-ca-94114-2087884379",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/8d4788542a469a483106df4a027189c5-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/8d4788542a469a483106df4a027189c5-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/8d4788542a469a483106df4a027189c5-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/a989126b3b5e0c5a12f1c079baf9dcd6-cc_ft_1536.jpg",
@@ -18221,7 +18396,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/299-cole-st#unit-1%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/42988fdceb86bf5b61fb8c6aa3aa40de.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/42988fdceb86bf5b61fb8c6aa3aa40de.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/42988fdceb86bf5b61fb8c6aa3aa40de.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/ad5e1a7a4da2ab7b9d03e95a6335c10b.jpg",
@@ -18479,7 +18654,8 @@
         "raw_score": 48.0,
         "final_score": 48
       },
-      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/14f92e29d7ff7335a79dea7d16e38b7e-full.jpg"
+      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/14f92e29d7ff7335a79dea7d16e38b7e-full.jpg",
+      "image": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/14f92e29d7ff7335a79dea7d16e38b7e-full.jpg"
     },
     {
       "source": "ApartmentList",
@@ -18492,7 +18668,7 @@
       "baths": 1,
       "sqft": 700,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1300-dolores-street-3809#unit-2%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/219f00ef3aaa4e94508ace475b4ea07f.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/219f00ef3aaa4e94508ace475b4ea07f.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/219f00ef3aaa4e94508ace475b4ea07f.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/b4abb4a1392a9f0d5ce6585b6ff1e474.jpg",
@@ -18768,7 +18944,8 @@
         "raw_score": 48.5,
         "final_score": 48
       },
-      "image_url": "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/12/03/c9dc69f9-76de-425e-b14d-3bc9bfea9256.jpg"
+      "image_url": "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/12/03/c9dc69f9-76de-425e-b14d-3bc9bfea9256.jpg",
+      "image": "https://sfarmedia.rapmls.com/sfarmls/listingpics/bigphoto/2026/12/03/c9dc69f9-76de-425e-b14d-3bc9bfea9256.jpg"
     },
     {
       "source": "Redfin",
@@ -18780,7 +18957,7 @@
       "baths": 1,
       "sqft": 994,
       "url": "https://www.redfin.com/CA/San-Francisco/Alchemy/apartment/177353691",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/27ceac9d323d4eb69f32443a1a9ae88a-full.jpg",
+      "image": "https://ssl.cdn-redfin.com/photo/rent/20dcd25a-c560-42d3-ad9f-9c0baec79976/bigphoto/0_4.jpg",
       "images": [
         "https://ssl.cdn-redfin.com/photo/rent/20dcd25a-c560-42d3-ad9f-9c0baec79976/bigphoto/0_4.jpg",
         "https://ssl.cdn-redfin.com/photo/rent/20dcd25a-c560-42d3-ad9f-9c0baec79976/bigphoto/1_4.jpg",
@@ -18934,7 +19111,8 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "year_built": 1904
+      "year_built": 1904,
+      "image": "https://mmgprop.com/mobius/wp-content/uploads/WPL/890/img_kitchen-resize.jpg"
     },
     {
       "address": "291 30th St #A, San Francisco, CA 94131",
@@ -19033,7 +19211,8 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "year_built": 1900
+      "year_built": 1900,
+      "image": "https://photos.zillowstatic.com/fp/4f31421a64a278c284c22cfa10355b69-cc_ft_1536.jpg"
     },
     {
       "status": "NEW",
@@ -19123,7 +19302,8 @@
         "raw_score": 46.5,
         "final_score": 46
       },
-      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/b215bf853e7126ea1d77cfed19a67cac-f_b.jpg"
+      "image_url": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/b215bf853e7126ea1d77cfed19a67cac-f_b.jpg",
+      "image": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/b215bf853e7126ea1d77cfed19a67cac-f_b.jpg"
     },
     {
       "source": "Redfin",
@@ -19135,7 +19315,7 @@
       "baths": 1,
       "sqft": 625,
       "url": "https://www.redfin.com/CA/San-Francisco/2000-Post-St-94115/home/146921820",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/34c5dcc0afad33ed93f8d8a8f4715935-full.jpg",
+      "image": "https://ssl.cdn-redfin.com/photo/rent/fc3455e8-77fe-4573-856d-95c912377a9f/bigphoto/0_5.jpg",
       "images": [
         "https://ssl.cdn-redfin.com/photo/rent/fc3455e8-77fe-4573-856d-95c912377a9f/bigphoto/0_5.jpg",
         "https://ssl.cdn-redfin.com/photo/rent/fc3455e8-77fe-4573-856d-95c912377a9f/bigphoto/1_5.jpg",
@@ -19330,7 +19510,8 @@
         "Gordon Property Management",
         "Zumper"
       ],
-      "year_built": 1989
+      "year_built": 1989,
+      "image": "https://ssl.cdn-redfin.com/photo/rent/d235307f-06ed-440f-a815-22b77922edaf/bigphoto/0_1.jpg"
     },
     {
       "score": 45,
@@ -19437,7 +19618,8 @@
         "final_score": 45
       },
       "year_built": 1953,
-      "status_updated": "2026-12-04"
+      "status_updated": "2026-12-04",
+      "image": "https://photos.zillowstatic.com/fp/10e7b2645f9033209f039043140a1df6-cc_ft_1536.jpg"
     },
     {
       "dedup_key": "addr:31 29th st #a",
@@ -19541,7 +19723,8 @@
       "image_url": "data/img/6555a598089f/00_1862d37504.jpg",
       "why_ranked_here": "$4,995/mo 900 sq ft 2BR/2BA in a Tier 3 area with verified rent control and generous floor space, offset by secondary neighborhood tier.",
       "neighborhood_tier": "Tier 3",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "data/img/6555a598089f/00_1862d37504.jpg"
     },
     {
       "address": "3930 24th St #14, San Francisco, CA 94114",
@@ -19617,7 +19800,8 @@
         "photo_count": 11,
         "raw_score": 45.0,
         "final_score": 45
-      }
+      },
+      "image": "https://photos.zillowstatic.com/fp/9d59a7a5065bcbd8e0b9131ddbc683a3-cc_ft_1536.jpg"
     },
     {
       "status": "NEW",
@@ -19694,7 +19878,8 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "image_url": "https://images.craigslist.org/00a0a_bsEJGTxHksj_0fu0aa_1200x900.jpg"
+      "image_url": "https://images.craigslist.org/00a0a_bsEJGTxHksj_0fu0aa_1200x900.jpg",
+      "image": "https://images.craigslist.org/00a0a_bsEJGTxHksj_0fu0aa_1200x900.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -19785,11 +19970,12 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "year_built": 1964
+      "year_built": 1964,
+      "image": "data/img/b36fcd7a3b37/00_4af152b3c7.jpg"
     },
     {
       "score": 44,
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "price_drop_amount": null,
       "title": "Sunny Top-Floor Noe Valley 1BR w/ Backyard on Church St",
       "address": "1566 Church St, San Francisco, CA 94114",
@@ -19854,7 +20040,8 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "year_built": 1924
+      "year_built": 1924,
+      "image": "https://images.craigslist.org/00E0E_12OSNSOTAuY_0t20CI_1200x900.jpg"
     },
     {
       "dedup_key": "addr:109 clement st",
@@ -19947,96 +20134,8 @@
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$3,900/mo 650 sq ft 1BR/1BA in Tier 3 Inner Richmond with verified rent control, offset by secondary neighborhood tier.",
-      "liveness_status": "ACTIVE"
-    },
-    {
-      "source": "Redfin",
-      "source_id": "redfin_rentals_v1",
-      "title": "285 30th St",
-      "address": "285 30th St Unit A, San Francisco, CA 94131",
-      "neighborhood": "Noe Valley",
-      "price": 4750,
-      "beds": 2,
-      "baths": 1,
-      "sqft": 790,
-      "lat": 37.741962,
-      "lng": -122.426541,
-      "url": "https://www.redfin.com/CA/San-Francisco/285-30th-St-94131/unit-A/home/205579208",
-      "image": "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/0_6.jpg",
-      "images": [
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/0_6.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/1_6.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/2_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/3_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/4_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/5_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/6_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/7_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/8_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/9_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/10_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/11_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/12_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/13_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/14_4.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/15_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/16_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/17_2.jpg"
-      ],
-      "move_in_date": null,
-      "last_updated": "2026-12-01T06:01:07.492443Z",
-      "feed_source": "AVAIL",
-      "snippet": "285 30th St Unit A, San Francisco, CA 94131 | $4750/mo | 2bd/1.0ba | 790 sqft | feed=AVAIL | Open House this Sunday 11/22 from 11-11:30am PST. Enjoy classic San Francisco living in the heart of Noe Valley, one of the city's most sought-after neighborhoods. This 2-bedroom, 1-bath rental puts...",
-      "extractor": "parse_redfin_rentals_v1_json",
-      "gate_decision": "PASS",
-      "auto_watchouts": [],
-      "adjusted_all_in_rent": 4750,
-      "year_built": 1912,
-      "rent_control": "Yes (built 1912 - pre-1979 SF Rent Ordinance)",
-      "score": 44,
-      "score_breakdown": {
-        "neighborhood": 4,
-        "neighborhood_base": 4,
-        "neighborhood_tier": "tier3_geo_edge",
-        "spatial_bonus": 0,
-        "price": 16,
-        "character_era_light": 13.0,
-        "pre_1979": true,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
-        "boutique_loft": false,
-        "livability": 5.0,
-        "provenance": 4,
-        "known_sqft_bonus": 2,
-        "photo_count": 18,
-        "raw_score": 44.0,
-        "final_score": 44
-      },
-      "dedup_key": "addr:285 30th st #a",
-      "id": "addr:285 30th st #a",
-      "is_new": true,
-      "summary": "285 30th St Unit A, San Francisco, CA 94131 | $4750/mo | 2bd/1.0ba | 790 sqft | feed=AVAIL | Open House this Sunday 11/22 from 11-11:30am PST. Enjoy classic San Francisco living in the heart of Noe Valley, one of the city's most sought-after neighborhoods. This 2-bedroom, 1-bath rental puts...",
-      "rank": 213,
-      "neighborhood_tier": "Tier 3",
-      "urls": [
-        {
-          "source": "Redfin",
-          "url": "https://www.redfin.com/CA/San-Francisco/285-30th-St-94131/unit-A/home/205579208"
-        }
-      ],
-      "price_drop_amount": null,
-      "eas_nhood": "Glen Park",
-      "legacy_ids": [
-        "url:https://redfin.com/CA/San-Francisco/285-30th-St-94131/unit-A/home/205579208",
-        "url:https://redfin.com/CA/San-Francisco/285-30th-St-94131/unit-A/home/205579208?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1yZWxhdGVkX2hvbWVzJnQ9YWRkcmVzcyZlbWFpbF9pZD0xMDU5Nzg0NjlfMTc5NjE4NDgxOF8xNSZwcm9wZXJ0eV9pZD1jN2JjNTFkNy0xZDI2LTQ2ODgtOGZmZC00YWJlYmUzM2E0NzUmcmVudGFsX2lkPTIwNTU3OTIwOCZ6PTA%3D"
-      ],
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "is_new_today": false,
-      "image_url": "https://ssl.cdn-redfin.com/photo/rent/c7bc51d7-1d26-4688-8ffd-4abebe33a475/bigphoto/0_6.jpg",
-      "why_ranked_here": "$4,750/mo 790 sq ft 2BR/1BA in Tier 3 Noe Valley with verified rent control, offset by secondary neighborhood tier.",
-      "status": "ALREADY_SEEN",
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "ACTIVE",
+      "image": "https://photos.zillowstatic.com/fp/44f195e99407088b65d5f2cf11ab6c06-cc_ft_1536.jpg"
     },
     {
       "source": "Trulia SF",
@@ -20048,7 +20147,7 @@
       "baths": 1,
       "sqft": 640,
       "url": "https://www.trulia.com/home/1040-dolores-st-107-san-francisco-ca-94110-2081297742",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/7bc9a4c216051afeaf3664b5736a3017-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/7bc9a4c216051afeaf3664b5736a3017-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/7bc9a4c216051afeaf3664b5736a3017-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/c6cd74711bb47e10b08cdf5cd8f9d268-cc_ft_1536.jpg",
@@ -20126,7 +20225,7 @@
       "is_new_today": false,
       "image_url": "https://photos.zillowstatic.com/fp/7bc9a4c216051afeaf3664b5736a3017-cc_ft_1536.jpg",
       "why_ranked_here": "$5,400/mo 640 sq ft 1BR/1BA in Tier 2 Noe Valley with verified rent control, offset by higher monthly rent.",
-      "rank": 214,
+      "rank": 213,
       "liveness_status": "ACTIVE"
     },
     {
@@ -20198,14 +20297,15 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "rank": 215,
+      "rank": 214,
       "eas_nhood": "Inner Sunset",
       "id": "addr:236 ortega st",
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$3,795/mo 760 sq ft 1BR/1BA in a Tier 3 area with target-range monthly rent, offset by non-rent-controlled status and secondary neighborhood tier.",
       "neighborhood_tier": "Tier 3",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://photos.zillowstatic.com/fp/46048ff081b012c263215d3ac7915b0e-cc_ft_1536.jpg"
     },
     {
       "source": "ApartmentList",
@@ -20218,7 +20318,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/375-bocana-street#unit-top%20floor",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/fb44f481e2a51a35befa7befbfb5c725.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/fb44f481e2a51a35befa7befbfb5c725.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/fb44f481e2a51a35befa7befbfb5c725.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/df1c499817025f3b449b603d68dcb0f2.jpg",
@@ -20279,7 +20379,7 @@
       "id": "addr:375 bocana st",
       "is_new": true,
       "summary": "375 Bocana Street #top floor, San Francisco, CA 94110 (Holly Park) | $3995/mo (12m) | 2bd/1ba",
-      "rank": 216,
+      "rank": 215,
       "urls": [
         {
           "source": "ApartmentList",
@@ -20310,7 +20410,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1308-dolores-street#unit-2%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/140aac23893ecc77928fbef7e4ed7eaa.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/140aac23893ecc77928fbef7e4ed7eaa.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/140aac23893ecc77928fbef7e4ed7eaa.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/99aaae0d5c5fec5095d733e8a9ab0392.jpg",
@@ -20372,7 +20472,7 @@
       "id": "addr:1308 dolores st",
       "is_new": true,
       "summary": "1308 Dolores Street, San Francisco, CA 94131 (Dolores Heights) | $4200/mo (12m) | 2bd/1ba",
-      "rank": 217,
+      "rank": 216,
       "urls": [
         {
           "source": "ApartmentList",
@@ -20466,7 +20566,7 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "rank": 218,
+      "rank": 217,
       "watchouts": "National REIT corporate apartment building (non-rent-controlled; verify 12-month all-in price with mandatory RUBS/amenity fees and annual renewal hike policy).",
       "urls": [
         {
@@ -20585,7 +20685,7 @@
       "is_new_today": false,
       "dedup_key": "addr:25 bronte st",
       "id": "addr:25 bronte st",
-      "rank": 219,
+      "rank": 218,
       "price_drop_amount": null,
       "eas_nhood": "Bernal Heights",
       "lat": 37.739253,
@@ -20621,10 +20721,11 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "year_built": 1909
+      "year_built": 1909,
+      "image": "https://photos.zillowstatic.com/fp/7b3c9b90ca3300f22618abf9b9f192dc-cc_ft_1536.jpg"
     },
     {
-      "rank": 220,
+      "rank": 219,
       "score": 43,
       "status": "ALREADY_SEEN",
       "price_drop_amount": null,
@@ -20698,7 +20799,8 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "year_built": 1909
+      "year_built": 1909,
+      "image": "https://brickandmortarsf.com/wp-content/uploads/2026/09/FR401519_20_21_22_23.jpeg"
     },
     {
       "source": "Andersen, Jung & Co.",
@@ -20710,7 +20812,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://ajandco.appfolio.com/listings/detail/1e08f419-787c-47ab-8645-58be8f5534f6",
-      "image": "https://images.cdn.appfolio.com/ajandco/images/731ed93c-3190-4b06-aaf0-79ceda7b9341/large.jpg",
+      "image": "https://photos.zillowstatic.com/fp/8867ac115cc4b1c417378795a40a434c-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/8867ac115cc4b1c417378795a40a434c-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/25bb705eae356c28c3fe6bd1cf1798ba-cc_ft_1536.jpg",
@@ -20778,7 +20880,7 @@
         "raw_score": 41.5,
         "final_score": 42
       },
-      "rank": 221,
+      "rank": 220,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://ajandco.appfolio.com/listings/detail/1e08f419-787c-47ab-8645-58be8f5534f6",
@@ -20867,14 +20969,15 @@
         "raw_score": 42.0,
         "final_score": 42
       },
-      "rank": 222,
+      "rank": 221,
       "eas_nhood": "Bernal Heights",
       "id": "addr:182 precita ave",
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$3,550/mo 700 sq ft 2BR/1BA in Tier 3 Bernal Heights with below-target monthly rent, offset by non-rent-controlled status and secondary neighborhood tier.",
       "liveness_status": "UNKNOWN_WAF",
-      "laundry": "Shared / on-site"
+      "laundry": "Shared / on-site",
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/82ae23acd771420dab278e61d9d6a334_864w.webp?"
     },
     {
       "source": "Trulia SF",
@@ -20886,7 +20989,7 @@
       "baths": 1,
       "sqft": 650,
       "url": "https://www.trulia.com/home/335-euclid-ave-302-san-francisco-ca-94118-2091152034",
-      "image": "https://www.trulia.com/pictures/thumbs_4/zillowstatic/fp/da771c6d3d96fd17a53dae9a49a9328e-full.jpg",
+      "image": "https://photos.zillowstatic.com/fp/da771c6d3d96fd17a53dae9a49a9328e-cc_ft_1536.jpg",
       "images": [
         "https://photos.zillowstatic.com/fp/da771c6d3d96fd17a53dae9a49a9328e-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/ef29972049cbadef8cce17569bae8ac3-cc_ft_1536.jpg",
@@ -20932,7 +21035,7 @@
         "raw_score": 41.5,
         "final_score": 42
       },
-      "rank": 223,
+      "rank": 222,
       "neighborhood_tier": "Tier 3",
       "price_drop_amount": null,
       "legacy_ids": [
@@ -20959,7 +21062,7 @@
       "baths": 2,
       "sqft": null,
       "url": "https://frontdoor.myintellirent.com/listings/47298",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/e8d00ba714f27f2c3a805b177b9f4328.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/e8d00ba714f27f2c3a805b177b9f4328.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/e8d00ba714f27f2c3a805b177b9f4328.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/82083a941fb652f0335d62c091ad0019.jpg",
@@ -21021,7 +21124,7 @@
       "id": "addr:3141 folsom st",
       "is_new": true,
       "summary": "3141 Folsom Street, San Francisco, CA 94110 (Bernal Heights) | $4750/mo (12m) | 2bd/2ba",
-      "rank": 224,
+      "rank": 223,
       "urls": [
         {
           "source": "Mazal55Properties / Frontdoor (MyIntellirent)",
@@ -21115,12 +21218,13 @@
         "raw_score": 42.0,
         "final_score": 42
       },
-      "rank": 225,
+      "rank": 224,
       "id": "addr:451 9th ave #2",
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$4,900/mo 900 sq ft 2BR/1BA in Tier 3 Inner Richmond with verified rent control and generous floor space, offset by secondary neighborhood tier.",
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "UNKNOWN_WAF",
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/23e0690d324240f492261f49530b7344_864w.webp?"
     },
     {
       "address": "1749-1751 9th Ave, San Francisco, CA 94122",
@@ -21165,7 +21269,7 @@
       "is_new_today": false,
       "dedup_key": "addr:1749-1751 9th ave",
       "id": "addr:1749-1751 9th ave",
-      "rank": 226,
+      "rank": 225,
       "price_drop_amount": null,
       "lat": 37.75564,
       "lng": -122.465967,
@@ -21193,7 +21297,8 @@
         "raw_score": 41.0,
         "final_score": 41
       },
-      "year_built": 1911
+      "year_built": 1911,
+      "image": "https://photos.zillowstatic.com/fp/f92b51d6d12074750813100817208959-cc_ft_1536.jpg"
     },
     {
       "dedup_key": "addr:175 28th st #3",
@@ -21283,14 +21388,15 @@
         "raw_score": 41.0,
         "final_score": 41
       },
-      "rank": 227,
+      "rank": 226,
       "eas_nhood": "Noe Valley",
       "id": "addr:175 28th st #3",
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$4,400/mo 700 sq ft 1BR/1BA in Tier 3 Noe Valley with verified rent control, offset by secondary neighborhood tier.",
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "image": "https://photos.zillowstatic.com/fp/bbd07cd7889dc3bec02c798b1bef10b6-cc_ft_1536.jpg"
     },
     {
       "address": "555 Bartlett St Unit 310, San Francisco, CA 94110",
@@ -21375,7 +21481,7 @@
       "is_new_today": false,
       "dedup_key": "addr:555 bartlett st #310",
       "id": "addr:555 bartlett st #310",
-      "rank": 228,
+      "rank": 227,
       "price_drop_amount": null,
       "eas_nhood": "Mission",
       "lat": 37.748373,
@@ -21410,7 +21516,8 @@
         "raw_score": 41.0,
         "final_score": 41
       },
-      "year_built": 2009
+      "year_built": 2009,
+      "image": "https://images.cdn.appfolio.com/tenantplanet/images/dd41414e-157f-4e3d-a72c-cbe7ada240c7/large.jpg"
     },
     {
       "source": "ApartmentList",
@@ -21423,7 +21530,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/1795-10th-avenue#unit-2%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/5a43ef3c9205dc5b04930c6f7194d9c1.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/5a43ef3c9205dc5b04930c6f7194d9c1.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/5a43ef3c9205dc5b04930c6f7194d9c1.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/bacf7f5ac3eba4b272fe6daa27cdef3b.jpg",
@@ -21477,7 +21584,7 @@
       "id": "addr:1795 10th ave",
       "is_new": true,
       "summary": "1795 10th Avenue, San Francisco, CA 94122 (Golden Gate Heights) | $2800/mo (12m) | 2bd/1ba",
-      "rank": 229,
+      "rank": 228,
       "urls": [
         {
           "source": "ApartmentList",
@@ -21574,7 +21681,7 @@
         "https://images.cdn.appfolio.com/vestaassetmgmt/images/db0f0b85-cb4a-430e-9efe-40982712b39f/large.jpg",
         "https://images.cdn.appfolio.com/vestaassetmgmt/images/34921c6b-ac6d-4858-befb-442e282eaa52/large.jpg"
       ],
-      "rank": 230,
+      "rank": 229,
       "dedup_key": "addr:125 3rd ave #1",
       "id": "addr:125 3rd ave #1",
       "lat": 37.786256,
@@ -21613,7 +21720,8 @@
         "raw_score": 39.5,
         "final_score": 40
       },
-      "year_built": 2005
+      "year_built": 2005,
+      "image": "https://photos.zillowstatic.com/fp/efe088e7e781114063f19558d91e4668-cc_ft_1536.jpg"
     },
     {
       "title": "Remodeled Rear 2BR/1BA w/ Skylight Kitchen & Parking Option - Bernal / Noe",
@@ -21631,7 +21739,7 @@
       "lat": 37.741197,
       "lng": -122.423417,
       "score": 40,
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "source": "Facebook Marketplace",
       "sources": [
         "Facebook Marketplace"
@@ -21663,7 +21771,7 @@
         "data/img/2374cfb28ed6/09_b0d55d5f0e.jpg",
         "data/img/2374cfb28ed6/10_f1c48ecd54.jpg"
       ],
-      "rank": 231,
+      "rank": 230,
       "price_drop_amount": null,
       "eas_nhood": "Bernal Heights",
       "legacy_ids": [
@@ -21695,7 +21803,8 @@
         "raw_score": 40.5,
         "final_score": 40
       },
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "UNKNOWN_WAF",
+      "image": "data/img/2374cfb28ed6/00_3281bee444.jpg"
     },
     {
       "source": "ApartmentList",
@@ -21708,7 +21817,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/3222-folsom-street#unit-1%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/f5a6b02526be151724cfd897d9a71e17.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/f5a6b02526be151724cfd897d9a71e17.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/f5a6b02526be151724cfd897d9a71e17.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/e3c8e55eab3c357b45ee0ba9f8fd1446.jpg",
@@ -21770,7 +21879,7 @@
       "id": "addr:3222 folsom st",
       "is_new": true,
       "summary": "3222 Folsom Street, San Francisco, CA 94110 (Bernal Heights) | $3000/mo (12m) | 1bd/1ba",
-      "rank": 232,
+      "rank": 231,
       "urls": [
         {
           "source": "ApartmentList",
@@ -21801,7 +21910,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/3763-cesar-chavez-street#unit-B",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/ea2a5395991fe2817770b2bffaa900bd.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/ea2a5395991fe2817770b2bffaa900bd.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/ea2a5395991fe2817770b2bffaa900bd.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/06597126164b4b5a07813b7108e30fd0.jpg",
@@ -21863,7 +21972,7 @@
       "id": "addr:3763 cesar chavez st #b",
       "is_new": true,
       "summary": "3763 Cesar Chavez Street #B, San Francisco, CA 94110 (Noe Valley) | $3549/mo (12m) | 1bd/1ba",
-      "rank": 233,
+      "rank": 232,
       "urls": [
         {
           "source": "ApartmentList",
@@ -21956,13 +22065,14 @@
         "raw_score": 38.0,
         "final_score": 38
       },
-      "rank": 234,
+      "rank": 233,
       "id": "addr:1877 8th ave",
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$3,700/mo 2BR/1BA in a Tier 3 area with verified rent control, offset by secondary neighborhood tier.",
       "neighborhood_tier": "Tier 3",
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "UNKNOWN_WAF",
+      "image": "https://ssl.cdn-redfin.com/photo/rent/e1f09572-dc64-4f03-9396-95eaf8168f2d/bigphoto/0_2.jpg"
     },
     {
       "source": "ApartmentList",
@@ -21975,7 +22085,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/4138-26th-street#unit-1",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/e132319bc5bfb1f632309976179e88fc.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/e132319bc5bfb1f632309976179e88fc.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/e132319bc5bfb1f632309976179e88fc.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/b145b65b7c8a8c61a9c22950af7d2cc9.jpg",
@@ -22030,7 +22140,7 @@
       "id": "addr:4138 26th st #1",
       "is_new": true,
       "summary": "4138 26th Street #1, San Francisco, CA 94114 (Noe Valley) | $4200/mo (12m) | 2bd/1ba",
-      "rank": 235,
+      "rank": 234,
       "urls": [
         {
           "source": "ApartmentList",
@@ -22061,7 +22171,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://charitysmart.myintellirent.com/listings/199519",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/99579ba9816186b555eddf0d63845042.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/99579ba9816186b555eddf0d63845042.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/99579ba9816186b555eddf0d63845042.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/1eb28282dc3e0332a0eb431bf2b87e57.jpg",
@@ -22121,7 +22231,7 @@
       "id": "addr:3306 fulton st",
       "is_new": true,
       "summary": "3306 Fulton Street, San Francisco, CA 94118 (Inner Richmond) | $5000/mo (12m) | 2bd/1ba",
-      "rank": 236,
+      "rank": 235,
       "urls": [
         {
           "source": "Charity Smart Real Estate (MyIntellirent)",
@@ -22159,7 +22269,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/144-27th-street#unit-1%20Bed",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/e8acf4ef260cd6cc6a9ba44a07b59d63.jpg",
+      "image": "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/e8acf4ef260cd6cc6a9ba44a07b59d63.jpg",
       "images": [
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/e8acf4ef260cd6cc6a9ba44a07b59d63.jpg",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/84cb12d045bf3795a0519d7fcaac2092.jpg",
@@ -22221,7 +22331,7 @@
       "id": "addr:144 27th st",
       "is_new": true,
       "summary": "144 27th Street, San Francisco, CA 94110 (Noe Valley) | $2200/mo (12m) | 1bd/1ba",
-      "rank": 237,
+      "rank": 236,
       "urls": [
         {
           "source": "ApartmentList",
@@ -22283,7 +22393,7 @@
       "lat": 37.756423,
       "lng": -122.443852,
       "score": 35,
-      "rank": 238,
+      "rank": 237,
       "url": "https://www.zillow.com/homedetails/452789332_zpid/",
       "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
@@ -22309,10 +22419,11 @@
         "raw_score": 29.0,
         "final_score": 35
       },
-      "image_url": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/caa3963fde524b2dbeafb2dc4cea2430_768w.webp?"
+      "image_url": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/caa3963fde524b2dbeafb2dc4cea2430_768w.webp?",
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/caa3963fde524b2dbeafb2dc4cea2430_768w.webp?"
     },
     {
-      "rank": 239,
+      "rank": 238,
       "score": 35,
       "status": "ALREADY_SEEN",
       "price_drop_amount": null,
@@ -22403,7 +22514,8 @@
         "raw_score": 32.0,
         "final_score": 35
       },
-      "year_built": 1963
+      "year_built": 1963,
+      "image": "https://images.craigslist.org/00C0C_7nJQjjleyA4_0CI0pP_1200x900.jpg"
     },
     {
       "source": "ApartmentList",
@@ -22416,7 +22528,7 @@
       "baths": 1,
       "sqft": null,
       "url": "https://www.apartmentlist.com/ca/san-francisco/2620-mcallister-street#unit-B",
-      "image": "https://cdn.apartmentlist.com/image/upload/c_fill,dpr_2,f_auto,g_center,h_415,q_auto,w_640/308a178fdee1f041dbd267ab2681ddc6.jpg",
+      "image": "https://img.zumpercdn.com/923672889/1280x960",
       "images": [
         "https://img.zumpercdn.com/923672889/1280x960",
         "https://cdn.apartmentlist.com/image/upload/f_auto,q_auto/308a178fdee1f041dbd267ab2681ddc6.jpg",
@@ -22467,7 +22579,7 @@
       "id": "addr:2620 mcallister st #b",
       "is_new": true,
       "summary": "2620 McAllister Street #B, San Francisco, CA 94118 (Lone Mountain) | $5300/mo (12m) | 2bd/1ba",
-      "rank": 240,
+      "rank": 239,
       "urls": [
         {
           "source": "ApartmentList",
@@ -22508,7 +22620,7 @@
       "lat": 37.741042,
       "lng": -122.422661,
       "score": 35,
-      "status": "NEW",
+      "status": "ALREADY_SEEN",
       "source": "Facebook Marketplace",
       "sources": [
         "Facebook Marketplace"
@@ -22534,7 +22646,7 @@
         "data/img/43c0f37b849a/03_643a5efaea.jpg",
         "data/img/43c0f37b849a/04_a75b539988.jpg"
       ],
-      "rank": 241,
+      "rank": 240,
       "price_drop_amount": null,
       "dedup_key": "url:https://facebook.com/marketplace/item/1836067504311333",
       "id": "url:https://facebook.com/marketplace/item/1836067504311333",
@@ -22560,7 +22672,8 @@
         "raw_score": 30.5,
         "final_score": 35
       },
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "UNKNOWN_WAF",
+      "image": "data/img/43c0f37b849a/00_36ed5d25a7.jpg"
     },
     {
       "status": "NEW",
@@ -22620,7 +22733,7 @@
       "lat": 37.74405,
       "lng": -122.430084,
       "score": 35,
-      "rank": 242,
+      "rank": 241,
       "url": "https://www.redfin.com/CA/San-Francisco/351-Valley-St-94131/unit-A/home/206620542",
       "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
@@ -22646,7 +22759,8 @@
         "raw_score": 30.0,
         "final_score": 35
       },
-      "image_url": "https://ssl.cdn-redfin.com/photo/rent/007327f5-a827-4ea7-bfbf-f2ff9e99b07b/bigphoto/0_2.jpg"
+      "image_url": "https://ssl.cdn-redfin.com/photo/rent/007327f5-a827-4ea7-bfbf-f2ff9e99b07b/bigphoto/0_2.jpg",
+      "image": "https://ssl.cdn-redfin.com/photo/rent/007327f5-a827-4ea7-bfbf-f2ff9e99b07b/bigphoto/0_2.jpg"
     },
     {
       "status": "ALREADY_SEEN",
@@ -22693,7 +22807,7 @@
         "https://media.mlslmedia.com/property/MLSL/82037711/db804c1fab1a4c45bb0049e07617888e/2/1"
       ],
       "dedup_key": "addr:1377 9th ave",
-      "rank": 243,
+      "rank": 242,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-2br-2ba-inner-sunset-amsi/udmW6YqjPtUj9a8F4oLG3F",
@@ -22729,7 +22843,8 @@
       },
       "eas_nhood": "Inner Sunset",
       "lat": 37.762594,
-      "lng": -122.466363
+      "lng": -122.466363,
+      "image": "https://images.craigslist.org/00n0n_i70nSJSAaAJ_0CI0t2_1200x900.jpg"
     }
   ]
 }
