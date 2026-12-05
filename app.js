@@ -792,8 +792,7 @@ function initMap() {
     zoomAnimation: false,
     fadeAnimation: false,
     markerZoomAnimation: false,
-    wheelPxPerZoomLevel: 140,
-    wheelDebounceTime: 16,
+    scrollWheelZoom: false,
     preferCanvas: false,
   });
 
@@ -863,6 +862,50 @@ function initMap() {
   map.on("dragstart", closeFiltersPopover);
 
   const mapEl = document.getElementById("map");
+  if (mapEl) {
+    let lastZoomAt = 0;
+    let accumDelta = 0;
+    let lastWheelAt = 0;
+    let lastDir = 0;
+    mapEl.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 40;
+        else if (e.deltaMode === 2) dy *= 400;
+        if (!dy) return;
+
+        const now = performance.now();
+        const sign = dy < 0 ? -1 : 1;
+        if (now - lastWheelAt > 250 || sign !== lastDir) {
+          accumDelta = 0;
+        }
+        lastWheelAt = now;
+        lastDir = sign;
+
+        if (now - lastZoomAt < 200) return;
+
+        accumDelta += dy;
+        const isDiscreteNotch = Math.abs(dy) >= 60;
+        if (isDiscreteNotch || Math.abs(accumDelta) >= 100) {
+          const step = accumDelta < 0 ? 1 : -1;
+          const minZ = typeof map.getMinZoom === "function" ? map.getMinZoom() : 0;
+          const maxZ = typeof map.getMaxZoom === "function" ? map.getMaxZoom() : 20;
+          const currentZoom = map.getZoom();
+          const targetZoom = Math.max(minZ, Math.min(maxZ, currentZoom + step));
+          if (targetZoom !== currentZoom) {
+            const pt = map.mouseEventToContainerPoint(e);
+            const latLng = map.containerPointToLatLng(pt);
+            map.setZoomAround(latLng, targetZoom, { animate: false });
+          }
+          lastZoomAt = now;
+          accumDelta = 0;
+        }
+      },
+      { passive: false }
+    );
+  }
   if (mapEl && typeof ResizeObserver !== "undefined") {
     new ResizeObserver(() => {
       if (!map || state.view === "list") return;
@@ -918,7 +961,7 @@ function checkFeature(item, flag) {
 
 function matchesBeds(item, target) {
   if (target === "all") return true;
-  const b = String(item.beds || "").toLowerCase();
+  const b = String(item.beds ?? "").toLowerCase();
   const isOneOrTwo = /\b1\s*[-–—,\/]\s*2\b/.test(b);
   if (target === "1") return b.startsWith("1") || isOneOrTwo;
   if (target === "2") return b.startsWith("2") || isOneOrTwo;
@@ -1362,8 +1405,9 @@ function renderCards(forceRebuild = false) {
       ? `<span class="price-drop-pill">${Number.isFinite(dropAmt) && dropAmt > 0 ? `-$${dropAmt.toLocaleString()}` : "Price drop"}</span>`
       : "";
 
+    const hasBeds = item.beds !== null && item.beds !== undefined && item.beds !== "";
     const specs = [
-      item.beds ? `${esc(item.beds)} bd` : null,
+      hasBeds ? `${esc(item.beds)} bd` : null,
       item.baths ? `${esc(item.baths)} ba` : null,
       item.sqft ? `${Number(item.sqft).toLocaleString()} sf` : null,
     ]
@@ -1478,13 +1522,7 @@ function renderMarkers(refit = false) {
       marker.options._isSaved = itemSaved;
       marker.options._isViewed = itemViewed;
 
-      const tierCls = `tier-${tierNum}`;
-      const savedCls = itemSaved ? "is-saved" : "";
-      const viewedCls = itemViewed ? "is-viewed" : "";
-      const activeCls = isActive ? "is-active" : "";
-      if (marker.options.icon && marker.options.icon.options) {
-        marker.options.icon.options.html = `<div class="sf-pin ${tierCls} ${savedCls} ${viewedCls} ${activeCls}">${fmtPinPrice(item.price)}</div>`;
-      }
+      syncMarkerPinHtml(entry, isActive);
 
       const zOffset = isActive ? 1000 : itemSaved ? 300 : itemViewed ? 10 : isTier1 ? 200 : tierNum === 2 ? 60 : tierNum === 3 ? 40 : 20;
       marker.setZIndexOffset(zOffset);
@@ -1543,14 +1581,10 @@ function renderMarkers(refit = false) {
     const isTier1 = tierNum === 1;
     const itemSaved = isSaved(item);
     const itemViewed = isViewed(item);
-    const tierCls = `tier-${tierNum}`;
-    const savedCls = itemSaved ? "is-saved" : "";
-    const viewedCls = itemViewed ? "is-viewed" : "";
-    const activeCls = state.activeId === item.id ? "is-active" : "";
 
     const icon = L.divIcon({
       className: "sf-pin-wrap",
-      html: `<div class="sf-pin ${tierCls} ${savedCls} ${viewedCls} ${activeCls}">${fmtPinPrice(item.price)}</div>`,
+      html: buildMarkerPinHtml(item, state.activeId === item.id),
       iconSize: [54, 26],
       iconAnchor: [27, 13],
     });
@@ -1569,11 +1603,12 @@ function renderMarkers(refit = false) {
     const img = firstPhotoIdx >= 0 ? photos[firstPhotoIdx] : "";
     const validLinks = dedupListingLinks(item.urls);
     const link = validLinks[0] || null;
+    const popupBeds = item.beds !== null && item.beds !== undefined && item.beds !== "" ? item.beds : "?";
     const popupHtml = `
       <div class="popup-box" data-open-drawer="${esc(item.id)}">
         ${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" decoding="async" alt="" data-popup-img="1" data-img-id="${esc(item.id)}" data-img-idx="${firstPhotoIdx}" />` : ""}
         <div class="popup-text">
-          <div class="popup-price">${fmtPrice(item.price)} · ${esc(item.beds || "?")} bd</div>
+          <div class="popup-price">${fmtPrice(item.price)} · ${esc(popupBeds)} bd</div>
           <div class="popup-addr">${esc(shortAddress(item.address) || item.title)}</div>
           <div class="popup-links">
             <button type="button" data-open-drawer="${esc(item.id)}">Photos &amp; notes</button>
@@ -1660,6 +1695,21 @@ function showMapBeacon(id) {
   beaconMarker.addTo(beaconLayer);
 }
 
+function buildMarkerPinHtml(item, isActive = false) {
+  const tierCls = getTierClass(item);
+  const savedCls = isSaved(item) ? "is-saved" : "";
+  const viewedCls = isViewed(item) ? "is-viewed" : "";
+  const activeCls = isActive ? "is-active" : "";
+  return `<div class="sf-pin ${tierCls} ${savedCls} ${viewedCls} ${activeCls}">${fmtPinPrice(item.price)}</div>`;
+}
+
+function syncMarkerPinHtml(entry, isActive = false) {
+  if (!entry || !entry.marker || !entry.item) return;
+  if (entry.marker.options && entry.marker.options.icon && entry.marker.options.icon.options) {
+    entry.marker.options.icon.options.html = buildMarkerPinHtml(entry.item, isActive);
+  }
+}
+
 function syncActivePin() {
   if (activeClusterEl) {
     activeClusterEl.classList.remove("is-active");
@@ -1679,10 +1729,11 @@ function syncActivePin() {
 
   const entry = markersById.get(targetId);
   if (!entry) return;
+  syncMarkerPinHtml(entry, true);
+  entry.marker.setZIndexOffset(1000);
   const pinEl = entry.marker.getElement()?.querySelector(".sf-pin");
   if (pinEl) {
     pinEl.classList.add("is-active");
-    entry.marker.setZIndexOffset(1000);
     return;
   }
 
@@ -1707,13 +1758,8 @@ function markViewed(id) {
   const entry = markersById.get(id);
   if (entry) {
     entry.marker.options._isViewed = true;
-    const itemSaved = isSaved(entry.item);
-    const tierCls = getTierClass(entry.item);
-    const savedCls = itemSaved ? "is-saved" : "";
-    const activeCls = state.activeId === id ? "is-active" : "";
-    if (entry.marker.options.icon && entry.marker.options.icon.options) {
-      entry.marker.options.icon.options.html = `<div class="sf-pin ${tierCls} ${savedCls} is-viewed ${activeCls}">${fmtPinPrice(entry.item.price)}</div>`;
-    }
+    const isActive = state.activeId === id || (!state.activeId && state.drawerId === id);
+    syncMarkerPinHtml(entry, isActive);
     const pinEl = entry.marker.getElement()?.querySelector(".sf-pin");
     if (pinEl) {
       pinEl.classList.add("is-viewed");
@@ -1730,6 +1776,7 @@ function markViewed(id) {
 function highlightListing(id, scrollCard = false) {
   if (state.activeId && state.activeId !== id && markersById.has(state.activeId)) {
     const prevEntry = markersById.get(state.activeId);
+    syncMarkerPinHtml(prevEntry, false);
     const prevPin = prevEntry.marker.getElement()?.querySelector(".sf-pin");
     if (prevPin) prevPin.classList.remove("is-active");
     const prevOpts = prevEntry.marker.options || {};
@@ -1817,6 +1864,22 @@ function focusMarker(id) {
   syncActivePin();
 }
 
+function rescueFocusFromHiddenNav() {
+  const active = document.activeElement;
+  if (!active || active === document.body) return;
+  const navIds = ["lightbox-prev", "lightbox-next", "d-prev", "d-next", "d-expand"];
+  const stranded = navIds.some((navId) => {
+    const el = document.getElementById(navId);
+    return el && el.classList.contains("hidden") && (active === el || el.contains(active));
+  });
+  if (!stranded) return;
+  const fallbackId = state.lightboxOpen ? "lightbox-close" : "drawer-close";
+  const fallback = document.getElementById(fallbackId);
+  if (fallback && fallback.isConnected && !fallback.classList.contains("hidden") && typeof fallback.focus === "function") {
+    fallback.focus({ preventScroll: true });
+  }
+}
+
 function handleBrokenImage(img) {
   const id = img.dataset.imgId;
   const item = state.listingById.get(id);
@@ -1875,6 +1938,7 @@ function handleBrokenImage(img) {
         }
       }
     }
+    rescueFocusFromHiddenNav();
     return;
   }
 
@@ -1947,6 +2011,7 @@ function handleBrokenImage(img) {
         wrap.querySelectorAll(".photo-arrow, .gallery-count, #d-expand").forEach((el) => el.classList.add("hidden"));
       }
     }
+    rescueFocusFromHiddenNav();
     return;
   }
 
@@ -1994,6 +2059,7 @@ function handleBrokenImage(img) {
       closeLightbox();
       showToast("Photos unavailable");
     }
+    rescueFocusFromHiddenNav();
   }
 }
 
@@ -2212,8 +2278,9 @@ function renderDrawer() {
       ? `$${(priceNum / sqftNum).toFixed(2)}/sf`
       : null;
 
+  const hasBeds = item.beds !== null && item.beds !== undefined && item.beds !== "";
   const specs = [
-    item.beds ? `${esc(item.beds)} bd` : null,
+    hasBeds ? `${esc(item.beds)} bd` : null,
     item.baths ? `${esc(item.baths)} ba` : null,
     item.sqft ? `${sqftNum.toLocaleString()} sq ft` : null,
     item.neighborhood ? esc(item.neighborhood) : null,
@@ -2504,18 +2571,51 @@ function toggleHide(id, keepDrawerOpen = false) {
   const item = state.listingById.get(id);
   const keys = item ? getItemKeys(item) : [id];
   const willHide = item ? !isHidden(item) : !state.hidden.has(id);
+  const closingDrawer = Boolean(willHide && state.drawerId === id && !keepDrawerOpen);
+  const drawerIdx = closingDrawer ? state.filtered.findIndex((x) => x.id === id) : -1;
   if (willHide) {
     state.hidden.add(id);
     keys.forEach((k) => state.saved.delete(k));
     saveSet(STORAGE_SAVED, state.saved);
     showToast("Hidden for both of you");
-    if (state.drawerId === id && !keepDrawerOpen) closeDrawer();
+    if (closingDrawer) closeDrawer();
   } else {
     keys.forEach((k) => state.hidden.delete(k));
     showToast("Restored apartment");
   }
   saveSet(STORAGE_HIDDEN, state.hidden);
   applyFilters(false);
+  if (closingDrawer && !state.flags.has("show_dismissed")) {
+    const drawerEl = document.getElementById("detail-drawer");
+    const active = document.activeElement;
+    if (
+      !active ||
+      active === document.body ||
+      !active.isConnected ||
+      (drawerEl && drawerEl.contains(active)) ||
+      active.closest(".hidden")
+    ) {
+      let focused = false;
+      if (state.view !== "map") {
+        const grid = document.getElementById("cards-grid");
+        const cards = grid ? grid.querySelectorAll(".card") : [];
+        if (cards.length > 0) {
+          const targetIdx = Math.min(Math.max(drawerIdx >= 0 ? drawerIdx : 0, 0), cards.length - 1);
+          const focusEl = cards[targetIdx].querySelector('button[data-action="save"], button[data-action="hide"], a[href]');
+          if (focusEl && typeof focusEl.focus === "function") {
+            focusEl.focus({ preventScroll: true });
+            focused = document.activeElement === focusEl;
+          }
+        }
+      }
+      if (!focused) {
+        const fallback = document.getElementById("search-input");
+        if (fallback && typeof fallback.focus === "function") {
+          fallback.focus({ preventScroll: true });
+        }
+      }
+    }
+  }
   if (state.drawerId === id) updateDrawerHeaderButtons();
   mutateSharedState("hidden", id, willHide, keys);
 }
@@ -2988,7 +3088,6 @@ function bindEvents() {
       }
       return;
     }
-    if (!state.drawerId) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const active = document.activeElement;
     if (
@@ -3000,6 +3099,19 @@ function bindEvents() {
     ) {
       return;
     }
+    if (!state.lightboxOpen && isMapVisible()) {
+      if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        map.zoomIn(1, { animate: false });
+        return;
+      }
+      if (e.key === "-" || e.key === "_") {
+        e.preventDefault();
+        map.zoomOut(1, { animate: false });
+        return;
+      }
+    }
+    if (!state.drawerId) return;
     if (e.key === "ArrowLeft") {
       e.preventDefault();
       if (stepDrawerPhoto(-1) && state.lightboxOpen) renderLightbox();

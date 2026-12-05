@@ -1312,7 +1312,12 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         drawer = page.locator("#detail-drawer")
         self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
 
-        # Click on the right-hand backdrop over the map area -> closes drawer on desktop
+        # In split view on desktop, right-hand clicks pass through to the live map without closing drawer
+        page.mouse.click(1350, 500)
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        # In list view (no map on RHS), clicking the right-hand backdrop closes the drawer
+        page.locator("#view-toggle button[data-view='list']").click()
         page.mouse.click(1350, 500)
         self.assertTrue(drawer.evaluate("el => el.classList.contains('hidden')"))
         self.assert_clean_runtime()
@@ -4782,7 +4787,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
               zoomAnimation: map.options.zoomAnimation,
               fadeAnimation: map.options.fadeAnimation,
               markerZoomAnimation: map.options.markerZoomAnimation,
-              wheelDebounceTime: map.options.wheelDebounceTime,
+              scrollWheelZoom: map.options.scrollWheelZoom,
               clusterAnimate: markersLayer.options.animate,
               clusterAnimateAdd: markersLayer.options.animateAddingMarkers,
             })"""
@@ -4790,7 +4795,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertIs(opts["zoomAnimation"], False)
         self.assertIs(opts["fadeAnimation"], False)
         self.assertIs(opts["markerZoomAnimation"], False)
-        self.assertLessEqual(opts["wheelDebounceTime"], 20)
+        self.assertIs(opts["scrollWheelZoom"], False)
         self.assertIs(opts["clusterAnimate"], False)
         self.assertIs(opts["clusterAnimateAdd"], False)
 
@@ -4823,6 +4828,411 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         zoom_after = page.evaluate("() => map.getZoom()")
         self.assertEqual(zoom_after - zoom_before, 1)
         self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
+        self.assert_clean_runtime()
+
+    def test_18_12_active_pin_survives_cluster_collapse_and_reexpand(self):
+        payload = {
+            "updated_date": "2026-12-05",
+            "listings": [
+                {
+                    "id": "ca-1",
+                    "score": 96,
+                    "title": "Cluster Unit 1",
+                    "address": "2240 Jackson St #1, San Francisco, CA 94115",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7920,
+                    "lng": -122.4350,
+                    "images": [],
+                },
+                {
+                    "id": "ca-2",
+                    "score": 94,
+                    "title": "Cluster Unit 2",
+                    "address": "2240 Jackson St #2, San Francisco, CA 94115",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4200,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7920,
+                    "lng": -122.4350,
+                    "images": [],
+                },
+                {
+                    "id": "solo-3",
+                    "score": 88,
+                    "title": "Solo Unit 3",
+                    "address": "441 Hoffman Ave, San Francisco, CA 94114",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 3900,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7520,
+                    "lng": -122.4350,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+
+        # Zoom in so cluster A's two pins are expanded, then highlight ca-1
+        page.evaluate("() => map.setView([37.7920, -122.4350], 20, { animate: false })")
+        page.wait_for_function("() => document.querySelectorAll('.sf-pin').length === 2")
+        page.evaluate("() => highlightListing('ca-1', false)")
+        self.assertTrue(page.locator(".sf-pin", has_text="$4.1K").evaluate("el => el.classList.contains('is-active')"))
+        self.assertIn("is-active", page.evaluate("() => markersById.get('ca-1').marker.options.icon.options.html"))
+
+        # Collapse into cluster at zoom 13, then re-expand at zoom 20 -> .is-active must persist
+        page.evaluate("() => map.setView([37.7720, -122.4350], 13, { animate: false })")
+        page.wait_for_function("() => document.querySelectorAll('.sf-cluster').length === 1")
+        self.assertTrue(page.locator(".sf-cluster").evaluate("el => el.classList.contains('is-active')"))
+
+        page.evaluate("() => map.setView([37.7920, -122.4350], 20, { animate: false })")
+        page.wait_for_function("() => document.querySelectorAll('.sf-pin').length === 2")
+        self.assertTrue(page.locator(".sf-pin", has_text="$4.1K").evaluate("el => el.classList.contains('is-active')"))
+        self.assertFalse(page.locator(".sf-pin", has_text="$4.2K").evaluate("el => el.classList.contains('is-active')"))
+
+        # Open drawer on ca-1, collapse into cluster, close drawer while clustered, then re-expand -> must NOT resurrect .is-active
+        page.locator(".card[data-id='ca-1']").click()
+        page.evaluate("() => map.setView([37.7720, -122.4350], 13, { animate: false })")
+        page.wait_for_function("() => document.querySelectorAll('.sf-cluster').length === 1")
+        page.locator("#drawer-close").click()
+        self.assertNotIn("is-active", page.evaluate("() => markersById.get('ca-1').marker.options.icon.options.html"))
+
+        page.evaluate("() => map.setView([37.7920, -122.4350], 20, { animate: false })")
+        page.wait_for_function("() => document.querySelectorAll('.sf-pin').length === 2")
+        self.assertFalse(page.locator(".sf-pin", has_text="$4.1K").evaluate("el => el.classList.contains('is-active')"))
+
+        # Highlighting ca-2 while clustered at zoom 13 must show .is-active upon zoom-in
+        page.evaluate("() => map.setView([37.7720, -122.4350], 13, { animate: false })")
+        page.wait_for_function("() => document.querySelectorAll('.sf-cluster').length === 1")
+        page.evaluate("() => highlightListing('ca-2', false)")
+        self.assertIn("is-active", page.evaluate("() => markersById.get('ca-2').marker.options.icon.options.html"))
+        page.evaluate("() => map.setView([37.7920, -122.4350], 20, { animate: false })")
+        page.wait_for_function("() => document.querySelectorAll('.sf-pin').length === 2")
+        self.assertTrue(page.locator(".sf-pin", has_text="$4.2K").evaluate("el => el.classList.contains('is-active')"))
+        self.assert_clean_runtime()
+
+    def test_18_13_broken_image_hiding_nav_buttons_rescues_stranded_focus(self):
+        payload = {
+            "updated_date": "2026-12-05",
+            "listings": [
+                {
+                    "id": "focus-nav-unit",
+                    "score": 95,
+                    "title": "Two Photo Nav Focus Unit",
+                    "address": "150 Steiner St, San Francisco, CA 94117",
+                    "neighborhood": "Lower Haight",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4200,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.772,
+                    "lng": -122.432,
+                    "images": [
+                        "https://img.test/ok-1.jpg",
+                        "https://img.test/ok-2.jpg",
+                    ],
+                }
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        page.locator(".card[data-id='focus-nav-unit']").click()
+
+        # Part A: In lightbox, focus #lightbox-next and fail photo 1 -> #lightbox-next hides and focus moves to #lightbox-close
+        page.locator("#d-expand").click()
+        lb_next = page.locator("#lightbox-next")
+        lb_next.click()
+        lb_next.focus()
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "lightbox-next")
+        page.evaluate("() => document.getElementById('lightbox-img').dispatchEvent(new Event('error'))")
+        self.assertTrue(lb_next.evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(page.locator("#lightbox-prev").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "lightbox-close")
+
+        # Part B: Reset failedPhotos and reopen drawer -> test #d-next and #d-expand focus rescue
+        page.keyboard.press("Escape")
+        page.locator("#drawer-close").click()
+        page.evaluate("() => state.failedPhotos.clear()")
+        page.locator(".card[data-id='focus-nav-unit']").click()
+
+        d_next = page.locator("#d-next")
+        d_next.click()
+        d_next.focus()
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "d-next")
+        page.evaluate("() => document.getElementById('drawer-main-img').dispatchEvent(new Event('error'))")
+        self.assertTrue(d_next.evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(page.locator("#d-prev").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "drawer-close")
+
+        # Fail the last remaining photo while #d-expand is focused -> focus moves to #drawer-close
+        d_expand = page.locator("#d-expand")
+        d_expand.focus()
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "d-expand")
+        page.evaluate("() => document.getElementById('drawer-main-img').dispatchEvent(new Event('error'))")
+        self.assertTrue(d_expand.evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "drawer-close")
+        self.assert_clean_runtime()
+
+    def test_18_14_toggle_hide_from_open_drawer_preserves_keyboard_focus(self):
+        payload = {
+            "updated_date": "2026-12-05",
+            "listings": [
+                {
+                    "id": "hide-1",
+                    "score": 95,
+                    "title": "Hide Test 1",
+                    "address": "100 Main St, San Francisco, CA 94114",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.752,
+                    "lng": -122.431,
+                    "images": [],
+                },
+                {
+                    "id": "hide-2",
+                    "score": 90,
+                    "title": "Hide Test 2",
+                    "address": "200 Main St, San Francisco, CA 94114",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4200,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.753,
+                    "lng": -122.432,
+                    "images": [],
+                },
+                {
+                    "id": "hide-3",
+                    "score": 85,
+                    "title": "Hide Test 3",
+                    "address": "300 Main St, San Francisco, CA 94114",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4300,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.754,
+                    "lng": -122.433,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+
+        # Open drawer on hide-1 with lastDrawerFocusEl inside hide-1's card -> hide via #drawer-hide
+        page.locator(".card[data-id='hide-1'] button[data-action='save']").focus()
+        page.evaluate("() => openDrawer('hide-1')")
+        page.locator("#drawer-hide").focus()
+        page.keyboard.press("Enter")
+
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(self.card_ids(page), ["hide-2", "hide-3"])
+        focus_after_first = page.evaluate(
+            """() => ({
+              tag: document.activeElement?.tagName || '',
+              isBody: document.activeElement === document.body,
+              connected: Boolean(document.activeElement?.isConnected),
+              cardId: document.activeElement?.closest?.('.card')?.dataset?.id || '',
+            })"""
+        )
+        self.assertFalse(focus_after_first["isBody"])
+        self.assertTrue(focus_after_first["connected"])
+        self.assertEqual(focus_after_first["cardId"], "hide-2")
+
+        # Hide the last card (hide-3) from drawer -> focus lands on remaining card hide-2
+        page.locator(".card[data-id='hide-3']").click()
+        page.locator("#drawer-hide").focus()
+        page.keyboard.press("Enter")
+        self.assertEqual(self.card_ids(page), ["hide-2"])
+        self.assertEqual(
+            page.evaluate("() => document.activeElement?.closest?.('.card')?.dataset?.id || ''"),
+            "hide-2",
+        )
+
+        # Hide the final remaining card (hide-2) -> 0 cards left -> focus lands on #search-input
+        page.locator(".card[data-id='hide-2']").click()
+        page.locator("#drawer-hide").focus()
+        page.keyboard.press("Enter")
+        self.assertEqual(self.card_ids(page), [])
+        self.assertFalse(page.locator("#empty-state").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "search-input")
+
+        page.wait_for_function("() => !pullInFlight && sharedPendingOpsCount === 0")
+        self.assert_clean_runtime()
+
+    def test_18_15_zero_bedroom_studio_filtering_and_rendering(self):
+        payload = {
+            "updated_date": "2026-12-05",
+            "listings": [
+                {
+                    "id": "studio-zero",
+                    "score": 92,
+                    "title": "Bright Zero-Bed Studio",
+                    "address": "101 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Pacific Heights",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 3100,
+                    "beds": 0,
+                    "baths": 1,
+                    "sqft": 450,
+                    "lat": 37.788,
+                    "lng": -122.435,
+                    "images": [],
+                },
+                {
+                    "id": "one-bed",
+                    "score": 88,
+                    "title": "Classic 1BR",
+                    "address": "202 Pine St, San Francisco, CA 94111",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 3800,
+                    "beds": 1,
+                    "baths": 1,
+                    "sqft": 720,
+                    "lat": 37.752,
+                    "lng": -122.431,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        self.assertEqual(set(self.card_ids(page)), {"studio-zero", "one-bed"})
+
+        # Card specs must render "0 bd", not drop numeric 0
+        studio_specs = page.locator(".card[data-id='studio-zero'] .card-specs").text_content().strip()
+        self.assertIn("0 bd", studio_specs)
+        self.assertEqual(studio_specs, "0 bd · 1 ba · 450 sf")
+
+        # Map popup must render "0 bd", not "? bd"
+        page.evaluate("() => markersById.get('studio-zero').marker.openPopup()")
+        popup_price = page.locator(".leaflet-popup-content .popup-price").text_content().strip()
+        self.assertEqual(popup_price, "$3,100 · 0 bd")
+        page.locator(".leaflet-popup-close-button").click()
+
+        # Drawer subtitle must render "0 bd"
+        page.locator(".card[data-id='studio-zero']").click()
+        drawer_sub = page.locator("#drawer-body .drawer-sub").text_content().strip()
+        self.assertTrue(drawer_sub.startswith("0 bd · 1 ba · 450 sq ft"), f"Unexpected drawer_sub: {drawer_sub}")
+        page.locator("#drawer-close").click()
+
+        # Bedroom filters 1 bd and 2 bd exclude 0 bd; Any includes it
+        page.locator("#beds-filter button[data-beds='1']").click()
+        self.assertEqual(self.card_ids(page), ["one-bed"])
+        page.locator("#beds-filter button[data-beds='2']").click()
+        self.assertEqual(self.card_ids(page), [])
+        page.locator("#beds-filter button[data-beds='all']").click()
+        self.assertEqual(set(self.card_ids(page)), {"studio-zero", "one-bed"})
+        self.assert_clean_runtime()
+
+    def test_18_16_rapid_trackpad_wheel_burst_throttles_to_single_zoom_step(self):
+        # 1. Rapid trackpad burst: 8 ticks of deltaY = -30 within ~20ms -> at most 1 zoom step
+        page = self.new_page()
+        page.wait_for_selector("#map .leaflet-control-zoom-in")
+        box = page.locator("#map").bounding_box()
+        self.assertIsNotNone(box)
+        z_burst_before = page.evaluate("() => map.getZoom()")
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        for _ in range(8):
+            page.mouse.wheel(0, -30)
+        self.wait_animation_frames(page, 2)
+        z_burst_after = page.evaluate("() => map.getZoom()")
+        self.assertLessEqual(z_burst_after - z_burst_before, 1)
+        self.assertGreaterEqual(z_burst_after - z_burst_before, 1)
+        self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
+        self.assert_clean_runtime()
+
+        # 2. Single discrete wheel notch (deltaY = -120) zooms by strictly +1 level around cursor instantaneously
+        page2 = self.new_page()
+        page2.wait_for_selector("#map .leaflet-control-zoom-in")
+        box2 = page2.locator("#map").bounding_box()
+        self.assertIsNotNone(box2)
+        z_notch_before = page2.evaluate("() => map.getZoom()")
+        center_before = page2.evaluate("() => ({ lat: map.getCenter().lat, lng: map.getCenter().lng })")
+        target_x = box2["x"] + box2["width"] * 0.75
+        target_y = box2["y"] + box2["height"] * 0.25
+        page2.mouse.move(target_x, target_y)
+        page2.mouse.wheel(0, -120)
+        self.wait_until(
+            lambda: page2.evaluate(f"() => map.getZoom() === {z_notch_before + 1} && !map._animatingZoom"),
+            timeout=2.0,
+        )
+        center_after = page2.evaluate("() => ({ lat: map.getCenter().lat, lng: map.getCenter().lng })")
+        # Cursor was in NE quadrant (x=75%, y=25%), so center must shift north (+lat) and east (+lng)
+        self.assertGreater(center_after["lat"], center_before["lat"])
+        self.assertGreater(center_after["lng"], center_before["lng"])
+        self.assert_clean_runtime()
+
+    def test_18_17_zoom_map_while_active_on_lhs_feed_and_open_drawer(self):
+        page = self.new_page(viewport={"width": 1520, "height": 940})
+        page.wait_for_selector("#map .leaflet-control-zoom-in")
+        first_card = page.locator(".card").first
+        first_card.focus()
+
+        z0 = page.evaluate("() => map.getZoom()")
+        page.keyboard.press("=")
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 1)
+        self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
+
+        page.keyboard.press("+")
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 2)
+        self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
+
+        page.keyboard.press("-")
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 1)
+        self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
+
+        # Open #detail-drawer on the LHS -> map on RHS remains interactive and drawer stays open
+        first_card.click()
+        drawer = page.locator("#detail-drawer")
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        # Wheel directly over #map (RHS) zooms without closing drawer
+        box = page.locator("#map").bounding_box()
+        self.assertIsNotNone(box)
+        z_before_wheel = page.evaluate("() => map.getZoom()")
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        page.mouse.wheel(0, -120)
+        self.wait_until(
+            lambda: page.evaluate(f"() => map.getZoom() === {z_before_wheel + 1}"),
+            timeout=2.0,
+        )
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        # Clicking #map .leaflet-control-zoom-in is not blocked by .drawer-backdrop and keeps drawer open
+        z_before_click = page.evaluate("() => map.getZoom()")
+        page.locator("#map .leaflet-control-zoom-in").click()
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z_before_click + 1)
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        # Pressing + and - while focus is inside #detail-drawer zooms map cleanly
+        page.locator("#drawer-star").focus()
+        z_before_kbd = page.evaluate("() => map.getZoom()")
+        page.keyboard.press("+")
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z_before_kbd + 1)
+        page.keyboard.press("-")
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z_before_kbd)
+        self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
+
+        # Close drawer and verify typing + / - inside #search-input does NOT zoom map
+        page.locator("#drawer-close").click()
+        self.assertTrue(drawer.evaluate("el => el.classList.contains('hidden')"))
+        z_before_input = page.evaluate("() => map.getZoom()")
+        search = page.locator("#search-input")
+        search.click()
+        page.keyboard.type("+-")
+        self.assertEqual(search.input_value(), "+-")
+        self.assertEqual(page.evaluate("() => map.getZoom()"), z_before_input)
         self.assert_clean_runtime()
 
 
