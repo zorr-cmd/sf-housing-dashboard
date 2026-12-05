@@ -1443,7 +1443,7 @@ function renderCards(forceRebuild = false) {
       : "";
 
     htmlParts[idx] = `
-      <article class="card ${state.activeId === id ? "is-selected" : ""} ${itemHidden ? "is-hidden-item" : ""} ${isViewed(item) ? "is-viewed" : ""}" data-id="${esc(id)}">
+      <article class="card ${state.activeId === id ? "is-selected" : ""} ${itemHidden ? "is-hidden-item" : ""} ${isViewed(item) ? "is-viewed" : ""}" data-id="${esc(id)}" tabindex="0">
         <div class="photo-frame">
           ${photoHtml}
           ${dotsHtml}
@@ -2964,6 +2964,19 @@ function bindEvents() {
       if (card) openDrawer(card.dataset.id);
     });
 
+    grid.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+      if (target.closest("button, a, input, select, textarea, [data-stop], [data-action]")) return;
+      const card = target.closest(".card[data-id]");
+      if (card && target === card) {
+        e.preventDefault();
+        openDrawer(card.dataset.id);
+      }
+    });
+
     grid.addEventListener("pointermove", (e) => {
       if (e.clientX === lastHoverX && e.clientY === lastHoverY) return;
       lastHoverX = e.clientX;
@@ -3175,6 +3188,8 @@ function bindEvents() {
 
   window.addEventListener("focus", () => pullSharedState(false));
   window.addEventListener("online", () => {
+    const lbImg = document.getElementById("lightbox-img");
+    if (lbImg) lbImg._triedIdx = new Set();
     if (state.failedPhotos.size > 0) {
       state.failedPhotos.clear();
       if (state.listings.length > 0) {
@@ -3182,7 +3197,15 @@ function bindEvents() {
         const prevTop = scroller ? scroller.scrollTop : 0;
         renderCards(true);
         if (scroller && prevTop > 0) scroller.scrollTop = prevTop;
-        if (state.drawerId) renderDrawer();
+        if (state.drawerId) {
+          renderDrawer();
+          if (state.lightboxOpen) {
+            if (lbImg && lbImg.complete && lbImg.naturalWidth === 0) {
+              lbImg.removeAttribute("src");
+            }
+            renderLightbox();
+          }
+        }
       }
     }
     pullSharedState(false);

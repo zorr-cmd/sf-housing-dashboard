@@ -5352,6 +5352,145 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(desktop_backdrop_box["y"], 60)
         self.assert_clean_runtime()
 
+    def test_18_20_online_recovery_resets_lightbox_tried_idx_and_reloads_open_lightbox(self):
+        payload = {
+            "updated_date": "2026-12-05",
+            "listings": [
+                {
+                    "id": "lb-online-1",
+                    "score": 95,
+                    "title": "Lightbox Online Recovery Unit",
+                    "address": "222 Steiner St, San Francisco, CA 94117",
+                    "neighborhood": "Lower Haight",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4200,
+                    "beds": 2,
+                    "baths": 1,
+                    "lat": 37.772,
+                    "lng": -122.432,
+                    "images": [
+                        "https://img.test/lb-flaky-0.jpg",
+                        "https://img.test/lb-ok-1.jpg",
+                    ],
+                }
+            ],
+        }
+        photo_offline = {"fail": True}
+        page = self.new_page(listings_payload=payload)
+
+        def flaky_route(route):
+            if photo_offline["fail"]:
+                route.fulfill(status=500, content_type="text/plain", body="offline")
+            else:
+                route.fulfill(status=200, content_type="image/png", body=TINY_PNG)
+
+        page.route("**/lb-flaky-0.jpg", flaky_route)
+        page.route("**/lb-ok-1.jpg", lambda route: route.fulfill(status=200, content_type="image/png", body=TINY_PNG))
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+
+        self.wait_until(
+            lambda: page.evaluate("() => Boolean(state.failedPhotos.get('lb-online-1')?.has(0))"),
+            timeout=3.0,
+        )
+
+        # Open drawer -> expand lightbox while photo 0 is offline (shows 1 / 1 with prev/next hidden)
+        page.locator(".card[data-id='lb-online-1']").click()
+        page.locator("#d-expand").click()
+        self.assertFalse(page.locator("#lightbox").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.locator("#lightbox-count").text_content().strip(), "1 / 1")
+        self.assertTrue(page.locator("#lightbox-prev").evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(page.locator("#lightbox-next").evaluate("el => el.classList.contains('hidden')"))
+
+        # Seed _triedIdx on singleton #lightbox-img (simulating prior lightbox error before recovery)
+        page.evaluate("() => { document.getElementById('lightbox-img')._triedIdx = new Set([0]); }")
+
+        # Recover connectivity while lightbox stays open -> clears _triedIdx, re-renders lightbox (2 / 2), and loads photo 0
+        photo_offline["fail"] = False
+        page.evaluate("() => window.dispatchEvent(new Event('online'))")
+        self.wait_until(
+            lambda: page.evaluate(
+                "() => state.lightboxOpen && state.failedPhotos.size === 0 && (document.getElementById('lightbox-img')?._triedIdx?.size || 0) === 0"
+            ),
+            timeout=3.0,
+        )
+        self.assertEqual(page.locator("#lightbox-count").text_content().strip(), "2 / 2")
+        self.assertFalse(page.locator("#lightbox-prev").evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(page.locator("#lightbox-next").evaluate("el => el.classList.contains('hidden')"))
+
+        page.locator("#lightbox-prev").click()
+        self.assertEqual(page.locator("#lightbox-count").text_content().strip(), "1 / 2")
+        self.wait_until(
+            lambda: page.evaluate(
+                "() => { const img = document.getElementById('lightbox-img'); return Boolean(img && img.src.includes('lb-flaky-0.jpg') && img.complete && img.naturalWidth > 0); }"
+            ),
+            timeout=3.0,
+        )
+        self.assertEqual(self.page_errors, [])
+        self.assertEqual(self.failed_local_requests, [])
+        self.assertTrue(all("500" in err for err in self.console_errors), f"Unexpected console errors: {self.console_errors}")
+
+    def test_18_21_card_keyboard_enter_and_space_open_drawer_without_hijacking_child_controls(self):
+        payload = {
+            "updated_date": "2026-12-05",
+            "listings": [
+                {
+                    "id": f"kb-card-{i}",
+                    "score": 95 - i,
+                    "title": f"Keyboard Unit {i}",
+                    "address": f"{100 + i} Sanchez St, San Francisco, CA 94114",
+                    "neighborhood": "Castro",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4000 + i * 50,
+                    "beds": 2,
+                    "baths": 1,
+                    "lat": 37.764 + i * 0.001,
+                    "lng": -122.431,
+                    "images": [],
+                    "urls": [{"label": "Craigslist", "url": f"https://sfbay.craigslist.org/{i}.html"}],
+                }
+                for i in range(1, 5)
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        card = page.locator(".card[data-id='kb-card-1']")
+        self.assertEqual(card.get_attribute("tabindex"), "0")
+
+        # Enter on focused card opens drawer; Escape returns focus to card
+        card.focus()
+        page.keyboard.press("Enter")
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => state.drawerId"), "kb-card-1")
+        self.assertEqual(page.evaluate("() => document.activeElement?.id"), "drawer-close")
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => document.activeElement?.dataset?.id"), "kb-card-1")
+
+        # Space on focused card opens drawer without scrolling feed-pane
+        scroll_before = page.evaluate("() => document.querySelector('.feed-pane')?.scrollTop || 0")
+        page.keyboard.press(" ")
+        self.assertFalse(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertEqual(page.evaluate("() => state.drawerId"), "kb-card-1")
+        scroll_after = page.evaluate("() => document.querySelector('.feed-pane')?.scrollTop || 0")
+        self.assertEqual(scroll_after, scroll_before)
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+
+        # Space / Enter on nested save button toggles save WITHOUT opening drawer
+        save_btn = card.locator("button[data-action='save']")
+        save_btn.focus()
+        page.keyboard.press(" ")
+        self.assertEqual(save_btn.get_attribute("aria-pressed"), "true")
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertIsNone(page.evaluate("() => state.drawerId"))
+
+        save_btn.focus()
+        page.keyboard.press("Enter")
+        self.assertEqual(save_btn.get_attribute("aria-pressed"), "false")
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.assertIsNone(page.evaluate("() => state.drawerId"))
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
