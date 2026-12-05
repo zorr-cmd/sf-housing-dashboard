@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T01:24:44.527962+00:00",
+  "updated_at": "2026-12-05T02:21:53.654373+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 115,
@@ -13906,8 +13906,8 @@
       "why_ranked_here": "$2,950/mo 1BR/1BA in Tier 2 Lower Pacific Heights with below-target monthly rent.",
       "laundry": "Shared / on-site",
       "liveness_status": "ACTIVE",
-      "year_built": 1900,
-      "image": "https://s3.amazonaws.com/ShowMojo-Dev/68210689/80404ac0ea/WM/Sunlit_Teal_and_Terracotta_Living_Room.png"
+      "image": "https://s3.amazonaws.com/ShowMojo-Dev/68210689/80404ac0ea/WM/Sunlit_Teal_and_Terracotta_Living_Room.png",
+      "year_built": 1900
     },
     {
       "source": "Trulia SF",
@@ -17518,10 +17518,7 @@
         "https://photos.renthop.com/p/s/1024x1024/74075432_75da51d4eed344f845d12de36ecd4fa3.webp",
         "https://photos.renthop.com/p/s/1024x1024/74075432_6f8df9862546bb736f040cf2c3b5ebb0.webp",
         "https://photos.renthop.com/p/s/1024x1024/74075432_1b138cc87bf54836fae44bb280bf6484.webp",
-        "https://photos.renthop.com/p/s/1024x1024/74075432_cc6c34d5784fe75e50deaf218c318d39.webp",
-        "https://photos.renthop.com/p/c/380x300/74075432_7d09a542be5cebc6932ba2aa5bc9d129.webp",
-        "https://photos.renthop.com/p/c/380x300/74075432_882d8d2e58b10e99bef08126ad78e2cf.webp",
-        "https://photos.renthop.com/p/c/380x300/74075432_274e255e65b0dba9f37136cc3491002f.webp"
+        "https://photos.renthop.com/p/s/1024x1024/74075432_cc6c34d5784fe75e50deaf218c318d39.webp"
       ],
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
@@ -17552,7 +17549,7 @@
         "livability": 8.5,
         "provenance": 7,
         "known_sqft_bonus": 2,
-        "photo_count": 25,
+        "photo_count": 22,
         "raw_score": 51.0,
         "final_score": 51
       },
@@ -19211,8 +19208,8 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "year_built": 1900,
-      "image": "https://photos.zillowstatic.com/fp/4f31421a64a278c284c22cfa10355b69-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/4f31421a64a278c284c22cfa10355b69-cc_ft_1536.jpg",
+      "year_built": 1900
     },
     {
       "status": "NEW",
@@ -21224,7 +21221,8 @@
       "is_new_today": false,
       "why_ranked_here": "$4,900/mo 900 sq ft 2BR/1BA in Tier 3 Inner Richmond with verified rent control and generous floor space, offset by secondary neighborhood tier.",
       "liveness_status": "UNKNOWN_WAF",
-      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/23e0690d324240f492261f49530b7344_864w.webp?"
+      "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/23e0690d324240f492261f49530b7344_864w.webp?",
+      "laundry": "W/D hookups"
     },
     {
       "address": "1749-1751 9th Ave, San Francisco, CA 94122",
