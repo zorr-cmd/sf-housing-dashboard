@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T14:25:25.186336+00:00",
+  "updated_at": "2026-12-05T14:36:38.358323+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -9863,7 +9863,7 @@
       "is_new": true,
       "summary": "1335 Stevenson St #1335F, San Francisco, CA 94103 | $3300/mo | 1bd/1ba | 500 sqft",
       "rank": 106,
-      "neighborhood": "Lower Haight",
+      "neighborhood": "North Mission",
       "neighborhood_tier": "Tier 1",
       "urls": [
         {
@@ -12149,7 +12149,8 @@
       "why_ranked_here": "$3,000/mo 1BR/1BA in Tier 2 Western Addition with in-unit laundry, offset by non-rent-controlled status.",
       "rank": 132,
       "liveness_status": "ACTIVE",
-      "image": "https://cdn.turbotenant.com/uploads/photo/picture/22686961/1--2048x2048.jpg"
+      "image": "https://cdn.turbotenant.com/uploads/photo/picture/22686961/1--2048x2048.jpg",
+      "eas_nhood": "Western Addition"
     },
     {
       "status": "ALREADY_SEEN",
@@ -18931,7 +18932,8 @@
       "why_ranked_here": "$3,995/mo 2BR/1BA in Tier 3 Holly Park with target-range monthly rent, offset by non-rent-controlled status and secondary neighborhood tier.",
       "neighborhood_tier": "Tier 3",
       "status": "ALREADY_SEEN",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "eas_nhood": "Bernal Heights"
     },
     {
       "source": "ApartmentList",
@@ -19215,7 +19217,8 @@
       "why_ranked_here": "$4,995/mo 900 sq ft 2BR/2BA in a Tier 3 area with verified rent control and generous floor space, offset by secondary neighborhood tier.",
       "neighborhood_tier": "Tier 3",
       "liveness_status": "ACTIVE",
-      "image": "data/img/6555a598089f/00_1862d37504.jpg"
+      "image": "data/img/6555a598089f/00_1862d37504.jpg",
+      "eas_nhood": "Bernal Heights"
     },
     {
       "address": "25 Bronte Street, San Francisco, CA 94110",
@@ -21342,7 +21345,8 @@
         "final_score": 35
       },
       "year_built": 1963,
-      "image": "https://images.craigslist.org/00C0C_7nJQjjleyA4_0CI0pP_1200x900.jpg"
+      "image": "https://images.craigslist.org/00C0C_7nJQjjleyA4_0CI0pP_1200x900.jpg",
+      "eas_nhood": "Lone Mountain/USF"
     },
     {
       "source": "ApartmentList",
