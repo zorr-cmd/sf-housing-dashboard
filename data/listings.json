@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T12:54:48.004338+00:00",
+  "updated_at": "2026-12-05T14:25:25.186336+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -6137,7 +6137,8 @@
       "why_ranked_here": "$4,500/mo 750 sq ft 2BR/1BA in Tier 2 Lower Pacific Heights with verified rent control and outdoor space.",
       "status": "ALREADY_SEEN",
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "eas_nhood": "Presidio Heights"
     },
     {
       "status": "NEW",
@@ -6563,8 +6564,8 @@
         "https://images.craigslist.org/00B0B_2EdR64I0zcT_0aT0ew_1200x900.jpg"
       ],
       "dedup_key": "addr:1460 s van ness ave #1",
-      "lat": 37.759149,
-      "lng": -122.422312,
+      "lat": 37.749807,
+      "lng": -122.416357,
       "rank": 69,
       "price_drop_amount": null,
       "eas_nhood": "Mission",
@@ -8245,7 +8246,8 @@
       "why_ranked_here": "$4,375/mo 1BR/1BA in Tier 2 Cole Valley with verified rent control and target-range monthly rent.",
       "status": "ALREADY_SEEN",
       "laundry": "Shared / on-site",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "eas_nhood": "Castro/Upper Market"
     },
     {
       "status": "PRICE_DROP",
@@ -10352,7 +10354,8 @@
       },
       "year_built": 1912,
       "liveness_status": "ACTIVE",
-      "image": "https://images.cdn.appfolio.com/spsf/images/f5c4617f-a564-4018-971b-80c028682009/large.jpg"
+      "image": "https://images.cdn.appfolio.com/spsf/images/f5c4617f-a564-4018-971b-80c028682009/large.jpg",
+      "eas_nhood": "Noe Valley"
     },
     {
       "id": "addr:1835 vallejo st #604",
@@ -10650,8 +10653,8 @@
         "https://images.craigslist.org/00p0p_KVwGU0ihgZ_0t20CI_1200x900.jpg"
       ],
       "image_url": "https://images.craigslist.org/00Z0Z_2yylf8OQIyd_0t20CI_1200x900.jpg",
-      "lat": 37.771199,
-      "lng": -122.44131,
+      "lat": 37.772108,
+      "lng": -122.443464,
       "neighborhood": "NoPa / Panhandle",
       "status": "ALREADY_SEEN",
       "previous_price": null,
@@ -14423,8 +14426,8 @@
         "https://images.craigslist.org/00R0R_99y2WnHHj6c_0t20CI_1200x900.jpg",
         "https://images.craigslist.org/00707_3TYj7C8J1kj_0CI0t2_1200x900.jpg"
       ],
-      "lat": 37.752434,
-      "lng": -122.42783,
+      "lat": 37.751632,
+      "lng": -122.437393,
       "snippet": "743A Elizabeth St #743A, San Francisco, CA 94114 | $4200/mo | 1bd/1ba | 550 sqft",
       "extractor": "trulia_next_data",
       "gate_decision": "PASS",
@@ -15233,8 +15236,8 @@
         "https://images.craigslist.org/00l0l_fYFRGXDmhXP_0d40hq_1200x900.jpg"
       ],
       "dedup_key": "addr:670 8th ave #4",
-      "lat": 37.779859,
-      "lng": -122.46399,
+      "lat": 37.775861,
+      "lng": -122.465732,
       "rank": 168,
       "price_drop_amount": null,
       "legacy_ids": [
@@ -15267,7 +15270,8 @@
         "final_score": 57
       },
       "year_built": 1908,
-      "image": "https://images.craigslist.org/00303_hoOCVsgFbka_0d40hq_1200x900.jpg"
+      "image": "https://images.craigslist.org/00303_hoOCVsgFbka_0d40hq_1200x900.jpg",
+      "eas_nhood": "Inner Richmond"
     },
     {
       "source": "IRIS Rents (Zillow)",
@@ -16098,7 +16102,8 @@
         "final_score": 53
       },
       "year_built": 1961,
-      "image": "https://cdn.rentcafe.com/dmslivecafe/3/540851/veritas-310-6th-avenue-staged-unit-25-01-wm.jpg"
+      "image": "https://cdn.rentcafe.com/dmslivecafe/3/540851/veritas-310-6th-avenue-staged-unit-25-01-wm.jpg",
+      "eas_nhood": "Inner Richmond"
     },
     {
       "status": "NEW",
@@ -16173,7 +16178,8 @@
         "final_score": 53
       },
       "image_url": "https://photos.zillowstatic.com/fp/e3c3b9c3c097b6789b14835bf450cffa-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/e3c3b9c3c097b6789b14835bf450cffa-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/e3c3b9c3c097b6789b14835bf450cffa-cc_ft_1536.jpg",
+      "eas_nhood": "Inner Richmond"
     },
     {
       "id": "addr:181 sanchez st",
@@ -16651,7 +16657,8 @@
         "E&M Investments SF",
         "Redfin"
       ],
-      "image": "https://img.zumpercdn.com/939191755/1280x960"
+      "image": "https://img.zumpercdn.com/939191755/1280x960",
+      "eas_nhood": "Inner Richmond"
     },
     {
       "status": "NEW",
@@ -17272,7 +17279,8 @@
         "final_score": 50
       },
       "image_url": "https://photos.zillowstatic.com/fp/0342d75d6a45aa03f66a35cdd7c39e7c-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/0342d75d6a45aa03f66a35cdd7c39e7c-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/0342d75d6a45aa03f66a35cdd7c39e7c-cc_ft_1536.jpg",
+      "eas_nhood": "Inner Sunset"
     },
     {
       "source": "Trulia SF",
@@ -18565,8 +18573,8 @@
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04",
       "is_new_today": true,
-      "lat": 37.772418,
-      "lng": -122.434001,
+      "lat": 37.752418,
+      "lng": -122.446501,
       "score": 45,
       "rank": 205,
       "url": "https://www.craigslist.org/view/d/san-francisco-amazing-bedroom-apt-with/rvwS9EHEywH12gdc1yPsHn",
@@ -19399,7 +19407,8 @@
         "final_score": 43
       },
       "year_built": 1909,
-      "image": "https://brickandmortarsf.com/wp-content/uploads/2026/09/FR401519_20_21_22_23.jpeg"
+      "image": "https://brickandmortarsf.com/wp-content/uploads/2026/09/FR401519_20_21_22_23.jpeg",
+      "eas_nhood": "Inner Richmond"
     },
     {
       "status": "ALREADY_SEEN",
@@ -19476,7 +19485,8 @@
         "final_score": 42
       },
       "year_built": 1964,
-      "image": "https://photos.zillowstatic.com/fp/38d6cf98d07c0ad8b1db9ac410d604cf-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/38d6cf98d07c0ad8b1db9ac410d604cf-cc_ft_1536.jpg",
+      "eas_nhood": "Inner Richmond"
     },
     {
       "source": "Andersen, Jung & Co.",
@@ -20070,7 +20080,8 @@
       "why_ranked_here": "$4,900/mo 900 sq ft 2BR/1BA in Tier 3 Inner Richmond with verified rent control and generous floor space, offset by secondary neighborhood tier.",
       "liveness_status": "UNKNOWN_WAF",
       "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/23e0690d324240f492261f49530b7344_864w.webp",
-      "laundry": "W/D hookups"
+      "laundry": "W/D hookups",
+      "eas_nhood": "Inner Richmond"
     },
     {
       "address": "1749-1751 9th Ave, San Francisco, CA 94122",
@@ -20144,7 +20155,8 @@
         "final_score": 41
       },
       "year_built": 1911,
-      "image": "https://photos.zillowstatic.com/fp/f92b51d6d12074750813100817208959-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/f92b51d6d12074750813100817208959-cc_ft_1536.jpg",
+      "eas_nhood": "Inner Sunset"
     },
     {
       "dedup_key": "addr:175 28th st #3",
@@ -20540,7 +20552,8 @@
         "final_score": 40
       },
       "year_built": 2005,
-      "image": "https://photos.zillowstatic.com/fp/efe088e7e781114063f19558d91e4668-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/efe088e7e781114063f19558d91e4668-cc_ft_1536.jpg",
+      "eas_nhood": "Inner Richmond"
     },
     {
       "title": "Remodeled Rear 2BR/1BA w/ Skylight Kitchen & Parking Option - Bernal / Noe",
@@ -20888,7 +20901,8 @@
       "why_ranked_here": "$3,700/mo 2BR/1BA in a Tier 3 area with verified rent control, offset by secondary neighborhood tier.",
       "neighborhood_tier": "Tier 3",
       "liveness_status": "UNKNOWN_WAF",
-      "image": "https://ssl.cdn-redfin.com/photo/rent/e1f09572-dc64-4f03-9396-95eaf8168f2d/bigphoto/0_2.jpg"
+      "image": "https://ssl.cdn-redfin.com/photo/rent/e1f09572-dc64-4f03-9396-95eaf8168f2d/bigphoto/0_2.jpg",
+      "eas_nhood": "Inner Sunset"
     },
     {
       "source": "ApartmentList",
