@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T04:25:41.120730+00:00",
+  "updated_at": "2026-12-05T04:45:58.224357+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 115,
@@ -5961,7 +5961,6 @@
       ],
       "images": [
         "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/8d1bbe5b-2a0f-458d-9f60-f9e778e14579/2361California8-bath.jpg",
-        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/8d1bbe5b-2a0f-458d-9f60-f9e778e14579/2361California8-bath.jpg?format=1500w",
         "https://photos.zillowstatic.com/fp/25d59e25ab45af0e3a44fddec9d24b73-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/5722d0976dd525d0093f41c105d0f7b2-cc_ft_1536.jpg",
         "https://photos.zillowstatic.com/fp/f48efdb17b5a37b033d22a73cf58763c-cc_ft_1536.jpg",
@@ -5983,8 +5982,7 @@
         "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/6dbb237e-aa94-4c57-bd58-9c63f0d55903/2361California8-kitch2.jpg",
         "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/bd18a461-276b-4287-bc90-4841ca52d81c/2361California8-kitch1.jpg",
         "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/b03f6e5c-c3cb-4618-9cec-fa794efdbf0c/patio.jpg",
-        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/0dbe8e4a-e773-4823-a8cf-b01cf6460264/southView.jpg",
-        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/1764963964556-MS7UB4ZMETI8L75FHUX9/unsplash-image-HadloobmnQs.jpg\",?format=1500w"
+        "https://images.squarespace-cdn.com/content/v1/68ca4c9b2e942f5e2f2d9082/0dbe8e4a-e773-4823-a8cf-b01cf6460264/southView.jpg"
       ],
       "status": "ALREADY_SEEN",
       "first_seen": "2026-12-03",
@@ -6019,7 +6017,7 @@
         "livability": 0.0,
         "provenance": 7,
         "known_sqft_bonus": 0,
-        "photo_count": 25,
+        "photo_count": 23,
         "raw_score": 77.0,
         "final_score": 77
       },
