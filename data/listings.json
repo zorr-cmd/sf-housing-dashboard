@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T00:50:07.287061+00:00",
+  "updated_at": "2026-12-05T01:13:06.333623+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 115,
@@ -15134,7 +15134,6 @@
       ],
       "dedup_key": "addr:1550 mission st #325",
       "images": [
-        "https://bat.bing.com/action/0?ti=5257062&tm=gtm002&Ver=2&mid=3079eecd-4ef7-4e2f-b014-749898a50c68&bo=1&sid=90ac56c0eff811f19a62afc25cfbd3c0&vid=90ac66a0eff811f192604d41e506c655&vids=1&msclkid=N&pi=0&lg=en-US&sw=1440&sh=900&sc=24&nwd=1&tl=1%20Bedroom,%201%20Bath%20Apartment%20%23325%20at%20Fifteen%20Fifty&p=https%3A%2F%2Fwww.relatedrentals.com%2Fapartment-rentals%2Fsan-francisco%2Fvan-mission%2Ffifteen-fifty%2F1-bedroom-1-bath-44068&r=<=1897&evt=pageLoad&sv=2&cdb=AQER&rn=570674",
         "https://www.relatedrentals.com/sites/default/files/styles/full_width_image_large/public/2020-03/FifteenFifty_1Bed_1.jpg.webp?itok=OjU1FaZn",
         "https://www.relatedrentals.com/sites/default/files/styles/full_width_image_large/public/2020-03/FifteenFifty_1Bed_2.jpg.webp?itok=W_v0i6Qf",
         "https://www.relatedrentals.com/sites/default/files/styles/full_width_image_large/public/2020-03/FifteenFifty_1Bed_3.jpg.webp?itok=zWU49l6R",
@@ -15189,11 +15188,11 @@
         "livability": 2.0,
         "provenance": 7,
         "known_sqft_bonus": 0,
-        "photo_count": 25,
+        "photo_count": 24,
         "raw_score": 60.0,
         "final_score": 60
       },
-      "image_url": "https://bat.bing.com/action/0?ti=5257062&tm=gtm002&Ver=2&mid=3079eecd-4ef7-4e2f-b014-749898a50c68&bo=1&sid=90ac56c0eff811f19a62afc25cfbd3c0&vid=90ac66a0eff811f192604d41e506c655&vids=1&msclkid=N&pi=0&lg=en-US&sw=1440&sh=900&sc=24&nwd=1&tl=1%20Bedroom,%201%20Bath%20Apartment%20%23325%20at%20Fifteen%20Fifty&p=https%3A%2F%2Fwww.relatedrentals.com%2Fapartment-rentals%2Fsan-francisco%2Fvan-mission%2Ffifteen-fifty%2F1-bedroom-1-bath-44068&r=<=1897&evt=pageLoad&sv=2&cdb=AQER&rn=570674"
+      "image_url": "https://www.relatedrentals.com/sites/default/files/styles/full_width_image_large/public/2020-03/FifteenFifty_1Bed_1.jpg.webp?itok=OjU1FaZn"
     },
     {
       "status": "NEW",
