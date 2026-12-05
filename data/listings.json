@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T11:19:38.945671+00:00",
+  "updated_at": "2026-12-05T11:30:53.760586+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -957,8 +957,7 @@
         "url:https://ggproperties.appfolio.com/listings/detail/ff3c57de-0ac5-4d42-a31a-10df34ff5f21",
         "url:https://zumper.com/listings/15867642p/2-bedroom-mission-san-francisco-ca",
         "url:https://showmetherent.com/listing/details/120-San-Jose-Avenue-San-Francisco-CA-94110/40cbfdc9-c114-11f1-8999-120b9c3576af",
-        "addr:120 san jose ave",
-        "url:https://redfin.com/CA/San-Francisco/120-San-Jose-Ave-94110/apartment/1495037?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1yZWxhdGVkX2hvbWVzJnQ9YWRkcmVzcyZlbWFpbF9pZD0xMDU5Nzg0NjlfMTc5NjE4NDgxOF8xNSZwcm9wZXJ0eV9pZD02MWI1YmQwMC1mYzFiLTQxNzQtYWE0MS1hZDk1OWE3YjdmN2ImcmVudGFsX2lkPTE0OTUwMzcmej0w"
+        "addr:120 san jose ave"
       ],
       "eas_nhood": "Mission",
       "liveness_status": "ACTIVE",
@@ -2348,7 +2347,6 @@
         "url:https://realtor.com/rentals/details/1395-Golden-Gate-Ave_San-Francisco_CA_94115_M17966-64508?cid=eml__1946%3A6a25b9ac9f46141cbb88eb02%3Arm202612021400_Alerts_Renter_Daily_SavedSearch_alertDailyRenterNewListings&deeplinkIdentityId=0b12f0ea-0c9a-4580-b3b2-c5be5c562416",
         "url:https://craigslist.org/view/d/san-francisco-updated-spacious-1br-1ba/nkhX61iJZGgPkBZ94DEb3m",
         "url:https://craigslist.org/view/d/san-francisco-1395-golden-gate-avenue/fNJcMSDnzp8t3Sx1pDz29W",
-        "url:https://redfin.com/CA/San-Francisco/1395-Golden-Gate-Ave-94115/apartment/1079179?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1yZWxhdGVkX2hvbWVzJnQ9YWRkcmVzcyZlbWFpbF9pZD0xMDU5Nzg0NjlfMTc5NjMzODA4OF8xNSZwcm9wZXJ0eV9pZD1mNWUxNjNmYS0xOWFmLTQ5N2UtOTQyYi1iOGNkZTk5ODE1NTAmcmVudGFsX2lkPTEwNzkxNzkmej0w",
         "url:https://realtor.com/rentals/details/San-Francisco_CA_94115_M17966-64508"
       ],
       "eas_nhood": "Western Addition",
@@ -10033,8 +10031,7 @@
       "legacy_ids": [
         "addr:540 capp st",
         "url:https://realtor.com/rentals/details/540-Capp-St_San-Francisco_CA_94110_M90556-51972",
-        "url:https://realtor.com/rentals/details/540-Capp-St_San-Francisco_CA_94110_M90556-51972?cid=eml__1946%3A6a25b9ac9f46141cbb88eb02%3Arm202612031400_Alerts_Renter_Daily_SavedSearch_alertDailyRenterNewListings&deeplinkIdentityId=0b12f0ea-0c9a-4580-b3b2-c5be5c562416",
-        "url:https://redfin.com/CA/San-Francisco/540-Capp-St-94110/apartment/1774093?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1zYXZlZF9zZWFyY2gmdD1hZGRyZXNzJmVtYWlsX2lkPTEwNTk3ODQ2OV8xNzk2MzM4MDg4XzE1JnNhdmVkX3NlYXJjaF9pZD0zZjA5YzYxMi0xNmJkLTRlYjYtOWQ2MS0xN2YxODIyYTIzZjQmej0w"
+        "url:https://realtor.com/rentals/details/540-Capp-St_San-Francisco_CA_94110_M90556-51972?cid=eml__1946%3A6a25b9ac9f46141cbb88eb02%3Arm202612031400_Alerts_Renter_Daily_SavedSearch_alertDailyRenterNewListings&deeplinkIdentityId=0b12f0ea-0c9a-4580-b3b2-c5be5c562416"
       ],
       "id": "addr:540 capp st #305",
       "first_seen": "2026-12-03",
@@ -16962,7 +16959,6 @@
         "addr:289 graystone ter",
         "url:https://zumper.com/listings/26748015p/1-bedroom-west-of-twin-peaks-san-francisco-ca",
         "url:https://redfin.com/CA/San-Francisco/289-Graystone-Ter-94114/unit-1/apartment/198696379?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1zYXZlZF9zZWFyY2gmdD1hZGRyZXNzJmVtYWlsX2lkPTEwNTk3ODQ2OV8xNzk2MzAyMDgwXzE1JnNhdmVkX3NlYXJjaF9pZD0zZjA5YzYxMi0xNmJkLTRlYjYtOWQ2MS0xN2YxODIyYTIzZjQmej0w",
-        "url:https://redfin.com/CA/San-Francisco/289-Graystone-Ter-94114/apartment/1860935?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1zYXZlZF9zZWFyY2gmdD1hZGRyZXNzJmVtYWlsX2lkPTEwNTk3ODQ2OV8xNzk2MzU2MDg2XzE1JnNhdmVkX3NlYXJjaF9pZD0zZjA5YzYxMi0xNmJkLTRlYjYtOWQ2MS0xN2YxODIyYTIzZjQmej0w",
         "url:https://rentalsinsf.com/rentals/418125245-graystone-ter-1-clarendon-heights-san-francisco",
         "url:https://redfin.com/CA/San-Francisco/289-Graystone-Ter-94114/unit-1/apartment/198696379"
       ],
