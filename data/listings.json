@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-05T02:46:53.864385+00:00",
+  "updated_at": "2026-12-05T02:48:26.815704+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 115,
@@ -9428,7 +9428,7 @@
         "url:https://padmapper.com/buildings/p195281/apartments-at-2775-market-st-san-francisco-ca-94114?C=most-popular-recommendations&T=email&bsft_aaid=dd197b7a-90ac-410e-9432-676172772c5d&bsft_bk=block2&bsft_clicked_by=bot&bsft_clkid=5f200eb9-9f00-4983-9599-1da582714edc&bsft_eid=8f7b2433-f2d3-42c8-a929-f87dbc74643c&bsft_ek=2026-12-03T13%3A01%3A54Z&bsft_lx=43&bsft_mid=13d28b58-8475-48d0-809d-8aa24925b567&bsft_mime_type=html&bsft_pid=db8f1b9e-1335-44b4-8d65-edf81156ae5f&bsft_pp=13&bsft_tv=121&bsft_txnid=33f038cc-1c88-42c4-822c-7f87a879f862&bsft_uid=0258e5ea-a902-48d3-8211-a9568a74690c"
       ],
       "eas_nhood": "Castro/Upper Market",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "source": "Zumper",
       "url": "https://www.zumper.com/apartment-buildings/p195281/2775-market-st-castro-san-francisco-ca",
       "image_url": "https://img.zumpercdn.com/477305995/1280x960?auto=format",
@@ -9527,8 +9527,9 @@
       "legacy_ids": [
         "addr:119 haight st"
       ],
-      "liveness_status": "ACTIVE",
-      "image": "https://img.zumpercdn.com/813704332/1280x960"
+      "liveness_status": "UNKNOWN_WAF",
+      "image": "https://img.zumpercdn.com/813704332/1280x960",
+      "watchouts": "Verify live status (WAF/rate-limit prevented automated probe)."
     },
     {
       "source": "Ralston Management",
@@ -11166,7 +11167,7 @@
       "eas_nhood": "Castro/Upper Market",
       "lat": 37.766457,
       "lng": -122.432736,
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "url": "https://www.zumper.com/apartment-buildings/2185237/85-henry-duboce-triangle-san-francisco-ca",
       "image_url": "https://photos.zillowstatic.com/fp/dc699e86f1e7b66a017d25fe803513aa-cc_ft_1536.jpg",
       "score_breakdown": {
@@ -11454,7 +11455,7 @@
       "first_seen": "2026-12-03",
       "is_new_today": false,
       "why_ranked_here": "$2,995/mo 1BR/1BA in Tier 1 Lower Haight with verified rent control and below-target monthly rent.",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "image": "https://img.zumpercdn.com/432917916/1280x960"
     },
     {
@@ -12186,7 +12187,8 @@
       "why_ranked_here": "$5,000/mo 1BR/1BA in Tier 1 Pacific Heights with verified rent control, offset by higher monthly rent.",
       "rank": 126,
       "laundry": "In-unit W/D",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "UNKNOWN_WAF",
+      "watchouts": "Verify live status (WAF/rate-limit prevented automated probe)."
     },
     {
       "score": 68,
@@ -12589,7 +12591,7 @@
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-04",
       "rank": 130,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "UNKNOWN_WAF"
     },
     {
       "address": "1123 Stanyan St #1, San Francisco, CA 94117",
@@ -13196,10 +13198,6 @@
         {
           "source": "Trulia",
           "url": "https://www.trulia.com/home/4479-17th-st-2-san-francisco-ca-94114-460624879"
-        },
-        {
-          "source": "Trulia SF",
-          "url": "https://www.trulia.com/home/4479-17th-st-san-francisco-ca-94114-2075694868"
         },
         {
           "source": "Redfin",
@@ -14164,7 +14162,7 @@
       "is_new_today": false,
       "why_ranked_here": "$3,186/mo 1BR/1BA in Tier 1 Mission with verified rent control and below-target monthly rent.",
       "neighborhood_tier": "Tier 1",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "image": "https://img.zumpercdn.com/613731683/1280x960"
     },
     {
@@ -14242,8 +14240,9 @@
       "is_new_today": false,
       "why_ranked_here": "$4,550/mo 1BR/1BA in Tier 1 Mission with target-range monthly rent, offset by non-rent-controlled status.",
       "neighborhood_tier": "Tier 1",
-      "liveness_status": "ACTIVE",
-      "image": "https://img.zumpercdn.com/933056801/1280x960"
+      "liveness_status": "UNKNOWN_WAF",
+      "image": "https://img.zumpercdn.com/933056801/1280x960",
+      "watchouts": "Verify live status (WAF/rate-limit prevented automated probe)."
     },
     {
       "status": "ALREADY_SEEN",
@@ -14601,7 +14600,7 @@
       "legacy_ids": [
         "url:https://zumper.com/apartment-buildings/p479248/188-octavia-lower-haight-san-francisco-ca"
       ],
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "image": "https://img.zumpercdn.com/664859848/1280x960"
     },
     {
@@ -14651,7 +14650,7 @@
       "score": 61,
       "rank": 154,
       "url": "https://www.zumper.com/listings/65775618/1-bedroom-noe-valley-san-francisco-ca",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "id": "url:https://zumper.com/listings/65775618/1-bedroom-noe-valley-san-francisco-ca",
       "score_breakdown": {
         "neighborhood": 19,
@@ -14774,7 +14773,8 @@
       "image_url": "https://img.zumpercdn.com/935352407/1280x960",
       "why_ranked_here": "$4,600/mo 2BR/1BA in Tier 1 Mission with verified rent control.",
       "rank": 155,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "UNKNOWN_WAF",
+      "watchouts": "Verify live status (WAF/rate-limit prevented automated probe)."
     },
     {
       "source": "ApartmentList",
@@ -15120,7 +15120,7 @@
       },
       "image_url": "https://img.zumpercdn.com/940089945/1280x960",
       "rank": 159,
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "image": "https://img.zumpercdn.com/940089945/1280x960"
     },
     {
@@ -15554,7 +15554,7 @@
       "score": 58,
       "rank": 164,
       "url": "https://www.zumper.com/listings/17400749p/2-bedroom-bernal-heights-san-francisco-ca",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
         "url:https://zumper.com/listings/17400749p/2-bedroom-bernal-heights-san-francisco-ca"
       ],
@@ -16344,7 +16344,7 @@
       "image_url": "https://img.zumpercdn.com/374765368/1280x960",
       "why_ranked_here": "$3,525/mo 1BR/1BA in Tier 1 Pacific Heights with below-target monthly rent, offset by non-rent-controlled status.",
       "status": "ALREADY_SEEN",
-      "liveness_status": "ACTIVE"
+      "liveness_status": "UNKNOWN_WAF"
     },
     {
       "source": "San Francisco Life Real Estate",
