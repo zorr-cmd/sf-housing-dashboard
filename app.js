@@ -797,8 +797,8 @@ function initMap() {
     zoom: 13,
     maxZoom: 20,
     zoomControl: true,
-    zoomDelta: 1,
-    zoomSnap: 1,
+    zoomDelta: 0.5,
+    zoomSnap: 0,
     zoomAnimation: false,
     fadeAnimation: false,
     markerZoomAnimation: false,
@@ -873,44 +873,55 @@ function initMap() {
 
   const mapEl = document.getElementById("map");
   if (mapEl) {
-    let lastZoomAt = 0;
-    let accumDelta = 0;
-    let lastWheelAt = 0;
+    let windowStartAt = 0;
+    let windowZoomUsed = 0;
     let lastDir = 0;
+    const MAX_ZOOM_PER_WINDOW = 0.65;
+    const WINDOW_MS = 120;
     mapEl.addEventListener(
       "wheel",
       (e) => {
         e.preventDefault();
         let dy = e.deltaY;
-        if (e.deltaMode === 1) dy *= 40;
-        else if (e.deltaMode === 2) dy *= 400;
+        if (e.deltaMode === 1) dy *= 32;
+        else if (e.deltaMode === 2) dy *= 320;
         if (!dy) return;
 
         const now = performance.now();
-        const sign = dy < 0 ? -1 : 1;
-        if (now - lastWheelAt > 250 || sign !== lastDir) {
-          accumDelta = 0;
+        const dir = dy < 0 ? 1 : -1;
+        if (now - windowStartAt > WINDOW_MS || dir !== lastDir) {
+          windowStartAt = now;
+          windowZoomUsed = 0;
         }
-        lastWheelAt = now;
-        lastDir = sign;
+        lastDir = dir;
 
-        if (now - lastZoomAt < 200) return;
-
-        accumDelta += dy;
-        const isDiscreteNotch = Math.abs(dy) >= 48;
-        if (isDiscreteNotch || Math.abs(accumDelta) >= 100) {
-          const step = accumDelta < 0 ? 1 : -1;
-          const minZ = typeof map.getMinZoom === "function" ? map.getMinZoom() : 0;
-          const maxZ = typeof map.getMaxZoom === "function" ? map.getMaxZoom() : 20;
-          const currentZoom = map.getZoom();
-          const targetZoom = Math.max(minZ, Math.min(maxZ, currentZoom + step));
-          accumDelta = 0;
-          if (targetZoom === currentZoom) return;
-          const pt = map.mouseEventToContainerPoint(e);
-          const latLng = map.containerPointToLatLng(pt);
-          map.setZoomAround(latLng, targetZoom, { animate: false });
-          lastZoomAt = now;
+        const absDy = Math.abs(dy);
+        let rawStep;
+        if (e.ctrlKey) {
+          // Trackpad pinch-to-zoom (fine continuous scale)
+          rawStep = Math.min(0.25, absDy * 0.01);
+        } else if (absDy >= 48) {
+          // Discrete mouse-wheel notch (e.g. 120px -> 0.24 level, ~4 smooth notches per 1.0 level)
+          rawStep = Math.min(0.25, absDy * 0.002);
+        } else {
+          // Smooth trackpad two-finger scroll (continuous micro-steps)
+          rawStep = Math.min(0.16, absDy * 0.0025);
         }
+
+        const remaining = MAX_ZOOM_PER_WINDOW - windowZoomUsed;
+        if (remaining <= 0.001) return;
+        const step = Math.min(rawStep, remaining) * dir;
+
+        const minZ = typeof map.getMinZoom === "function" ? map.getMinZoom() : 0;
+        const maxZ = typeof map.getMaxZoom === "function" ? map.getMaxZoom() : 20;
+        const currentZoom = map.getZoom();
+        const targetZoom = Math.round(Math.max(minZ, Math.min(maxZ, currentZoom + step)) * 1000) / 1000;
+        if (Math.abs(targetZoom - currentZoom) < 0.001) return;
+
+        const pt = map.mouseEventToContainerPoint(e);
+        const latLng = map.containerPointToLatLng(pt);
+        map.setZoomAround(latLng, targetZoom, { animate: false });
+        windowZoomUsed += Math.abs(targetZoom - currentZoom);
       },
       { passive: false }
     );
@@ -3131,12 +3142,12 @@ function bindEvents() {
     if (!state.lightboxOpen && isMapVisible()) {
       if (e.key === "+" || e.key === "=") {
         e.preventDefault();
-        map.zoomIn(1, { animate: false });
+        map.zoomIn(map.options.zoomDelta || 0.5, { animate: false });
         return;
       }
       if (e.key === "-" || e.key === "_") {
         e.preventDefault();
-        map.zoomOut(1, { animate: false });
+        map.zoomOut(map.options.zoomDelta || 0.5, { animate: false });
         return;
       }
     }

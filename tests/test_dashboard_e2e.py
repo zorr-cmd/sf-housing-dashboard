@@ -1531,7 +1531,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertIsNotNone(box)
         zoom_before = page.evaluate("() => map.getZoom()")
         page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-        # Standard single discrete mouse-wheel notch (deltaY = -120) must zoom by 1x, not 2x
+        # Standard single discrete mouse-wheel notch (deltaY = -120) zooms by a smooth fine fractional step (~0.24)
         page.mouse.wheel(0, -120)
         self.wait_until(
             lambda: page.evaluate(f"() => map.getZoom() > {zoom_before} && !map._animatingZoom"),
@@ -1539,7 +1539,8 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         )
         self.wait_animation_frames(page, 2)
         zoom_after = page.evaluate("() => map.getZoom()")
-        self.assertEqual(zoom_after - zoom_before, 1)
+        self.assertGreater(zoom_after - zoom_before, 0.1)
+        self.assertLessEqual(zoom_after - zoom_before, 0.35)
         self.assert_clean_runtime()
 
     def test_14_07_not_seen_filter_excludes_viewed_saved_and_interacted(self):
@@ -4805,15 +4806,15 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         z0 = page.evaluate("() => map.getZoom()")
 
         zoom_in.click()
-        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 1)
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()"), z0 + 0.5, places=3)
         self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
 
         zoom_in.click()
-        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 2)
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()"), z0 + 1.0, places=3)
         self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
 
         zoom_out.click()
-        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 1)
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()"), z0 + 0.5, places=3)
         self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
 
         box = page.locator("#map").bounding_box()
@@ -4827,7 +4828,8 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         )
         self.wait_animation_frames(page, 2)
         zoom_after = page.evaluate("() => map.getZoom()")
-        self.assertEqual(zoom_after - zoom_before, 1)
+        self.assertAlmostEqual(zoom_after - zoom_before, 0.24, places=2)
+        self.assertEqual(page.evaluate("() => map.options.zoomSnap"), 0)
         self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
         self.assert_clean_runtime()
 
@@ -5137,23 +5139,33 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assert_clean_runtime()
 
     def test_18_16_rapid_trackpad_wheel_burst_throttles_to_single_zoom_step(self):
-        # 1. Rapid trackpad burst: 8 ticks of deltaY = -30 within ~20ms -> at most 1 zoom step
+        # 1. Rapid trackpad burst: 16 synchronous ticks of deltaY = -30 inside one 120ms window stays capped <= 0.65
         page = self.new_page()
         page.wait_for_selector("#map .leaflet-control-zoom-in")
         box = page.locator("#map").bounding_box()
         self.assertIsNotNone(box)
         z_burst_before = page.evaluate("() => map.getZoom()")
-        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-        for _ in range(8):
-            page.mouse.wheel(0, -30)
+        cx = box["x"] + box["width"] / 2
+        cy = box["y"] + box["height"] / 2
+        page.evaluate(
+            """([cx, cy]) => {
+              const el = document.getElementById("map");
+              for (let i = 0; i < 16; i++) {
+                el.dispatchEvent(new WheelEvent("wheel", {
+                  deltaY: -30, deltaMode: 0, clientX: cx, clientY: cy, bubbles: true, cancelable: true
+                }));
+              }
+            }""",
+            [cx, cy],
+        )
         self.wait_animation_frames(page, 2)
         z_burst_after = page.evaluate("() => map.getZoom()")
-        self.assertLessEqual(z_burst_after - z_burst_before, 1)
-        self.assertGreaterEqual(z_burst_after - z_burst_before, 1)
+        self.assertGreater(z_burst_after - z_burst_before, 0.2)
+        self.assertLessEqual(z_burst_after - z_burst_before, 0.66)
         self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
         self.assert_clean_runtime()
 
-        # 2. Single discrete wheel notch (deltaY = -120) zooms by strictly +1 level around cursor instantaneously
+        # 2. Single discrete wheel notch (deltaY = -120) zooms smoothly by +0.24 around cursor instantaneously
         page2 = self.new_page()
         page2.wait_for_selector("#map .leaflet-control-zoom-in")
         box2 = page2.locator("#map").bounding_box()
@@ -5165,9 +5177,10 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         page2.mouse.move(target_x, target_y)
         page2.mouse.wheel(0, -120)
         self.wait_until(
-            lambda: page2.evaluate(f"() => map.getZoom() === {z_notch_before + 1} && !map._animatingZoom"),
+            lambda: page2.evaluate(f"() => map.getZoom() > {z_notch_before} && !map._animatingZoom"),
             timeout=2.0,
         )
+        self.assertAlmostEqual(page2.evaluate("() => map.getZoom()") - z_notch_before, 0.24, places=2)
         center_after = page2.evaluate("() => ({ lat: map.getCenter().lat, lng: map.getCenter().lng })")
         # Cursor was in NE quadrant (x=75%, y=25%), so center must shift north (+lat) and east (+lng)
         self.assertGreater(center_after["lat"], center_before["lat"])
@@ -5182,15 +5195,15 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
         z0 = page.evaluate("() => map.getZoom()")
         page.keyboard.press("=")
-        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 1)
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()"), z0 + 0.5, places=3)
         self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
 
         page.keyboard.press("+")
-        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 2)
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()"), z0 + 1.0, places=3)
         self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
 
         page.keyboard.press("-")
-        self.assertEqual(page.evaluate("() => map.getZoom()"), z0 + 1)
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()"), z0 + 0.5, places=3)
         self.assertFalse(page.evaluate("() => Boolean(map._animatingZoom)"))
 
         # Open #detail-drawer on the LHS -> map on RHS remains interactive and drawer stays open
@@ -5198,31 +5211,32 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         drawer = page.locator("#detail-drawer")
         self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
 
-        # Wheel directly over #map (RHS) zooms without closing drawer
+        # Wheel directly over #map (RHS) zooms smoothly without closing drawer
         box = page.locator("#map").bounding_box()
         self.assertIsNotNone(box)
         z_before_wheel = page.evaluate("() => map.getZoom()")
         page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
         page.mouse.wheel(0, -120)
         self.wait_until(
-            lambda: page.evaluate(f"() => map.getZoom() === {z_before_wheel + 1}"),
+            lambda: page.evaluate(f"() => map.getZoom() > {z_before_wheel}"),
             timeout=2.0,
         )
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()") - z_before_wheel, 0.24, places=2)
         self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
 
         # Clicking #map .leaflet-control-zoom-in is not blocked by .drawer-backdrop and keeps drawer open
         z_before_click = page.evaluate("() => map.getZoom()")
         page.locator("#map .leaflet-control-zoom-in").click()
-        self.assertEqual(page.evaluate("() => map.getZoom()"), z_before_click + 1)
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()"), z_before_click + 0.5, places=3)
         self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
 
         # Pressing + and - while focus is inside #detail-drawer zooms map cleanly
         page.locator("#drawer-star").focus()
         z_before_kbd = page.evaluate("() => map.getZoom()")
         page.keyboard.press("+")
-        self.assertEqual(page.evaluate("() => map.getZoom()"), z_before_kbd + 1)
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()"), z_before_kbd + 0.5, places=3)
         page.keyboard.press("-")
-        self.assertEqual(page.evaluate("() => map.getZoom()"), z_before_kbd)
+        self.assertAlmostEqual(page.evaluate("() => map.getZoom()"), z_before_kbd, places=3)
         self.assertFalse(drawer.evaluate("el => el.classList.contains('hidden')"))
 
         # Close drawer and verify typing + / - inside #search-input does NOT zoom map
@@ -5237,7 +5251,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assert_clean_runtime()
 
     def test_18_18_wheel_zoom_at_max_boundary_allows_immediate_reverse_and_48px_notch(self):
-        # 1. At maxZoom, scrolling further in must NOT arm the 200ms cooldown against immediate reverse
+        # 1. At maxZoom, scrolling further in must allow immediate reverse zoom-out
         page = self.new_page()
         page.wait_for_selector("#map .leaflet-control-zoom-in")
         box = page.locator("#map").bounding_box()
@@ -5252,11 +5266,12 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(page.evaluate("() => map.getZoom()"), max_z)
         page.mouse.wheel(0, 120)
         self.wait_until(
-            lambda: page.evaluate(f"() => map.getZoom() === {max_z - 1} && !map._animatingZoom"),
+            lambda: page.evaluate(f"() => map.getZoom() < {max_z} && !map._animatingZoom"),
             timeout=2.0,
         )
+        self.assertAlmostEqual(max_z - page.evaluate("() => map.getZoom()"), 0.24, places=2)
 
-        # At minZoom, scrolling further out must NOT arm cooldown against immediate zoom-in
+        # At minZoom, scrolling further out must allow immediate zoom-in
         page2 = self.new_page()
         page2.wait_for_selector("#map .leaflet-control-zoom-in")
         box2 = page2.locator("#map").bounding_box()
@@ -5268,11 +5283,12 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(page2.evaluate("() => map.getZoom()"), min_z)
         page2.mouse.wheel(0, -120)
         self.wait_until(
-            lambda: page2.evaluate(f"() => map.getZoom() === {min_z + 1} && !map._animatingZoom"),
+            lambda: page2.evaluate(f"() => map.getZoom() > {min_z} && !map._animatingZoom"),
             timeout=2.0,
         )
+        self.assertAlmostEqual(page2.evaluate("() => map.getZoom()") - min_z, 0.24, places=2)
 
-        # 2. Trackpad ticks <48px require accumulated >= 100px, while 48px discrete notch zooms immediately
+        # 2. Small trackpad ticks respond smoothly immediately with fine fractional steps (no big integer jump)
         page3 = self.new_page()
         page3.wait_for_selector("#map .leaflet-control-zoom-in")
         box3 = page3.locator("#map").bounding_box()
@@ -5280,15 +5296,15 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         z3 = page3.evaluate("() => map.getZoom()")
         page3.mouse.move(box3["x"] + box3["width"] / 2, box3["y"] + box3["height"] / 2)
         page3.mouse.wheel(0, -40)
-        self.assertEqual(page3.evaluate("() => map.getZoom()"), z3)
+        z3_a = page3.evaluate("() => map.getZoom()")
+        self.assertGreater(z3_a, z3)
+        self.assertLess(z3_a - z3, 0.2)
         page3.mouse.wheel(0, -40)
-        self.assertEqual(page3.evaluate("() => map.getZoom()"), z3)
-        page3.mouse.wheel(0, -20)
-        self.wait_until(
-            lambda: page3.evaluate(f"() => map.getZoom() === {z3 + 1}"),
-            timeout=2.0,
-        )
+        z3_b = page3.evaluate("() => map.getZoom()")
+        self.assertGreater(z3_b, z3_a)
+        self.assertLess(z3_b - z3, 0.4)
 
+        # 48px discrete notch zooms smoothly by a small step (~0.096)
         page4 = self.new_page()
         page4.wait_for_selector("#map .leaflet-control-zoom-in")
         box4 = page4.locator("#map").bounding_box()
@@ -5297,9 +5313,10 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         page4.mouse.move(box4["x"] + box4["width"] / 2, box4["y"] + box4["height"] / 2)
         page4.mouse.wheel(0, -48)
         self.wait_until(
-            lambda: page4.evaluate(f"() => map.getZoom() === {z4 + 1} && !map._animatingZoom"),
+            lambda: page4.evaluate(f"() => map.getZoom() > {z4} && !map._animatingZoom"),
             timeout=2.0,
         )
+        self.assertLess(page4.evaluate("() => map.getZoom()") - z4, 0.2)
         self.assert_clean_runtime()
 
     def test_18_19_list_view_drawer_backdrop_covers_viewport_at_tablet_width(self):
