@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-06T03:45:04.950936+00:00",
+  "updated_at": "2026-12-06T05:45:23.970603+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -5188,12 +5188,8 @@
       "rent_control": "Yes (built 1900 - pre-1979 SF Rent Ordinance)",
       "parking": "Street parking",
       "watchouts": "Mosser Companies corporate landlord (check recent tenant reviews, confirm exact unit sq ft, and verify utility/fee add-ons) | Ad states photos and finishes may vary by apartment",
-      "source": "Craigslist SF",
+      "source": "Rentable SF",
       "urls": [
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-upgraded-apartment/iiq7nMBzafkmUAW4xe5trb"
-        },
         {
           "source": "Rentable SF",
           "url": "https://www.rentable.co/san-francisco-ca/870-oak-st"
@@ -5230,7 +5226,7 @@
       "last_seen": "2026-12-04",
       "is_new_today": false,
       "liveness_status": "ACTIVE",
-      "url": "https://www.craigslist.org/view/d/san-francisco-upgraded-apartment/iiq7nMBzafkmUAW4xe5trb",
+      "url": "https://www.rentable.co/san-francisco-ca/870-oak-st",
       "image_url": "https://images.craigslist.org/00p0p_9leICCruvKg_0fu0dI_1200x900.jpg",
       "score_breakdown": {
         "neighborhood": 37,
