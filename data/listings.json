@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-04",
-  "updated_at": "2026-12-06T01:03:26.182762+00:00",
+  "updated_at": "2026-12-06T03:45:04.950936+00:00",
   "headline": "30 verified qualifying SF listings today (26 new, 4 price drops), led by prime Mission Dolores, Cathedral Hill, Alamo Square, and Duboce Triangle options.",
   "sources_scanned": 221,
   "sources_with_hits": 116,
@@ -9996,7 +9996,8 @@
       "rank": 107,
       "move_in_date": "Now",
       "year_built": 1929,
-      "liveness_status": "ACTIVE"
+      "liveness_status": "ACTIVE",
+      "laundry": "Shared / on-site"
     },
     {
       "address": "1230 Clayton St #4, San Francisco, CA 94114",
