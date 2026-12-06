@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-05",
-  "updated_at": "2026-12-06T09:48:20.820721+00:00",
+  "updated_at": "2026-12-06T15:49:54.897838+00:00",
   "headline": "19 qualifying new listings and 5 verified price drops across 190 Cloudtop feeds and 6 live Mac Chrome portals; led by 758 sf 1BR Across From GG Park at 500 Stanyan St #306 at $5,100/mo (score 82).",
   "sources_scanned": 197,
   "sources_with_hits": 195,
@@ -7161,7 +7161,7 @@
       "sqft": 1000,
       "lat": 37.795472,
       "lng": -122.42751,
-      "source": "MLSListings.com SF Rentals",
+      "source": "Compass SF Rentals",
       "url": "https://www.compass.com/homedetails/1814-Broadway-San-Francisco-CA-94109/1PRLDU_pid/",
       "urls": [
         {
@@ -7171,10 +7171,6 @@
         {
           "source": "MLSListings.com SF Rentals",
           "url": "https://www.mlslistings.com/property/sf426178010/1814-broadway-san-francisco-ca-94109/18083677"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-1st-flr-deck/wz63dciGzbteTsgicznLhp"
         },
         {
           "source": "IRIS Rents (Zillow)",
