@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-07",
-  "updated_at": "2026-12-07T22:04:34.226299+00:00",
+  "updated_at": "2026-12-07T23:45:16.543179+00:00",
   "headline": "6 qualifying new listings and 2 verified price drops across 190/190 healthy Cloudtop feeds and 7/7 live Mac Chrome portals; led by Top-Floor Corner Hayes Valley 1BR with Office Nook at 350 Gough St #14 at $3,995/mo (score 84).",
   "sources_scanned": 197,
   "sources_with_hits": 200,
@@ -2134,10 +2134,6 @@
           "url": "https://rentbt.com/listing/1395-golden-gate-avenue-unit-207"
         },
         {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-1395-golden-gate-avenue/wduZFjCFq352cCktfoesnE"
-        },
-        {
           "source": "Rent.com SF",
           "url": "https://www.rent.com/apartment/1395-golden-gate-avenue-san-francisco-ca-lc6159118"
         },
@@ -3670,10 +3666,6 @@
         {
           "source": "Corcoran SF Rentals",
           "url": "https://www.corcoran.com/listing/for-rent/327-san-jose-san-francisco-ca-94110/111975689/regionId/100"
-        },
-        {
-          "source": "Weichert SF MLS Rentals",
-          "url": "https://www.weichert.com/139263978/"
         },
         {
           "source": "Compass SF Rentals",
@@ -21295,14 +21287,8 @@
       "sqft": 650,
       "neighborhood": "Inner Richmond",
       "snippet": "Charming Updated Apt on Clement St.; Renovated Kitchen and Bath | $3900/mo | inner richmond",
-      "sources": [
-        "Craigslist SF"
-      ],
+      "sources": [],
       "urls": [
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-charming-updated-apt-on/hGtMnEKfVFxhGE2jzjDWnX"
-        },
         {
           "source": "Trulia SF",
           "url": "https://www.trulia.com/home/109-clement-st-2-san-francisco-ca-94118-2078596703"
@@ -21321,8 +21307,8 @@
         "https://photos.zillowstatic.com/fp/f937c58bbcf5abb4eca3e564336eb599-cc_ft_1536.jpg",
         "https://images.craigslist.org/00O0O_ab5FkC0wp6a_0jm0cU_1200x900.jpg"
       ],
-      "source": "Craigslist SF",
-      "url": "https://www.craigslist.org/view/d/san-francisco-charming-updated-apt-on/hGtMnEKfVFxhGE2jzjDWnX",
+      "source": "Trulia SF",
+      "url": "https://www.trulia.com/home/109-clement-st-2-san-francisco-ca-94118-2078596703",
       "source_id": "craigslist_sf",
       "move_in_date": "Now",
       "lat": 37.782995,
