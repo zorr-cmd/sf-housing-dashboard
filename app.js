@@ -3,6 +3,7 @@
 const STORAGE_SAVED = "sf_housing_starred_v1";
 const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
 const STORAGE_VIEWED = "sf_housing_viewed_v1";
+const STORAGE_VIEWED_PRICES = "sf_housing_viewed_prices_v1";
 const STORAGE_PENDING_OPS = "sf_housing_pending_ops_v1";
 const STORAGE_SHARED_BUCKET = "sf_housing_shared_bucket";
 const STORAGE_SHARED_UPDATED_AT = "sf_housing_shared_updated_at_v1";
@@ -51,6 +52,7 @@ const state = {
   saved: new Set(loadJson(STORAGE_SAVED, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   hidden: new Set(loadJson(STORAGE_HIDDEN, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   viewed: new Set(loadJson(STORAGE_VIEWED, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
+  viewedPrices: loadViewedPrices(),
   photoIdx: new Map(),
   failedPhotos: new Map(),
   activeId: null,
@@ -120,12 +122,97 @@ function isHidden(item) {
   return hasItemInSet(state.hidden, item);
 }
 
+function isPriceDrop(item) {
+  if (!item) return false;
+  if (String(item.status || "").toUpperCase() === "PRICE_DROP") return true;
+  const dropAmt = Number(item.price_drop_amount);
+  return Number.isFinite(dropAmt) && dropAmt > 0;
+}
+
+function loadViewedPrices() {
+  const raw = loadJson(STORAGE_VIEWED_PRICES, {});
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [k, v] of Object.entries(raw)) {
+    const num = Number(v);
+    if (typeof k === "string" && k.trim() && Number.isFinite(num) && num > 0) {
+      out[k.trim()] = num;
+    }
+  }
+  return out;
+}
+
+function getViewedPrice(item) {
+  if (!item || !state.viewedPrices) return null;
+  for (const k of getItemKeys(item)) {
+    const val = state.viewedPrices[k];
+    if (Number.isFinite(val) && val > 0) return val;
+  }
+  return null;
+}
+
+function saveViewedPrices() {
+  safeLocalStorageSet(STORAGE_VIEWED_PRICES, JSON.stringify(state.viewedPrices));
+}
+
+function recordViewedPrice(item) {
+  if (!item) return false;
+  const price = Number(item.price);
+  if (!Number.isFinite(price) || price <= 0) return false;
+  let changed = false;
+  for (const k of getItemKeys(item)) {
+    if (state.viewedPrices[k] !== price) {
+      state.viewedPrices[k] = price;
+      changed = true;
+    }
+  }
+  if (changed) saveViewedPrices();
+  return changed;
+}
+
+function seedLegacyViewedPrices() {
+  let changed = false;
+  for (const item of state.listings) {
+    if (!hasItemInSet(state.viewed, item) && !isSaved(item)) continue;
+    if (getViewedPrice(item) !== null) continue;
+    if (isPriceDrop(item) && item.is_new_today) continue;
+    const price = Number(item.price);
+    if (!Number.isFinite(price) || price <= 0) continue;
+    state.viewedPrices[item.id] = price;
+    changed = true;
+  }
+  if (changed) saveViewedPrices();
+}
+
+function hasUnseenPriceDrop(item) {
+  if (!item || isHidden(item) || !isPriceDrop(item)) return false;
+  const curPrice = Number(item.price);
+  if (!Number.isFinite(curPrice) || curPrice <= 0) return false;
+  const prevPrice = getViewedPrice(item);
+  if (prevPrice !== null) return curPrice < prevPrice;
+  if (item.is_new_today && (hasItemInSet(state.viewed, item) || isSaved(item))) return true;
+  return false;
+}
+
 function isViewed(item) {
-  return hasItemInSet(state.viewed, item);
+  return hasItemInSet(state.viewed, item) && !hasUnseenPriceDrop(item);
 }
 
 function isSeenOrInteracted(item) {
-  return isViewed(item) || isSaved(item) || isHidden(item);
+  if (isHidden(item)) return true;
+  if (hasUnseenPriceDrop(item)) return false;
+  return isViewed(item) || isSaved(item);
+}
+
+function effectiveNewDate(item) {
+  if (!item) return "";
+  if (isPriceDrop(item)) {
+    if (item.is_new_today && state.meta && state.meta.updated_date) {
+      return String(state.meta.updated_date);
+    }
+    return String(item.status_updated || item.last_seen || item.first_seen || "");
+  }
+  return String(item.first_seen || "");
 }
 
 function countOrphanSavedIds() {
@@ -216,15 +303,25 @@ function pruneViewedForQuota(forceTrimHalf = false) {
     changed = true;
   }
   if (changed) {
+    const keepKeys = new Set([...state.viewed, ...state.saved]);
+    for (const k of Object.keys(state.viewedPrices)) {
+      if (!keepKeys.has(k)) delete state.viewedPrices[k];
+    }
     try {
       if (state.viewed.size === 0) {
         localStorage.removeItem(STORAGE_VIEWED);
       } else {
         localStorage.setItem(STORAGE_VIEWED, JSON.stringify(Array.from(state.viewed)));
       }
+      if (Object.keys(state.viewedPrices).length === 0) {
+        localStorage.removeItem(STORAGE_VIEWED_PRICES);
+      } else {
+        localStorage.setItem(STORAGE_VIEWED_PRICES, JSON.stringify(state.viewedPrices));
+      }
     } catch {
       try {
         localStorage.removeItem(STORAGE_VIEWED);
+        localStorage.removeItem(STORAGE_VIEWED_PRICES);
       } catch {}
     }
   }
@@ -1063,7 +1160,7 @@ function populateFilterOptions() {
 function isFromLatestScan(item) {
   if (!item) return false;
   if (item.is_new_today) return true;
-  if (item.status === "PRICE_DROP") return true;
+  if (isPriceDrop(item)) return true;
   if (state.meta && state.meta.updated_date && item.first_seen === state.meta.updated_date) return true;
   return false;
 }
@@ -1133,7 +1230,7 @@ function applyFilters(refitMap = false) {
   out.sort((a, b) => {
     if (state.sort === "price_asc") return (Number(a.price) || 99999) - (Number(b.price) || 99999);
     if (state.sort === "newest") {
-      const d = String(b.first_seen || "").localeCompare(String(a.first_seen || ""));
+      const d = effectiveNewDate(b).localeCompare(effectiveNewDate(a));
       return d !== 0 ? d : (Number(b.score) || 0) - (Number(a.score) || 0);
     }
     if (state.sort === "sqft_desc") return (Number(b.sqft) || 0) - (Number(a.sqft) || 0);
@@ -1777,6 +1874,7 @@ function markViewed(id) {
   if (item ? isViewed(item) : state.viewed.has(id)) return;
   state.viewed.add(id);
   saveSet(STORAGE_VIEWED, state.viewed);
+  if (item) recordViewedPrice(item);
   const entry = markersById.get(id);
   if (entry) {
     entry.marker.options._isViewed = true;
@@ -2581,6 +2679,7 @@ function toggleSave(id) {
   const willAdd = item ? !isSaved(item) : !state.saved.has(id);
   if (willAdd) {
     state.saved.add(id);
+    if (item) recordViewedPrice(item);
     keys.forEach((k) => state.hidden.delete(k));
     saveSet(STORAGE_HIDDEN, state.hidden);
     showToast("Saved for both of you");
@@ -3276,6 +3375,7 @@ async function boot() {
       state.listingById.set(normalized.id, normalized);
       return normalized;
     });
+    seedLegacyViewedPrices();
     populateFilterOptions();
     applyFilters(true);
     pullSharedState(true);
