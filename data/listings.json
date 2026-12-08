@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-07",
-  "updated_at": "2026-12-08T05:46:49.756555+00:00",
+  "updated_at": "2026-12-08T07:47:42.969926+00:00",
   "headline": "6 qualifying new listings and 2 verified price drops across 190/190 healthy Cloudtop feeds and 7/7 live Mac Chrome portals; led by Top-Floor Corner Hayes Valley 1BR with Office Nook at 350 Gough St #14 at $3,995/mo (score 84).",
   "sources_scanned": 197,
   "sources_with_hits": 200,
@@ -14504,7 +14504,7 @@
       "score": 62,
       "rank": 155,
       "url": "https://www.craigslist.org/view/d/san-francisco-centrally-located-bedroom/azBWrEn8uE3AGrVL1Uv7Dq",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-centrally-located-bedroom/azBWrEn8uE3AGrVL1Uv7Dq",
         "url:https://craigslist.org/view/d/san-francisco-centrally-located-bedroom/msFQtKRhF6MiKPg8UsT7Hn",
