@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-07",
-  "updated_at": "2026-12-08T09:50:07.684455+00:00",
+  "updated_at": "2026-12-08T11:49:02.137286+00:00",
   "headline": "6 qualifying new listings and 2 verified price drops across 190/190 healthy Cloudtop feeds and 7/7 live Mac Chrome portals; led by Top-Floor Corner Hayes Valley 1BR with Office Nook at 350 Gough St #14 at $3,995/mo (score 84).",
   "sources_scanned": 197,
   "sources_with_hits": 200,
@@ -18895,7 +18895,7 @@
       "score": 48,
       "rank": 202,
       "url": "https://www.trulia.com/home/3271-mission-st-1-san-francisco-ca-94110-2110054672",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
         "url:https://trulia.com/home/3271-mission-st-1-san-francisco-ca-94110-2110054672"
       ],
