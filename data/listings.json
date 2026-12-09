@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-08",
-  "updated_at": "2026-12-09T05:48:45.794259+00:00",
+  "updated_at": "2026-12-09T09:52:05.502401+00:00",
   "headline": "18 qualifying new listings and 13 verified price drops across 189/190 healthy Cloudtop feeds and 6/7 live Mac Chrome portals; led by 800 sq ft Updated Haight-Ashbury 1BR + Den with Hardwood & Sunny Fruit-Tree Yard at $3,900/mo (score 90).",
   "sources_scanned": 197,
   "sources_with_hits": 198,
@@ -6972,7 +6972,7 @@
         "final_score": 76
       },
       "rank": 70,
-      "watchouts": "Move-in date 2027-02-01 is 60 days out; confirm whether an earlier unit is open. Move-in date 2027-02-01 is 59 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 58 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 57 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 56 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open.",
+      "watchouts": "Move-in date 2027-02-01 is 60 days out; confirm whether an earlier unit is open. Move-in date 2027-02-01 is 59 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 58 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 57 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 56 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open.",
       "eas_nhood": "Pacific Heights",
       "id": "addr:2021 california st",
       "first_seen": "2026-12-03",
@@ -7119,10 +7119,6 @@
         {
           "source": "Rent.com SF",
           "url": "https://www.rent.com/apartment/78-buchanan-street-san-francisco-ca-lc6159121"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-78-buchanan-parking-wd/4NFU2rd9xHdtMtqmYudAez"
         },
         {
           "source": "Realtor.com",
@@ -9158,10 +9154,6 @@
         {
           "source": "MyIntellirent (www Main Silo)",
           "url": "https://www.myintellirent.com/listings/1735940"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-br-ba-new-listing-viewing/6pDab7osNGvg3nYt754rgq"
         },
         {
           "source": "Redfin",
@@ -11453,7 +11445,7 @@
       "is_new_today": false,
       "status": "ALREADY_SEEN",
       "score": 70,
-      "watchouts": "Structure Properties mid-size SF operator (verify utility pass-throughs, exact move-in availability, and mixed tenant maintenance reviews). | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open.",
+      "watchouts": "Structure Properties mid-size SF operator (verify utility pass-throughs, exact move-in availability, and mixed tenant maintenance reviews). | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open.",
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://showmojo.com/l/13bca2d022/1450-castro-street-9-san-francisco-ca-94114",
