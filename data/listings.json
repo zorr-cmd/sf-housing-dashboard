@@ -1,13 +1,14 @@
 {
   "updated_date": "2026-12-08",
-  "updated_at": "2026-12-09T03:48:01.025749+00:00",
+  "updated_at": "2026-12-09T05:48:45.794259+00:00",
   "headline": "18 qualifying new listings and 13 verified price drops across 189/190 healthy Cloudtop feeds and 6/7 live Mac Chrome portals; led by 800 sq ft Updated Haight-Ashbury 1BR + Den with Hardwood & Sunny Fruit-Tree Yard at $3,900/mo (score 90).",
   "sources_scanned": 197,
   "sources_with_hits": 198,
   "new_today_count": 28,
-  "total_active_count": 260,
+  "total_active_count": 259,
   "evicted_delisted_ids": [
     "179_dolores_st_4_san_francisco_ca_94103",
+    "1805_10th_ave_san_francisco_ca_94122",
     "3740_25th_st_san_francisco_ca_94110",
     "377_laidley_st_b_san_francisco_ca_94131",
     "500_stanyan_st_306_san_francisco_ca_94117",
@@ -22,6 +23,8 @@
     "addr:1763 golden gate ave",
     "addr:1763 golden gate ave #12",
     "addr:179 dolores st #4",
+    "addr:1801-1805 10th ave",
+    "addr:1805 10th ave",
     "addr:1985 grove st",
     "addr:1985 grove st #8",
     "addr:20-24a cumberland st",
@@ -161,7 +164,7 @@
       "score": 90,
       "url": "https://www.trulia.com/home/1468-waller-st-a-san-francisco-ca-94117-447170824",
       "eas_nhood": "Haight Ashbury",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
         "url:https://trulia.com/home/1468-waller-st-a-san-francisco-ca-94117-447170824",
         "url:https://zillow.com/homedetails/1468-Waller-St-APT-A-San-Francisco-CA-94117/447170824_zpid"
@@ -22854,112 +22857,6 @@
       "eas_nhood": "Inner Richmond"
     },
     {
-      "status": "ALREADY_SEEN",
-      "price_drop_amount": null,
-      "title": "Renovated 700 sf 1BR at 1805 10th Ave",
-      "address": "1805 10th Ave, San Francisco, CA 94122",
-      "neighborhood": "Inner Sunset",
-      "neighborhood_tier": "Tier 3",
-      "price": 3650,
-      "all_in_note": "$3,650/mo (down $100 from $3,750); verify utilities",
-      "beds": 1,
-      "baths": 1,
-      "sqft": 700,
-      "move_in_date": "Now",
-      "laundry": "Shared laundry in building",
-      "rent_control": "Yes (built 1953 - pre-1979 SF Rent Ordinance)",
-      "parking": "Garage parking available ($200/mo)",
-      "wfh_fit": "656 sq ft 1BR on quiet residential 10th Ave block",
-      "light_and_character": "Recently renovated apartment near Irving St shops and Golden Gate Park",
-      "why_ranked_here": "$3,650/mo 700 sq ft 1BR/1BA in Tier 3 Inner Sunset with verified rent control and a $100 price drop, offset by secondary neighborhood tier.",
-      "watchouts": "Five blocks south of Irving St and N-Judah; shared laundry and conflicting pet policy text (verify cats allowed).",
-      "images": [
-        "https://photos.zillowstatic.com/fp/10e7b2645f9033209f039043140a1df6-cc_ft_1536.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/054f786a-6604-44b4-baa1-2854c70c7257/bigphoto/1_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/054f786a-6604-44b4-baa1-2854c70c7257/bigphoto/2_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/054f786a-6604-44b4-baa1-2854c70c7257/bigphoto/3_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/054f786a-6604-44b4-baa1-2854c70c7257/bigphoto/4_2.jpg",
-        "https://ssl.cdn-redfin.com/photo/rent/054f786a-6604-44b4-baa1-2854c70c7257/bigphoto/5_2.jpg"
-      ],
-      "urls": [
-        {
-          "source": "West Coast Property Management",
-          "url": "https://wcpm.appfolio.com/listings/detail/9e1ea7a4-7103-497b-9d31-98b18631a0cd"
-        },
-        {
-          "source": "ShowMeTheRent San Francisco Portal",
-          "url": "https://www.showmetherent.com/listing/details/1805-10th-Avenue-San-Francisco-CA-94122/9949540a-004a-11ec-83c1-066ac3331cce-c475ac3a-004a-11ec-83c1-066ac3331cce"
-        },
-        {
-          "source": "HotPads",
-          "url": "https://hotpads.com/1805-10th-ave-recently-renovated-1br-1ba-with-shared-laundry-san-francisco-ca-94122-25jwu14/pad"
-        },
-        {
-          "source": "Redfin",
-          "url": "https://www.redfin.com/CA/San-Francisco/1805-10th-Ave-94122/unit-1805/home/207203814"
-        },
-        {
-          "source": "Zumper",
-          "url": "https://www.zumper.com/listings/30274288p/1-bedroom-inner-sunset-san-francisco-ca"
-        },
-        {
-          "source": "Zillow",
-          "url": "https://www.zillow.com/apartments/san-francisco-ca/1801-1805-10th-avenue/CvsLdt/"
-        }
-      ],
-      "dedup_key": "addr:1805 10th ave",
-      "source": "West Coast Property Management",
-      "score": 40,
-      "rank": 244,
-      "url": "https://wcpm.appfolio.com/listings/detail/9e1ea7a4-7103-497b-9d31-98b18631a0cd",
-      "eas_nhood": "Inner Sunset",
-      "lat": 37.754444,
-      "lng": -122.46691,
-      "liveness_status": "ACTIVE",
-      "legacy_ids": [
-        "1805_10th_ave_san_francisco_ca_94122",
-        "url:https://wcpm.appfolio.com/listings/detail/9e1ea7a4-7103-497b-9d31-98b18631a0cd",
-        "url:https://showmetherent.com/listing/details/1805-10th-Avenue-San-Francisco-CA-94122/9949540a-004a-11ec-83c1-066ac3331cce-c475ac3a-004a-11ec-83c1-066ac3331cce",
-        "url:https://hotpads.com/1805-10th-ave-recently-renovated-1br-1ba-with-shared-laundry-san-francisco-ca-94122-25jwu14/pad",
-        "url:https://redfin.com/CA/San-Francisco/1805-10th-Ave-94122/unit-1805/home/207203814",
-        "url:https://zumper.com/listings/30274288p/1-bedroom-inner-sunset-san-francisco-ca",
-        "url:https://zillow.com/apartments/san-francisco-ca/1801-1805-10th-avenue/CvsLdt",
-        "url:https://hotpads.com/1801-1805-10th-avenue-san-francisco-ca-94122-25jtek5/pad",
-        "url:https://zumper.com/apartment-buildings/2183944/1801-1805-10th-avenue-inner-sunset-san-francisco-ca",
-        "url:https://trulia.com/building/1805-10th-ave-recently-renovated-1br-1ba-with-shared-laundry-1805-10th-ave-san-francisco-ca-94122-2801031094",
-        "addr:1801-1805 10th ave"
-      ],
-      "id": "addr:1805 10th ave",
-      "first_seen": "2026-11-30",
-      "last_seen": "2026-12-08",
-      "status_updated": "2026-12-05",
-      "is_new_today": false,
-      "sources": [
-        "West Coast Property Management"
-      ],
-      "year_built": 1953,
-      "score_breakdown": {
-        "neighborhood": 4,
-        "neighborhood_base": 4,
-        "neighborhood_tier": "tier3",
-        "spatial_bonus": 0,
-        "price": 20,
-        "character_era_light": 8.0,
-        "pre_1979": true,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": false,
-        "boutique_loft": false,
-        "livability": 3.0,
-        "provenance": 3,
-        "known_sqft_bonus": 2,
-        "photo_count": 6,
-        "raw_score": 40.0,
-        "final_score": 40
-      },
-      "image_url": "https://photos.zillowstatic.com/fp/10e7b2645f9033209f039043140a1df6-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/10e7b2645f9033209f039043140a1df6-cc_ft_1536.jpg"
-    },
-    {
       "title": "Remodeled Rear 2BR/1BA w/ Skylight Kitchen & Parking Option - Bernal / Noe",
       "address": "871 San Jose Ave, San Francisco, CA 94110",
       "neighborhood": "Bernal Heights",
@@ -23007,7 +22904,7 @@
         "data/img/2374cfb28ed6/09_b0d55d5f0e.jpg",
         "data/img/2374cfb28ed6/10_f1c48ecd54.jpg"
       ],
-      "rank": 245,
+      "rank": 244,
       "price_drop_amount": null,
       "eas_nhood": "Bernal Heights",
       "legacy_ids": [
@@ -23115,7 +23012,7 @@
       "id": "addr:3222 folsom st",
       "is_new": true,
       "summary": "3222 Folsom Street, San Francisco, CA 94110 (Bernal Heights) | $3000/mo (12m) | 1bd/1ba",
-      "rank": 246,
+      "rank": 245,
       "urls": [
         {
           "source": "ApartmentList",
@@ -23208,7 +23105,7 @@
       "id": "addr:3763 cesar chavez st #b",
       "is_new": true,
       "summary": "3763 Cesar Chavez Street #B, San Francisco, CA 94110 (Noe Valley) | $3549/mo (12m) | 1bd/1ba",
-      "rank": 247,
+      "rank": 246,
       "urls": [
         {
           "source": "ApartmentList",
@@ -23298,7 +23195,7 @@
         "raw_score": 38.0,
         "final_score": 38
       },
-      "rank": 248,
+      "rank": 247,
       "id": "addr:1877 8th ave",
       "first_seen": "2026-12-03",
       "is_new_today": false,
@@ -23374,7 +23271,7 @@
       "id": "addr:4138 26th st #1",
       "is_new": true,
       "summary": "4138 26th Street #1, San Francisco, CA 94114 (Noe Valley) | $4200/mo (12m) | 2bd/1ba",
-      "rank": 249,
+      "rank": 248,
       "urls": [
         {
           "source": "ApartmentList",
@@ -23462,7 +23359,7 @@
       "id": "addr:3306 fulton st",
       "is_new": true,
       "summary": "3306 Fulton Street, San Francisco, CA 94118 (Inner Richmond) | $5000/mo (12m) | 2bd/1ba",
-      "rank": 250,
+      "rank": 249,
       "urls": [
         {
           "source": "Charity Smart Real Estate (MyIntellirent)",
@@ -23544,7 +23441,7 @@
       "source": "Craigslist SF",
       "lat": 37.764584,
       "lng": -122.46668,
-      "rank": 251,
+      "rank": 250,
       "why_ranked_here": "Inner Sunset (Tier 3) 1BR/1BA at $3,200/mo; 25 photos across 3 source(s); shared coin-operated laundry on-site.",
       "score": 36,
       "url": "https://www.trulia.com/home/1271-9th-ave-5-san-francisco-ca-94122-353877125",
@@ -23654,7 +23551,7 @@
       "id": "addr:144 27th st",
       "is_new": true,
       "summary": "144 27th Street, San Francisco, CA 94110 (Noe Valley) | $2200/mo (12m) | 1bd/1ba",
-      "rank": 252,
+      "rank": 251,
       "urls": [
         {
           "source": "ApartmentList",
@@ -23716,7 +23613,7 @@
       "lat": 37.756423,
       "lng": -122.443852,
       "score": 35,
-      "rank": 253,
+      "rank": 252,
       "url": "https://www.zillow.com/homedetails/452789332_zpid/",
       "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
@@ -23804,7 +23701,7 @@
       "watchouts": "",
       "score": 35,
       "why_ranked_here": "$4,200/mo 621 sq ft 1BR/1BA in Tier 3 Glen Park with outdoor space and parking, offset by non-rent-controlled status and secondary neighborhood tier.",
-      "rank": 254,
+      "rank": 253,
       "url": "https://www.trulia.com/home/380-monterey-blvd-208-san-francisco-ca-94131-15138643",
       "eas_nhood": "West of Twin Peaks",
       "lat": 37.73184,
@@ -23891,7 +23788,7 @@
       "dedup_key": "addr:159 tiffany ave",
       "source": "HotPads",
       "score": 35,
-      "rank": 255,
+      "rank": 254,
       "url": "https://hotpads.com/pm0543-3280159-san-francisco-ca-94110-25juuee/pad",
       "eas_nhood": "Bernal Heights",
       "lat": 37.7447,
@@ -23929,7 +23826,7 @@
       "image": "https://photos.zillowstatic.com/fp/7b1e16c9c5cb6d14c0446fb54239bfe8-cc_ft_1536.webp"
     },
     {
-      "rank": 256,
+      "rank": 255,
       "score": 35,
       "status": "ALREADY_SEEN",
       "price_drop_amount": null,
@@ -24078,7 +23975,7 @@
       "id": "addr:2620 mcallister st #b",
       "is_new": true,
       "summary": "2620 McAllister Street #B, San Francisco, CA 94118 (Lone Mountain) | $5300/mo (12m) | 2bd/1ba",
-      "rank": 257,
+      "rank": 256,
       "urls": [
         {
           "source": "ApartmentList",
@@ -24145,7 +24042,7 @@
         "data/img/43c0f37b849a/03_643a5efaea.jpg",
         "data/img/43c0f37b849a/04_a75b539988.jpg"
       ],
-      "rank": 258,
+      "rank": 257,
       "price_drop_amount": null,
       "dedup_key": "url:https://facebook.com/marketplace/item/1836067504311333",
       "id": "url:https://facebook.com/marketplace/item/1836067504311333",
@@ -24217,7 +24114,7 @@
         "https://media.mlslmedia.com/property/MLSL/82037711/db804c1fab1a4c45bb0049e07617888e/2/1"
       ],
       "dedup_key": "addr:1377 9th ave",
-      "rank": 259,
+      "rank": 258,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-2br-2ba-inner-sunset-amsi/udmW6YqjPtUj9a8F4oLG3F",
@@ -24314,7 +24211,7 @@
       "lat": 37.74405,
       "lng": -122.430084,
       "score": 35,
-      "rank": 260,
+      "rank": 259,
       "url": "https://www.redfin.com/CA/San-Francisco/351-Valley-St-94131/unit-A/home/206620542",
       "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
