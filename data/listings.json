@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-10T07:38:37.863566+00:00",
+  "updated_at": "2026-12-10T07:48:33.601510+00:00",
   "headline": "Late Cloudtop sync added 20 qualifying new listings and 9 verified price drops across 190 polled endpoints (82 with hits), including Trulia standalone 2BRs; top new match Rent-Controlled 1910 Dolores Park 2BR Flat w/ Fireplace, Skylight & In-Unit W/D at $4,900/mo (score 87).",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -486,10 +486,6 @@
           "url": "https://www.craigslist.org/view/d/san-francisco-updated-bright-1br-1ba/2fufTybjEXo9CYRUmH82ti"
         },
         {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-very-spacious-bright-1br/iFqXgy2dmWkTMMqJWyM9vf"
-        },
-        {
           "source": "Redfin",
           "url": "https://www.redfin.com/CA/San-Francisco/950-Franklin-St-94109/apartment/1846553"
         }
@@ -768,10 +764,6 @@
         {
           "source": "Craigslist SF",
           "url": "https://www.craigslist.org/view/d/san-francisco-bright-1bd-15th-church/p19shUBM6w6TiTDCFYwiXx"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-bright-1bd-15th-church/nLy854H36kdXqHQ5wRgpov"
         }
       ],
       "images": [
@@ -894,7 +886,8 @@
       "legacy_ids": [
         "addr:106 fair oaks st",
         "url:https://zumper.com/listings/30136629p/2-bedroom-noe-valley-san-francisco-ca",
-        "url:https://trulia.com/home/106-fair-oaks-st-6-san-francisco-ca-94110-466650815"
+        "url:https://trulia.com/home/106-fair-oaks-st-6-san-francisco-ca-94110-466650815",
+        "url:https://rentalsinsf.com/rentals/450281742-fair-oaks-st-6-noe-valley-san-francisco"
       ],
       "eas_nhood": "Mission",
       "liveness_status": "ACTIVE",
@@ -1510,7 +1503,8 @@
         "url:https://ggproperties.appfolio.com/listings/detail/ff3c57de-0ac5-4d42-a31a-10df34ff5f21",
         "url:https://zumper.com/listings/15867642p/2-bedroom-mission-san-francisco-ca",
         "url:https://showmetherent.com/listing/details/120-San-Jose-Avenue-San-Francisco-CA-94110/40cbfdc9-c114-11f1-8999-120b9c3576af",
-        "addr:120 san jose ave"
+        "addr:120 san jose ave",
+        "url:https://trulia.com/home/120-san-jose-ave-1-2-san-francisco-ca-94110-465914859"
       ],
       "eas_nhood": "Mission",
       "liveness_status": "ACTIVE",
@@ -1617,7 +1611,8 @@
         "url:https://gaetanirealestate.appfolio.com/listings/detail/51a5d6b6-ddce-459c-9703-c9a3edbc08ab",
         "url:https://real.vision/my/702-baker-street/tour",
         "url:https://craigslist.org/view/d/san-francisco-updated-1br-apartment/5HjT6ibjJd2GD3J67KXpiP",
-        "url:https://redfin.com/CA/San-Francisco/700-Baker-St-94115/unit-702/home/206710389"
+        "url:https://redfin.com/CA/San-Francisco/700-Baker-St-94115/unit-702/home/206710389",
+        "url:https://showmetherent.com/listing/details/700-Baker-Street-1798-McAllister-Steet-7089rc-San-Francisco-CA-94115/85d527e8-70e5-11f1-9270-0a9f2873e969"
       ],
       "id": "addr:700 baker st #702",
       "first_seen": "2026-12-01",
@@ -1820,7 +1815,8 @@
         "final_score": 87
       },
       "image_url": "https://photos.zillowstatic.com/fp/a64c62a4dae8c6f634038e4c481dc319-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/a64c62a4dae8c6f634038e4c481dc319-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/a64c62a4dae8c6f634038e4c481dc319-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "rank": 18,
@@ -1867,10 +1863,6 @@
         {
           "source": "ShowMeTheRent San Francisco Portal",
           "url": "https://www.showmetherent.com/listing/details/2230-2240-Bryant-Street-San-Francisco-CA-94110/f755be80-9ec9-11eb-8887-020b2875343c"
-        },
-        {
-          "source": "ApartmentAdvisor SF",
-          "url": "https://www.apartmentadvisor.com/apartments/2230-2240-bryant-st-san-francisco-ca-94110"
         },
         {
           "source": "Zumper",
@@ -1995,7 +1987,8 @@
         "addr:350 gough st",
         "url:https://realtor.com/rentals/details/350-Gough-St-Apt-14_San-Francisco_CA_94102_M93206-84296",
         "url:https://redfin.com/CA/San-Francisco/350-Gough-St-94102/unit-14/apartment/185861441",
-        "url:https://craigslist.org/view/d/san-francisco-top-floor-nicely/4tDqSfsBNS9Ss4aL5sPPSC"
+        "url:https://craigslist.org/view/d/san-francisco-top-floor-nicely/4tDqSfsBNS9Ss4aL5sPPSC",
+        "url:https://rentalsinsf.com/rentals/69595371-gough-st-14-hayes-valley-san-francisco"
       ],
       "id": "addr:350 gough st #14",
       "first_seen": "2026-11-30",
@@ -2637,18 +2630,6 @@
           "url": "https://www.craigslist.org/view/d/san-francisco-1395-golden-gate-avenue/fZShX2XAUKEBfQ2kKppYva"
         },
         {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-1395-golden-gate-avenue/cVcchnAqgzLrruicZ5w4Dc"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-1395-golden-gatesteiner/vtmfMrgEvL43MPqPvKaw6D"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-updated-spacious-1br-1ba/ijKk3GWHf5s8zpRHBwKrxY"
-        },
-        {
           "source": "Personal Alert (realtor.com)",
           "url": "https://www.realtor.com/rentals/details/San-Francisco_CA_94115_M17966-64508"
         },
@@ -2762,7 +2743,7 @@
       "eas_nhood": "Lone Mountain/USF",
       "lat": 37.775937,
       "lng": -122.444545,
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "legacy_ids": [
         "url:https://zillow.com/homedetails/1693-Fulton-St-1693-San-Francisco-CA-94117/466955268_zpid",
         "url:https://trulia.com/home/1693-fulton-st-1693-san-francisco-ca-94117-466955268"
@@ -2931,7 +2912,7 @@
       "rank": 28,
       "url": "https://www.trulia.com/home/80-landers-st-80c-san-francisco-ca-94114-466984947",
       "eas_nhood": "Castro/Upper Market",
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "legacy_ids": [
         "url:https://zillow.com/homedetails/80-Landers-St-80C-San-Francisco-CA-94114/466984947_zpid",
         "url:https://zillow.com/homedetails/466984947_zpid",
@@ -3039,7 +3020,8 @@
         "final_score": 84
       },
       "image_url": "https://photos.zillowstatic.com/fp/a8376496264c87305ff85442bc2e4c9b-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/a8376496264c87305ff85442bc2e4c9b-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/a8376496264c87305ff85442bc2e4c9b-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "status": "NEW",
@@ -3120,7 +3102,8 @@
         "final_score": 84
       },
       "image_url": "https://images.craigslist.org/00G0G_H2RWjotbnm_0CI0pN_1200x900.jpg",
-      "image": "https://images.craigslist.org/00G0G_H2RWjotbnm_0CI0pN_1200x900.jpg"
+      "image": "https://images.craigslist.org/00G0G_H2RWjotbnm_0CI0pN_1200x900.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "status": "NEW",
@@ -3199,7 +3182,8 @@
         "final_score": 84
       },
       "image_url": "https://photos.zillowstatic.com/fp/ec1be5dcbeb1314a2799c22c9c7b25bf-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/ec1be5dcbeb1314a2799c22c9c7b25bf-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/ec1be5dcbeb1314a2799c22c9c7b25bf-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "score": 83,
@@ -3428,10 +3412,6 @@
         {
           "source": "Craigslist SF",
           "url": "https://www.craigslist.org/view/d/san-francisco-400-duboce-ave-320/mAJVJhhfAXCc28T7zAUcwE"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-400-duboce-ave-320/77gZryenXgCmNcG92LW933"
         },
         {
           "source": "Zumper",
@@ -3946,14 +3926,6 @@
           "url": "https://www.rent.com/apartment/1405-franklin-san-francisco-ca-lc6830560"
         },
         {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-walk-to-lafayette-park/bzT2aEwCsc6b98SG2Bb3Vr"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-lower-pac-heights-1405/mdwMca1joGeJZqqGSWkD16"
-        },
-        {
           "source": "Redfin",
           "url": "https://www.redfin.com/CA/San-Francisco/1405-Franklin-St-94109/apartment/570769"
         },
@@ -4102,7 +4074,8 @@
         "url:https://craigslist.org/view/d/san-francisco-spacious-1br-1ba-in-the/oUzb1ZYQfseL4eZhK4cDVZ",
         "url:https://craigslist.org/view/d/san-francisco-spacious-1br-1ba-in-the/49LMHZic2XJqkFsreLjybH",
         "url:https://craigslist.org/view/d/san-francisco-spacious-1br-1ba-in-the/5NwxudQbticvrtHRZ3oX9o",
-        "url:https://craigslist.org/view/d/san-francisco-spacious-1br-1ba-in-the/9r2WxWwPFGUYTBS8r4s49L"
+        "url:https://craigslist.org/view/d/san-francisco-spacious-1br-1ba-in-the/9r2WxWwPFGUYTBS8r4s49L",
+        "url:https://rentbt.com/listing/249-oak-street-unit-152-4"
       ],
       "eas_nhood": "Hayes Valley",
       "liveness_status": "ACTIVE",
@@ -4994,10 +4967,6 @@
         {
           "source": "HotPads",
           "url": "https://hotpads.com/365-guerrero-street-san-francisco-ca-94103-skqrrk/pad"
-        },
-        {
-          "source": "Zumper",
-          "url": "https://www.zumper.com/apartment-buildings/p255075/365-guerrero-street-mission-san-francisco-ca"
         }
       ],
       "images": [
@@ -5195,7 +5164,7 @@
       "title": "Off-Street 1964 Pacific Heights 1BR (770 Sq Ft) w/ Balcony & Large Closets",
       "address": "1761 Vallejo St #202, San Francisco, CA 94123",
       "neighborhood": "Pacific Heights",
-      "neighborhood_tier": "Tier 2",
+      "neighborhood_tier": "Tier 1",
       "move_in_date": "Available now",
       "all_in_note": "$5,295/mo; $5,295 deposit; verify utility pass-throughs; available now; virtual tour available",
       "laundry": "Not specified (verify on tour)",
@@ -5237,7 +5206,8 @@
         "final_score": 80
       },
       "image_url": "https://s3.amazonaws.com/ShowMojo-Dev/68823970/large/large.jpg?1796869659",
-      "image": "https://s3.amazonaws.com/ShowMojo-Dev/68823970/large/large.jpg?1796869659"
+      "image": "https://s3.amazonaws.com/ShowMojo-Dev/68823970/large/large.jpg?1796869659",
+      "liveness_status": "ACTIVE"
     },
     {
       "score": 80,
@@ -5711,14 +5681,6 @@
         {
           "source": "Apartment List SF",
           "url": "https://www.apartmentlist.com/ca/san-francisco/250-fell-st"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-walk-to-muni-and-easy/wcX1XUbmDyCaozyP6wcBfU"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-hayes-valley-250/djCi2MVuYzSQNT176LzzR3"
         },
         {
           "source": "Redfin",
@@ -7052,7 +7014,7 @@
       "rank": 70,
       "url": "https://www.trulia.com/home/60c-sycamore-st-60c-san-francisco-ca-94110-466985322",
       "eas_nhood": "Mission",
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "id": "addr:60c sycamore st",
       "first_seen": "2026-12-09",
       "last_seen": "2026-12-09",
@@ -7079,7 +7041,9 @@
       "image_url": "https://photos.zillowstatic.com/fp/22cc8ffcf32668780413f39e4424d75e-cc_ft_1536.jpg",
       "image": "https://photos.zillowstatic.com/fp/22cc8ffcf32668780413f39e4424d75e-cc_ft_1536.jpg",
       "legacy_ids": [
-        "url:https://zillow.com/homedetails/466985322_zpid"
+        "url:https://zillow.com/homedetails/466985322_zpid",
+        "url:https://trulia.com/home/60c-sycamore-st-60c-san-francisco-ca-94110-466985322",
+        "url:https://zillow.com/homedetails/60C-Sycamore-St-60C-San-Francisco-CA-94110/466985322_zpid"
       ]
     },
     {
@@ -7318,34 +7282,6 @@
         {
           "source": "Craigslist SF",
           "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-float-with-us/8e76XBn1AWkiAGwdNkGB5U"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-youll-fall-in/8nzBjE3KF6wudWuy7vvPRy"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-rent/pTxy7icreMA429PGrAyD7P"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-unbeatable-br/jaRh7n6KjYt2gxU95LW1yi"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-bedroom-in-the/bMKLtpyEf2uNoV85Fn7M8z"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-rent/dtzSGjRLBhGFCJCeTtpbka"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-boutique/fXPrp4yJV9rEE8s1HS9RBs"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-washer-dryer/hpa64eDinQJPKPGzkz1SQB"
         },
         {
           "source": "Redfin",
@@ -7949,7 +7885,7 @@
         "url:https://trulia.com/home/811-14th-st-4-san-francisco-ca-94114-466126377"
       ],
       "eas_nhood": "Castro/Upper Market",
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "source": "Zillow",
       "url": "https://www.trulia.com/home/811-14th-st-4-san-francisco-ca-94114-466126377",
       "image_url": "https://photos.zillowstatic.com/fp/ba2e6b948288e487ee393355786e4d70-cc_ft_1536.jpg",
@@ -9132,18 +9068,6 @@
           "url": "https://www.craigslist.org/view/d/san-francisco-1690-broadwayfranklin/pGQWcg1GMesmQ1oymXmBq6"
         },
         {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-1690-broadway-city-view/iPW29nadFGtb2At9WnNP49"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-1690-broadwayfranklin/mribZS6DxkAcc99ZZ55hvs"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-1690-broadwayfranklin/mwqCWosikhSpQTZZoZVf8a"
-        },
-        {
           "source": "Zumper",
           "url": "https://www.zumper.com/apartment-buildings/p113227/1690-broadway-street-pacific-heights-san-francisco-ca"
         }
@@ -9331,7 +9255,8 @@
     {
       "dedup_key": "addr:1855 oak st",
       "legacy_ids": [
-        "url:https://craigslist.org/view/d/san-francisco-one-bedroom-one-bathroom/8QBRWgq5tAGgiUFsiCDU4h"
+        "url:https://craigslist.org/view/d/san-francisco-one-bedroom-one-bathroom/8QBRWgq5tAGgiUFsiCDU4h",
+        "url:https://trulia.com/home/1855-oak-st-5-san-francisco-ca-94117-466627167"
       ],
       "address": "1855 Oak Street, San Francisco, CA",
       "raw_address": "1855 Oak Street near Cole",
@@ -9824,7 +9749,8 @@
         "url:https://craigslist.org/view/d/san-francisco-top-floor-spacious-bd-ba/tZA9et7a2kwq7uhkmTsC9R",
         "url:https://hotpads.com/1900-vallejo-street-san-francisco-ca-94123-249jcd1/pad",
         "url:https://craigslist.org/view/d/san-francisco-top-floor-spacious-bd-ba/awxYq13dRtosPmJP1vgJ2w",
-        "url:https://trulia.com/building/1900-vallejo-street-1900-vallejo-st-san-francisco-ca-94123-2750811163"
+        "url:https://trulia.com/building/1900-vallejo-street-1900-vallejo-st-san-francisco-ca-94123-2750811163",
+        "url:https://rent.com/apartment/1900-vallejo-street-san-francisco-ca-1529627"
       ],
       "id": "addr:1900 vallejo st",
       "first_seen": "2026-11-30",
@@ -11260,10 +11186,6 @@
           "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-experience-bay/urzpRxFbBUxgtiFt3YmEhj"
         },
         {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-rent/1yrngm5GakDXuRX5mEE56F"
-        },
-        {
           "source": "Realtor.com",
           "url": "https://www.realtor.com/rentals/details/2000-Broadway-St_San-Francisco_CA_94115_M10076-70001"
         }
@@ -11532,7 +11454,8 @@
         "final_score": 72
       },
       "image_url": "https://photos.zillowstatic.com/fp/a9c7a5d907a5ae83e6e1401df6e36e96-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/a9c7a5d907a5ae83e6e1401df6e36e96-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/a9c7a5d907a5ae83e6e1401df6e36e96-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "source": "Trulia SF",
@@ -12176,7 +12099,8 @@
       "source": "Rentable SF",
       "eas_nhood": "Hayes Valley",
       "legacy_ids": [
-        "url:https://rentable.co/san-francisco-ca/415-pierce"
+        "url:https://rentable.co/san-francisco-ca/415-pierce",
+        "url:https://zumper.com/apartment-buildings/p533581/415-pierce-lower-haight-san-francisco-ca"
       ],
       "id": "addr:415 pierce st",
       "first_seen": "2026-12-09",
@@ -12202,7 +12126,8 @@
         "final_score": 71
       },
       "image_url": "https://img.zumpercdn.com/482589865/1280x960",
-      "image": "https://img.zumpercdn.com/482589865/1280x960"
+      "image": "https://img.zumpercdn.com/482589865/1280x960",
+      "liveness_status": "ACTIVE"
     },
     {
       "status": "PRICE_INCREASE",
@@ -13580,10 +13505,6 @@
         {
           "source": "Zumper",
           "url": "https://www.zumper.com/apartment-buildings/2185690/vallejo-street-pacific-heights-san-francisco-ca"
-        },
-        {
-          "source": "Zumper",
-          "url": "https://www.zumper.com/apartment-buildings/p476635/2030-vallejo-street-cow-hollow-san-francisco-ca"
         }
       ],
       "dedup_key": "addr:2030 vallejo st",
@@ -13690,10 +13611,6 @@
         {
           "source": "Craigslist SF",
           "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-covered-gated/snzRyKofvwydy3bbd1wxvJ"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-refrigerator/xqdUPYV7uiywt2uc1x9Ukm"
         },
         {
           "source": "Redfin",
@@ -14479,7 +14396,8 @@
         "url:https://apg.appfolio.com/listings/detail/45ae93b2-ab92-4fbb-81d1-7bf3cefb4ab1",
         "url:https://rentler.com/places-for-rent/ca/san-francisco/480-potrero-ave/14063168",
         "url:https://dwellsy.com/details/9957111",
-        "addr:480 potrero ave"
+        "addr:480 potrero ave",
+        "url:https://showmetherent.com/listing/details/480-Potrero-Ave-San-Francisco-CA-94110-1969/3588cc82-b607-11e8-b3a4-1866da72b3d5"
       ],
       "id": "addr:480 potrero ave #406",
       "first_seen": "2026-12-08",
@@ -14720,16 +14638,8 @@
           "url": "https://www.trulia.com/home/187-hampshire-st-san-francisco-ca-94103-466470256"
         },
         {
-          "source": "Trulia SF",
-          "url": "https://www.trulia.com/home/185-hampshire-st-san-francisco-ca-94103-466470327"
-        },
-        {
           "source": "Zumper",
           "url": "https://www.zumper.com/listings/30024718p/2-bedroom-mission-san-francisco-ca"
-        },
-        {
-          "source": "Zumper",
-          "url": "https://www.zumper.com/listings/30024717p/2-bedroom-mission-san-francisco-ca"
         }
       ],
       "dedup_key": "addr:187 hampshire st",
@@ -14769,7 +14679,7 @@
       "image_url": "https://img.zumpercdn.com/935352407/1280x960",
       "why_ranked_here": "$4,600/mo 2BR/1BA in Tier 1 Mission with verified rent control.",
       "rank": 152,
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "watchouts": "Verify live status (WAF/rate-limit prevented automated probe)."
     },
     {
@@ -15397,7 +15307,7 @@
       "title": "Renovated Noe Valley 2BR w/ In-Unit W/D, Garage & Fiber WiFi Included",
       "address": "1102 Castro St, San Francisco, CA 94114",
       "neighborhood": "Noe Valley",
-      "neighborhood_tier": "Tier 3",
+      "neighborhood_tier": "Tier 2",
       "move_in_date": "Verify availability",
       "all_in_note": "$5,495/mo; full-size garage, fiber WiFi, water, and garbage included; 1-year lease; 1-month deposit",
       "laundry": "In-unit washer/dryer",
@@ -15439,7 +15349,8 @@
         "final_score": 64
       },
       "image_url": "https://photos.zillowstatic.com/fp/96864943b7224f454b2e8ad60951da3c-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/96864943b7224f454b2e8ad60951da3c-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/96864943b7224f454b2e8ad60951da3c-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "source": "ApartmentList",
@@ -15935,7 +15846,8 @@
       "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-centrally-located-bedroom/azBWrEn8uE3AGrVL1Uv7Dq",
-        "url:https://craigslist.org/view/d/san-francisco-centrally-located-bedroom/msFQtKRhF6MiKPg8UsT7Hn"
+        "url:https://craigslist.org/view/d/san-francisco-centrally-located-bedroom/msFQtKRhF6MiKPg8UsT7Hn",
+        "url:https://redfin.com/CA/San-Francisco/135-Valencia-St-94103/unit-A201/home/191257850"
       ],
       "id": "addr:135 valencia st",
       "sources": [
@@ -16714,7 +16626,8 @@
       "why_ranked_here": "$4,200/mo 550 sq ft 1BR/1BA in Tier 2 Noe Valley with verified rent control, offset by compact footprint.",
       "status": "ALREADY_SEEN",
       "legacy_ids": [
-        "url:https://craigslist.org/view/d/san-francisco-recently-remodeled-upper/o4Au7iY5zN99LHJy8Wds7E"
+        "url:https://craigslist.org/view/d/san-francisco-recently-remodeled-upper/o4Au7iY5zN99LHJy8Wds7E",
+        "url:https://trulia.com/home/743a-elizabeth-st-743a-san-francisco-ca-94114-466824178"
       ],
       "liveness_status": "ACTIVE",
       "sources": [
@@ -16901,7 +16814,7 @@
       "title": "[PRICE DROP -$250] Updated 1905 East Mission 2BR Condo w/ Skylights, Brick, W/D & Garage",
       "address": "838 Potrero Ave #A, San Francisco, CA 94110",
       "neighborhood": "Mission",
-      "neighborhood_tier": "Tier 2",
+      "neighborhood_tier": "Tier 1",
       "price": 5000,
       "beds": 2,
       "baths": 1,
@@ -16989,7 +16902,8 @@
         "final_score": 59
       },
       "image_url": "https://www.trulia.com/pictures/thumbs_5/zillowstatic/fp/07b246fb371990d365253aed663941c7-full.jpg",
-      "image": "https://www.trulia.com/pictures/thumbs_5/zillowstatic/fp/07b246fb371990d365253aed663941c7-full.jpg"
+      "image": "https://www.trulia.com/pictures/thumbs_5/zillowstatic/fp/07b246fb371990d365253aed663941c7-full.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "source": "ApartmentList",
@@ -17251,7 +17165,9 @@
         "url:https://redfin.com/CA/San-Francisco/692-San-Jose-Ave-94110/unit-6/home/207273037",
         "url:https://craigslist.org/view/d/san-francisco-gorgeous-updated-noe/2FzdZbGCjJmoqVLTYqPq2P",
         "addr:688 san jose ave",
-        "addr:688-692 san jose ave"
+        "addr:688-692 san jose ave",
+        "url:https://showmetherent.com/listing/details/688-692-San-Jose-Avenue-935rc-San-Francisco-CA-94110/a82a0b11-f838-11ec-9b78-062ce4610b9e",
+        "url:https://zillow.com/homedetails/688-692-San-Jose-Ave-935RC-San-Francisco-CA-94110/2055223366_zpid"
       ],
       "id": "addr:692 san jose ave #6",
       "first_seen": "2026-12-07",
@@ -17620,7 +17536,8 @@
         "final_score": 57
       },
       "image_url": "https://photos.zillowstatic.com/fp/2f712c7436aa5bd590d021e35a1cc11d-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/2f712c7436aa5bd590d021e35a1cc11d-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/2f712c7436aa5bd590d021e35a1cc11d-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "status": "ALREADY_SEEN",
@@ -18369,7 +18286,7 @@
       "eas_nhood": "Bernal Heights",
       "lat": 37.737151,
       "lng": -122.423383,
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "legacy_ids": [
         "url:https://zillow.com/homedetails/120-Highland-Ave-A-San-Francisco-CA-94110/2067441106_zpid",
         "url:https://trulia.com/home/120-highland-ave-a-san-francisco-ca-94110-2067441106"
@@ -18475,7 +18392,8 @@
         "final_score": 55
       },
       "image_url": "https://photos.zillowstatic.com/fp/8af69d8dc009a1528c0b7ed08c1d9846-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/8af69d8dc009a1528c0b7ed08c1d9846-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/8af69d8dc009a1528c0b7ed08c1d9846-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "source": "Redfin",
@@ -19123,7 +19041,8 @@
         "final_score": 52
       },
       "image_url": "https://photos.zillowstatic.com/fp/6f40417a00a85d90cdbc538209a5fb32-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/6f40417a00a85d90cdbc538209a5fb32-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/6f40417a00a85d90cdbc538209a5fb32-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "status": "ALREADY_SEEN",
@@ -19394,7 +19313,7 @@
       "rank": 203,
       "url": "https://www.facebook.com/marketplace/item/1836067504311333/",
       "eas_nhood": "Bernal Heights",
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "legacy_ids": [
         "addr:3479 mission st",
         "url:https://facebook.com/marketplace/item/1836067504311333",
@@ -19521,7 +19440,9 @@
       "eas_nhood": "Western Addition",
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-comfortable-2br-15ba/88kw525hvtytDzBg1ty8Tw",
-        "url:https://zumper.com/listings/65916646/2-bedroom-western-addition-san-francisco-ca"
+        "url:https://zumper.com/listings/65916646/2-bedroom-western-addition-san-francisco-ca",
+        "url:https://realtor.com/rentals/details/1365-Scott-St-Apt-5_San-Francisco_CA_94115_M16692-78356",
+        "url:https://redfin.com/CA/San-Francisco/1365-Scott-St-94115/unit-5/home/22042809"
       ],
       "id": "addr:1365 scott st",
       "first_seen": "2026-12-03",
@@ -19705,7 +19626,10 @@
         "url:https://gaetanirealestate.appfolio.com/listings/detail/fb9eee2d-2318-452d-a24f-6625ee33afb2",
         "url:https://craigslist.org/view/d/san-francisco-bright-inner-richmond-one/6Mjm7LDxpxy5LmmD5JVTeU",
         "url:https://dwellsy.com/details/21731501",
-        "url:https://redfin.com/CA/San-Francisco/3400-Fulton-St-94118/unit-1/home/191832096"
+        "url:https://redfin.com/CA/San-Francisco/3400-Fulton-St-94118/unit-1/home/191832096",
+        "url:https://trulia.com/home/3400-fulton-st-7109r-san-francisco-ca-94118-466949724",
+        "url:https://showmetherent.com/listing/details/3400-Fulton-Street-7109r-San-Francisco-CA-94118/0d9e1fcc-a8a6-11f1-9deb-02ed1e9d8421",
+        "url:https://zillow.com/homedetails/3400-Fulton-St-7109R-San-Francisco-CA-94118/466949724_zpid"
       ],
       "id": "addr:3400 fulton st #1",
       "first_seen": "2026-12-05",
@@ -19871,14 +19795,6 @@
         {
           "source": "Trulia SF",
           "url": "https://www.trulia.com/home/371-5th-ave-san-francisco-ca-94118-440610079"
-        },
-        {
-          "source": "Trulia SF",
-          "url": "https://www.trulia.com/home/371-373-5th-ave-371-san-francisco-ca-94118-466827072"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-open-thu-700pm-730pm-full/2S9jSx3GY8amrJyZNcGo5e"
         },
         {
           "source": "Redfin",
@@ -20125,7 +20041,8 @@
         "addr:289 graystone ter",
         "url:https://zumper.com/listings/26748015p/1-bedroom-west-of-twin-peaks-san-francisco-ca",
         "url:https://redfin.com/CA/San-Francisco/289-Graystone-Ter-94114/unit-1/apartment/198696379?riftinfo=ZXY9ZW1haWwmbD0xMDU5Nzg0NjkmcD1yZW50YWxfdXBkYXRlc19pbnN0YW50JmE9Y2xpY2smcz1zYXZlZF9zZWFyY2gmdD1hZGRyZXNzJmVtYWlsX2lkPTEwNTk3ODQ2OV8xNzk2MzAyMDgwXzE1JnNhdmVkX3NlYXJjaF9pZD0zZjA5YzYxMi0xNmJkLTRlYjYtOWQ2MS0xN2YxODIyYTIzZjQmej0w",
-        "url:https://redfin.com/CA/San-Francisco/289-Graystone-Ter-94114/unit-1/apartment/198696379"
+        "url:https://redfin.com/CA/San-Francisco/289-Graystone-Ter-94114/unit-1/apartment/198696379",
+        "url:https://rentalsinsf.com/rentals/418125245-graystone-ter-1-clarendon-heights-san-francisco"
       ],
       "liveness_status": "ACTIVE",
       "url": "https://www.rentalsinsf.com/rentals/418125245-graystone-ter-1-clarendon-heights-san-francisco/",
@@ -21306,10 +21223,6 @@
           "url": "https://www.corcoran.com/listing/for-rent/140-kingston-san-francisco-ca-94110/112239928/regionId/100"
         },
         {
-          "source": "Weichert SF MLS Rentals",
-          "url": "https://www.weichert.com/139561821/"
-        },
-        {
           "source": "RentHop SF",
           "url": "https://www.renthop.com/listings/140-kingston-street/na/77494789"
         },
@@ -21502,7 +21415,7 @@
       "title": "576 Sq Ft 2020 Mission 1BR at The Madelon (2823 18th St #220)",
       "address": "2823 18th St #220, San Francisco, CA 94110",
       "neighborhood": "Mission",
-      "neighborhood_tier": "Tier 2",
+      "neighborhood_tier": "Tier 1",
       "move_in_date": "Dec 10",
       "all_in_note": "$4,842/mo all-in (SightMap adds +$42.34/mo fixed fees + submetered utilities; verify 12-month lease term)",
       "laundry": "In-unit washer/dryer (building standard - verify unit)",
@@ -21528,8 +21441,7 @@
       "year_built": 2020,
       "status_updated": "2026-12-09",
       "sources": [
-        "The Madelon - 2823 18th St",
-        "Trulia SF"
+        "The Madelon - 2823 18th St"
       ],
       "score_breakdown": {
         "neighborhood": 30,
@@ -21550,7 +21462,8 @@
         "final_score": 48
       },
       "image_url": "https://cdn.sightmap.com/assets/40/vl/40vl3323vle/b1/12/b112969dc0331052759fdcba40520d6b.jpg",
-      "image": "https://cdn.sightmap.com/assets/40/vl/40vl3323vle/b1/12/b112969dc0331052759fdcba40520d6b.jpg"
+      "image": "https://cdn.sightmap.com/assets/40/vl/40vl3323vle/b1/12/b112969dc0331052759fdcba40520d6b.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "status": "NEW",
@@ -21640,7 +21553,8 @@
         "final_score": 48
       },
       "image_url": "https://www.trulia.com/pictures/thumbs_5/zillowstatic/fp/f635eefd75ac4c0ec237efe474369a99-full.jpg",
-      "image": "https://www.trulia.com/pictures/thumbs_5/zillowstatic/fp/f635eefd75ac4c0ec237efe474369a99-full.jpg"
+      "image": "https://www.trulia.com/pictures/thumbs_5/zillowstatic/fp/f635eefd75ac4c0ec237efe474369a99-full.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "source": "Trulia SF",
@@ -21892,10 +21806,6 @@
         {
           "source": "Rentler SF",
           "url": "https://www.rentler.com/places-for-rent/ca/san-francisco/109-marview-way/14056972"
-        },
-        {
-          "source": "ApartmentAdvisor SF",
-          "url": "https://www.apartmentadvisor.com/apartments/109-marview-way-san-francisco-ca-94131"
         },
         {
           "source": "Zillow",
@@ -22184,10 +22094,6 @@
           "url": "https://www.dwellsy.com/details/21730877"
         },
         {
-          "source": "ApartmentAdvisor SF",
-          "url": "https://www.apartmentadvisor.com/apartments/3030-turk-blvd-san-francisco-ca-94118"
-        },
-        {
           "source": "Zillow",
           "url": "https://www.zillow.com/apartments/san-francisco-ca/3030-turk/CrL5xw/"
         },
@@ -22206,10 +22112,6 @@
         {
           "source": "Redfin",
           "url": "https://www.redfin.com/CA/San-Francisco/3030-Turk-Blvd-94118/unit-1/home/207261779"
-        },
-        {
-          "source": "Zumper",
-          "url": "https://www.zumper.com/apartment-buildings/p808729/3030-turk-street-365r-lone-mountain-san-francisco-ca"
         }
       ],
       "images": [
@@ -22842,7 +22744,7 @@
       },
       "image_url": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/23e0690d324240f492261f49530b7344_864w.webp",
       "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/23e0690d324240f492261f49530b7344_864w.webp",
-      "liveness_status": "UNKNOWN_WAF"
+      "liveness_status": "ACTIVE"
     },
     {
       "status": "NEW",
@@ -22916,7 +22818,8 @@
         "final_score": 44
       },
       "image_url": "https://photos.zillowstatic.com/fp/3ca655644d2aea73af66e85a587e299e-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/3ca655644d2aea73af66e85a587e299e-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/3ca655644d2aea73af66e85a587e299e-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "dedup_key": "addr:236 ortega st",
@@ -23258,7 +23161,8 @@
         "url:https://thehousingguild.appfolio.com/listings/detail/79fcc1ef-3b5b-4f69-a3ba-77aec4fed68b",
         "url:https://craigslist.org/view/d/san-francisco-beautiful-mission/28iaNJqRGnqzGyf1ax5bKJ",
         "url:https://redfin.com/CA/San-Francisco/159-Tiffany-Ave-94110/unit-M4/home/207187180",
-        "159_tiffany_ave_san_francisco_ca_94110"
+        "159_tiffany_ave_san_francisco_ca_94110",
+        "url:https://showmetherent.com/listing/details/3280-Mission-159-Tiffany-Ave-San-Francisco-CA-94110/9175323d-c1cf-11f1-b25e-024149373781"
       ],
       "id": "addr:159 tiffany ave #m4",
       "first_seen": "2026-11-30",
@@ -24196,7 +24100,7 @@
       "title": "Rent-Controlled 1911 Inner Richmond Garden 1BR w/ Shared Yard & Gas Stove",
       "address": "177A 11th Ave, San Francisco, CA 94118",
       "neighborhood": "Inner Richmond",
-      "neighborhood_tier": "Tier 2",
+      "neighborhood_tier": "Tier 3",
       "move_in_date": "Jan 10 or sooner",
       "all_in_note": "$3,500/mo; annual lease; tenant pays a one-time broker fee; verify utilities; available Jan 10 or sooner",
       "laundry": "Not specified (verify on tour)",
@@ -24213,7 +24117,9 @@
       "eas_nhood": "Inner Richmond",
       "legacy_ids": [
         "url:https://eminvest.appfolio.com/listings/detail/7a6170c9-fc89-4e20-956b-1a5699c71fb9",
-        "url:https://craigslist.org/view/d/san-francisco-charming-garden-apartment/4SKY6ZCaJopBjKVPBKmVsS"
+        "url:https://craigslist.org/view/d/san-francisco-charming-garden-apartment/4SKY6ZCaJopBjKVPBKmVsS",
+        "url:https://trulia.com/home/177a-11th-ave-san-francisco-ca-94118-2128332279",
+        "url:https://showmetherent.com/listing/details/177A-11th-Avenue-San-Francisco-CA-94118/86efe0a6-f42f-11f1-a41d-068d88b427b9"
       ],
       "id": "addr:177a 11th ave",
       "first_seen": "2026-12-09",
@@ -24239,7 +24145,8 @@
         "final_score": 41
       },
       "image_url": "https://photos.zillowstatic.com/fp/527cbb7829bade3486b6e75c94ed9fdd-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/527cbb7829bade3486b6e75c94ed9fdd-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/527cbb7829bade3486b6e75c94ed9fdd-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "dedup_key": "addr:175 28th st #3",
@@ -24587,10 +24494,6 @@
           "url": "https://www.showmetherent.com/listing/details/125-3rd-Avenue-San-Francisco-CA-94118/b57ef295-2df3-11eb-8a20-02707e5955d0"
         },
         {
-          "source": "ApartmentAdvisor SF",
-          "url": "https://www.apartmentadvisor.com/apartments/125-3-ave-san-francisco-ca-94118"
-        },
-        {
           "source": "Redfin",
           "url": "https://www.redfin.com/CA/San-Francisco/125-3rd-Ave-94118/unit-1/home/207214922"
         },
@@ -24749,7 +24652,8 @@
         "final_score": 40
       },
       "image_url": "https://photos.zillowstatic.com/fp/d7f126a8f0649fbbfaeee1fc4e4fa284-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/d7f126a8f0649fbbfaeee1fc4e4fa284-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/d7f126a8f0649fbbfaeee1fc4e4fa284-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "title": "Remodeled Rear 2BR/1BA w/ Skylight Kitchen & Parking Option - Bernal / Noe",
@@ -25008,7 +24912,8 @@
         "final_score": 38
       },
       "image_url": "https://images.craigslist.org/00K0K_ejQiBx20up5_0x20m1_1200x900.jpg",
-      "image": "https://images.craigslist.org/00K0K_ejQiBx20up5_0x20m1_1200x900.jpg"
+      "image": "https://images.craigslist.org/00K0K_ejQiBx20up5_0x20m1_1200x900.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "status": "ALREADY_SEEN",
@@ -25951,7 +25856,7 @@
       "title": "721 Sq Ft Inner Sunset 1BR at Sunset Towers (8 Locksley Ave)",
       "address": "8 Locksley Ave, San Francisco, CA 94122",
       "neighborhood": "Inner Sunset",
-      "neighborhood_tier": "Tier 2",
+      "neighborhood_tier": "Tier 3",
       "move_in_date": "Verify unit availability",
       "laundry": "Shared laundry in building",
       "rent_control": "Yes (built 1961 - pre-1979 SF Rent Ordinance)",
@@ -25992,7 +25897,8 @@
         "final_score": 35
       },
       "image_url": "https://images.craigslist.org/00202_6cm5mBXbegU_0iQ0ec_1200x900.jpg",
-      "image": "https://images.craigslist.org/00202_6cm5mBXbegU_0iQ0ec_1200x900.jpg"
+      "image": "https://images.craigslist.org/00202_6cm5mBXbegU_0iQ0ec_1200x900.jpg",
+      "liveness_status": "ACTIVE"
     },
     {
       "rank": 275,
@@ -26345,7 +26251,8 @@
         "final_score": 35
       },
       "image_url": "https://photos.zillowstatic.com/fp/082de41d4f2967699f72f523ef9e52a7-cc_ft_1536.jpg",
-      "image": "https://photos.zillowstatic.com/fp/082de41d4f2967699f72f523ef9e52a7-cc_ft_1536.jpg"
+      "image": "https://photos.zillowstatic.com/fp/082de41d4f2967699f72f523ef9e52a7-cc_ft_1536.jpg",
+      "liveness_status": "ACTIVE"
     }
   ]
 }
