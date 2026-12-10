@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-10T03:47:20.580508+00:00",
+  "updated_at": "2026-12-10T05:47:46.161292+00:00",
   "headline": "6 qualifying new listings and 9 verified price drops across 190/190 healthy Cloudtop feeds and 6/7 live Mac Chrome portals; led by Top-Floor Mission Dolores Victorian Cottage 2BR Flat with Courtyard & Included Garage Parking at $4,500/mo (score 84).",
   "sources_scanned": 197,
   "sources_with_hits": 199,
@@ -23674,7 +23674,7 @@
       "score": 36,
       "url": "https://www.trulia.com/home/1271-9th-ave-5-san-francisco-ca-94122-353877125",
       "eas_nhood": "Inner Sunset",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
         "url:https://trulia.com/home/1271-9th-ave-5-san-francisco-ca-94122-353877125",
         "url:https://craigslist.org/view/d/san-francisco-top-floor-inner-sunset/oCt7DDScRkAeb79BNjRhrh",
