@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-10T07:48:33.601510+00:00",
+  "updated_at": "2026-12-10T08:45:46.328210+00:00",
   "headline": "Late Cloudtop sync added 20 qualifying new listings and 9 verified price drops across 190 polled endpoints (82 with hits), including Trulia standalone 2BRs; top new match Rent-Controlled 1910 Dolores Park 2BR Flat w/ Fireplace, Skylight & In-Unit W/D at $4,900/mo (score 87).",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -7810,7 +7810,7 @@
         "final_score": 76
       },
       "rank": 78,
-      "watchouts": "Move-in date 2027-02-01 is 60 days out; confirm whether an earlier unit is open. Move-in date 2027-02-01 is 59 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 58 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 57 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 56 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open.",
+      "watchouts": "Move-in date 2027-02-01 is 60 days out; confirm whether an earlier unit is open. Move-in date 2027-02-01 is 59 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 58 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 57 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 56 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 53 days out; confirm whether an earlier unit is open.",
       "eas_nhood": "Pacific Heights",
       "id": "addr:2021 california st",
       "first_seen": "2026-12-03",
@@ -12387,7 +12387,7 @@
       "is_new_today": false,
       "status": "ALREADY_SEEN",
       "score": 70,
-      "watchouts": "Structure Properties mid-size SF operator (verify utility pass-throughs, exact move-in availability, and mixed tenant maintenance reviews). | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open.",
+      "watchouts": "Structure Properties mid-size SF operator (verify utility pass-throughs, exact move-in availability, and mixed tenant maintenance reviews). | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 53 days out; confirm whether an earlier unit is open.",
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://showmojo.com/l/13bca2d022/1450-castro-street-9-san-francisco-ca-94114",
