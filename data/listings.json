@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-10T08:45:46.328210+00:00",
+  "updated_at": "2026-12-10T15:45:29.202865+00:00",
   "headline": "Late Cloudtop sync added 20 qualifying new listings and 9 verified price drops across 190 polled endpoints (82 with hits), including Trulia standalone 2BRs; top new match Rent-Controlled 1910 Dolores Park 2BR Flat w/ Fireplace, Skylight & In-Unit W/D at $4,900/mo (score 87).",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -6313,10 +6313,6 @@
           "url": "https://www.rentable.co/san-francisco-ca/870-oak-st"
         },
         {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-upgraded-apartment/mCbPfNNCKofcGHpMJcPtBR"
-        },
-        {
           "source": "Zumper",
           "url": "https://www.zumper.com/apartment-buildings/p780122/870-oak-st-lower-haight-san-francisco-ca"
         },
@@ -7014,7 +7010,7 @@
       "rank": 70,
       "url": "https://www.trulia.com/home/60c-sycamore-st-60c-san-francisco-ca-94110-466985322",
       "eas_nhood": "Mission",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "id": "addr:60c sycamore st",
       "first_seen": "2026-12-09",
       "last_seen": "2026-12-09",
