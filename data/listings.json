@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-11T05:48:55.816004+00:00",
+  "updated_at": "2026-12-11T07:50:51.327837+00:00",
   "headline": "Dec 10 Cloudtop+email refresh added 13 new listings and 4 price drops across 190/190 healthy endpoints (Mac Chrome offline); top new match 626 Church St #2 across from Dolores Park at $4,200/mo.",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -8180,10 +8180,6 @@
           "url": "https://www.apartmentlist.com/ca/san-francisco/1690-broadway"
         },
         {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-1690-broadwayfranklin/pGQWcg1GMesmQ1oymXmBq6"
-        },
-        {
           "source": "Zumper",
           "url": "https://www.zumper.com/apartment-buildings/p113227/1690-broadway-street-pacific-heights-san-francisco-ca"
         }
@@ -12102,10 +12098,6 @@
         {
           "source": "Brick + Timber",
           "url": "https://rentbt.com/listing/950-franklin-street-unit-59"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-950-franklinelllis/sL6d5BYFHxfu2ZQYbzwY4H"
         }
       ],
       "rent_control": "Yes (built 1931 - pre-1979 SF Rent Ordinance)",
@@ -12725,10 +12717,6 @@
         {
           "source": "Apartment List SF",
           "url": "https://www.apartmentlist.com/ca/san-francisco/2055-sacramento-apartments"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-2055-sacramentooctavia/sam3j97H56SdQGQcbbxot9"
         },
         {
           "source": "Redfin",
@@ -18343,12 +18331,8 @@
       "rent_control": "Yes (built 1906 - pre-1979 SF Rent Ordinance)",
       "parking": "Verify (listed as 'Other')",
       "watchouts": "Last updated Sep 12, 2026 on Rentler (82 days ago) - confirm unit is still actually available before scheduling | Minimal description, undisclosed sq ft, and location near 25th/Capp & US-101/Garfield Square",
-      "source": "Rentler SF",
+      "source": "Trulia SF",
       "urls": [
-        {
-          "source": "Rentler SF",
-          "url": "https://www.rentler.com/places-for-rent/ca/san-francisco/959-capp-st/13297016"
-        },
         {
           "source": "Trulia SF",
           "url": "https://www.trulia.com/home/959-capp-st-10-san-francisco-ca-94110-2055817011"
@@ -18412,7 +18396,7 @@
       "last_seen": "2026-12-10",
       "is_new_today": false,
       "liveness_status": "ACTIVE",
-      "url": "https://www.rentler.com/places-for-rent/ca/san-francisco/959-capp-st/13297016",
+      "url": "https://www.trulia.com/home/959-capp-st-10-san-francisco-ca-94110-2055817011",
       "image_url": "https://ssl.cdn-redfin.com/photo/rent/7d42d39c-31e6-4ea0-918c-74a049193aa2/bigphoto/0_1.jpg",
       "score_breakdown": {
         "neighborhood": 36,
