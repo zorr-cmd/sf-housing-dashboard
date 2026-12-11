@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-11T01:46:28.146533+00:00",
+  "updated_at": "2026-12-11T05:48:55.816004+00:00",
   "headline": "Dec 10 Cloudtop+email refresh added 13 new listings and 4 price drops across 190/190 healthy endpoints (Mac Chrome offline); top new match 626 Church St #2 across from Dolores Park at $4,200/mo.",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -10104,7 +10104,7 @@
       "rank": 103,
       "url": "https://www.rent.com/apartment/1900-vallejo-street-san-francisco-ca-1529627",
       "eas_nhood": "Pacific Heights",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "legacy_ids": [
         "url:https://redfin.com/CA/San-Francisco/1900-Vallejo-St-94123/apartment/1529627",
         "url:https://craigslist.org/view/d/san-francisco-top-floor-spacious-bd-ba/tZA9et7a2kwq7uhkmTsC9R",
@@ -14275,7 +14275,7 @@
         "url:https://trulia.com/building/940-hayes-st-940-hayes-st-san-francisco-ca-94117-2782284940"
       ],
       "eas_nhood": "Hayes Valley",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "source": "HotPads",
       "url": "https://www.rent.com/apartment/royal-court-apartments-san-francisco-ca-1963789",
       "image_url": "https://photos.zillowstatic.com/fp/2b152b95641e14d92f0fdf57d9ed1bed-cc_ft_1536.jpg",
@@ -18887,7 +18887,7 @@
       "is_new_today": false,
       "why_ranked_here": "$4,995/mo 1,100 sq ft 2BR/1BA in Tier 2 Lower Pacific Heights with generous floor space, offset by non-rent-controlled status.",
       "neighborhood_tier": "Tier 2",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "image": "https://ssl.cdn-redfin.com/photo/rent/6830b2c2-4127-48eb-b26a-17a468d0d766/bigphoto/0_6.jpg"
     },
     {
