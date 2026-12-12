@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-12T01:47:00.074260+00:00",
+  "updated_at": "2026-12-12T03:47:46.194994+00:00",
   "headline": "Dec 10 Cloudtop+email refresh added 13 new listings and 4 price drops across 190/190 healthy endpoints (Mac Chrome offline); top new match 626 Church St #2 across from Dolores Park at $4,200/mo.",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -2257,10 +2257,6 @@
         {
           "source": "RentSFNow",
           "url": "https://www.rentsfnow.com/apartments/rental/300-buchanan-401"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-walk-to-muni-from-lower/4Za9KWbkJPBEoZuVT5Hc34"
         },
         {
           "source": "Dwellsy SF",
@@ -6137,10 +6133,6 @@
         {
           "source": "W. Meyer Properties",
           "url": "https://www.wmeyer.com/2361cal-xiii"
-        },
-        {
-          "source": "Trulia SF",
-          "url": "https://www.trulia.com/home/2361-california-st-8-san-francisco-ca-94115-2071752733"
         }
       ],
       "images": [
