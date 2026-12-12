@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-12T03:47:46.194994+00:00",
+  "updated_at": "2026-12-12T05:48:43.193569+00:00",
   "headline": "Dec 10 Cloudtop+email refresh added 13 new listings and 4 price drops across 190/190 healthy endpoints (Mac Chrome offline); top new match 626 Church St #2 across from Dolores Park at $4,200/mo.",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -2283,7 +2283,7 @@
       "rank": 22,
       "adjusted_all_in_rent": 4720,
       "url": "https://www.rentsfnow.com/apartments/rental/300-buchanan-401",
-      "source": "Craigslist SF",
+      "source": "RentSFNow",
       "eas_nhood": "Hayes Valley",
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-walk-to-muni-from-lower/4Za9KWbkJPBEoZuVT5Hc34",
@@ -18214,7 +18214,7 @@
       "is_new_today": false,
       "why_ranked_here": "$4,995/mo 1,100 sq ft 2BR/1BA in Tier 2 Lower Pacific Heights with generous floor space, offset by non-rent-controlled status.",
       "neighborhood_tier": "Tier 2",
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "image": "https://ssl.cdn-redfin.com/photo/rent/6830b2c2-4127-48eb-b26a-17a468d0d766/bigphoto/0_6.jpg"
     },
     {
