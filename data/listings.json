@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-12T05:48:43.193569+00:00",
+  "updated_at": "2026-12-12T09:50:14.768929+00:00",
   "headline": "Dec 10 Cloudtop+email refresh added 13 new listings and 4 price drops across 190/190 healthy endpoints (Mac Chrome offline); top new match 626 Church St #2 across from Dolores Park at $4,200/mo.",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -6677,7 +6677,7 @@
       "is_new_today": false,
       "status": "ALREADY_SEEN",
       "score": 76,
-      "watchouts": "Structure Properties mid-size SF operator (verify utility pass-throughs, exact move-in availability, and mixed tenant maintenance reviews). | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 53 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 52 days out; confirm whether an earlier unit is open.",
+      "watchouts": "Structure Properties mid-size SF operator (verify utility pass-throughs, exact move-in availability, and mixed tenant maintenance reviews). | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 53 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 52 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 51 days out; confirm whether an earlier unit is open.",
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://showmojo.com/l/13bca2d022/1450-castro-street-9-san-francisco-ca-94114",
@@ -6888,7 +6888,7 @@
         "final_score": 76
       },
       "rank": 70,
-      "watchouts": "Move-in date 2027-02-01 is 60 days out; confirm whether an earlier unit is open. Move-in date 2027-02-01 is 59 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 58 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 57 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 56 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 53 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 52 days out; confirm whether an earlier unit is open.",
+      "watchouts": "Move-in date 2027-02-01 is 60 days out; confirm whether an earlier unit is open. Move-in date 2027-02-01 is 59 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 58 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 57 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 56 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 55 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 54 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 53 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 52 days out; confirm whether an earlier unit is open. | Move-in date 2027-02-01 is 51 days out; confirm whether an earlier unit is open.",
       "eas_nhood": "Pacific Heights",
       "id": "addr:2021 california st",
       "first_seen": "2026-12-03",
@@ -17738,7 +17738,7 @@
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-10",
       "is_new_today": false,
-      "liveness_status": "ACTIVE",
+      "liveness_status": "UNKNOWN_WAF",
       "url": "https://www.trulia.com/home/959-capp-st-10-san-francisco-ca-94110-2055817011",
       "image_url": "https://ssl.cdn-redfin.com/photo/rent/7d42d39c-31e6-4ea0-918c-74a049193aa2/bigphoto/0_1.jpg",
       "score_breakdown": {
