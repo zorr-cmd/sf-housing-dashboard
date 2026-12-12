@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-11T23:46:11.409392+00:00",
+  "updated_at": "2026-12-12T01:47:00.074260+00:00",
   "headline": "Dec 10 Cloudtop+email refresh added 13 new listings and 4 price drops across 190/190 healthy endpoints (Mac Chrome offline); top new match 626 Church St #2 across from Dolores Park at $4,200/mo.",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -4130,7 +4130,7 @@
       ],
       "dedup_key": "addr:400 duboce ave #320",
       "source": "Craigslist SF",
-      "watchouts": "Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,465/mo (base $4,340 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)). | Verify live status (WAF/rate-limit prevented automated probe).",
+      "watchouts": "Verify live status (WAF/rate-limit prevented automated probe). | Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $4,465/mo (base $4,340 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
       "score": 82,
       "why_ranked_here": "Duboce Triangle (Tier 1) 563 sf 1BR at $4,340/mo; 25 photos across 2 source(s); shared laundry in building.",
       "rank": 41,
@@ -7957,10 +7957,6 @@
         {
           "source": "Rent.com SF",
           "url": "https://www.rent.com/apartment/the-mission-san-francisco-ca-lc5898731"
-        },
-        {
-          "source": "Craigslist SF",
-          "url": "https://www.craigslist.org/view/d/san-francisco-tmlp-12-mo-float-with-us/8e76XBn1AWkiAGwdNkGB5U"
         },
         {
           "source": "Redfin",
