@@ -1,6 +1,6 @@
 {
   "updated_date": "2026-12-09",
-  "updated_at": "2026-12-12T22:49:29.700622+00:00",
+  "updated_at": "2026-12-13T00:50:36.057639+00:00",
   "headline": "Dec 10 Cloudtop+email refresh added 13 new listings and 4 price drops across 190/190 healthy endpoints (Mac Chrome offline); top new match 626 Church St #2 across from Dolores Park at $4,200/mo.",
   "sources_scanned": 190,
   "sources_with_hits": 82,
@@ -14365,7 +14365,7 @@
       "adjusted_all_in_rent": 4767,
       "url": "https://sightmap.com/embed/0n9w6r13w71?unit=3297261",
       "eas_nhood": "Mission",
-      "liveness_status": "UNKNOWN_WAF",
+      "liveness_status": "ACTIVE",
       "legacy_ids": [
         "url:https://sightmap.com/embed/0n9w6r13w71?unit=3297261"
       ],
