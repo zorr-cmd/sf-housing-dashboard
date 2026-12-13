@@ -4268,7 +4268,7 @@
       "sqft": 576,
       "lat": 37.783388,
       "lng": -122.422391,
-      "dedup_key": "addr:950 franklin st",
+      "dedup_key": "addr:950 franklin st #76",
       "images": [
         "https://i.rent.com/2500cad74c8d3e485b67601db961b667",
         "https://i.rent.com/abb6ebddfa11cc61c0928b14148b1d82",
@@ -4304,7 +4304,7 @@
         }
       ],
       "title": "Rent-Controlled Cathedral Hill 1BR (576 Sq Ft) at 950 Franklin St",
-      "address": "950 Franklin St, San Francisco, CA 94109",
+      "address": "950 Franklin St #76, San Francisco, CA 94109",
       "neighborhood": "Cathedral Hill",
       "neighborhood_tier": "Tier 1",
       "move_in_date": "Dec 15",
@@ -4322,6 +4322,7 @@
       "source": "Brick + Timber",
       "eas_nhood": "Western Addition",
       "legacy_ids": [
+        "addr:950 franklin st",
         "hash:7190eaf472ac4c1b",
         "url:https://rent.com/apartment/950-franklin-street-san-francisco-ca-lc5919182",
         "url:https://redfin.com/CA/San-Francisco/950-Franklin-St-94109/apartment/1846553",
@@ -4334,7 +4335,7 @@
         "url:https://craigslist.org/view/d/san-francisco-950-franklin-large-1br/saYjnxSszgKu3z2DWV8jHf",
         "url:https://rentbt.com/listing/950-franklin-street-unit-76"
       ],
-      "id": "addr:950 franklin st",
+      "id": "addr:950 franklin st #76",
       "first_seen": "2026-12-01",
       "last_seen": "2026-12-09",
       "is_new_today": false,
@@ -5794,7 +5795,8 @@
         "url:https://compass.com/homedetails/1814-Broadway-San-Francisco-CA-94109/1PRLDU_pid",
         "url:https://redfin.com/CA/San-Francisco/1814-Broadway-94109/apartment/1251634",
         "url:https://zumper.com/listings/30231848p/2-bedroom-pacific-heights-san-francisco-ca",
-        "url:https://craigslist.org/view/d/san-francisco-1st-flr-deck/wz63dciGzbteTsgicznLhp"
+        "url:https://craigslist.org/view/d/san-francisco-1st-flr-deck/wz63dciGzbteTsgicznLhp",
+        "addr:1814 broadway st"
       ],
       "last_seen": "2026-12-10",
       "year_built": 1905,
@@ -12673,7 +12675,7 @@
       ],
       "lat": 37.769138,
       "lng": -122.421051,
-      "snippet": "Rental term: yearly | Address: 44 Woodward St.#1 Neighborhood: Mission City: San Francisco 2 BR 2 BA Style: Condo Parking: Included Lease Term: 1 year/1 month security deposit Located near Valencia Street, this bottom floor unit in a three unit building is in one of the Mission\u2019s hottest locations. Enjoy all that San Francisco has to offer and the vibrant Mission at your doorstep. BART, Muni, tech shuttles, and freeways are all very accessible. Close to shops, parks, restaurants, and coffee shops, the location has a Walk Score of 97, a Transit Score of 100, and a Bike Score of 98. Now you can truly have it all in one of San Francisco s most dynamic and vibrant locations. Cats & Dogs are negotiable. Home Features: 2 BR, 2.5 bathroom Open floor plan allows for flexible living Living area fea",
+      "snippet": "Rental term: yearly | Address: 44 Woodward St.#1 Neighborhood: Mission City: San Francisco 2 BR 2 BA Style: Condo Parking: Included Lease Term: 1 year/1 month security deposit Located near Valencia Street, this bottom floor unit in a three unit building is in one of the Mission’s hottest locations. Enjoy all that San Francisco has to offer and the vibrant Mission at your doorstep. BART, Muni, tech shuttles, and freeways are all very accessible. Close to shops, parks, restaurants, and coffee shops, the location has a Walk Score of 97, a Transit Score of 100, and a Bike Score of 98. Now you can truly have it all in one of San Francisco s most dynamic and vibrant locations. Cats & Dogs are negotiable. Home Features: 2 BR, 2.5 bathroom Open floor plan allows for flexible living Living area fea",
       "extractor": "estatik_sf_ssr",
       "gate_decision": "PASS",
       "auto_watchouts": [],
@@ -12700,7 +12702,7 @@
       "dedup_key": "addr:44 woodward st #1",
       "id": "addr:44 woodward st #1",
       "is_new": true,
-      "summary": "Rental term: yearly | Address: 44 Woodward St.#1 Neighborhood: Mission City: San Francisco 2 BR 2 BA Style: Condo Parking: Included Lease Term: 1 year/1 month security deposit Located near Valencia Street, this bottom floor unit in a three unit building is in one of the Mission\u2019s hottest locations. Enjoy all that San Francisco has to offer and the vibrant Mission at your doorstep. BART, Muni, tech shuttles, and freeways are all very accessible. Close to shops, parks, restaurants, and coffee shops, the location has a Walk Score of 97, a Transit Score of 100, and a Bike Score of 98. Now you can truly have it all in one of San Francisco s most dynamic and vibrant locations. Cats & Dogs are negotiable. Home Features: 2 BR, 2.5 bathroom Open floor plan allows for flexible living Living area fea",
+      "summary": "Rental term: yearly | Address: 44 Woodward St.#1 Neighborhood: Mission City: San Francisco 2 BR 2 BA Style: Condo Parking: Included Lease Term: 1 year/1 month security deposit Located near Valencia Street, this bottom floor unit in a three unit building is in one of the Mission’s hottest locations. Enjoy all that San Francisco has to offer and the vibrant Mission at your doorstep. BART, Muni, tech shuttles, and freeways are all very accessible. Close to shops, parks, restaurants, and coffee shops, the location has a Walk Score of 97, a Transit Score of 100, and a Bike Score of 98. Now you can truly have it all in one of San Francisco s most dynamic and vibrant locations. Cats & Dogs are negotiable. Home Features: 2 BR, 2.5 bathroom Open floor plan allows for flexible living Living area fea",
       "year_built": 2018,
       "rent_control": "No (built 2018 - post-1979 Costa-Hawkins)",
       "rank": 131,
@@ -18007,7 +18009,8 @@
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-recently-remodeled-upper/o4Au7iY5zN99LHJy8Wds7E",
         "url:https://craigslist.org/view/d/san-francisco-recently-remodeled-sunny/gkFFZN73xMbeQjA5pirHEv",
-        "url:https://trulia.com/home/743a-elizabeth-st-743a-san-francisco-ca-94114-466824178"
+        "url:https://trulia.com/home/743a-elizabeth-st-743a-san-francisco-ca-94114-466824178",
+        "addr:743a elizabeth st #743a"
       ],
       "liveness_status": "ACTIVE",
       "sources": [
@@ -24870,7 +24873,8 @@
         "url:https://zillow.com/routing/email/property-notifications/zpid_target/465520821_zpid/X1-SS1lcxiz08wv2e0000000000_8s1xi_sse",
         "url:https://zillow.com/routing/email/property-notifications/zpid_target/465520821_zpid/X1-SS1lcxiz08wv2e0000000000_8s1xi_sse?rtoken=d4eec046-70bb-4090-93c4-b696fcfb7ddf~X1-ZUplvmbkwq1n2h_9hc6g",
         "url:https://craigslist.org/view/d/san-francisco-bedroom-bath-in-great/fqhHKWqNfXY1wNndydwUtY",
-        "url:https://trulia.com/home/135-willard-north-st-3-san-francisco-ca-94118-465520821"
+        "url:https://trulia.com/home/135-willard-north-st-3-san-francisco-ca-94118-465520821",
+        "addr:135 willard north st #3"
       ],
       "liveness_status": "ACTIVE",
       "source": "Zillow",

@@ -3,6 +3,7 @@
 const STORAGE_SAVED = "sf_housing_starred_v1";
 const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
 const STORAGE_VIEWED = "sf_housing_viewed_v1";
+const STORAGE_VIEWED_URLS = "sf_housing_viewed_urls_v1";
 const STORAGE_VIEWED_PRICES = "sf_housing_viewed_prices_v1";
 const STORAGE_PENDING_OPS = "sf_housing_pending_ops_v1";
 const STORAGE_SHARED_BUCKET = "sf_housing_shared_bucket";
@@ -52,7 +53,9 @@ const state = {
   saved: new Set(loadJson(STORAGE_SAVED, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   hidden: new Set(loadJson(STORAGE_HIDDEN, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   viewed: new Set(loadJson(STORAGE_VIEWED, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
+  viewedUrls: new Set(loadJson(STORAGE_VIEWED_URLS, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   viewedPrices: loadViewedPrices(),
+  uniqueUrlKeysById: new Map(),
   photoIdx: new Map(),
   failedPhotos: new Map(),
   activeId: null,
@@ -142,9 +145,109 @@ function loadViewedPrices() {
   return out;
 }
 
+function normalizeTrackingUrl(rawUrl) {
+  const s = String(rawUrl || "").trim();
+  if (!s || !/^https?:\/\//i.test(s)) return "";
+  try {
+    const u = new URL(s);
+    const host = u.hostname.toLowerCase().replace(/^www\./, "");
+    const path = u.pathname.replace(/\/+$/, "");
+    if (!host || !path || path === "/") return "";
+    const unit = (u.searchParams.get("unit") || "").trim();
+    const norm = unit ? `${host}${path}?unit=${encodeURIComponent(unit.toLowerCase())}` : `${host}${path}`;
+    return `url:${norm}`;
+  } catch {
+    return "";
+  }
+}
+
+function isBuildingContainerUrl(normUrlKey) {
+  const low = String(normUrlKey || "").toLowerCase();
+  if (!low.startsWith("url:")) return true;
+  if (low.includes("?unit=")) return false;
+  const body = low.slice(4);
+  if (
+    body.includes("/apartment-buildings/") ||
+    body.includes("/building/") ||
+    body.includes("/buildings/") ||
+    body.includes("sightmap.com/embed/") ||
+    body.includes("rentable.co/") ||
+    body.includes("apartmentlist.com/") ||
+    body.includes("avaloncommunities.com/") ||
+    body.includes("equityapartments.com/") ||
+    body.includes("essexapartmenthomes.com/") ||
+    body.includes("udr.com/") ||
+    /(?:^|\/)(?:zillow\.com\/apartments\/|apartments\.com\/|rent\.com\/apartment\/|greystar\.com\/.+\/p_\d+)/.test(body) ||
+    (/(?:^|\/)redfin\.com\/.+\/apartment\//.test(body) && !/\/unit[-_a-z0-9]+\/apartment\//.test(body))
+  ) {
+    return true;
+  }
+  const segs = body.split("/").filter(Boolean);
+  return segs.length < 2;
+}
+
+function rebuildUniqueUrlKeysIndex() {
+  state.uniqueUrlKeysById.clear();
+  const perItem = new Map();
+  const counts = new Map();
+  for (const item of state.listings) {
+    const keys = new Set();
+    const rawUrls = [];
+    if (Array.isArray(item.urls)) {
+      for (const u of item.urls) {
+        rawUrls.push(typeof u === "string" ? u : u && u.url);
+      }
+    }
+    if (item.url) rawUrls.push(item.url);
+    for (const raw of rawUrls) {
+      const uk = normalizeTrackingUrl(raw);
+      if (uk && !isBuildingContainerUrl(uk)) keys.add(uk);
+    }
+    perItem.set(item.id, keys);
+    for (const uk of keys) {
+      counts.set(uk, (counts.get(uk) || 0) + 1);
+    }
+  }
+  for (const [id, keys] of perItem.entries()) {
+    const unique = [];
+    for (const uk of keys) {
+      if (counts.get(uk) === 1) unique.push(uk);
+    }
+    if (unique.length) state.uniqueUrlKeysById.set(id, unique);
+  }
+}
+
+function getUniqueUrlKeys(item) {
+  if (!item || !item.id) return [];
+  return state.uniqueUrlKeysById.get(item.id) || [];
+}
+
+function getViewedPriceKeys(item) {
+  if (!item) return [];
+  const keys = getItemKeys(item);
+  const seen = new Set(keys);
+  for (const uk of getUniqueUrlKeys(item)) {
+    if (!seen.has(uk)) {
+      seen.add(uk);
+      keys.push(uk);
+    }
+  }
+  return keys;
+}
+
+function hasViewedItem(item) {
+  if (!item) return false;
+  if (hasItemInSet(state.viewed, item)) return true;
+  const uks = getUniqueUrlKeys(item);
+  for (const uk of uks) {
+    if (state.viewedUrls.has(uk) || state.viewed.has(uk)) return true;
+  }
+  return false;
+}
+
 function getViewedPrice(item) {
   if (!item || !state.viewedPrices) return null;
-  for (const k of getItemKeys(item)) {
+  for (const k of getViewedPriceKeys(item)) {
     const val = state.viewedPrices[k];
     if (Number.isFinite(val) && val > 0) return val;
   }
@@ -160,7 +263,7 @@ function recordViewedPrice(item) {
   const price = Number(item.price);
   if (!Number.isFinite(price) || price <= 0) return false;
   let changed = false;
-  for (const k of getItemKeys(item)) {
+  for (const k of getViewedPriceKeys(item)) {
     if (state.viewedPrices[k] !== price) {
       state.viewedPrices[k] = price;
       changed = true;
@@ -170,16 +273,56 @@ function recordViewedPrice(item) {
   return changed;
 }
 
-function seedLegacyViewedPrices() {
+function reconcileViewedAliases() {
+  let viewedChanged = false;
+  let urlsChanged = false;
+  let pricesChanged = false;
+  for (const item of state.listings) {
+    if (!hasViewedItem(item)) continue;
+    if (!state.viewed.has(item.id)) {
+      state.viewed.add(item.id);
+      viewedChanged = true;
+    }
+    for (const uk of getUniqueUrlKeys(item)) {
+      if (!state.viewedUrls.has(uk)) {
+        state.viewedUrls.add(uk);
+        urlsChanged = true;
+      }
+    }
+    const existingPrice = getViewedPrice(item);
+    if (existingPrice !== null) {
+      for (const k of getViewedPriceKeys(item)) {
+        if (state.viewedPrices[k] !== existingPrice) {
+          state.viewedPrices[k] = existingPrice;
+          pricesChanged = true;
+        }
+      }
+    }
+  }
+  if (viewedChanged) saveSet(STORAGE_VIEWED, state.viewed);
+  if (urlsChanged) saveSet(STORAGE_VIEWED_URLS, state.viewedUrls);
+  if (pricesChanged) saveViewedPrices();
+}
+
+function seedLegacyViewedPrices(newlySyncedSavedKeys = null) {
   let changed = false;
   for (const item of state.listings) {
-    if (!hasItemInSet(state.viewed, item) && !isSaved(item)) continue;
+    const itemSaved = isSaved(item);
+    const itemViewed = hasViewedItem(item);
+    if (!itemViewed && !itemSaved) continue;
     if (getViewedPrice(item) !== null) continue;
-    if (isPriceDrop(item) && item.is_new_today) continue;
+    const isNewlySyncedSaved = Boolean(
+      newlySyncedSavedKeys && newlySyncedSavedKeys.size > 0 && hasItemInSet(newlySyncedSavedKeys, item)
+    );
+    if (isPriceDrop(item) && item.is_new_today && !isNewlySyncedSaved) continue;
     const price = Number(item.price);
     if (!Number.isFinite(price) || price <= 0) continue;
-    state.viewedPrices[item.id] = price;
-    changed = true;
+    for (const k of getViewedPriceKeys(item)) {
+      if (state.viewedPrices[k] !== price) {
+        state.viewedPrices[k] = price;
+        changed = true;
+      }
+    }
   }
   if (changed) saveViewedPrices();
 }
@@ -190,12 +333,12 @@ function hasUnseenPriceDrop(item) {
   if (!Number.isFinite(curPrice) || curPrice <= 0) return false;
   const prevPrice = getViewedPrice(item);
   if (prevPrice !== null) return curPrice < prevPrice;
-  if (item.is_new_today && (hasItemInSet(state.viewed, item) || isSaved(item))) return true;
+  if (item.is_new_today && (hasViewedItem(item) || isSaved(item))) return true;
   return false;
 }
 
 function isViewed(item) {
-  return hasItemInSet(state.viewed, item) && !hasUnseenPriceDrop(item);
+  return hasViewedItem(item) && !hasUnseenPriceDrop(item);
 }
 
 function isSeenOrInteracted(item) {
@@ -303,7 +446,18 @@ function pruneViewedForQuota(forceTrimHalf = false) {
     changed = true;
   }
   if (changed) {
-    const keepKeys = new Set([...state.viewed, ...state.saved]);
+    const activeUrlKeys = new Set();
+    for (const item of state.listings) {
+      if (hasItemInSet(state.viewed, item) || isSaved(item)) {
+        for (const uk of getUniqueUrlKeys(item)) activeUrlKeys.add(uk);
+      }
+    }
+    const prunedUrls = new Set();
+    for (const uk of state.viewedUrls) {
+      if (activeUrlKeys.has(uk)) prunedUrls.add(uk);
+    }
+    state.viewedUrls = prunedUrls;
+    const keepKeys = new Set([...state.viewed, ...state.saved, ...state.viewedUrls]);
     for (const k of Object.keys(state.viewedPrices)) {
       if (!keepKeys.has(k)) delete state.viewedPrices[k];
     }
@@ -313,6 +467,11 @@ function pruneViewedForQuota(forceTrimHalf = false) {
       } else {
         localStorage.setItem(STORAGE_VIEWED, JSON.stringify(Array.from(state.viewed)));
       }
+      if (state.viewedUrls.size === 0) {
+        localStorage.removeItem(STORAGE_VIEWED_URLS);
+      } else {
+        localStorage.setItem(STORAGE_VIEWED_URLS, JSON.stringify(Array.from(state.viewedUrls)));
+      }
       if (Object.keys(state.viewedPrices).length === 0) {
         localStorage.removeItem(STORAGE_VIEWED_PRICES);
       } else {
@@ -321,6 +480,7 @@ function pruneViewedForQuota(forceTrimHalf = false) {
     } catch {
       try {
         localStorage.removeItem(STORAGE_VIEWED);
+        localStorage.removeItem(STORAGE_VIEWED_URLS);
         localStorage.removeItem(STORAGE_VIEWED_PRICES);
       } catch {}
     }
@@ -531,11 +691,19 @@ function pullSharedState(isInitial = false) {
             applyPendingOpsToSets(mergedSaved, mergedHidden, pendingSyncOps);
           }
           if (sharedPendingOpsCount > 0) return;
+          const prevSaved = new Set(state.saved);
           const changed = !setsEqual(state.saved, mergedSaved) || !setsEqual(state.hidden, mergedHidden);
           state.saved = mergedSaved;
           state.hidden = mergedHidden;
           saveSet(STORAGE_SAVED, state.saved);
           saveSet(STORAGE_HIDDEN, state.hidden);
+          const addedSaved = new Set();
+          for (const k of mergedSaved) {
+            if (!prevSaved.has(k)) addedSaved.add(k);
+          }
+          if (state.listings.length && addedSaved.size > 0) {
+            seedLegacyViewedPrices(addedSaved);
+          }
           if (changed && state.listings.length) {
             applyFilters(false);
             if (state.drawerId) updateDrawerHeaderButtons();
@@ -570,12 +738,20 @@ function pullSharedState(isInitial = false) {
         if (remoteUpdatedAt > 0) {
           persistLocalUpdatedAt(remoteUpdatedAt);
         }
+        const prevSaved = new Set(state.saved);
         const changed = !setsEqual(state.saved, remoteSaved) || !setsEqual(state.hidden, remoteHidden);
         if (changed) {
           state.saved = remoteSaved;
           state.hidden = remoteHidden;
           saveSet(STORAGE_SAVED, state.saved);
           saveSet(STORAGE_HIDDEN, state.hidden);
+          const addedSaved = new Set();
+          for (const k of remoteSaved) {
+            if (!prevSaved.has(k)) addedSaved.add(k);
+          }
+          if (state.listings.length && addedSaved.size > 0) {
+            seedLegacyViewedPrices(addedSaved);
+          }
           if (state.listings.length) {
             applyFilters(false);
             if (state.drawerId) updateDrawerHeaderButtons();
@@ -1871,10 +2047,25 @@ function syncActivePin() {
 function markViewed(id) {
   if (!id) return;
   const item = state.listingById.get(id);
-  if (item ? isViewed(item) : state.viewed.has(id)) return;
-  state.viewed.add(id);
-  saveSet(STORAGE_VIEWED, state.viewed);
+  const wasAlreadyViewed = item ? isViewed(item) : state.viewed.has(id);
+  let viewedChanged = false;
+  if (!state.viewed.has(id)) {
+    state.viewed.add(id);
+    viewedChanged = true;
+  }
+  let urlsChanged = false;
+  if (item) {
+    for (const uk of getUniqueUrlKeys(item)) {
+      if (!state.viewedUrls.has(uk)) {
+        state.viewedUrls.add(uk);
+        urlsChanged = true;
+      }
+    }
+  }
+  if (viewedChanged) saveSet(STORAGE_VIEWED, state.viewed);
+  if (urlsChanged) saveSet(STORAGE_VIEWED_URLS, state.viewedUrls);
   if (item) recordViewedPrice(item);
+  if (wasAlreadyViewed) return;
   const entry = markersById.get(id);
   if (entry) {
     entry.marker.options._isViewed = true;
@@ -3375,6 +3566,8 @@ async function boot() {
       state.listingById.set(normalized.id, normalized);
       return normalized;
     });
+    rebuildUniqueUrlKeysIndex();
+    reconcileViewedAliases();
     seedLegacyViewedPrices();
     populateFilterOptions();
     applyFilters(true);

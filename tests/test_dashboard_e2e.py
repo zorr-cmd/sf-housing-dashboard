@@ -5659,6 +5659,123 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(page.locator("#drawer-body .gallery-strip img").count(), 0)
         self.assert_clean_runtime()
 
+    def test_21_01_not_seen_survives_id_rename_without_legacy_and_remote_saved_price_drop(self):
+        # 1. User views a card with a unit-unique PM URL plus a shared building container URL
+        #    When canonical id later mutates AND old id drops from legacy_ids, it MUST remain seen
+        #    while a sibling unit sharing only the building URL MUST stay unseen.
+        initial_payload = {
+            "updated_date": "2026-12-09",
+            "listings": [
+                {
+                    "id": "addr:950 franklin st #76",
+                    "dedup_key": "addr:950 franklin st #76",
+                    "legacy_ids": [],
+                    "status": "ALREADY_SEEN",
+                    "is_new_today": False,
+                    "score": 85,
+                    "title": "950 Franklin St #76",
+                    "address": "950 Franklin St #76, San Francisco, CA 94109",
+                    "neighborhood": "Cathedral Hill",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4440,
+                    "beds": 1,
+                    "baths": 1,
+                    "images": ["https://img.test/f76.jpg"],
+                    "lat": 37.7830,
+                    "lng": -122.4225,
+                    "urls": [
+                        {"source": "Brick + Timber", "url": "https://rentbt.com/listing/950-franklin-street-unit-76"},
+                        {"source": "Rent.com", "url": "https://www.rent.com/apartment/950-franklin-street-san-francisco-ca-lc5919182"},
+                    ],
+                },
+                {
+                    "id": "addr:950 franklin st #59",
+                    "dedup_key": "addr:950 franklin st #59",
+                    "legacy_ids": [],
+                    "status": "ALREADY_SEEN",
+                    "is_new_today": False,
+                    "score": 82,
+                    "title": "950 Franklin St #59",
+                    "address": "950 Franklin St #59, San Francisco, CA 94109",
+                    "neighborhood": "Cathedral Hill",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4300,
+                    "beds": 1,
+                    "baths": 1,
+                    "images": ["https://img.test/f59.jpg"],
+                    "lat": 37.7831,
+                    "lng": -122.4226,
+                    "urls": [
+                        {"source": "Brick + Timber", "url": "https://rentbt.com/listing/950-franklin-street-unit-59"},
+                        {"source": "Rent.com", "url": "https://www.rent.com/apartment/950-franklin-street-san-francisco-ca-lc5919182"},
+                    ],
+                },
+                {
+                    "id": "addr:2185 hayes st #5",
+                    "dedup_key": "addr:2185 hayes st #5",
+                    "legacy_ids": [],
+                    "status": "PRICE_DROP",
+                    "price_drop_amount": 300,
+                    "is_new_today": True,
+                    "score": 90,
+                    "title": "2185 Hayes St #5",
+                    "address": "2185 Hayes St #5, San Francisco, CA 94117",
+                    "neighborhood": "NoPa",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4495,
+                    "beds": 1,
+                    "baths": 1,
+                    "images": ["https://img.test/h5.jpg"],
+                    "lat": 37.7730,
+                    "lng": -122.4520,
+                    "urls": [{"source": "Zillow", "url": "https://www.zillow.com/homedetails/2185-Hayes-St-5/12345_zpid/"}],
+                },
+            ],
+        }
+        # 2185 Hayes St #5 was already saved remotely (e.g. phone / partner) while already at its dropped price
+        page = self.new_page(
+            initial_textdb={"saved": ["addr:2185 hayes st #5"], "hidden": [], "updated_at": 2000},
+            listings_payload=initial_payload,
+        )
+        self.wait_until(
+            lambda: page.locator("#starred-count").text_content().strip() == "(1)",
+            timeout=3.0,
+        )
+        # Click #76 to mark viewed
+        page.locator(".card[data-id='addr:950 franklin st #76']").click()
+        page.locator("#drawer-close").click()
+        # Switch to Not seen: #76 is viewed, #5 is already saved remotely -> ONLY #59 remains unseen
+        page.locator("#unseen-only-btn").click()
+        self.assertEqual(self.card_ids(page), ["addr:950 franklin st #59"])
+
+        # Simulate a later publish where #76 gets renamed to bare addr:950 franklin st AND drops #76 from legacy_ids
+        renamed_payload = json.loads(json.dumps(initial_payload))
+        renamed_payload["listings"][0]["id"] = "addr:950 franklin st"
+        renamed_payload["listings"][0]["dedup_key"] = "addr:950 franklin st"
+        renamed_payload["listings"][0]["legacy_ids"] = []
+        self.listings_override = json.dumps(renamed_payload)
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.wait_until(lambda: page.locator("#starred-count").text_content().strip() == "(1)", timeout=3.0)
+        page.locator("#unseen-only-btn").click()
+        # Renamed #76 stays seen via unit-unique rentbt URL; #59 stays unseen; saved #5 stays seen
+        self.assertEqual(self.card_ids(page), ["addr:950 franklin st #59"])
+        # Backfilled new id into localStorage so future URL changes also stay seen
+        viewed_ls = json.loads(page.evaluate("() => localStorage.getItem('sf_housing_viewed_v1')"))
+        self.assertIn("addr:950 franklin st", viewed_ls)
+
+        # If #5 later drops further ($4,495 -> $4,295), it MUST resurface in Not seen!
+        dropped_again = json.loads(json.dumps(renamed_payload))
+        dropped_again["listings"][2]["price"] = 4295
+        dropped_again["listings"][2]["price_drop_amount"] = 200
+        self.listings_override = json.dumps(dropped_again)
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.wait_until(lambda: page.locator("#starred-count").text_content().strip() == "(1)", timeout=3.0)
+        page.locator("#unseen-only-btn").click()
+        self.assertEqual(set(self.card_ids(page)), {"addr:950 franklin st #59", "addr:2185 hayes st #5"})
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
