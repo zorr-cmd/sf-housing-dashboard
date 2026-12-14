@@ -5140,7 +5140,40 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
     def test_18_16_rapid_trackpad_wheel_burst_throttles_to_single_zoom_step(self):
         # 1. Rapid trackpad burst: 16 synchronous ticks of deltaY = -30 inside one 120ms window stays capped <= 0.65
-        page = self.new_page()
+        wheel_payload = {
+            "updated_date": "2026-12-06",
+            "listings": [
+                {
+                    "id": "w-1",
+                    "score": 90,
+                    "title": "Hayes Unit",
+                    "address": "412 Hayes St #1, San Francisco, CA 94102",
+                    "neighborhood": "Hayes Valley",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 3900,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7769,
+                    "lng": -122.4232,
+                    "images": [],
+                },
+                {
+                    "id": "w-2",
+                    "score": 88,
+                    "title": "Noe Unit",
+                    "address": "441 Hoffman Ave, San Francisco, CA 94114",
+                    "neighborhood": "Noe Valley",
+                    "neighborhood_tier": "Tier 2",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "lat": 37.7520,
+                    "lng": -122.4350,
+                    "images": [],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=wheel_payload)
         page.wait_for_selector("#map .leaflet-control-zoom-in")
         box = page.locator("#map").bounding_box()
         self.assertIsNotNone(box)
@@ -5166,7 +5199,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assert_clean_runtime()
 
         # 2. Single discrete wheel notch (deltaY = -120) zooms smoothly by +0.24 around cursor instantaneously
-        page2 = self.new_page()
+        page2 = self.new_page(listings_payload=wheel_payload)
         page2.wait_for_selector("#map .leaflet-control-zoom-in")
         box2 = page2.locator("#map").bounding_box()
         self.assertIsNotNone(box2)

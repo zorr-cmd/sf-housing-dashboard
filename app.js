@@ -153,19 +153,44 @@ function normalizeTrackingUrl(rawUrl) {
     const host = u.hostname.toLowerCase().replace(/^www\./, "");
     const path = u.pathname.replace(/\/+$/, "");
     if (!host || !path || path === "/") return "";
-    const unit = (u.searchParams.get("unit") || "").trim();
-    const norm = unit ? `${host}${path}?unit=${encodeURIComponent(unit.toLowerCase())}` : `${host}${path}`;
+    const unitParams = [];
+    for (const key of ["unit", "apt", "suite"]) {
+      const val = (u.searchParams.get(key) || "").trim();
+      if (val) unitParams.push(`${key}=${encodeURIComponent(val.toLowerCase())}`);
+    }
+    const hashRaw = (u.hash || "").trim();
+    const unitHash = /^#unit[-_a-z0-9]+$/i.test(hashRaw) ? hashRaw.toLowerCase() : "";
+    const qs = unitParams.length ? `?${unitParams.join("&")}` : "";
+    const norm = `${host}${path}${qs}${unitHash}`;
     return `url:${norm}`;
   } catch {
     return "";
   }
 }
 
-function isBuildingContainerUrl(normUrlKey) {
+function isBuildingContainerUrl(normUrlKey, item = null) {
   const low = String(normUrlKey || "").toLowerCase();
   if (!low.startsWith("url:")) return true;
-  if (low.includes("?unit=")) return false;
+  if (
+    low.includes("?unit=") ||
+    low.includes("&unit=") ||
+    low.includes("?apt=") ||
+    low.includes("&apt=") ||
+    low.includes("?suite=") ||
+    low.includes("&suite=") ||
+    /#unit[-_a-z0-9]+/.test(low)
+  ) {
+    return false;
+  }
   const body = low.slice(4);
+  const itemHasUnit = Boolean(
+    item &&
+      (
+        /#\s*[a-z0-9]/i.test(String(item.id || "")) ||
+        /#\s*[a-z0-9]/i.test(String(item.dedup_key || "")) ||
+        /#\s*[a-z0-9]/i.test(String(item.address || ""))
+      )
+  );
   if (
     body.includes("/apartment-buildings/") ||
     body.includes("/building/") ||
@@ -178,7 +203,11 @@ function isBuildingContainerUrl(normUrlKey) {
     body.includes("essexapartmenthomes.com/") ||
     body.includes("udr.com/") ||
     /(?:^|\/)(?:zillow\.com\/apartments\/|apartments\.com\/|rent\.com\/apartment\/|greystar\.com\/.+\/p_\d+)/.test(body) ||
-    (/(?:^|\/)redfin\.com\/.+\/apartment\//.test(body) && !/\/unit[-_a-z0-9]+\/apartment\//.test(body))
+    /(?:^|\/)hotpads\.com\/.+\/pad(?:$|[/?#])/.test(body) ||
+    /(?:^|\/)realtor\.com\/rentals\/apartments\//.test(body) ||
+    (/(?:^|\/)realtor\.com\/rentals\/details\//.test(body) && !/[-_](?:apt|unit|ste|suite)[-_a-z0-9]+/i.test(body)) ||
+    (/(?:^|\/)redfin\.com\/.+\/apartment\//.test(body) && !/\/unit[-_a-z0-9]+\/apartment\//.test(body)) ||
+    (itemHasUnit && /(?:^|\/)redfin\.com\/.+\/home\/\d+(?:$|[/?#])/.test(body) && !/\/(?:unit|apt)[-_a-z0-9]+\/home\//.test(body))
   ) {
     return true;
   }
@@ -201,7 +230,7 @@ function rebuildUniqueUrlKeysIndex() {
     if (item.url) rawUrls.push(item.url);
     for (const raw of rawUrls) {
       const uk = normalizeTrackingUrl(raw);
-      if (uk && !isBuildingContainerUrl(uk)) keys.add(uk);
+      if (uk && !isBuildingContainerUrl(uk, item)) keys.add(uk);
     }
     perItem.set(item.id, keys);
     for (const uk of keys) {
