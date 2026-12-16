@@ -364,9 +364,13 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
     def test_10_02_mobile_layout_clean_boot(self):
         page = self.new_page(viewport={"width": 390, "height": 844})
-        self.assertTrue(page.locator("#workspace.view-split").is_visible())
+        self.assertTrue(page.locator("#workspace.view-list").is_visible())
         self.assertTrue(page.locator(".feed-pane").is_visible())
-        self.assertTrue(page.locator(".map-pane").is_visible())
+        self.assertFalse(page.locator(".map-pane").is_visible())
+        self.assertFalse(page.locator("#view-toggle button[data-view='split']").is_visible())
+        self.assertTrue(
+            page.locator("#view-toggle button[data-view='list']").evaluate("el => el.classList.contains('active')")
+        )
         self.assertEqual(page.locator(".card").count(), 10)
         has_overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
         self.assertFalse(has_overflow, "Mobile layout should not overflow horizontally")
@@ -5807,6 +5811,177 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.wait_until(lambda: page.locator("#starred-count").text_content().strip() == "(1)", timeout=3.0)
         page.locator("#unseen-only-btn").click()
         self.assertEqual(set(self.card_ids(page)), {"addr:950 franklin st #59", "addr:2185 hayes st #5"})
+        self.assert_clean_runtime()
+
+    # =========================================================================
+    # ITERATION 19: Mobile List Default & 1x1 Scroll-Past Seen State
+    # =========================================================================
+
+    def test_19_01_mobile_defaults_to_list_hides_split_and_toggles_full_height_map(self):
+        page = self.new_page(viewport={"width": 390, "height": 844})
+        ws = page.locator("#workspace")
+        split_btn = page.locator("#view-toggle button[data-view='split']")
+        list_btn = page.locator("#view-toggle button[data-view='list']")
+        map_btn = page.locator("#view-toggle button[data-view='map']")
+
+        # Mobile boots directly into 1x1 list view with map hidden and Split hidden
+        self.assertTrue(ws.evaluate("el => el.classList.contains('view-list')"))
+        self.assertFalse(page.locator(".map-pane").is_visible())
+        self.assertTrue(page.locator(".feed-pane").is_visible())
+        self.assertFalse(split_btn.is_visible())
+        self.assertTrue(list_btn.is_visible())
+        self.assertTrue(map_btn.is_visible())
+        self.assertTrue(list_btn.evaluate("el => el.classList.contains('active')"))
+
+        cols = page.evaluate(
+            "() => getComputedStyle(document.getElementById('cards-grid')).gridTemplateColumns.trim().split(/\\s+/).length"
+        )
+        self.assertEqual(cols, 1)
+
+        # Switch to Map -> map fills workspace height, feed hidden, Leaflet size synced
+        map_btn.click()
+        self.assertTrue(ws.evaluate("el => el.classList.contains('view-map')"))
+        self.assertFalse(page.locator(".feed-pane").is_visible())
+        self.assertTrue(page.locator(".map-pane").is_visible())
+        self.wait_until(
+            lambda: page.evaluate(
+                "() => { const el = document.getElementById('map'); const sz = map.getSize(); return el.clientHeight > 600 && sz.x === el.clientWidth && sz.y === el.clientHeight; }"
+            ),
+            timeout=3.0,
+        )
+        map_metrics = page.evaluate(
+            """() => {
+              const ws = document.getElementById('workspace').getBoundingClientRect();
+              const mp = document.querySelector('.map-pane').getBoundingClientRect();
+              return { wsH: ws.height, mpH: mp.height, pins: document.querySelectorAll('.sf-pin, .sf-cluster').length };
+            }"""
+        )
+        self.assertAlmostEqual(map_metrics["mpH"], map_metrics["wsH"], delta=2.0)
+        self.assertGreater(map_metrics["pins"], 0)
+
+        # Switch back to List -> list restored cleanly, map hidden
+        list_btn.click()
+        self.assertTrue(ws.evaluate("el => el.classList.contains('view-list')"))
+        self.assertTrue(page.locator(".feed-pane").is_visible())
+        self.assertFalse(page.locator(".map-pane").is_visible())
+        self.assert_clean_runtime()
+
+    def test_19_02_desktop_defaults_to_split_and_resizing_to_mobile_switches_to_list(self):
+        page = self.new_page(viewport={"width": 1440, "height": 900})
+        ws = page.locator("#workspace")
+        split_btn = page.locator("#view-toggle button[data-view='split']")
+
+        self.assertTrue(ws.evaluate("el => el.classList.contains('view-split')"))
+        self.assertTrue(split_btn.is_visible())
+        self.assertTrue(split_btn.evaluate("el => el.classList.contains('active')"))
+        self.assertTrue(page.locator(".feed-pane").is_visible())
+        self.assertTrue(page.locator(".map-pane").is_visible())
+
+        # Resize into mobile <= 860px while in split -> switches cleanly to list with map hidden
+        page.set_viewport_size({"width": 390, "height": 844})
+        self.wait_until(lambda: ws.evaluate("el => el.classList.contains('view-list')"), timeout=3.0)
+        self.assertFalse(page.locator(".map-pane").is_visible())
+        self.assertFalse(split_btn.is_visible())
+        self.assertTrue(
+            page.locator("#view-toggle button[data-view='list']").evaluate("el => el.classList.contains('active')")
+        )
+        self.assert_clean_runtime()
+
+    def test_19_03_single_column_scroll_past_marks_viewed_deferred_until_reload(self):
+        page = self.new_page(viewport={"width": 390, "height": 844})
+        # Turn on Not seen filter
+        page.locator("#unseen-only-btn").click()
+        initial_ids = self.card_ids(page)
+        self.assertEqual(len(initial_ids), 10)
+        self.assertEqual(page.locator("#unseen-only-count").text_content().strip(), "(10)")
+
+        # Let initial IntersectionObserver deliver initial visibility for top cards
+        self.wait_animation_frames(page, 4)
+        self.wait_until(
+            lambda: page.evaluate("() => scrollSeenVisibleIds.has(state.filtered[0].id)"),
+            timeout=3.0,
+        )
+        first_id = initial_ids[0]
+        second_id = initial_ids[1]
+
+        # At scrollTop = 0, nothing has been marked viewed yet
+        self.assertEqual(
+            json.loads(page.evaluate("() => localStorage.getItem('sf_housing_viewed_v1') || '[]'")),
+            [],
+        )
+
+        # Scroll down smoothly past first card so it exits above top of .feed-pane
+        page.evaluate(
+            """() => {
+              const fp = document.querySelector('.feed-pane');
+              const card0 = document.querySelectorAll('.card[data-id]')[0];
+              const card1 = document.querySelectorAll('.card[data-id]')[1];
+              const fpRect = fp.getBoundingClientRect();
+              const c0Rect = card0.getBoundingClientRect();
+              // Scroll just past card 0 (while card 1 is still in view)
+              fp.scrollTop = Math.ceil(c0Rect.bottom - fpRect.top + 24);
+              void card1;
+            }"""
+        )
+        self.wait_until(
+            lambda: first_id in json.loads(page.evaluate("() => localStorage.getItem('sf_housing_viewed_v1') || '[]'")),
+            timeout=3.0,
+        )
+
+        # First card is persisted to localStorage, added to sessionScrollSeenIds,
+        # header Not seen badge ticks down, AND card stays visible in Not seen feed during this session!
+        state_mid = page.evaluate(
+            """() => ({
+              viewedLs: JSON.parse(localStorage.getItem('sf_housing_viewed_v1') || '[]'),
+              sessionScrollSeen: Array.from(state.sessionScrollSeenIds),
+              badge: document.getElementById('unseen-only-count').textContent.trim(),
+            })"""
+        )
+        self.assertIn(first_id, state_mid["viewedLs"])
+        self.assertIn(first_id, state_mid["sessionScrollSeen"])
+        self.assertNotIn(second_id, state_mid["viewedLs"])
+        self.assertEqual(state_mid["badge"], "(9)")
+        self.assertIn(first_id, self.card_ids(page))
+        self.assertEqual(len(self.card_ids(page)), 10)
+
+        # Calling applyFilters(false) (e.g. from 20s pullSharedState poll) must NOT yank the card mid-session
+        page.evaluate("() => applyFilters(false)")
+        self.assertIn(first_id, self.card_ids(page))
+        self.assertEqual(len(self.card_ids(page)), 10)
+
+        # Hard refresh / page reload clears sessionScrollSeenIds -> Not seen now excludes scroll-seen card!
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.assertEqual(page.locator("#unseen-only-count").text_content().strip(), "(9)")
+        page.locator("#unseen-only-btn").click()
+        reloaded_unseen_ids = self.card_ids(page)
+        self.assertNotIn(first_id, reloaded_unseen_ids)
+        self.assertIn(second_id, reloaded_unseen_ids)
+        self.assertEqual(len(reloaded_unseen_ids), 9)
+        self.assert_clean_runtime()
+
+    def test_19_04_multi_column_desktop_scroll_does_not_mark_viewed(self):
+        page = self.new_page(viewport={"width": 1440, "height": 700})
+        cols = page.evaluate(
+            "() => getComputedStyle(document.getElementById('cards-grid')).gridTemplateColumns.trim().split(/\\s+/).length"
+        )
+        self.assertGreaterEqual(cols, 2)
+        self.wait_animation_frames(page, 4)
+
+        # Scroll down past the first row of cards in 2-column desktop split view
+        page.evaluate(
+            """() => {
+              const fp = document.querySelector('.feed-pane');
+              fp.scrollTop = fp.scrollHeight;
+            }"""
+        )
+        self.wait_animation_frames(page, 6)
+        page.wait_for_timeout(150)
+
+        viewed_ls = json.loads(page.evaluate("() => localStorage.getItem('sf_housing_viewed_v1') || '[]'"))
+        self.assertEqual(viewed_ls, [], f"Desktop multi-col scroll must not mark cards viewed: {viewed_ls}")
+        self.assertEqual(page.evaluate("() => state.sessionScrollSeenIds.size"), 0)
+        self.assertEqual(page.locator("#unseen-only-count").text_content().strip(), "(10)")
         self.assert_clean_runtime()
 
 

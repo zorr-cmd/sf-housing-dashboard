@@ -1607,14 +1607,20 @@ button, input, select {
     max-width: none;
     max-height: calc(100dvh - 140px);
   }
+  #view-toggle .seg-item[data-view="split"] {
+    display: none;
+  }
   .workspace.view-split {
     grid-template-columns: 1fr;
-    grid-template-rows: 42% 58%;
   }
   .workspace.view-split .map-pane {
-    order: -1;
+    display: none;
+  }
+  .workspace.view-list .cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .map-pane {
     border-left: none;
-    border-bottom: 1px solid var(--border);
   }
   .photo-arrow {
     opacity: 0.9;

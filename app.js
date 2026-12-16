@@ -29,6 +29,11 @@ function resolveSharedStateUrl() {
 }
 
 const SHARED_STATE_URL = resolveSharedStateUrl();
+const MOBILE_BREAKPOINT_PX = 860;
+
+function isMobileViewport() {
+  return typeof window !== "undefined" && window.innerWidth <= MOBILE_BREAKPOINT_PX;
+}
 
 const state = {
   meta: {},
@@ -42,7 +47,7 @@ const state = {
   neighborhood: "all",
   source: "all",
   sort: "score",
-  view: "split",
+  view: isMobileViewport() ? "list" : "split",
   newOnly: false,
   unseenOnly: false,
   savedOnly: false,
@@ -55,6 +60,7 @@ const state = {
   viewed: new Set(loadJson(STORAGE_VIEWED, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   viewedUrls: new Set(loadJson(STORAGE_VIEWED_URLS, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   viewedPrices: loadViewedPrices(),
+  sessionScrollSeenIds: new Set(),
   uniqueUrlKeysById: new Map(),
   photoIdx: new Map(),
   failedPhotos: new Map(),
@@ -88,6 +94,13 @@ let pendingSyncOps = loadJson(STORAGE_PENDING_OPS, []);
 if (!Array.isArray(pendingSyncOps)) pendingSyncOps = [];
 const inFlightSyncOps = new Set();
 let savedFeedScrollTop = 0;
+let pendingMapRefit = false;
+let scrollSeenObserver = null;
+const scrollSeenVisibleIds = new Set();
+let scrollSeenLastTop = 0;
+let lastScrollDownAt = 0;
+let scrollSeenSuppressed = false;
+let scrollSeenSuppressTimer = null;
 
 function getItemKeys(item) {
   if (!item) return [];
@@ -1079,6 +1092,38 @@ function isMapVisible() {
   return Boolean(mapEl && mapEl.offsetWidth > 0 && mapEl.offsetHeight > 0);
 }
 
+function syncMapViewportSize() {
+  if (!map || !isMapVisible()) return;
+  const mapEl = document.getElementById("map");
+  const curSize = typeof map.getSize === "function" ? map.getSize() : null;
+  const needsInvalidate =
+    !mapEl ||
+    !curSize ||
+    curSize.x !== mapEl.clientWidth ||
+    curSize.y !== mapEl.clientHeight;
+  if (needsInvalidate) {
+    runWithSuppressedMapFilter(() => {
+      map.invalidateSize(false);
+    }, 500, "once");
+  }
+  if (pendingMapRefit && !state.filterByMap) {
+    pendingMapRefit = false;
+    const coords = [];
+    markersById.forEach(({ marker }) => {
+      const ll = marker.getLatLng();
+      if (ll && Number.isFinite(ll.lat) && Number.isFinite(ll.lng)) {
+        coords.push([ll.lat, ll.lng]);
+      }
+    });
+    if (coords.length > 0) {
+      runWithSuppressedMapFilter(() => {
+        map.fitBounds(coords, { padding: [36, 36], maxZoom: 15, animate: false });
+      }, 500, "once");
+    }
+  }
+  captureValidMapBounds();
+}
+
 function captureValidMapBounds() {
   if (!isMapVisible()) return state.lastValidMapBounds;
   const b = map.getBounds();
@@ -1232,12 +1277,7 @@ function initMap() {
     new ResizeObserver(() => {
       if (!map || state.view === "list") return;
       if (mapEl.offsetWidth === 0 || mapEl.offsetHeight === 0) return;
-      const prevSize = typeof map.getSize === "function" ? map.getSize() : null;
-      if (prevSize && prevSize.x === mapEl.clientWidth && prevSize.y === mapEl.clientHeight) return;
-      runWithSuppressedMapFilter(() => {
-        map.invalidateSize(false);
-      }, 500, "once");
-      captureValidMapBounds();
+      syncMapViewportSize();
     }).observe(mapEl);
   }
   captureValidMapBounds();
@@ -1374,7 +1414,8 @@ function itemMatchesFilters(item, { q = state.search.trim().toLowerCase(), bound
   if (isHidden(item) && !showHidden) return false;
   if (state.savedOnly && !isSaved(item)) return false;
   if (!ignoreNewOnly && state.newOnly && !state.savedOnly && !isFromLatestScan(item)) return false;
-  if (!ignoreUnseenOnly && state.unseenOnly && !state.savedOnly && isSeenOrInteracted(item)) return false;
+  const keptForSessionScroll = state.sessionScrollSeenIds.has(item.id) && !isSaved(item) && !isHidden(item);
+  if (!ignoreUnseenOnly && state.unseenOnly && !state.savedOnly && isSeenOrInteracted(item) && !keptForSessionScroll) return false;
 
   const priceNum = Number(item.price);
   if (state.maxPrice < 5500) {
@@ -1588,6 +1629,7 @@ function renderCards(forceRebuild = false) {
   activeCardEl = null;
 
   if (!state.filtered.length) {
+    disconnectScrollSeenObserver();
     grid.innerHTML = "";
     const emptyTitle = empty.querySelector(".empty-title");
     const emptyBtn = document.getElementById("empty-reset-btn");
@@ -1704,6 +1746,9 @@ function renderCards(forceRebuild = false) {
           card.querySelectorAll(".photo-arrow, .photo-dots").forEach((el) => el.classList.toggle("hidden", hideMulti));
         }
       }
+      if (!scrollSeenObserver && isSingleColumnFeed()) {
+        syncScrollSeenObserver();
+      }
       return;
     }
   }
@@ -1801,6 +1846,7 @@ function renderCards(forceRebuild = false) {
   if (state.activeId) {
     activeCardEl = grid.querySelector(`.card[data-id="${CSS.escape(state.activeId)}"]`);
   }
+  syncScrollSeenObserver();
 }
 
 function renderMarkers(refit = false) {
@@ -1970,9 +2016,14 @@ function renderMarkers(refit = false) {
     batch.forEach((m) => m.addTo(markersLayer));
   }
 
-  if (refit && coords.length > 0 && !state.filterByMap && isMapVisible()) {
-    map.fitBounds(coords, { padding: [36, 36], maxZoom: 15, animate: false });
-    captureValidMapBounds();
+  if (refit && coords.length > 0 && !state.filterByMap) {
+    if (isMapVisible()) {
+      pendingMapRefit = false;
+      map.fitBounds(coords, { padding: [36, 36], maxZoom: 15, animate: false });
+      captureValidMapBounds();
+    } else {
+      pendingMapRefit = true;
+    }
   }
   syncActivePin();
 }
@@ -2073,6 +2124,109 @@ function syncActivePin() {
   }
 }
 
+function isSingleColumnFeed() {
+  if (state.view === "map") return false;
+  const feedPane = document.querySelector(".feed-pane");
+  const grid = document.getElementById("cards-grid");
+  if (!feedPane || !grid) return false;
+  if (feedPane.offsetWidth <= 0 || feedPane.offsetHeight <= 0 || grid.offsetWidth <= 0) return false;
+  const cols = getComputedStyle(grid).gridTemplateColumns.trim();
+  if (!cols || cols === "none") return false;
+  const tracks = cols.replace(/\([^)]*\)/g, "x").split(/\s+/).filter(Boolean);
+  return tracks.length === 1;
+}
+
+function disconnectScrollSeenObserver() {
+  if (scrollSeenObserver) {
+    scrollSeenObserver.disconnect();
+    scrollSeenObserver = null;
+  }
+  scrollSeenVisibleIds.clear();
+}
+
+function suppressScrollSeenBriefly(ms = 400) {
+  scrollSeenSuppressed = true;
+  clearTimeout(scrollSeenSuppressTimer);
+  scrollSeenSuppressTimer = setTimeout(() => {
+    scrollSeenSuppressed = false;
+    const feedPane = document.querySelector(".feed-pane");
+    scrollSeenLastTop = feedPane ? feedPane.scrollTop : 0;
+    lastScrollDownAt = 0;
+  }, ms);
+}
+
+function handleScrollSeenEntries(entries) {
+  if (scrollSeenSuppressed || !isSingleColumnFeed()) return;
+  const feedPane = document.querySelector(".feed-pane");
+  if (!feedPane) return;
+  const curTop = feedPane.scrollTop;
+  if (curTop > scrollSeenLastTop) {
+    lastScrollDownAt = performance.now();
+  }
+  scrollSeenLastTop = curTop;
+
+  const feedRect = feedPane.getBoundingClientRect();
+  const now = performance.now();
+  const scrolledDownRecently = curTop > 0 && lastScrollDownAt > 0 && now - lastScrollDownAt <= 1500;
+
+  for (const entry of entries) {
+    const card = entry.target;
+    const id = card && card.dataset ? card.dataset.id : "";
+    if (!id) continue;
+    const rect = entry.boundingClientRect;
+    if (!rect || rect.height <= 0 || rect.width <= 0) continue;
+
+    if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+      scrollSeenVisibleIds.add(id);
+      continue;
+    }
+
+    const rootTop = entry.rootBounds ? entry.rootBounds.top : feedRect.top;
+    if (
+      scrolledDownRecently &&
+      scrollSeenVisibleIds.has(id) &&
+      rect.bottom <= rootTop + 12
+    ) {
+      scrollSeenVisibleIds.delete(id);
+      const item = state.listingById.get(id);
+      if (item && !isSeenOrInteracted(item)) {
+        state.sessionScrollSeenIds.add(id);
+        markViewed(id);
+      }
+    }
+  }
+}
+
+function syncScrollSeenObserver() {
+  disconnectScrollSeenObserver();
+  if (typeof IntersectionObserver === "undefined") return;
+  if (!isSingleColumnFeed()) return;
+  const feedPane = document.querySelector(".feed-pane");
+  const grid = document.getElementById("cards-grid");
+  if (!feedPane || !grid) return;
+
+  scrollSeenLastTop = feedPane.scrollTop;
+  scrollSeenObserver = new IntersectionObserver(handleScrollSeenEntries, {
+    root: feedPane,
+    threshold: [0, 0.05, 0.2],
+  });
+  grid.querySelectorAll(".card[data-id]").forEach((card) => {
+    scrollSeenObserver.observe(card);
+  });
+}
+
+function handleResponsiveViewportChange() {
+  positionFiltersPopover();
+  const feedPane = document.querySelector(".feed-pane");
+  scrollSeenLastTop = feedPane ? feedPane.scrollTop : 0;
+  lastScrollDownAt = 0;
+  if (isMobileViewport() && state.view === "split") {
+    setView("list");
+    return;
+  }
+  syncScrollSeenObserver();
+}
+
 function markViewed(id) {
   if (!id) return;
   const item = state.listingById.get(id);
@@ -2138,6 +2292,7 @@ function highlightListing(id, scrollCard = false) {
       if (scrollCard) {
         const img = card.querySelector("img[loading='lazy']");
         if (img) img.loading = "eager";
+        suppressScrollSeenBriefly(prefersReducedMotion() ? 60 : 500);
         card.scrollIntoView({
           behavior: prefersReducedMotion() ? "auto" : "smooth",
           block: "center",
@@ -2967,10 +3122,14 @@ function toggleHide(id, keepDrawerOpen = false) {
 }
 
 function setView(view) {
+  if (view === "split" && isMobileViewport()) {
+    view = "list";
+  }
   const prevView = state.view;
   if (prevView !== "map" && view === "map") {
     const feedPane = document.querySelector(".feed-pane");
     if (feedPane) savedFeedScrollTop = feedPane.scrollTop;
+    disconnectScrollSeenObserver();
   }
   if (view === "list") {
     captureValidMapBounds();
@@ -2986,30 +3145,25 @@ function setView(view) {
   });
   if (prevView === "map" && view !== "map") {
     const targetScrollTop = savedFeedScrollTop;
+    scrollSeenSuppressed = true;
+    lastScrollDownAt = 0;
+    disconnectScrollSeenObserver();
     requestAnimationFrame(() => {
       const feedPane = document.querySelector(".feed-pane");
       if (feedPane && state.view !== "map") {
         feedPane.scrollTop = targetScrollTop;
+        scrollSeenLastTop = feedPane.scrollTop;
       }
+      scrollSeenSuppressed = false;
+      syncScrollSeenObserver();
     });
+  } else if (view !== "map") {
+    lastScrollDownAt = 0;
+    syncScrollSeenObserver();
   }
   if (map && view !== "list") {
     setTimeout(() => {
-      if (isMapVisible()) {
-        const mapEl = document.getElementById("map");
-        const curSize = typeof map.getSize === "function" ? map.getSize() : null;
-        const needsInvalidate =
-          !mapEl ||
-          !curSize ||
-          curSize.x !== mapEl.clientWidth ||
-          curSize.y !== mapEl.clientHeight;
-        if (needsInvalidate) {
-          runWithSuppressedMapFilter(() => {
-            map.invalidateSize(false);
-          }, 500, "once");
-        }
-        captureValidMapBounds();
-      }
+      syncMapViewportSize();
     }, 100);
   }
 }
@@ -3132,7 +3286,6 @@ function bindEvents() {
         popover.style.maxHeight = "";
       }
     });
-    window.addEventListener("resize", positionFiltersPopover);
     document.getElementById("close-filters-btn")?.addEventListener("click", closeFiltersPopover);
     document.addEventListener("click", (e) => {
       if (!popover.classList.contains("hidden") && !popover.contains(e.target) && e.target !== filtersBtn) {
@@ -3533,6 +3686,27 @@ function bindEvents() {
     }
   });
 
+  window.addEventListener("resize", handleResponsiveViewportChange);
+  const feedPaneEl = document.querySelector(".feed-pane");
+  if (feedPaneEl) {
+    feedPaneEl.addEventListener(
+      "scroll",
+      () => {
+        const curTop = feedPaneEl.scrollTop;
+        if (scrollSeenSuppressed) {
+          scrollSeenLastTop = curTop;
+          return;
+        }
+        if (curTop > scrollSeenLastTop) {
+          lastScrollDownAt = performance.now();
+        } else if (curTop < scrollSeenLastTop) {
+          lastScrollDownAt = 0;
+        }
+        scrollSeenLastTop = curTop;
+      },
+      { passive: true }
+    );
+  }
   window.addEventListener("focus", () => pullSharedState(false));
   window.addEventListener("online", () => {
     const lbImg = document.getElementById("lightbox-img");
@@ -3566,6 +3740,7 @@ function bindEvents() {
 }
 
 async function boot() {
+  setView(isMobileViewport() ? "list" : "split");
   initMap();
   bindEvents();
 
