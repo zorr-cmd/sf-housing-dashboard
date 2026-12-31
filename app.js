@@ -2,6 +2,7 @@
 
 const STORAGE_SAVED = "sf_housing_starred_v1";
 const STORAGE_HIDDEN = "sf_housing_dismissed_v1";
+const STORAGE_COMMENTS = "sf_housing_comments_v1";
 const STORAGE_VIEWED = "sf_housing_viewed_v1";
 const STORAGE_VIEWED_URLS = "sf_housing_viewed_urls_v1";
 const STORAGE_VIEWED_PRICES = "sf_housing_viewed_prices_v1";
@@ -9,6 +10,7 @@ const STORAGE_PENDING_OPS = "sf_housing_pending_ops_v1";
 const STORAGE_SHARED_BUCKET = "sf_housing_shared_bucket";
 const STORAGE_SHARED_UPDATED_AT = "sf_housing_shared_updated_at_v1";
 const DEFAULT_SHARED_BUCKET = "sfh_shared_35326e6c765ce93bc828a66a";
+const MAX_COMMENT_LEN = 1000;
 
 function resolveSharedStateUrl() {
   let bucket = DEFAULT_SHARED_BUCKET;
@@ -57,6 +59,7 @@ const state = {
   evictedDelistedIds: new Set(),
   saved: new Set(loadJson(STORAGE_SAVED, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   hidden: new Set(loadJson(STORAGE_HIDDEN, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
+  comments: loadComments(),
   viewed: new Set(loadJson(STORAGE_VIEWED, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   viewedUrls: new Set(loadJson(STORAGE_VIEWED_URLS, []).filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim())),
   viewedPrices: loadViewedPrices(),
@@ -91,6 +94,9 @@ let suppressMapTimer = null;
 let lastHoverX = -1;
 let lastHoverY = -1;
 let searchTimer = null;
+let noteSaveTimer = null;
+let noteSaveTargetId = null;
+let noteStatusTimer = null;
 let sharedWriteQueue = Promise.resolve();
 let sharedPendingOpsCount = 0;
 let pullInFlight = false;
@@ -141,6 +147,95 @@ function isSaved(item) {
 
 function isHidden(item) {
   return hasItemInSet(state.hidden, item);
+}
+
+function normalizeCommentText(raw) {
+  return String(raw ?? "")
+    .replace(/\r\n?/g, "\n")
+    .trim()
+    .slice(0, MAX_COMMENT_LEN);
+}
+
+function normalizeCommentMap(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [rawKey, rawVal] of Object.entries(raw)) {
+    const key = typeof rawKey === "string" ? rawKey.trim() : "";
+    if (!key) continue;
+    let text = "";
+    let updatedAt = 0;
+    if (typeof rawVal === "string") {
+      text = normalizeCommentText(rawVal);
+    } else if (rawVal && typeof rawVal === "object" && !Array.isArray(rawVal)) {
+      text = normalizeCommentText(rawVal.text);
+      const num = Number(rawVal.updated_at);
+      if (Number.isFinite(num) && num > 0) updatedAt = Math.round(num);
+    }
+    if (!text) continue;
+    out[key] = { text, updated_at: updatedAt };
+  }
+  return out;
+}
+
+function loadComments() {
+  return normalizeCommentMap(loadJson(STORAGE_COMMENTS, {}));
+}
+
+function saveComments() {
+  safeLocalStorageSet(STORAGE_COMMENTS, JSON.stringify(state.comments));
+}
+
+function cloneComments(mapObj) {
+  const out = {};
+  if (!mapObj || typeof mapObj !== "object") return out;
+  for (const [k, v] of Object.entries(mapObj)) {
+    if (!v || typeof v.text !== "string" || !v.text) continue;
+    out[k] = { text: v.text, updated_at: Number(v.updated_at) || 0 };
+  }
+  return out;
+}
+
+function commentsEqual(a, b) {
+  const keysA = Object.keys(a || {});
+  const keysB = Object.keys(b || {});
+  if (keysA.length !== keysB.length) return false;
+  for (const k of keysA) {
+    const va = a[k];
+    const vb = b[k];
+    if (!va || !vb) return false;
+    if (va.text !== vb.text || (Number(va.updated_at) || 0) !== (Number(vb.updated_at) || 0)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function hasAnyComments(mapObj) {
+  return Boolean(mapObj && Object.keys(mapObj).length > 0);
+}
+
+function getCommentEntry(itemOrId) {
+  if (!itemOrId || !state.comments) return null;
+  const item = typeof itemOrId === "string" ? state.listingById.get(itemOrId) : itemOrId;
+  const keys = item ? getItemKeys(item) : typeof itemOrId === "string" ? [itemOrId] : [];
+  let best = null;
+  for (const k of keys) {
+    const entry = state.comments[k];
+    if (!entry || !entry.text) continue;
+    if (!best || (Number(entry.updated_at) || 0) > (Number(best.updated_at) || 0)) {
+      best = entry;
+    }
+  }
+  return best;
+}
+
+function getCommentText(itemOrId) {
+  const entry = getCommentEntry(itemOrId);
+  return entry ? entry.text : "";
+}
+
+function hasComment(itemOrId) {
+  return Boolean(getCommentText(itemOrId));
 }
 
 function isPriceDrop(item) {
@@ -391,7 +486,7 @@ function isViewed(item) {
 function isSeenOrInteracted(item) {
   if (isHidden(item)) return true;
   if (hasUnseenPriceDrop(item)) return false;
-  return isViewed(item) || isSaved(item);
+  return isViewed(item) || isSaved(item) || hasComment(item);
 }
 
 function effectiveNewDate(item) {
@@ -589,7 +684,7 @@ function persistPendingSyncOps() {
   safeLocalStorageSet(STORAGE_PENDING_OPS, JSON.stringify(pendingSyncOps));
 }
 
-function applyPendingOpsToSets(savedSet, hiddenSet, ops) {
+function applyPendingOpsToState(savedSet, hiddenSet, commentsMap, ops) {
   for (const op of ops) {
     if (!op || !op.id) continue;
     const keys = Array.isArray(op.keys) && op.keys.length ? op.keys : [op.id];
@@ -607,8 +702,21 @@ function applyPendingOpsToSets(savedSet, hiddenSet, ops) {
       } else {
         keys.forEach((k) => hiddenSet.delete(k));
       }
+    } else if (op.field === "comment" && commentsMap && typeof commentsMap === "object") {
+      keys.forEach((k) => delete commentsMap[k]);
+      const cleanText = normalizeCommentText(op.text);
+      if (cleanText) {
+        commentsMap[op.id] = {
+          text: cleanText,
+          updated_at: Number(op.ts) || Date.now(),
+        };
+      }
     }
   }
+}
+
+function applyPendingOpsToSets(savedSet, hiddenSet, ops) {
+  applyPendingOpsToState(savedSet, hiddenSet, null, ops);
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
@@ -633,24 +741,25 @@ async function fetchRemoteSharedState(maxRetries = 1) {
         throw err;
       }
       const txt = (await res.text()).trim();
-      if (!txt) return { _empty: true, _unparseable: false, saved: [], hidden: [], updated_at: 0 };
+      if (!txt) return { _empty: true, _unparseable: false, saved: [], hidden: [], comments: {}, updated_at: 0 };
       let data;
       try {
         data = JSON.parse(txt);
       } catch {
-        return { _empty: true, _unparseable: true, saved: [], hidden: [], updated_at: 0 };
+        return { _empty: true, _unparseable: true, saved: [], hidden: [], comments: {}, updated_at: 0 };
       }
       if (!data || typeof data !== "object" || Array.isArray(data)) {
-        return { _empty: true, _unparseable: true, saved: [], hidden: [], updated_at: 0 };
+        return { _empty: true, _unparseable: true, saved: [], hidden: [], comments: {}, updated_at: 0 };
       }
       if (Object.keys(data).length === 0) {
-        return { _empty: true, _unparseable: false, saved: [], hidden: [], updated_at: 0 };
+        return { _empty: true, _unparseable: false, saved: [], hidden: [], comments: {}, updated_at: 0 };
       }
       return {
         _empty: false,
         _unparseable: false,
         saved: Array.isArray(data.saved) ? data.saved.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
         hidden: Array.isArray(data.hidden) ? data.hidden.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()) : [],
+        comments: normalizeCommentMap(data.comments),
         updated_at: Number(data.updated_at) || 0,
       };
     } catch (err) {
@@ -667,11 +776,12 @@ async function fetchRemoteSharedState(maxRetries = 1) {
   throw lastErr || new Error("Failed to fetch shared state");
 }
 
-async function pushSharedSnapshot(savedSet, hiddenSet, maxRetries = 2) {
+async function pushSharedSnapshot(savedSet, hiddenSet, commentsMap = state.comments, maxRetries = 2) {
   const ts = Date.now();
   const payload = JSON.stringify({
     saved: Array.from(savedSet),
     hidden: Array.from(hiddenSet),
+    comments: normalizeCommentMap(commentsMap),
     updated_at: ts,
   });
   let lastErr = null;
@@ -718,14 +828,15 @@ function pullSharedState(isInitial = false) {
         }
         const remoteSaved = remote._empty ? new Set(state.saved) : new Set(remote.saved);
         const remoteHidden = remote._empty ? new Set(state.hidden) : new Set(remote.hidden);
+        const remoteComments = remote._empty ? cloneComments(state.comments) : normalizeCommentMap(remote.comments);
         const remoteUpdatedAt = Number(remote.updated_at) || 0;
 
         if (pendingSyncOps.length > 0) {
           const opsSnapshot = pendingSyncOps.slice();
           opsSnapshot.forEach((o) => inFlightSyncOps.add(o));
           try {
-            applyPendingOpsToSets(remoteSaved, remoteHidden, opsSnapshot);
-            await pushSharedSnapshot(remoteSaved, remoteHidden);
+            applyPendingOpsToState(remoteSaved, remoteHidden, remoteComments, opsSnapshot);
+            await pushSharedSnapshot(remoteSaved, remoteHidden, remoteComments);
             const flushed = new Set(opsSnapshot);
             pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
             persistPendingSyncOps();
@@ -734,16 +845,22 @@ function pullSharedState(isInitial = false) {
           }
           const mergedSaved = new Set(remoteSaved);
           const mergedHidden = new Set(remoteHidden);
+          const mergedComments = cloneComments(remoteComments);
           if (pendingSyncOps.length > 0) {
-            applyPendingOpsToSets(mergedSaved, mergedHidden, pendingSyncOps);
+            applyPendingOpsToState(mergedSaved, mergedHidden, mergedComments, pendingSyncOps);
           }
           if (sharedPendingOpsCount > 0) return;
           const prevSaved = new Set(state.saved);
-          const changed = !setsEqual(state.saved, mergedSaved) || !setsEqual(state.hidden, mergedHidden);
+          const changed =
+            !setsEqual(state.saved, mergedSaved) ||
+            !setsEqual(state.hidden, mergedHidden) ||
+            !commentsEqual(state.comments, mergedComments);
           state.saved = mergedSaved;
           state.hidden = mergedHidden;
+          state.comments = mergedComments;
           saveSet(STORAGE_SAVED, state.saved);
           saveSet(STORAGE_HIDDEN, state.hidden);
+          saveComments();
           const addedSaved = new Set();
           for (const k of mergedSaved) {
             if (!prevSaved.has(k)) addedSaved.add(k);
@@ -753,7 +870,10 @@ function pullSharedState(isInitial = false) {
           }
           if (changed && state.listings.length) {
             applyFilters(false);
-            if (state.drawerId) updateDrawerHeaderButtons();
+            if (state.drawerId) {
+              updateDrawerHeaderButtons();
+              syncDrawerNoteFromState();
+            }
           }
           return;
         }
@@ -763,10 +883,11 @@ function pullSharedState(isInitial = false) {
           isInitial &&
           remoteSaved.size === 0 &&
           remoteHidden.size === 0 &&
+          !hasAnyComments(remoteComments) &&
           remoteUpdatedAt === 0 &&
-          (state.saved.size > 0 || state.hidden.size > 0)
+          (state.saved.size > 0 || state.hidden.size > 0 || hasAnyComments(state.comments))
         ) {
-          await pushSharedSnapshot(state.saved, state.hidden);
+          await pushSharedSnapshot(state.saved, state.hidden, state.comments);
           return;
         }
 
@@ -775,7 +896,8 @@ function pullSharedState(isInitial = false) {
         if (
           remoteSaved.size === 0 &&
           remoteHidden.size === 0 &&
-          (state.saved.size > 0 || state.hidden.size > 0) &&
+          !hasAnyComments(remoteComments) &&
+          (state.saved.size > 0 || state.hidden.size > 0 || hasAnyComments(state.comments)) &&
           (remoteUpdatedAt === 0 || remoteUpdatedAt <= localUpdatedAt)
         ) {
           return;
@@ -786,12 +908,17 @@ function pullSharedState(isInitial = false) {
           persistLocalUpdatedAt(remoteUpdatedAt);
         }
         const prevSaved = new Set(state.saved);
-        const changed = !setsEqual(state.saved, remoteSaved) || !setsEqual(state.hidden, remoteHidden);
+        const changed =
+          !setsEqual(state.saved, remoteSaved) ||
+          !setsEqual(state.hidden, remoteHidden) ||
+          !commentsEqual(state.comments, remoteComments);
         if (changed) {
           state.saved = remoteSaved;
           state.hidden = remoteHidden;
+          state.comments = remoteComments;
           saveSet(STORAGE_SAVED, state.saved);
           saveSet(STORAGE_HIDDEN, state.hidden);
+          saveComments();
           const addedSaved = new Set();
           for (const k of remoteSaved) {
             if (!prevSaved.has(k)) addedSaved.add(k);
@@ -801,7 +928,10 @@ function pullSharedState(isInitial = false) {
           }
           if (state.listings.length) {
             applyFilters(false);
-            if (state.drawerId) updateDrawerHeaderButtons();
+            if (state.drawerId) {
+              updateDrawerHeaderButtons();
+              syncDrawerNoteFromState();
+            }
           }
         }
       } catch {
@@ -820,19 +950,31 @@ function canCoalesceOp(prev, next) {
   const prevKeys = Array.isArray(prev.keys) && prev.keys.length ? prev.keys : [prev.id];
   const nextKeys = new Set(Array.isArray(next.keys) && next.keys.length ? next.keys : [next.id]);
   if (!prevKeys.every((k) => nextKeys.has(k))) return false;
+  if (prev.field === "comment" || next.field === "comment") {
+    return prev.field === "comment" && next.field === "comment";
+  }
   if (next.add) return true;
   return prev.field === next.field && prev.add === next.add;
 }
 
-function mutateSharedState(field, id, shouldAdd, keys = null) {
+function mutateSharedState(field, id, value, keys = null) {
   const itemKeys = Array.isArray(keys) && keys.length ? keys : [id];
-  const op = {
-    field,
-    id,
-    keys: itemKeys,
-    add: Boolean(shouldAdd),
-    ts: Date.now(),
-  };
+  const op =
+    field === "comment"
+      ? {
+          field: "comment",
+          id,
+          keys: itemKeys,
+          text: normalizeCommentText(value),
+          ts: Date.now(),
+        }
+      : {
+          field,
+          id,
+          keys: itemKeys,
+          add: Boolean(value),
+          ts: Date.now(),
+        };
   while (pendingSyncOps.length > 0 && canCoalesceOp(pendingSyncOps[pendingSyncOps.length - 1], op)) {
     pendingSyncOps.pop();
   }
@@ -851,6 +993,9 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
       } catch {
         // Never overwrite remote state when GET fails; keep pendingSyncOps for next successful GET
         showToast("Offline - saved locally, will sync");
+        if (field === "comment" && state.drawerId === id) {
+          setDrawerNoteStatus("Saved locally (offline)");
+        }
         return;
       }
 
@@ -860,9 +1005,13 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
           (remote._unparseable ||
             localUpdatedAt > 0 ||
             state.saved.size > 0 ||
-            state.hidden.size > 0))
+            state.hidden.size > 0 ||
+            hasAnyComments(state.comments)))
       ) {
         showToast("Offline - saved locally, will sync");
+        if (field === "comment" && state.drawerId === id) {
+          setDrawerNoteStatus("Saved locally (offline)");
+        }
         return;
       }
 
@@ -872,32 +1021,55 @@ function mutateSharedState(field, id, shouldAdd, keys = null) {
 
       const nextSaved = remote._empty ? new Set(state.saved) : new Set(remote.saved);
       const nextHidden = remote._empty ? new Set(state.hidden) : new Set(remote.hidden);
-      applyPendingOpsToSets(nextSaved, nextHidden, opsSnapshot);
+      const nextComments = remote._empty ? cloneComments(state.comments) : normalizeCommentMap(remote.comments);
+      applyPendingOpsToState(nextSaved, nextHidden, nextComments, opsSnapshot);
 
       try {
-        await pushSharedSnapshot(nextSaved, nextHidden);
+        await pushSharedSnapshot(nextSaved, nextHidden, nextComments);
         const flushed = new Set(opsSnapshot);
         pendingSyncOps = pendingSyncOps.filter((x) => !flushed.has(x));
         persistPendingSyncOps();
         const mergedSaved = new Set(nextSaved);
         const mergedHidden = new Set(nextHidden);
+        const mergedComments = cloneComments(nextComments);
         if (pendingSyncOps.length > 0) {
-          applyPendingOpsToSets(mergedSaved, mergedHidden, pendingSyncOps);
+          applyPendingOpsToState(mergedSaved, mergedHidden, mergedComments, pendingSyncOps);
         }
-        const changed = !setsEqual(state.saved, mergedSaved) || !setsEqual(state.hidden, mergedHidden);
+        const savedOrHiddenChanged =
+          !setsEqual(state.saved, mergedSaved) || !setsEqual(state.hidden, mergedHidden);
+        const commentsChanged = !commentsEqual(state.comments, mergedComments);
         state.saved = mergedSaved;
         state.hidden = mergedHidden;
+        state.comments = mergedComments;
         saveSet(STORAGE_SAVED, state.saved);
         saveSet(STORAGE_HIDDEN, state.hidden);
-        if (changed) {
+        saveComments();
+        if (savedOrHiddenChanged || (commentsChanged && !(state.unseenOnly && !state.savedOnly && state.drawerId === id))) {
           applyFilters(false);
-          if (state.drawerId) updateDrawerHeaderButtons();
+          if (state.drawerId) {
+            updateDrawerHeaderButtons();
+            syncDrawerNoteFromState();
+          }
         } else {
+          if (commentsChanged && state.drawerId) {
+            const cardEl = document.querySelector(`.card[data-id="${CSS.escape(state.drawerId)}"]`);
+            const curItem = state.listingById.get(state.drawerId);
+            if (cardEl && curItem) patchCardElementInPlace(cardEl, curItem);
+          }
           updateHeaderCounts();
-          if (state.drawerId) updateDrawerHeaderButtons();
+          if (state.drawerId) {
+            updateDrawerHeaderButtons();
+            syncDrawerNoteFromState();
+          }
+        }
+        if (field === "comment" && state.drawerId === id && !noteSaveTimer) {
+          setDrawerNoteStatus(op.text ? "Saved" : "Cleared", true);
         }
       } catch {
         showToast("Sync error - saved locally, will retry");
+        if (field === "comment" && state.drawerId === id) {
+          setDrawerNoteStatus("Saved locally (retrying)");
+        }
       } finally {
         opsSnapshot.forEach((o) => inFlightSyncOps.delete(o));
       }
@@ -1487,6 +1659,7 @@ function itemMatchesFilters(item, { q = state.search.trim().toLowerCase(), bound
       item.parking,
       item.wfh_fit,
       item.why_ranked_here,
+      getCommentText(item),
       ...getListingSources(item),
     ]
       .filter(Boolean)
@@ -1793,7 +1966,7 @@ function shouldAutoExpandGroup(group) {
     if (!bKey.includes(q) && !repHood.includes(q)) return true;
   }
   for (let i = 1; i < group.items.length; i += 1) {
-    if (isSaved(group.items[i])) return true;
+    if (isSaved(group.items[i]) || hasComment(group.items[i])) return true;
   }
   return false;
 }
@@ -1874,6 +2047,10 @@ function renderPrimaryCardHtml(item, cardIdx) {
       : "";
 
   const note = conciseCardNote(item);
+  const userComment = getCommentText(item);
+  const userCommentHtml = userComment
+    ? `<div class="card-user-note" title="${esc(userComment)}">${esc(userComment)}</div>`
+    : "";
   const linksHtml = primaryLink || extraLinks.length
     ? `<div class="card-links">
          ${primaryLink ? `<a class="card-ext-link" href="${esc(safeHref(primaryLink.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.label)} &#8599;</a>` : ""}
@@ -1906,6 +2083,7 @@ function renderPrimaryCardHtml(item, cardIdx) {
             <span class="card-note">${esc(note)}</span>
             ${linksHtml}
           </div>
+          ${userCommentHtml}
         </div>
       </article>
     `;
@@ -1928,6 +2106,10 @@ function renderSiblingCardHtml(item) {
     .filter(Boolean)
     .join(" · ");
   const note = conciseCardNote(item);
+  const userComment = getCommentText(item);
+  const userCommentHtml = userComment
+    ? `<div class="card-user-note" title="${esc(userComment)}">${esc(userComment)}</div>`
+    : "";
   return `
       <article class="card card-sibling ${state.activeId === id ? "is-selected" : ""} ${itemHidden ? "is-hidden-item" : ""} ${isViewed(item) ? "is-viewed" : ""}" data-id="${esc(id)}" tabindex="0">
         <div class="sibling-row-top">
@@ -1948,6 +2130,7 @@ function renderSiblingCardHtml(item) {
                </div>`
             : ""
         }
+        ${userCommentHtml}
       </article>
     `;
 }
@@ -2001,6 +2184,23 @@ function patchCardElementInPlace(card, item) {
     const hideLabel = itemHidden ? "Restore" : "Hide";
     hideBtn.setAttribute("aria-label", hideLabel);
     hideBtn.title = hideLabel;
+  }
+
+  const userComment = getCommentText(item);
+  const noteHost = card.classList.contains("card-sibling") ? card : card.querySelector(".card-info");
+  if (noteHost) {
+    let noteEl = noteHost.querySelector(":scope > .card-user-note");
+    if (userComment) {
+      if (!noteEl) {
+        noteEl = document.createElement("div");
+        noteEl.className = "card-user-note";
+        noteHost.appendChild(noteEl);
+      }
+      if (noteEl.textContent !== userComment) noteEl.textContent = userComment;
+      if (noteEl.title !== userComment) noteEl.title = userComment;
+    } else if (noteEl) {
+      noteEl.remove();
+    }
   }
 
   if (card.classList.contains("card-sibling")) return;
@@ -3116,6 +3316,9 @@ function stepDrawerListing(delta) {
 function openDrawer(id) {
   const item = state.listingById.get(id);
   if (!item) return;
+  if (state.drawerId && state.drawerId !== id) {
+    flushDrawerNote();
+  }
   closeFiltersPopover();
   const drawerEl = document.getElementById("detail-drawer");
   const wasClosed = !state.drawerId || (drawerEl && drawerEl.classList.contains("hidden"));
@@ -3250,6 +3453,7 @@ function renderDrawer() {
       : "";
 
   const scoreNum = Number(item.score);
+  const existingNote = getCommentText(item);
   const drawerBody = document.getElementById("drawer-body");
   if (!drawerBody) return;
   drawerBody.innerHTML = `
@@ -3264,11 +3468,107 @@ function renderDrawer() {
     <h2 class="drawer-address">${esc(shortAddress(item.address) || item.title)}</h2>
     <p class="drawer-sub">${specs}</p>
     <div class="drawer-cta-row">${linksHtml}</div>
+    <div class="drawer-section drawer-note-section">
+      <div class="drawer-note-head">
+        <label class="drawer-note-label" for="drawer-note-input">Note for Jetski</label>
+        <span id="drawer-note-status" class="drawer-note-status" aria-live="polite"></span>
+      </div>
+      <textarea id="drawer-note-input" class="drawer-note-input" rows="2" maxlength="${MAX_COMMENT_LEN}" placeholder="Leave a note for Jetski (e.g. book tour, too small, ask about parking)...">${esc(existingNote)}</textarea>
+      <div class="drawer-note-actions">
+        <span class="drawer-note-hint">Auto-saves and syncs across devices</span>
+        <div class="drawer-note-btns">
+          <button type="button" id="drawer-note-clear" class="text-btn drawer-note-clear${existingNote ? "" : " hidden"}">Clear</button>
+          <button type="button" id="drawer-note-save" class="drawer-note-save hidden">Save note</button>
+        </div>
+      </div>
+    </div>
     ${item.why_ranked_here ? `<div class="drawer-section"><h2>Summary</h2><p>${esc(item.why_ranked_here)}</p></div>` : ""}
     ${watchoutsText ? `<div class="drawer-section"><h2>Watchout</h2><p>${esc(watchoutsText)}</p></div>` : ""}
     ${factsHtml}
     <p class="drawer-kbd-hint">Keys: ← → photos · J/K next/prev · S save · H hide</p>
   `;
+}
+
+function setDrawerNoteStatus(text, autoFade = false) {
+  const el = document.getElementById("drawer-note-status");
+  if (!el) return;
+  clearTimeout(noteStatusTimer);
+  el.textContent = text || "";
+  if (autoFade && text) {
+    noteStatusTimer = setTimeout(() => {
+      const cur = document.getElementById("drawer-note-status");
+      if (cur && cur.textContent === text) cur.textContent = "";
+    }, 2400);
+  }
+}
+
+function updateDrawerNoteControls() {
+  if (!state.drawerId) return;
+  const input = document.getElementById("drawer-note-input");
+  const clearBtn = document.getElementById("drawer-note-clear");
+  const saveBtn = document.getElementById("drawer-note-save");
+  if (!input) return;
+  const current = normalizeCommentText(input.value);
+  const saved = getCommentText(state.drawerId);
+  const isDirty = current !== saved;
+  if (saveBtn) saveBtn.classList.toggle("hidden", !isDirty);
+  if (clearBtn) clearBtn.classList.toggle("hidden", !current && !saved);
+}
+
+function syncDrawerNoteFromState() {
+  if (!state.drawerId) return;
+  const input = document.getElementById("drawer-note-input");
+  if (!input) return;
+  if (document.activeElement === input || noteSaveTimer) return;
+  const saved = getCommentText(state.drawerId);
+  if (input.value !== saved) {
+    input.value = saved;
+  }
+  updateDrawerNoteControls();
+}
+
+function saveListingComment(id, rawText, { silentStatus = false } = {}) {
+  if (!id) return false;
+  const item = state.listingById.get(id);
+  const keys = item ? getItemKeys(item) : [id];
+  const clean = normalizeCommentText(rawText);
+  const prev = getCommentText(item || id);
+  if (clean === prev) {
+    if (state.drawerId === id) updateDrawerNoteControls();
+    return false;
+  }
+  keys.forEach((k) => delete state.comments[k]);
+  if (clean) {
+    state.comments[id] = { text: clean, updated_at: Date.now() };
+  }
+  saveComments();
+  markViewed(id);
+  if (state.unseenOnly && !state.savedOnly && state.drawerId === id) {
+    const cardEl = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    if (cardEl && item) patchCardElementInPlace(cardEl, item);
+    updateHeaderCounts();
+  } else {
+    applyFilters(false);
+  }
+  if (state.drawerId === id) {
+    updateDrawerNoteControls();
+    if (!silentStatus) {
+      setDrawerNoteStatus(clean ? "Saving..." : "Clearing...");
+    }
+  }
+  mutateSharedState("comment", id, clean, keys);
+  return true;
+}
+
+function flushDrawerNote() {
+  const targetId = noteSaveTargetId || state.drawerId;
+  clearTimeout(noteSaveTimer);
+  noteSaveTimer = null;
+  noteSaveTargetId = null;
+  if (!targetId) return false;
+  const input = document.getElementById("drawer-note-input");
+  if (!input || state.drawerId !== targetId) return false;
+  return saveListingComment(targetId, input.value);
 }
 
 function updateDrawerHeaderButtons() {
@@ -3385,6 +3685,7 @@ function closeLightbox(restoreFocus = true) {
 }
 
 function closeDrawer() {
+  flushDrawerNote();
   closeLightbox(false);
   state.drawerId = null;
   state.drawerLastIdx = -1;
@@ -3931,11 +4232,57 @@ function bindEvents() {
       stepDrawerPhoto(1);
     } else if (target.closest("#drawer-main-img") || target.closest("#d-expand")) {
       openLightbox();
+    } else if (target.closest("#drawer-note-save")) {
+      flushDrawerNote();
+    } else if (target.closest("#drawer-note-clear")) {
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = null;
+      noteSaveTargetId = null;
+      const input = document.getElementById("drawer-note-input");
+      if (input) input.value = "";
+      if (state.drawerId) {
+        const changed = saveListingComment(state.drawerId, "");
+        if (!changed) {
+          updateDrawerNoteControls();
+          setDrawerNoteStatus("");
+        }
+      }
     } else {
       const thumb = target.closest("[data-thumb]");
       if (thumb && drawerBody.contains(thumb)) {
         updateDrawerPhoto(Number(thumb.dataset.thumb));
       }
+    }
+  });
+
+  drawerBody?.addEventListener("input", (e) => {
+    const input = e.target && e.target.id === "drawer-note-input" ? e.target : null;
+    if (!input || !state.drawerId) return;
+    updateDrawerNoteControls();
+    const targetId = state.drawerId;
+    noteSaveTargetId = targetId;
+    clearTimeout(noteSaveTimer);
+    noteSaveTimer = setTimeout(() => {
+      noteSaveTimer = null;
+      noteSaveTargetId = null;
+      if (state.drawerId !== targetId) return;
+      const curInput = document.getElementById("drawer-note-input");
+      if (curInput) saveListingComment(targetId, curInput.value);
+    }, 650);
+  });
+
+  drawerBody?.addEventListener("focusout", (e) => {
+    if (e.target && e.target.id === "drawer-note-input") {
+      const nextId = e.relatedTarget && e.relatedTarget.id;
+      if (nextId === "drawer-note-clear" || nextId === "drawer-note-save") return;
+      flushDrawerNote();
+    }
+  });
+
+  drawerBody?.addEventListener("keydown", (e) => {
+    if (e.target && e.target.id === "drawer-note-input" && (e.metaKey || e.ctrlKey) && e.key === "Enter") {
+      e.preventDefault();
+      flushDrawerNote();
     }
   });
 
@@ -4127,6 +4474,7 @@ function bindEvents() {
         renderCards(true);
         if (scroller && prevTop > 0) scroller.scrollTop = prevTop;
         if (state.drawerId) {
+          flushDrawerNote();
           renderDrawer();
           if (state.lightboxOpen) {
             if (lbImg && lbImg.complete && lbImg.naturalWidth === 0) {
@@ -4140,7 +4488,14 @@ function bindEvents() {
     pullSharedState(false);
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) pullSharedState(false);
+    if (document.hidden) {
+      flushDrawerNote();
+    } else {
+      pullSharedState(false);
+    }
+  });
+  window.addEventListener("pagehide", () => {
+    flushDrawerNote();
   });
   setInterval(() => {
     if (!document.hidden) pullSharedState(false);

@@ -121,7 +121,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
             cls.server.server_close()
 
     def setUp(self):
-        self.textdb_state = {"saved": [], "hidden": [], "updated_at": 0}
+        self.textdb_state = {"saved": [], "hidden": [], "comments": {}, "updated_at": 0}
         self.textdb_gets = []
         self.textdb_posts = []
         self.textdb_status = 200
@@ -186,6 +186,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
                         self.textdb_state = {
                             "saved": list(parsed.get("saved", [])),
                             "hidden": list(parsed.get("hidden", [])),
+                            "comments": dict(parsed.get("comments", {})) if isinstance(parsed.get("comments"), dict) else {},
                             "updated_at": parsed.get("updated_at", 0),
                         }
                         route.fulfill(
@@ -6039,6 +6040,253 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(viewed_ls, [], f"Desktop multi-col scroll must not mark cards viewed: {viewed_ls}")
         self.assertEqual(page.evaluate("() => state.sessionScrollSeenIds.size"), 0)
         self.assertEqual(page.locator("#unseen-only-count").text_content().strip(), "(10)")
+        self.assert_clean_runtime()
+
+    def test_20_01_drawer_comment_autosave_syncs_and_renders_only_when_present(self):
+        page = self.new_page()
+        # Zero clutter on uncommented cards
+        self.assertEqual(page.locator(".card-user-note").count(), 0)
+
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        note_input = page.locator("#drawer-note-input")
+        self.assertEqual(note_input.count(), 1)
+        self.assertEqual(note_input.input_value(), "")
+        self.assertTrue(page.locator("#drawer-note-clear").evaluate("el => el.classList.contains('hidden')"))
+        self.assertTrue(page.locator("#drawer-note-save").evaluate("el => el.classList.contains('hidden')"))
+
+        # Type a comment -> Save/Clear appear, debounced autosave posts to textdb.dev and updates card in place
+        note_input.fill("Love the deck - book tour for Thu")
+        self.assertFalse(page.locator("#drawer-note-save").evaluate("el => el.classList.contains('hidden')"))
+        self.assertFalse(page.locator("#drawer-note-clear").evaluate("el => el.classList.contains('hidden')"))
+
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertEqual(
+            self.textdb_posts[-1]["comments"]["fix-t1-new-1bd"]["text"],
+            "Love the deck - book tour for Thu",
+        )
+        self.assertEqual(page.locator(".card-user-note").count(), 1)
+        self.assertEqual(
+            page.locator(".card[data-id='fix-t1-new-1bd'] .card-user-note").text_content().strip(),
+            "Love the deck - book tour for Thu",
+        )
+
+        # Reload -> hydrates from textdb.dev onto both card and drawer
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.wait_until(lambda: page.locator(".card[data-id='fix-t1-new-1bd'] .card-user-note").count() == 1, timeout=3.0)
+        self.assertEqual(
+            page.locator(".card[data-id='fix-t1-new-1bd'] .card-user-note").text_content().strip(),
+            "Love the deck - book tour for Thu",
+        )
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        self.assertEqual(page.locator("#drawer-note-input").input_value(), "Love the deck - book tour for Thu")
+
+        # Clear note -> removes from card & textdb.dev
+        posts_before = len(self.textdb_posts)
+        page.locator("#drawer-note-clear").click()
+        self.wait_until(lambda: len(self.textdb_posts) > posts_before, timeout=3.0)
+        self.assertEqual(self.textdb_posts[-1]["comments"], {})
+        self.assertEqual(page.locator(".card-user-note").count(), 0)
+        self.assertEqual(page.locator("#drawer-note-input").input_value(), "")
+        self.assert_clean_runtime()
+
+    def test_20_02_comment_keyboard_isolation_and_flush_on_escape_and_step(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        note_input = page.locator("#drawer-note-input")
+        note_input.click()
+        # Typing j/k/s/h inside textarea must NOT navigate, save, or hide
+        page.keyboard.type("jksh check sunny kitchen")
+        self.assertEqual(page.evaluate("() => state.drawerId"), "fix-t1-new-1bd")
+        self.assertFalse(page.evaluate("() => state.saved.has('fix-t1-new-1bd')"))
+        self.assertFalse(page.evaluate("() => state.hidden.has('fix-t1-new-1bd')"))
+
+        # Press Escape immediately before debounce -> flushes comment and closes drawer
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#detail-drawer").evaluate("el => el.classList.contains('hidden')"))
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertEqual(
+            self.textdb_posts[-1]["comments"]["fix-t1-new-1bd"]["text"],
+            "jksh check sunny kitchen",
+        )
+
+        # Re-open, edit note, and immediately step to next listing -> flushes before switching
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        posts_before = len(self.textdb_posts)
+        page.locator("#drawer-note-input").fill("Updated before stepping")
+        page.locator("#drawer-next").click()
+        self.wait_until(lambda: len(self.textdb_posts) > posts_before, timeout=3.0)
+        self.assertEqual(
+            self.textdb_posts[-1]["comments"]["fix-t1-new-1bd"]["text"],
+            "Updated before stepping",
+        )
+        self.assertNotEqual(page.evaluate("() => state.drawerId"), "fix-t1-new-1bd")
+        self.assertEqual(page.locator("#drawer-note-input").input_value(), "")
+        self.assert_clean_runtime()
+
+    def test_20_03_comment_xss_escaped_and_searchable(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        payload = '<img src=x onerror="window.__xss_hit=99"><script>window.__xss_hit=100</script> roofdeck99'
+        note_input = page.locator("#drawer-note-input")
+        note_input.fill(payload)
+        note_input.press("Control+Enter")
+
+        self.wait_until(lambda: len(self.textdb_posts) >= 1, timeout=3.0)
+        self.assertIsNone(page.evaluate("() => window.__xss_hit"))
+        card_note = page.locator(".card[data-id='fix-t1-new-1bd'] .card-user-note")
+        self.assertEqual(card_note.text_content().strip(), payload)
+        self.assertEqual(card_note.locator("img, script, svg").count(), 0)
+        self.assertEqual(page.locator("#drawer-body .drawer-section svg").count(), 0)
+
+        # Search by comment text finds only the commented listing
+        page.locator("#drawer-close").click()
+        page.locator("#search-input").fill("roofdeck99")
+        self.wait_until(lambda: self.card_ids(page) == ["fix-t1-new-1bd"], timeout=3.0)
+        self.assert_clean_runtime()
+
+    def test_20_04_commented_sibling_auto_expands_group(self):
+        payload = {
+            "updated_date": "2026-12-31",
+            "listings": [
+                {
+                    "id": "addr:1200 valencia st #101",
+                    "dedup_key": "addr:1200 valencia st #101",
+                    "building_key": "1200 valencia st",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2026-12-31",
+                    "score": 88,
+                    "title": "1200 Valencia St #101",
+                    "address": "1200 Valencia St #101, San Francisco, CA 94110",
+                    "neighborhood": "Mission",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4100,
+                    "beds": 1,
+                    "baths": 1,
+                    "sqft": 720,
+                    "lat": 37.7535,
+                    "lng": -122.4211,
+                    "images": [],
+                    "urls": [{"source": "RentCafe", "url": "https://example.test/1200-101"}],
+                },
+                {
+                    "id": "addr:1200 valencia st #204",
+                    "dedup_key": "addr:1200 valencia st #204",
+                    "building_key": "1200 valencia st",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2026-12-31",
+                    "score": 84,
+                    "title": "1200 Valencia St #204",
+                    "address": "1200 Valencia St #204, San Francisco, CA 94110",
+                    "neighborhood": "Mission",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4250,
+                    "beds": 1,
+                    "baths": 1,
+                    "sqft": 740,
+                    "lat": 37.7535,
+                    "lng": -122.4211,
+                    "images": [],
+                    "urls": [{"source": "RentCafe", "url": "https://example.test/1200-204"}],
+                },
+            ],
+        }
+        page = self.new_page(
+            listings_payload=payload,
+            initial_textdb={
+                "saved": [],
+                "hidden": [],
+                "comments": {
+                    "addr:1200 valencia st #204": {
+                        "text": "Ask about top floor light",
+                        "updated_at": 1798743500000,
+                    }
+                },
+                "updated_at": 1798743500000,
+            },
+        )
+        self.wait_until(
+            lambda: page.locator(".card-sibling[data-id='addr:1200 valencia st #204'] .card-user-note").count() == 1,
+            timeout=3.0,
+        )
+        self.assertEqual(
+            page.locator(".card-sibling[data-id='addr:1200 valencia st #204'] .card-user-note").text_content().strip(),
+            "Ask about top floor light",
+        )
+        self.assert_clean_runtime()
+
+    def test_20_05_comment_offline_queue_and_poll_preserves_active_typing(self):
+        page = self.new_page(
+            initial_textdb={
+                "saved": ["fix-t2-drop-2bd"],
+                "hidden": [],
+                "comments": {
+                    "fix-t2-drop-2bd": {"text": "Existing remote note", "updated_at": 1700000000000}
+                },
+                "updated_at": 1700000000000,
+            }
+        )
+        self.wait_until(
+            lambda: page.locator(".card[data-id='fix-t2-drop-2bd'] .card-user-note").count() == 1,
+            timeout=3.0,
+        )
+
+        # Go offline, add a comment on another listing
+        self.textdb_status = 500
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        page.locator("#drawer-note-input").fill("Offline note")
+        page.locator("#drawer-note-save").click()
+        self.wait_until(
+            lambda: page.locator(".card[data-id='fix-t1-new-1bd'] .card-user-note").count() == 1,
+            timeout=3.0,
+        )
+        self.wait_until(
+            lambda: page.evaluate("() => sharedPendingOpsCount === 0 && pendingSyncOps.length === 1"),
+            timeout=3.0,
+        )
+
+        # Reconnect -> merges cleanly without clobbering existing saved or remote comment
+        self.textdb_status = 200
+        posts_before = len(self.textdb_posts)
+        page.evaluate("() => pullSharedState(false)")
+        self.wait_until(lambda: len(self.textdb_posts) > posts_before, timeout=3.0)
+        self.assertEqual(self.textdb_state["saved"], ["fix-t2-drop-2bd"])
+        self.assertEqual(self.textdb_state["comments"]["fix-t2-drop-2bd"]["text"], "Existing remote note")
+        self.assertEqual(self.textdb_state["comments"]["fix-t1-new-1bd"]["text"], "Offline note")
+
+        # While actively typing in #drawer-note-input, background pullSharedState must NOT clobber draft
+        note_input = page.locator("#drawer-note-input")
+        note_input.click()
+        note_input.fill("Mid-sentence typing...")
+        self.textdb_state = {
+            "saved": ["fix-t2-drop-2bd"],
+            "hidden": [],
+            "comments": {
+                "fix-t2-drop-2bd": {"text": "Existing remote note", "updated_at": 1700000000000},
+                "fix-t1-new-1bd": {"text": "Other device edit", "updated_at": 1799999999999},
+            },
+            "updated_at": 1799999999999,
+        }
+        page.evaluate("() => pullSharedState(false)")
+        page.wait_for_timeout(120)
+        self.assertEqual(note_input.input_value(), "Mid-sentence typing...")
+        self.assertEqual(self.page_errors, [])
+        self.assertEqual(self.failed_local_requests, [])
+        self.assertTrue(all("status of 500" in e for e in self.console_errors), self.console_errors)
+
+    def test_20_06_comment_then_hide_preserves_both_ops(self):
+        page = self.new_page()
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        page.locator("#drawer-note-input").fill("Passed - noisy street")
+        # Immediately click Hide before debounce fires -> comment must flush AND hide must NOT coalesce away comment
+        page.locator("#drawer-hide").click()
+        self.wait_until(
+            lambda: "fix-t1-new-1bd" in self.textdb_state.get("hidden", [])
+            and self.textdb_state.get("comments", {}).get("fix-t1-new-1bd", {}).get("text") == "Passed - noisy street",
+            timeout=3.0,
+        )
         self.assert_clean_runtime()
 
 
