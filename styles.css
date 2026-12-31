@@ -651,6 +651,155 @@ button, input, select {
   color: var(--ink);
 }
 
+/* Minimal inline building-sibling collapse */
+.card-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sibling-toggle {
+  margin-top: 8px;
+  padding: 7px 2px 2px;
+  border: none;
+  border-top: 1px solid var(--border);
+  background: none;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 140ms var(--ease);
+}
+
+.sibling-toggle:hover {
+  color: var(--ink);
+}
+
+.sibling-toggle-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sibling-toggle-chevron {
+  flex: 0 0 auto;
+  color: var(--ink-muted);
+}
+
+.sibling-cards {
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card.card-sibling {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 4px;
+  gap: 2px;
+  transition: background-color 140ms var(--ease), opacity 160ms var(--ease);
+}
+
+.card.card-sibling:last-child {
+  border-bottom: none;
+}
+
+.card.card-sibling:hover {
+  background: var(--surface-subtle);
+}
+
+.card.card-sibling.is-selected {
+  background: var(--surface-subtle);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.sibling-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sibling-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sibling-price {
+  flex: 0 0 auto;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sibling-specs {
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sibling-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.sibling-tool-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+.sibling-tool-btn:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.sibling-tool-btn.is-saved {
+  color: var(--pin-saved);
+}
+
+.sibling-row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  min-width: 0;
+}
+
 /* Map Pane */
 .map-pane {
   position: relative;

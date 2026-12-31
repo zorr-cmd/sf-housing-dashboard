@@ -62,6 +62,11 @@ const state = {
   viewedPrices: loadViewedPrices(),
   sessionScrollSeenIds: new Set(),
   uniqueUrlKeysById: new Map(),
+  groups: [],
+  groupsByKey: new Map(),
+  groupKeyByItemId: new Map(),
+  expandedGroups: new Set(),
+  collapsedGroups: new Set(),
   photoIdx: new Map(),
   failedPhotos: new Map(),
   activeId: null,
@@ -1284,14 +1289,45 @@ function initMap() {
 }
 
 function checkFeature(item, flag) {
-  if (flag === "in_unit_laundry") return /in[\s\-]?unit/i.test(item.laundry || "");
+  if (flag === "in_unit_laundry") {
+    const s = String(item.laundry || "").trim();
+    if (!s || !/in[\s\-]?unit/i.test(s)) return false;
+    if (/\b(?:no|not|none|without|verify|check|unknown|unclear|unconfirmed)\b/i.test(s)) {
+      return false;
+    }
+    if (/\bconfirm\b[^.;|]{0,25}\bin[\s\-]?unit\b/i.test(s)) {
+      return false;
+    }
+    if (/^(?:shared|on[\s\-]?site|building|common|coin)\b/i.test(s)) {
+      const hasAffirmative =
+        /(?:\+|and|with|plus)\s+in[\s\-]?unit\b/i.test(s) &&
+        !/\b(?:if|vs\.?|or|confirm|possible|maybe|some\s+units)\b/i.test(s);
+      if (!hasAffirmative) return false;
+    }
+    return true;
+  }
   if (flag === "rent_control") {
     const s = String(item.rent_control || "").trim();
     if (!s) return false;
-    if (/(?:exempt|costa[\s\-]?hawkins|\bno\b|\bnot\b|\bnone\b|post[\s\-]?1979|unlikely|\bverify\b|\blikely\b|\bcheck\b|\bunknown\b|\bunclear\b)/i.test(s)) {
+    if (/(?:exempt|costa[\s\-]?hawkins|\badus?\b|post[\s\-]?1979|new\s+construction|condo\s+exempt|single[\s\-]?family\s+exempt|\bno\b|\bnot\b|\bnone\b|unlikely|\bverify\b|\bcheck\b|\bunknown\b|\bunclear\b)/i.test(s)) {
       return false;
     }
-    return /^(?:yes|rent[\s\-]?controlled)\b/i.test(s);
+    if (!/^(?:yes|rent[\s\-]?controlled)\b/i.test(s)) {
+      if (/\blikely\b/i.test(s)) return false;
+      return false;
+    }
+    const watchText = Array.isArray(item.watchouts)
+      ? item.watchouts.map((w) => String(w ?? "")).join(" ")
+      : String(item.watchouts || "");
+    if (
+      watchText &&
+      (/\b(?:adus?|costa[\s\-]?hawkins|post[\s\-]?1979|new\s+construction)\b/i.test(watchText) ||
+        /(?:rent[\s\-]?control(?:led)?|rent\s+ordinance|condo|single[\s\-]?family)[^.;|]{0,50}\bexempt\b|\bexempt\b[^.;|]{0,50}(?:from\s+(?:sf\s+)?rent|rent[\s\-]?control|rent\s+ordinance)/i.test(watchText) ||
+        /\bnot\s+(?:subject\s+to\s+(?:sf\s+)?rent|rent[\s\-]?controlled)\b/i.test(watchText))
+    ) {
+      return false;
+    }
+    return true;
   }
   if (flag === "parking") {
     const s = String(item.parking || "").trim();
@@ -1332,12 +1368,13 @@ function matchesBeds(item, target) {
 
 function conciseCardNote(item) {
   const parts = [];
-  const dropAmt = Number(item.price_drop_amount);
-  if (item.status === "PRICE_DROP" && Number.isFinite(dropAmt) && dropAmt > 0) {
-    parts.push(`Price drop -$${dropAmt.toLocaleString()}`);
+  if (isPriceDrop(item)) {
+    const dropAmt = Number(item.price_drop_amount);
+    parts.push(Number.isFinite(dropAmt) && dropAmt > 0 ? `Price drop -$${dropAmt.toLocaleString()}` : "Price drop");
   }
-  if (item.move_in_date) {
-    parts.push(`Avail ${item.move_in_date}`);
+  const moveIn = String(item.move_in_date ?? "").trim();
+  if (moveIn) {
+    parts.push(/^avail/i.test(moveIn) ? moveIn : `Avail ${moveIn}`);
   }
   const blob = `${item.wfh_fit || ""} ${item.why_ranked_here || ""} ${item.light_and_character || ""}`;
   if (checkFeature(item, "in_unit_laundry")) parts.push("In-unit W/D");
@@ -1435,7 +1472,7 @@ function itemMatchesFilters(item, { q = state.search.trim().toLowerCase(), bound
     return false;
   }
 
-  if (state.flags.has("price_drop") && item.status !== "PRICE_DROP") return false;
+  if (state.flags.has("price_drop") && !isPriceDrop(item)) return false;
   if (state.flags.has("in_unit_laundry") && !checkFeature(item, "in_unit_laundry")) return false;
   if (state.flags.has("rent_control") && !checkFeature(item, "rent_control")) return false;
   if (state.flags.has("parking") && !checkFeature(item, "parking")) return false;
@@ -1622,6 +1659,454 @@ function updateHeaderCounts() {
   }
 }
 
+function stripUnitFromStreet(raw) {
+  let s = String(raw || "").trim();
+  if (!s) return "";
+  s = s.replace(/\s*,\s*.*$/, "").trim();
+  s = s.replace(/\s*(?:#\s*[a-z0-9][a-z0-9\-/.]*|\b(?:unit|apt|apartment|suite|ste)\s*\.?\s*#?\s*[a-z0-9][a-z0-9\-/.]*)\s*$/i, "");
+  return s.replace(/[,.\s]+$/, "").trim();
+}
+
+function canonicalBuildingKeyFromItem(item) {
+  if (!item) return "";
+  if (typeof item.building_key === "string" && item.building_key.trim()) {
+    const cleanedKey = item.building_key
+      .trim()
+      .replace(/^addr:\s*/i, "")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+    if (cleanedKey) return cleanedKey;
+  }
+  const dk = String(item.dedup_key || item.id || "").trim();
+  let candidate = "";
+  if (dk.toLowerCase().startsWith("addr:")) {
+    candidate = dk.slice(5).trim();
+  } else if (item.address) {
+    candidate = shortAddress(item.address);
+  }
+  if (candidate) {
+    const stripped = stripUnitFromStreet(candidate).toLowerCase().replace(/\s+/g, " ");
+    const hasStreetNumAndName =
+      /^\d+[a-z]?(?:-\d+[a-z]?)?\s+[a-z0-9]/i.test(stripped) &&
+      !/^\d+(?:st|nd|rd|th)\b/i.test(stripped) &&
+      !/\s(?:&|near|at)\s/i.test(stripped);
+    if (hasStreetNumAndName) {
+      return stripped;
+    }
+  }
+  return dk.toLowerCase();
+}
+
+function normalizedBedBucket(beds) {
+  if (beds === null || beds === undefined) return "?";
+  const s = String(beds).trim().toLowerCase();
+  if (!s) return "?";
+  const rangeMatch = s.match(/^(\d+)\s*[-–—,\/]\s*(\d+)/);
+  if (rangeMatch) return `${rangeMatch[1]}-${rangeMatch[2]}`;
+  const numMatch = s.match(/^(\d+(?:\.\d+)?)(?:\s*(?:bd|br|bed|beds|bedroom|bedrooms))?$/);
+  if (numMatch) {
+    const n = Number(numMatch[1]);
+    if (Number.isFinite(n)) return String(n);
+  }
+  return s;
+}
+
+function displayBuildingName(item, fallbackKey) {
+  if (item && item.address) {
+    const cleaned = stripUnitFromStreet(shortAddress(item.address));
+    if (cleaned) return cleaned;
+  }
+  return shortAddress(item?.address) || item?.title || fallbackKey || "Building";
+}
+
+function extractUnitLabel(item) {
+  const addr = shortAddress(item?.address || "");
+  if (addr) {
+    const m = addr.match(/(#\s*[a-z0-9][a-z0-9\-/.]*|\b(?:unit|apt|apartment|suite|ste)\s*\.?\s*#?\s*[a-z0-9][a-z0-9\-/.]*)\s*$/i);
+    if (m) return m[1].replace(/\s+/g, " ").trim();
+  }
+  return addr || item?.title || "Unit";
+}
+
+function buildListingGroups(filteredItems) {
+  const groups = [];
+  const groupsByKey = new Map();
+  const groupKeyByItemId = new Map();
+
+  // Never hide saved units behind a collapse toggle when viewing Saved
+  if (state.savedOnly) {
+    for (let i = 0; i < filteredItems.length; i += 1) {
+      const item = filteredItems[i];
+      const key = `solo::${item.id}`;
+      const group = {
+        key,
+        buildingKey: canonicalBuildingKeyFromItem(item),
+        bedBucket: normalizedBedBucket(item.beds),
+        displayName: displayBuildingName(item, ""),
+        items: [item],
+      };
+      groups.push(group);
+      groupsByKey.set(key, group);
+      groupKeyByItemId.set(item.id, key);
+    }
+    state.groups = groups;
+    state.groupsByKey = groupsByKey;
+    state.groupKeyByItemId = groupKeyByItemId;
+    return groups;
+  }
+
+  for (let i = 0; i < filteredItems.length; i += 1) {
+    const item = filteredItems[i];
+    const bKey = canonicalBuildingKeyFromItem(item);
+    const bedBucket = normalizedBedBucket(item.beds);
+    const key = `${bKey}::${bedBucket}`;
+    let group = groupsByKey.get(key);
+    if (!group) {
+      group = {
+        key,
+        buildingKey: bKey,
+        bedBucket,
+        displayName: displayBuildingName(item, bKey),
+        items: [],
+      };
+      groups.push(group);
+      groupsByKey.set(key, group);
+    }
+    group.items.push(item);
+    groupKeyByItemId.set(item.id, key);
+  }
+
+  state.groups = groups;
+  state.groupsByKey = groupsByKey;
+  state.groupKeyByItemId = groupKeyByItemId;
+  return groups;
+}
+
+function shouldAutoExpandGroup(group) {
+  if (!group || group.items.length <= 1) return false;
+  if (state.savedOnly) return true;
+  const q = state.search.trim().toLowerCase();
+  if (q) {
+    const bKey = group.buildingKey || "";
+    const repHood = String(group.items[0]?.neighborhood || "").toLowerCase();
+    if (!bKey.includes(q) && !repHood.includes(q)) return true;
+  }
+  for (let i = 1; i < group.items.length; i += 1) {
+    if (isSaved(group.items[i])) return true;
+  }
+  return false;
+}
+
+function isGroupExpanded(group) {
+  if (!group || group.items.length <= 1) return false;
+  if (state.savedOnly) return true;
+  if (state.expandedGroups.has(group.key)) return true;
+  if (state.collapsedGroups.has(group.key)) return false;
+  return shouldAutoExpandGroup(group);
+}
+
+function formatSiblingToggleText(group, expanded) {
+  const extraCount = group.items.length - 1;
+  const bedPart = group.bedBucket && group.bedBucket !== "?" ? `${group.bedBucket} bd ` : "";
+  const unitWord = extraCount === 1 ? "unit" : "units";
+  const bldgLabel = group.displayName;
+  const prices = group.items
+    .map((x) => Number(x.price))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  let rangePart = "";
+  if (prices.length > 0) {
+    const minP = Math.min(...prices);
+    const maxP = Math.max(...prices);
+    rangePart = minP === maxP ? ` (${fmtPrice(minP)})` : ` (${fmtPrice(minP)}-${fmtPrice(maxP)})`;
+  }
+  const prefix = expanded ? "Hide" : "+";
+  return `${prefix} ${extraCount} more ${bedPart}${unitWord} at ${bldgLabel}${rangePart}`;
+}
+
+function renderPrimaryCardHtml(item, cardIdx) {
+  const id = item.id;
+  const photos = getPhotos(item);
+  const preferredIdx = photos.length ? (state.photoIdx.get(id) || 0) % photos.length : 0;
+  const curIdx = findNextWorkingPhotoIdx(item, preferredIdx, 1);
+  if (curIdx >= 0) state.photoIdx.set(id, curIdx);
+
+  const itemSaved = isSaved(item);
+  const itemHidden = isHidden(item);
+  const validLinks = dedupListingLinks(item.urls);
+  const primaryLink = validLinks[0] || null;
+  const extraLinks = validLinks.slice(1, 3);
+  const dropAmt = Number(item.price_drop_amount);
+  const hasPriceDrop = isPriceDrop(item);
+  const dropPillHtml = hasPriceDrop
+    ? `<span class="price-drop-pill">${Number.isFinite(dropAmt) && dropAmt > 0 ? `-$${dropAmt.toLocaleString()}` : "Price drop"}</span>`
+    : "";
+
+  const hasBeds = item.beds !== null && item.beds !== undefined && item.beds !== "";
+  const sqftNum = Number(item.sqft);
+  const specs = [
+    hasBeds ? `${esc(item.beds)} bd` : null,
+    item.baths ? `${esc(item.baths)} ba` : null,
+    Number.isFinite(sqftNum) && sqftNum > 0 ? `${sqftNum.toLocaleString()} sf` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const loadingAttr = cardIdx < 8 ? 'loading="eager"' : 'loading="lazy"';
+  const priorityAttr = cardIdx < 4 ? ' fetchpriority="high"' : "";
+  const photoHtml =
+    curIdx >= 0
+      ? `<img src="${esc(photos[curIdx])}" alt="${esc(shortAddress(item.address))}" ${loadingAttr}${priorityAttr} decoding="async" referrerpolicy="no-referrer" data-card-img="1" data-img-id="${esc(id)}" data-img-idx="${curIdx}" />
+         <div class="photo-empty hidden">Photo unavailable</div>`
+      : `<div class="photo-empty">${photos.length ? "Photo unavailable" : "No photos"}</div>`;
+
+  const failed = state.failedPhotos.get(id);
+  const workingIndices = [];
+  for (let i = 0; i < photos.length; i += 1) {
+    if (!failed || !failed.has(i)) workingIndices.push(i);
+  }
+  const workingCount = workingIndices.length;
+  const dotsHtml =
+    curIdx >= 0 && workingCount > 1
+      ? `<button type="button" class="photo-arrow photo-prev" data-action="prev" data-id="${esc(id)}" aria-label="Previous photo">&#8249;</button>
+         <button type="button" class="photo-arrow photo-next" data-action="next" data-id="${esc(id)}" aria-label="Next photo">&#8250;</button>
+         <div class="photo-dots${workingCount > 14 ? " is-dense" : ""}">${workingIndices.map((photoI) => `<span class="photo-dot ${photoI === curIdx ? "active" : ""}" data-photo-idx="${photoI}"></span>`).join("")}</div>`
+      : "";
+
+  const note = conciseCardNote(item);
+  const linksHtml = primaryLink || extraLinks.length
+    ? `<div class="card-links">
+         ${primaryLink ? `<a class="card-ext-link" href="${esc(safeHref(primaryLink.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.label)} &#8599;</a>` : ""}
+         ${extraLinks.map((u) => `<a class="card-ext-chip" href="${esc(safeHref(u.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(u.label)} &#8599;</a>`).join("")}
+       </div>`
+    : "";
+
+  return `
+      <article class="card ${state.activeId === id ? "is-selected" : ""} ${itemHidden ? "is-hidden-item" : ""} ${isViewed(item) ? "is-viewed" : ""}" data-id="${esc(id)}" tabindex="0">
+        <div class="photo-frame">
+          ${photoHtml}
+          ${dotsHtml}
+          <div class="card-tools">
+            <button type="button" class="tool-icon ${itemSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-pressed="${itemSaved}" aria-label="${itemSaved ? "Unsave" : "Save"}" title="${itemSaved ? "Unsave" : "Save"}">${itemSaved ? "&#9733;" : "&#9734;"}</button>
+            <button type="button" class="tool-icon" data-action="hide" data-id="${esc(id)}" aria-pressed="${itemHidden}" aria-label="${itemHidden ? "Restore" : "Hide"}" title="${itemHidden ? "Restore" : "Hide"}">&times;</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-line-1">
+            <span class="card-price-group">
+              <span class="card-price">${fmtPrice(item.price)}</span>
+              ${dropPillHtml}
+            </span>
+            <span class="card-specs">${specs}</span>
+          </div>
+          <div class="card-line-2">
+            ${esc(shortAddress(item.address) || item.title)} <span class="card-hood">· ${esc(item.neighborhood || "SF")}</span>
+          </div>
+          <div class="card-line-3">
+            <span class="card-note">${esc(note)}</span>
+            ${linksHtml}
+          </div>
+        </div>
+      </article>
+    `;
+}
+
+function renderSiblingCardHtml(item) {
+  const id = item.id;
+  const itemSaved = isSaved(item);
+  const itemHidden = isHidden(item);
+  const validLinks = dedupListingLinks(item.urls);
+  const primaryLink = validLinks[0] || null;
+  const hasBeds = item.beds !== null && item.beds !== undefined && item.beds !== "";
+  const sqftNum = Number(item.sqft);
+  const specs = [
+    extractUnitLabel(item),
+    hasBeds ? `${item.beds} bd` : null,
+    item.baths ? `${item.baths} ba` : null,
+    Number.isFinite(sqftNum) && sqftNum > 0 ? `${sqftNum.toLocaleString()} sf` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const note = conciseCardNote(item);
+  return `
+      <article class="card card-sibling ${state.activeId === id ? "is-selected" : ""} ${itemHidden ? "is-hidden-item" : ""} ${isViewed(item) ? "is-viewed" : ""}" data-id="${esc(id)}" tabindex="0">
+        <div class="sibling-row-top">
+          <div class="sibling-main">
+            <span class="sibling-price">${fmtPrice(item.price)}</span>
+            <span class="sibling-specs">${esc(specs)}</span>
+          </div>
+          <div class="sibling-tools">
+            <button type="button" class="sibling-tool-btn ${itemSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-pressed="${itemSaved}" aria-label="${itemSaved ? "Unsave" : "Save"}" title="${itemSaved ? "Unsave" : "Save"}">${itemSaved ? "&#9733;" : "&#9734;"}</button>
+            <button type="button" class="sibling-tool-btn" data-action="hide" data-id="${esc(id)}" aria-pressed="${itemHidden}" aria-label="${itemHidden ? "Restore" : "Hide"}" title="${itemHidden ? "Restore" : "Hide"}">&times;</button>
+          </div>
+        </div>
+        ${
+          note || primaryLink
+            ? `<div class="sibling-row-bottom">
+                 <span class="card-note">${esc(note)}</span>
+                 ${primaryLink ? `<a class="card-ext-link" href="${esc(safeHref(primaryLink.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.label)} &#8599;</a>` : ""}
+               </div>`
+            : ""
+        }
+      </article>
+    `;
+}
+
+function renderGroupHtml(group, groupIdx) {
+  if (group.items.length <= 1) {
+    return renderPrimaryCardHtml(group.items[0], groupIdx);
+  }
+  const expanded = isGroupExpanded(group);
+  const toggleText = formatSiblingToggleText(group, expanded);
+  const chevron = expanded ? "&#9652;" : "&#9662;";
+  const siblingsHtml = expanded
+    ? `<div class="sibling-cards">${group.items.slice(1).map((sib) => renderSiblingCardHtml(sib)).join("")}</div>`
+    : "";
+  return `
+      <div class="card-group" data-group-key="${esc(group.key)}" data-expanded="${expanded}">
+        ${renderPrimaryCardHtml(group.items[0], groupIdx)}
+        <button type="button" class="sibling-toggle" data-action="toggle-group" data-group-key="${esc(group.key)}" aria-expanded="${expanded}">
+          <span class="sibling-toggle-label">${esc(toggleText)}</span>
+          <span class="sibling-toggle-chevron" aria-hidden="true">${chevron}</span>
+        </button>
+        ${siblingsHtml}
+      </div>
+    `;
+}
+
+function patchCardElementInPlace(card, item) {
+  const id = item.id;
+  const isSel = state.activeId === id;
+  const itemSaved = isSaved(item);
+  const itemHidden = isHidden(item);
+  const itemViewed = isViewed(item);
+  card.classList.toggle("is-selected", isSel);
+  card.classList.toggle("is-hidden-item", itemHidden);
+  card.classList.toggle("is-viewed", itemViewed);
+  if (isSel) activeCardEl = card;
+
+  const saveBtn = card.querySelector('button[data-action="save"]');
+  if (saveBtn) {
+    saveBtn.classList.toggle("is-saved", itemSaved);
+    saveBtn.setAttribute("aria-pressed", String(itemSaved));
+    const saveLabel = itemSaved ? "Unsave" : "Save";
+    saveBtn.setAttribute("aria-label", saveLabel);
+    saveBtn.title = saveLabel;
+    const starChar = itemSaved ? "\u2605" : "\u2606";
+    if (saveBtn.textContent !== starChar) saveBtn.textContent = starChar;
+  }
+  const hideBtn = card.querySelector('button[data-action="hide"]');
+  if (hideBtn) {
+    hideBtn.setAttribute("aria-pressed", String(itemHidden));
+    const hideLabel = itemHidden ? "Restore" : "Hide";
+    hideBtn.setAttribute("aria-label", hideLabel);
+    hideBtn.title = hideLabel;
+  }
+
+  if (card.classList.contains("card-sibling")) return;
+
+  const photos = getPhotos(item);
+  const preferredIdx = photos.length ? (state.photoIdx.get(id) || 0) % photos.length : 0;
+  const curIdx = findNextWorkingPhotoIdx(item, preferredIdx, 1);
+  if (curIdx >= 0) state.photoIdx.set(id, curIdx);
+  const img = card.querySelector(".photo-frame img[data-card-img]");
+  if (img) {
+    if (curIdx >= 0) {
+      if (img.dataset.imgIdx !== String(curIdx)) {
+        img.dataset.imgIdx = String(curIdx);
+        img.src = photos[curIdx];
+      }
+      if (img.style.display === "none") img.style.display = "block";
+      const altText = shortAddress(item.address);
+      if (img.alt !== altText) img.alt = altText;
+      const fb = card.querySelector(".photo-empty");
+      if (fb) fb.classList.add("hidden");
+    } else {
+      img.style.display = "none";
+      const fb = card.querySelector(".photo-empty");
+      if (fb) fb.classList.remove("hidden");
+    }
+  }
+  const dotsWrap = card.querySelector(".photo-dots");
+  if (dotsWrap) {
+    const failed = state.failedPhotos.get(id);
+    let workingCount = 0;
+    for (let i = 0; i < photos.length; i += 1) {
+      if (!failed || !failed.has(i)) workingCount += 1;
+    }
+    dotsWrap.querySelectorAll(".photo-dot").forEach((d) => {
+      const pi = Number(d.dataset.photoIdx);
+      const isFailed = Boolean(failed && failed.has(pi));
+      d.classList.toggle("hidden", isFailed);
+      d.classList.toggle("active", !isFailed && pi === curIdx);
+    });
+    dotsWrap.classList.toggle("is-dense", workingCount > 14);
+    const hideMulti = curIdx < 0 || workingCount <= 1;
+    card.querySelectorAll(".photo-arrow, .photo-dots").forEach((el) => el.classList.toggle("hidden", hideMulti));
+  }
+}
+
+function updateGroupElementInPlace(groupKey) {
+  const group = state.groupsByKey.get(groupKey);
+  const grid = document.getElementById("cards-grid");
+  if (!group || !grid || group.items.length <= 1) return false;
+  const groupEl = grid.querySelector(`.card-group[data-group-key="${CSS.escape(groupKey)}"]`);
+  if (!groupEl) return false;
+
+  const singleCol = isSingleColumnFeed();
+  const expanded = isGroupExpanded(group);
+  groupEl.dataset.expanded = String(expanded);
+  const toggleBtn = groupEl.querySelector('button.sibling-toggle[data-action="toggle-group"]');
+  if (toggleBtn) {
+    toggleBtn.setAttribute("aria-expanded", String(expanded));
+    const labelEl = toggleBtn.querySelector(".sibling-toggle-label");
+    if (labelEl) labelEl.textContent = formatSiblingToggleText(group, expanded);
+    const chevEl = toggleBtn.querySelector(".sibling-toggle-chevron");
+    if (chevEl) chevEl.innerHTML = expanded ? "&#9652;" : "&#9662;";
+  }
+  const existingSibs = groupEl.querySelector(".sibling-cards");
+  if (expanded) {
+    const sibHtml = group.items.slice(1).map((sib) => renderSiblingCardHtml(sib)).join("");
+    if (existingSibs) {
+      existingSibs.innerHTML = sibHtml;
+    } else {
+      const wrap = document.createElement("div");
+      wrap.className = "sibling-cards";
+      wrap.innerHTML = sibHtml;
+      groupEl.appendChild(wrap);
+    }
+  } else if (existingSibs) {
+    if (activeCardEl && existingSibs.contains(activeCardEl)) {
+      activeCardEl = null;
+    }
+    existingSibs.remove();
+  }
+  if (state.activeId) {
+    activeCardEl = grid.querySelector(`.card[data-id="${CSS.escape(state.activeId)}"]`);
+  }
+  if (singleCol) {
+    syncScrollSeenObserver(true);
+  }
+  return true;
+}
+
+function toggleGroup(groupKey) {
+  if (!groupKey) return;
+  const group = state.groupsByKey.get(groupKey);
+  if (!group || group.items.length <= 1) return;
+  const currentlyExpanded = isGroupExpanded(group);
+  if (currentlyExpanded) {
+    state.expandedGroups.delete(groupKey);
+    state.collapsedGroups.add(groupKey);
+  } else {
+    state.collapsedGroups.delete(groupKey);
+    state.expandedGroups.add(groupKey);
+  }
+  if (!updateGroupElementInPlace(groupKey)) {
+    renderCards(true);
+  }
+}
+
 function renderCards(forceRebuild = false) {
   const grid = document.getElementById("cards-grid");
   const empty = document.getElementById("empty-state");
@@ -1629,6 +2114,9 @@ function renderCards(forceRebuild = false) {
   activeCardEl = null;
 
   if (!state.filtered.length) {
+    state.groups = [];
+    state.groupsByKey.clear();
+    state.groupKeyByItemId.clear();
     disconnectScrollSeenObserver();
     grid.innerHTML = "";
     const emptyTitle = empty.querySelector(".empty-title");
@@ -1662,88 +2150,74 @@ function renderCards(forceRebuild = false) {
   }
   empty.classList.add("hidden");
 
+  const groups = buildListingGroups(state.filtered);
+
   if (!forceRebuild) {
-    const existingCards = grid.children;
-    let canPatchInPlace = existingCards.length === state.filtered.length;
+    const existingChildren = grid.children;
+    let canPatchInPlace = existingChildren.length === groups.length;
     if (canPatchInPlace) {
-      for (let idx = 0; idx < state.filtered.length; idx += 1) {
-        const el = existingCards[idx];
-        if (!el || !el.classList.contains("card") || el.dataset.id !== state.filtered[idx].id) {
-          canPatchInPlace = false;
-          break;
+      for (let idx = 0; idx < groups.length; idx += 1) {
+        const el = existingChildren[idx];
+        const group = groups[idx];
+        if (group.items.length === 1) {
+          if (!el || !el.classList.contains("card") || el.dataset.id !== group.items[0].id) {
+            canPatchInPlace = false;
+            break;
+          }
+        } else {
+          const expanded = isGroupExpanded(group);
+          if (
+            !el ||
+            !el.classList.contains("card-group") ||
+            el.dataset.groupKey !== group.key ||
+            el.dataset.expanded !== String(expanded)
+          ) {
+            canPatchInPlace = false;
+            break;
+          }
+          const repEl = el.querySelector(":scope > .card");
+          if (!repEl || repEl.dataset.id !== group.items[0].id) {
+            canPatchInPlace = false;
+            break;
+          }
+          if (expanded) {
+            const sibEls = el.querySelectorAll(":scope > .sibling-cards > .card-sibling");
+            if (sibEls.length !== group.items.length - 1) {
+              canPatchInPlace = false;
+              break;
+            }
+            for (let s = 1; s < group.items.length; s += 1) {
+              if (sibEls[s - 1].dataset.id !== group.items[s].id) {
+                canPatchInPlace = false;
+                break;
+              }
+            }
+            if (!canPatchInPlace) break;
+          }
         }
       }
     }
     if (canPatchInPlace) {
-      for (let idx = 0; idx < state.filtered.length; idx += 1) {
-        const card = existingCards[idx];
-        const item = state.filtered[idx];
-        const id = item.id;
-        const isSel = state.activeId === id;
-        const itemSaved = isSaved(item);
-        const itemHidden = isHidden(item);
-        const itemViewed = isViewed(item);
-        card.classList.toggle("is-selected", isSel);
-        card.classList.toggle("is-hidden-item", itemHidden);
-        card.classList.toggle("is-viewed", itemViewed);
-        if (isSel) activeCardEl = card;
-
-        const saveBtn = card.querySelector('button[data-action="save"]');
-        if (saveBtn) {
-          saveBtn.classList.toggle("is-saved", itemSaved);
-          saveBtn.setAttribute("aria-pressed", String(itemSaved));
-          const saveLabel = itemSaved ? "Unsave" : "Save";
-          saveBtn.setAttribute("aria-label", saveLabel);
-          saveBtn.title = saveLabel;
-          const starChar = itemSaved ? "\u2605" : "\u2606";
-          if (saveBtn.textContent !== starChar) saveBtn.textContent = starChar;
-        }
-        const hideBtn = card.querySelector('button[data-action="hide"]');
-        if (hideBtn) {
-          hideBtn.setAttribute("aria-pressed", String(itemHidden));
-          const hideLabel = itemHidden ? "Restore" : "Hide";
-          hideBtn.setAttribute("aria-label", hideLabel);
-          hideBtn.title = hideLabel;
-        }
-
-        const photos = getPhotos(item);
-        const preferredIdx = photos.length ? (state.photoIdx.get(id) || 0) % photos.length : 0;
-        const curIdx = findNextWorkingPhotoIdx(item, preferredIdx, 1);
-        if (curIdx >= 0) state.photoIdx.set(id, curIdx);
-        const img = card.querySelector(".photo-frame img[data-card-img]");
-        if (img) {
-          if (curIdx >= 0) {
-            if (img.dataset.imgIdx !== String(curIdx)) {
-              img.dataset.imgIdx = String(curIdx);
-              img.src = photos[curIdx];
+      for (let idx = 0; idx < groups.length; idx += 1) {
+        const el = existingChildren[idx];
+        const group = groups[idx];
+        if (group.items.length === 1) {
+          patchCardElementInPlace(el, group.items[0]);
+        } else {
+          const repEl = el.querySelector(":scope > .card");
+          if (repEl) patchCardElementInPlace(repEl, group.items[0]);
+          const expanded = isGroupExpanded(group);
+          const labelEl = el.querySelector(".sibling-toggle-label");
+          if (labelEl) {
+            const nextLabel = formatSiblingToggleText(group, expanded);
+            if (labelEl.textContent !== nextLabel) labelEl.textContent = nextLabel;
+          }
+          if (expanded) {
+            const sibEls = el.querySelectorAll(":scope > .sibling-cards > .card-sibling");
+            for (let s = 1; s < group.items.length; s += 1) {
+              patchCardElementInPlace(sibEls[s - 1], group.items[s]);
             }
-            if (img.style.display === "none") img.style.display = "block";
-            const altText = shortAddress(item.address);
-            if (img.alt !== altText) img.alt = altText;
-            const fb = card.querySelector(".photo-empty");
-            if (fb) fb.classList.add("hidden");
-          } else {
-            img.style.display = "none";
-            const fb = card.querySelector(".photo-empty");
-            if (fb) fb.classList.remove("hidden");
           }
-        }
-        const dotsWrap = card.querySelector(".photo-dots");
-        if (dotsWrap) {
-          const failed = state.failedPhotos.get(id);
-          let workingCount = 0;
-          for (let i = 0; i < photos.length; i += 1) {
-            if (!failed || !failed.has(i)) workingCount += 1;
-          }
-          dotsWrap.querySelectorAll(".photo-dot").forEach((d) => {
-            const pi = Number(d.dataset.photoIdx);
-            const isFailed = Boolean(failed && failed.has(pi));
-            d.classList.toggle("hidden", isFailed);
-            d.classList.toggle("active", !isFailed && pi === curIdx);
-          });
-          dotsWrap.classList.toggle("is-dense", workingCount > 14);
-          const hideMulti = curIdx < 0 || workingCount <= 1;
-          card.querySelectorAll(".photo-arrow, .photo-dots").forEach((el) => el.classList.toggle("hidden", hideMulti));
         }
       }
       if (!scrollSeenObserver && isSingleColumnFeed()) {
@@ -1753,100 +2227,17 @@ function renderCards(forceRebuild = false) {
     }
   }
 
-  const htmlParts = new Array(state.filtered.length);
-  for (let idx = 0; idx < state.filtered.length; idx += 1) {
-    const item = state.filtered[idx];
-    const id = item.id;
-    const photos = getPhotos(item);
-    const preferredIdx = photos.length ? (state.photoIdx.get(id) || 0) % photos.length : 0;
-    const curIdx = findNextWorkingPhotoIdx(item, preferredIdx, 1);
-    if (curIdx >= 0) state.photoIdx.set(id, curIdx);
-
-    const itemSaved = isSaved(item);
-    const itemHidden = isHidden(item);
-    const validLinks = dedupListingLinks(item.urls);
-    const primaryLink = validLinks[0] || null;
-    const extraLinks = validLinks.slice(1, 3);
-    const dropAmt = Number(item.price_drop_amount);
-    const hasPriceDrop = item.status === "PRICE_DROP" || (Number.isFinite(dropAmt) && dropAmt > 0);
-    const dropPillHtml = hasPriceDrop
-      ? `<span class="price-drop-pill">${Number.isFinite(dropAmt) && dropAmt > 0 ? `-$${dropAmt.toLocaleString()}` : "Price drop"}</span>`
-      : "";
-
-    const hasBeds = item.beds !== null && item.beds !== undefined && item.beds !== "";
-    const sqftNum = Number(item.sqft);
-    const specs = [
-      hasBeds ? `${esc(item.beds)} bd` : null,
-      item.baths ? `${esc(item.baths)} ba` : null,
-      Number.isFinite(sqftNum) && sqftNum > 0 ? `${sqftNum.toLocaleString()} sf` : null,
-    ]
-      .filter(Boolean)
-      .join(" · ");
-
-    const loadingAttr = idx < 8 ? 'loading="eager"' : 'loading="lazy"';
-    const priorityAttr = idx < 4 ? ' fetchpriority="high"' : "";
-    const photoHtml =
-      curIdx >= 0
-        ? `<img src="${esc(photos[curIdx])}" alt="${esc(shortAddress(item.address))}" ${loadingAttr}${priorityAttr} decoding="async" referrerpolicy="no-referrer" data-card-img="1" data-img-id="${esc(id)}" data-img-idx="${curIdx}" />
-           <div class="photo-empty hidden">Photo unavailable</div>`
-        : `<div class="photo-empty">${photos.length ? "Photo unavailable" : "No photos"}</div>`;
-
-    const failed = state.failedPhotos.get(id);
-    const workingIndices = [];
-    for (let i = 0; i < photos.length; i += 1) {
-      if (!failed || !failed.has(i)) workingIndices.push(i);
-    }
-    const workingCount = workingIndices.length;
-    const dotsHtml =
-      curIdx >= 0 && workingCount > 1
-        ? `<button type="button" class="photo-arrow photo-prev" data-action="prev" data-id="${esc(id)}" aria-label="Previous photo">&#8249;</button>
-           <button type="button" class="photo-arrow photo-next" data-action="next" data-id="${esc(id)}" aria-label="Next photo">&#8250;</button>
-           <div class="photo-dots${workingCount > 14 ? " is-dense" : ""}">${workingIndices.map((photoI) => `<span class="photo-dot ${photoI === curIdx ? "active" : ""}" data-photo-idx="${photoI}"></span>`).join("")}</div>`
-        : "";
-
-    const note = conciseCardNote(item);
-    const linksHtml = primaryLink || extraLinks.length
-      ? `<div class="card-links">
-           ${primaryLink ? `<a class="card-ext-link" href="${esc(safeHref(primaryLink.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(primaryLink.label)} &#8599;</a>` : ""}
-           ${extraLinks.map((u) => `<a class="card-ext-chip" href="${esc(safeHref(u.url))}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(u.label)} &#8599;</a>`).join("")}
-         </div>`
-      : "";
-
-    htmlParts[idx] = `
-      <article class="card ${state.activeId === id ? "is-selected" : ""} ${itemHidden ? "is-hidden-item" : ""} ${isViewed(item) ? "is-viewed" : ""}" data-id="${esc(id)}" tabindex="0">
-        <div class="photo-frame">
-          ${photoHtml}
-          ${dotsHtml}
-          <div class="card-tools">
-            <button type="button" class="tool-icon ${itemSaved ? "is-saved" : ""}" data-action="save" data-id="${esc(id)}" aria-pressed="${itemSaved}" aria-label="${itemSaved ? "Unsave" : "Save"}" title="${itemSaved ? "Unsave" : "Save"}">${itemSaved ? "&#9733;" : "&#9734;"}</button>
-            <button type="button" class="tool-icon" data-action="hide" data-id="${esc(id)}" aria-pressed="${itemHidden}" aria-label="${itemHidden ? "Restore" : "Hide"}" title="${itemHidden ? "Restore" : "Hide"}">&times;</button>
-          </div>
-        </div>
-        <div class="card-info">
-          <div class="card-line-1">
-            <span class="card-price-group">
-              <span class="card-price">${fmtPrice(item.price)}</span>
-              ${dropPillHtml}
-            </span>
-            <span class="card-specs">${specs}</span>
-          </div>
-          <div class="card-line-2">
-            ${esc(shortAddress(item.address) || item.title)} <span class="card-hood">· ${esc(item.neighborhood || "SF")}</span>
-          </div>
-          <div class="card-line-3">
-            <span class="card-note">${esc(note)}</span>
-            ${linksHtml}
-          </div>
-        </div>
-      </article>
-    `;
+  const htmlParts = new Array(groups.length);
+  for (let idx = 0; idx < groups.length; idx += 1) {
+    htmlParts[idx] = renderGroupHtml(groups[idx], idx);
   }
 
+  const singleCol = isSingleColumnFeed();
   grid.innerHTML = htmlParts.join("");
   if (state.activeId) {
     activeCardEl = grid.querySelector(`.card[data-id="${CSS.escape(state.activeId)}"]`);
   }
-  syncScrollSeenObserver();
+  syncScrollSeenObserver(singleCol);
 }
 
 function renderMarkers(refit = false) {
@@ -1968,26 +2359,6 @@ function renderMarkers(refit = false) {
       _isViewed: itemViewed,
     });
 
-    const photos = getPhotos(item);
-    const firstPhotoIdx = findNextWorkingPhotoIdx(item, state.photoIdx.get(item.id) || 0, 1);
-    const img = firstPhotoIdx >= 0 ? photos[firstPhotoIdx] : "";
-    const validLinks = dedupListingLinks(item.urls);
-    const link = validLinks[0] || null;
-    const popupBeds = item.beds !== null && item.beds !== undefined && item.beds !== "" ? item.beds : "?";
-    const popupHtml = `
-      <div class="popup-box" data-open-drawer="${esc(item.id)}">
-        ${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" decoding="async" alt="" data-popup-img="1" data-img-id="${esc(item.id)}" data-img-idx="${firstPhotoIdx}" />` : ""}
-        <div class="popup-text">
-          <div class="popup-price">${fmtPrice(item.price)} · ${esc(popupBeds)} bd</div>
-          <div class="popup-addr">${esc(shortAddress(item.address) || item.title)}</div>
-          <div class="popup-links">
-            <button type="button" data-open-drawer="${esc(item.id)}">Photos &amp; notes</button>
-            ${link ? `<a href="${esc(safeHref(link.url))}" target="_blank" rel="noopener noreferrer">${esc(link.label)} &#8599;</a>` : ""}
-          </div>
-        </div>
-      </div>
-    `;
-
     // Guard popup autoPan BEFORE bindPopup registers its click listener so Search this area never clears the popup
     marker.on("preclick", () => {
       if (state.filterByMap) armMapFilterSuppression(700, "once");
@@ -1999,7 +2370,7 @@ function renderMarkers(refit = false) {
       highlightListing(item.id, true);
     });
 
-    marker.bindPopup(popupHtml, {
+    marker.bindPopup(() => buildMarkerPopupHtml(item), {
       closeButton: true,
       maxWidth: 250,
       autoPanPaddingTopLeft: [56, 68],
@@ -2026,6 +2397,28 @@ function renderMarkers(refit = false) {
     }
   }
   syncActivePin();
+}
+
+function buildMarkerPopupHtml(item) {
+  const photos = getPhotos(item);
+  const firstPhotoIdx = findNextWorkingPhotoIdx(item, state.photoIdx.get(item.id) || 0, 1);
+  const img = firstPhotoIdx >= 0 ? photos[firstPhotoIdx] : "";
+  const validLinks = dedupListingLinks(item.urls);
+  const link = validLinks[0] || null;
+  const popupBeds = item.beds !== null && item.beds !== undefined && item.beds !== "" ? item.beds : "?";
+  return `
+      <div class="popup-box" data-open-drawer="${esc(item.id)}">
+        ${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" decoding="async" alt="" data-popup-img="1" data-img-id="${esc(item.id)}" data-img-idx="${firstPhotoIdx}" />` : ""}
+        <div class="popup-text">
+          <div class="popup-price">${fmtPrice(item.price)} · ${esc(popupBeds)} bd</div>
+          <div class="popup-addr">${esc(shortAddress(item.address) || item.title)}</div>
+          <div class="popup-links">
+            <button type="button" data-open-drawer="${esc(item.id)}">Photos &amp; notes</button>
+            ${link ? `<a href="${esc(safeHref(link.url))}" target="_blank" rel="noopener noreferrer">${esc(link.label)} &#8599;</a>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
 }
 
 function showMapBeacon(id) {
@@ -2197,10 +2590,11 @@ function handleScrollSeenEntries(entries) {
   }
 }
 
-function syncScrollSeenObserver() {
+function syncScrollSeenObserver(precomputedSingleCol = null) {
   disconnectScrollSeenObserver();
   if (typeof IntersectionObserver === "undefined") return;
-  if (!isSingleColumnFeed()) return;
+  const singleCol = precomputedSingleCol === null ? isSingleColumnFeed() : Boolean(precomputedSingleCol);
+  if (!singleCol) return;
   const feedPane = document.querySelector(".feed-pane");
   const grid = document.getElementById("cards-grid");
   if (!feedPane || !grid) return;
@@ -2285,7 +2679,16 @@ function highlightListing(id, scrollCard = false) {
     activeCardEl = null;
   }
   if (id) {
-    const card = activeCardEl || document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    let card = activeCardEl || document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+    if (!card && scrollCard) {
+      const gk = state.groupKeyByItemId.get(id);
+      if (gk) {
+        state.collapsedGroups.delete(gk);
+        state.expandedGroups.add(gk);
+        updateGroupElementInPlace(gk);
+        card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+      }
+    }
     if (card) {
       card.classList.add("is-selected");
       activeCardEl = card;
@@ -2792,7 +3195,7 @@ function renderDrawer() {
     .join("");
 
   const dropAmt = Number(item.price_drop_amount);
-  const hasPriceDrop = item.status === "PRICE_DROP" || (Number.isFinite(dropAmt) && dropAmt > 0);
+  const hasPriceDrop = isPriceDrop(item);
   const dropBadgeHtml = hasPriceDrop
     ? `<span class="price-drop-badge">${Number.isFinite(dropAmt) && dropAmt > 0 ? `Price drop -$${dropAmt.toLocaleString()}` : "Price drop"}</span>`
     : "";
@@ -3189,6 +3592,8 @@ function resetFilters() {
   state.savedOnly = false;
   state.flags.clear();
   state.filterByMap = false;
+  state.expandedGroups.clear();
+  state.collapsedGroups.clear();
 
   const setVal = (id, val) => {
     const el = document.getElementById(id);
@@ -3247,6 +3652,7 @@ async function copyTextToClipboard(text) {
 function bindEvents() {
   document.getElementById("search-input")?.addEventListener("input", (e) => {
     state.search = e.target.value;
+    state.collapsedGroups.clear();
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => applyFilters(false), 80);
   });
@@ -3444,8 +3850,10 @@ function bindEvents() {
       const btn = e.target.closest("[data-action]");
       if (btn) {
         e.stopPropagation();
-        const { action, id } = btn.dataset;
-        if (action === "prev") {
+        const { action, id, groupKey } = btn.dataset;
+        if (action === "toggle-group") {
+          toggleGroup(groupKey);
+        } else if (action === "prev") {
           markViewed(id);
           stepCardPhoto(id, -1);
         } else if (action === "next") {

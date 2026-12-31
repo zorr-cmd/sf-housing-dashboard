@@ -96,7 +96,19 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         cls.server_thread.start()
 
         cls.playwright = sync_playwright().start()
-        cls.browser = cls.playwright.chromium.launch(headless=True)
+        chrome_exec = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH")
+        if chrome_exec:
+            cls.browser = cls.playwright.chromium.launch(headless=True, executable_path=chrome_exec)
+        else:
+            try:
+                cls.browser = cls.playwright.chromium.launch(headless=True)
+            except Exception:
+                if os.path.exists("/usr/bin/google-chrome"):
+                    cls.browser = cls.playwright.chromium.launch(
+                        headless=True, executable_path="/usr/bin/google-chrome"
+                    )
+                else:
+                    raise
 
     @classmethod
     def tearDownClass(cls):
@@ -435,8 +447,53 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
             self.assertTrue(-122.52 <= lng <= -122.35, f"Out-of-bounds lng {lng} on {item.get('id')}")
 
         self.toggle_new_only(page, False)
-        page.wait_for_function(f"() => document.querySelectorAll('.card').length === {expected_total}")
-        self.assertEqual(page.locator(".card").count(), expected_total)
+        page.wait_for_function(
+            f"""() => {{
+              const visible = document.querySelectorAll('.card').length;
+              const collapsed = Array.from(document.querySelectorAll('.sibling-toggle[aria-expanded="false"] .sibling-toggle-label'))
+                .reduce((acc, el) => {{
+                  const m = String(el.textContent || '').trim().match(/^\\+\\s*(\\d+)\\s+more\\b/i);
+                  return acc + (m ? Number(m[1]) : 0);
+                }}, 0);
+              return visible > 0 && visible + collapsed === {expected_total};
+            }}"""
+        )
+        counts = page.evaluate(
+            """() => {
+              const visible = document.querySelectorAll('.card').length;
+              const toggles = Array.from(document.querySelectorAll('.sibling-toggle[aria-expanded="false"]'));
+              let collapsed = 0;
+              const firstBadgeCount = (() => {
+                if (!toggles.length) return 0;
+                const lbl = toggles[0].querySelector('.sibling-toggle-label');
+                const m = String(lbl ? lbl.textContent : '').trim().match(/^\\+\\s*(\\d+)\\s+more\\b/i);
+                return m ? Number(m[1]) : 0;
+              })();
+              for (const t of toggles) {
+                const lbl = t.querySelector('.sibling-toggle-label');
+                const m = String(lbl ? lbl.textContent : '').trim().match(/^\\+\\s*(\\d+)\\s+more\\b/i);
+                if (m) collapsed += Number(m[1]);
+              }
+              return { visible, collapsed, toggleCount: toggles.length, firstBadgeCount };
+            }"""
+        )
+        self.assertLessEqual(counts["visible"], expected_total)
+        self.assertEqual(counts["visible"] + counts["collapsed"], expected_total)
+
+        # Clicking a collapsed sibling toggle expands its hidden siblings cleanly
+        if counts["toggleCount"] > 0:
+            self.assertGreater(counts["firstBadgeCount"], 0)
+            first_toggle = page.locator('.sibling-toggle[aria-expanded="false"]').first
+            group_key = first_toggle.get_attribute("data-group-key")
+            first_toggle.click()
+            group_loc = page.locator(f'.card-group[data-group-key="{group_key}"]')
+            self.assertEqual(group_loc.get_attribute("data-expanded"), "true")
+            self.assertEqual(group_loc.locator(".card-sibling").count(), counts["firstBadgeCount"])
+            self.assertEqual(page.locator(".card").count(), counts["visible"] + counts["firstBadgeCount"])
+            # Clicking again collapses back
+            group_loc.locator(".sibling-toggle").click()
+            self.assertEqual(group_loc.get_attribute("data-expanded"), "false")
+            self.assertEqual(page.locator(".card").count(), counts["visible"])
 
         # Verify rendered pins format strictly as $X.XK (or '?') and cluster + pin counts match expected_total
         marker_totals = page.evaluate(
