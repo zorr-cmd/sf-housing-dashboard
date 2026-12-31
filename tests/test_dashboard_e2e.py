@@ -129,6 +129,7 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.textdb_post_handler = None
         self.listings_status = 200
         self.listings_override = json.dumps(self.fixture_data)
+        self.seen_baseline_override = None
         self.console_errors = []
         self.page_errors = []
         self.failed_local_requests = []
@@ -216,6 +217,21 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
             # 2. Local server routes (and optional listings.json fixture override)
             if url.startswith(self.base_url):
                 path_no_qs = url.split("?", 1)[0]
+                if path_no_qs.endswith("/data/seen_baseline.json"):
+                    if self.seen_baseline_override is not None:
+                        body = (
+                            self.seen_baseline_override
+                            if isinstance(self.seen_baseline_override, str)
+                            else json.dumps(self.seen_baseline_override)
+                        )
+                        route.fulfill(
+                            status=200,
+                            content_type="application/json; charset=utf-8",
+                            body=body,
+                        )
+                    else:
+                        route.fulfill(status=200, content_type="application/json; charset=utf-8", body="{}")
+                    return
                 if path_no_qs.endswith("/data/listings.json"):
                     if self.listings_status != 200:
                         route.fulfill(
@@ -305,11 +321,13 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
 
         page.goto(f"{self.base_url}/index.html", wait_until="domcontentloaded")
         page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
-        # Wait for initial pullSharedState GET to settle when status is 200
+        # Wait for initial pullSharedState GET to settle (and applyFilters to finish) when status is 200
         self.wait_until(
             lambda: len(self.textdb_gets) >= 1 or self.textdb_status != 200 or self.listings_status != 200,
             timeout=3.0,
         )
+        if self.textdb_status == 200 and self.listings_status == 200:
+            page.wait_for_function("() => typeof pullInFlight === 'undefined' || !pullInFlight")
         return page
 
     def wait_until(self, predicate, timeout=5.0, interval=0.05):
@@ -6018,28 +6036,48 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(len(reloaded_unseen_ids), 9)
         self.assert_clean_runtime()
 
-    def test_19_04_multi_column_desktop_scroll_does_not_mark_viewed(self):
+    def test_19_04_multi_column_desktop_scroll_marks_viewed_deferred_until_reload(self):
         page = self.new_page(viewport={"width": 1440, "height": 700})
         cols = page.evaluate(
             "() => getComputedStyle(document.getElementById('cards-grid')).gridTemplateColumns.trim().split(/\\s+/).length"
         )
         self.assertGreaterEqual(cols, 2)
+        page.locator("#unseen-only-btn").click()
+        initial_ids = self.card_ids(page)
+        self.assertEqual(len(initial_ids), 10)
         self.wait_animation_frames(page, 4)
 
         # Scroll down past the first row of cards in 2-column desktop split view
         page.evaluate(
             """() => {
               const fp = document.querySelector('.feed-pane');
-              fp.scrollTop = fp.scrollHeight;
+              const card0 = document.querySelectorAll('.card[data-id]')[0];
+              const fpRect = fp.getBoundingClientRect();
+              const c0Rect = card0.getBoundingClientRect();
+              fp.scrollTop = Math.ceil(c0Rect.bottom - fpRect.top + 36);
             }"""
         )
-        self.wait_animation_frames(page, 6)
-        page.wait_for_timeout(150)
+        first_id = initial_ids[0]
+        second_id = initial_ids[1]
+        self.wait_until(
+            lambda: first_id in json.loads(page.evaluate("() => localStorage.getItem('sf_housing_viewed_v1') || '[]'"))
+            and second_id in json.loads(page.evaluate("() => localStorage.getItem('sf_housing_viewed_v1') || '[]'")),
+            timeout=3.0,
+        )
 
-        viewed_ls = json.loads(page.evaluate("() => localStorage.getItem('sf_housing_viewed_v1') || '[]'"))
-        self.assertEqual(viewed_ls, [], f"Desktop multi-col scroll must not mark cards viewed: {viewed_ls}")
-        self.assertEqual(page.evaluate("() => state.sessionScrollSeenIds.size"), 0)
-        self.assertEqual(page.locator("#unseen-only-count").text_content().strip(), "(10)")
+        # Mid-session: scrolled-past top row stays visible in Not seen feed (deferred until reload)
+        self.assertIn(first_id, self.card_ids(page))
+        self.assertIn(second_id, self.card_ids(page))
+        self.assertEqual(len(self.card_ids(page)), 10)
+
+        # Reload: scrolled-past top row is now excluded from Not seen
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        page.locator("#unseen-only-btn").click()
+        reloaded_ids = self.card_ids(page)
+        self.assertNotIn(first_id, reloaded_ids)
+        self.assertNotIn(second_id, reloaded_ids)
+        self.assertEqual(len(reloaded_ids), 8)
         self.assert_clean_runtime()
 
     def test_20_01_drawer_comment_autosave_syncs_and_renders_only_when_present(self):
@@ -6287,6 +6325,123 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
             and self.textdb_state.get("comments", {}).get("fix-t1-new-1bd", {}).get("text") == "Passed - noisy street",
             timeout=3.0,
         )
+        self.assert_clean_runtime()
+
+    def test_21_02_seen_baseline_marks_all_current_seen_and_preserves_future_new_and_drops(self):
+        all_ids = [item["id"] for item in self.fixture_data["listings"]]
+        all_prices = {item["id"]: item["price"] for item in self.fixture_data["listings"] if item.get("price")}
+        self.seen_baseline_override = {
+            "version": "2026-12-31T22:05:00Z",
+            "ids": all_ids,
+            "prices": all_prices,
+        }
+        page = self.new_page()
+        # Every current listing is marked seen immediately (Not seen badge hidden / 0)
+        self.assertTrue(page.locator("#unseen-only-count").evaluate("el => el.classList.contains('hidden')"))
+
+        # Later scan adds 1 brand-new listing and drops price on fix-t1-new-1bd -> BOTH surface in Not seen!
+        next_payload = json.loads(json.dumps(self.fixture_data))
+        next_payload["listings"][0]["price"] = next_payload["listings"][0]["price"] - 200
+        next_payload["listings"][0]["status"] = "PRICE_DROP"
+        next_payload["listings"][0]["price_drop_amount"] = 200
+        next_payload["listings"].append(
+            {
+                "id": "addr:999 brand new st #1",
+                "dedup_key": "addr:999 brand new st #1",
+                "status": "NEW",
+                "is_new_today": True,
+                "first_seen": "2027-01-01",
+                "score": 91,
+                "title": "999 Brand New St #1",
+                "address": "999 Brand New St #1, San Francisco, CA 94117",
+                "neighborhood": "NoPa",
+                "neighborhood_tier": "Tier 1",
+                "price": 4300,
+                "beds": 1,
+                "baths": 1,
+                "sqft": 800,
+                "lat": 37.775,
+                "lng": -122.442,
+                "images": ["https://img.test/new.jpg"],
+                "urls": [{"source": "Craigslist SF", "url": "https://example.test/999-new"}],
+            }
+        )
+        self.listings_override = json.dumps(next_payload)
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        self.assertEqual(page.locator("#unseen-only-count").text_content().strip(), "(2)")
+        page.locator("#unseen-only-btn").click()
+        self.assertEqual(set(self.card_ids(page)), {next_payload["listings"][0]["id"], "addr:999 brand new st #1"})
+        self.assert_clean_runtime()
+
+    def test_21_03_focus_marker_uses_neighborhood_context_zoom(self):
+        page = self.new_page()
+        page.evaluate("() => map.setZoom(12, { animate: false })")
+        page.locator(".card[data-id='fix-t1-new-1bd']").click()
+        z_after = page.evaluate("() => map.getZoom()")
+        self.assertGreaterEqual(z_after, 13.5)
+        self.assertLessEqual(z_after, 15.0)
+        self.assert_clean_runtime()
+
+    def test_21_04_building_grouping_lumps_across_beds_with_one_click_expand(self):
+        payload = {
+            "updated_date": "2026-12-31",
+            "listings": [
+                {
+                    "id": "addr:900 folsom st #9-147",
+                    "dedup_key": "addr:900 folsom st #9-147",
+                    "building_key": "addr:900 folsom st",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2026-12-31",
+                    "score": 70,
+                    "title": "900 Folsom St #9-147",
+                    "address": "900 Folsom St #9-147, San Francisco, CA 94107",
+                    "neighborhood": "SoMa",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4509,
+                    "beds": 1,
+                    "baths": 1.5,
+                    "sqft": 1124,
+                    "lat": 37.7805,
+                    "lng": -122.4029,
+                    "images": [],
+                    "urls": [{"source": "Trulia SF", "url": "https://example.test/900-147"}],
+                },
+                {
+                    "id": "addr:900 folsom st #9-163",
+                    "dedup_key": "addr:900 folsom st #9-163",
+                    "building_key": "addr:900 folsom st",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2026-12-31",
+                    "score": 66,
+                    "title": "900 Folsom St #9-163",
+                    "address": "900 Folsom St #9-163, San Francisco, CA 94107",
+                    "neighborhood": "SoMa",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 5458,
+                    "beds": 2,
+                    "baths": 1.5,
+                    "sqft": 940,
+                    "lat": 37.7805,
+                    "lng": -122.4029,
+                    "images": [],
+                    "urls": [{"source": "Trulia SF", "url": "https://example.test/900-163"}],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        # 1bd and 2bd at 900 Folsom St lump into ONE feed group with a mixed-bed toggle
+        self.assertEqual(page.locator(".card-group").count(), 1)
+        self.assertEqual(page.locator(".card").count(), 1)
+        toggle_txt = page.locator(".sibling-toggle-label").text_content().strip()
+        self.assertIn("+ 1 more unit at 900 Folsom St", toggle_txt)
+        self.assertIn("1-2 bd", toggle_txt)
+        # Clicking reveals the 2bd unit right below
+        page.locator(".sibling-toggle").click()
+        self.assertEqual(page.locator(".card").count(), 2)
+        self.assertEqual(page.locator(".card-sibling[data-id='addr:900 folsom st #9-163']").count(), 1)
         self.assert_clean_runtime()
 
 

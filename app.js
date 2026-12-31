@@ -6,11 +6,13 @@ const STORAGE_COMMENTS = "sf_housing_comments_v1";
 const STORAGE_VIEWED = "sf_housing_viewed_v1";
 const STORAGE_VIEWED_URLS = "sf_housing_viewed_urls_v1";
 const STORAGE_VIEWED_PRICES = "sf_housing_viewed_prices_v1";
+const STORAGE_SEEN_BASELINE = "sf_housing_seen_baseline_v1";
 const STORAGE_PENDING_OPS = "sf_housing_pending_ops_v1";
 const STORAGE_SHARED_BUCKET = "sf_housing_shared_bucket";
 const STORAGE_SHARED_UPDATED_AT = "sf_housing_shared_updated_at_v1";
 const DEFAULT_SHARED_BUCKET = "sfh_shared_35326e6c765ce93bc828a66a";
 const MAX_COMMENT_LEN = 1000;
+const DEFAULT_FOCUS_ZOOM = 14;
 
 function resolveSharedStateUrl() {
   let bucket = DEFAULT_SHARED_BUCKET;
@@ -112,6 +114,7 @@ let scrollSeenLastTop = 0;
 let lastScrollDownAt = 0;
 let scrollSeenSuppressed = false;
 let scrollSeenSuppressTimer = null;
+let scrollSeenRaf = 0;
 
 function getItemKeys(item) {
   if (!item) return [];
@@ -1933,7 +1936,7 @@ function buildListingGroups(filteredItems) {
     const item = filteredItems[i];
     const bKey = canonicalBuildingKeyFromItem(item);
     const bedBucket = normalizedBedBucket(item.beds);
-    const key = `${bKey}::${bedBucket}`;
+    const key = bKey || `solo::${item.id}`;
     let group = groupsByKey.get(key);
     if (!group) {
       group = {
@@ -1981,7 +1984,15 @@ function isGroupExpanded(group) {
 
 function formatSiblingToggleText(group, expanded) {
   const extraCount = group.items.length - 1;
-  const bedPart = group.bedBucket && group.bedBucket !== "?" ? `${group.bedBucket} bd ` : "";
+  const bedNums = Array.from(
+    new Set(
+      group.items
+        .map((x) => normalizedBedBucket(x.beds))
+        .filter((b) => b && b !== "?")
+    )
+  ).sort((a, b) => Number(a) - Number(b));
+  const sameBedPart = bedNums.length === 1 ? `${bedNums[0]} bd ` : "";
+  const mixedBedPart = bedNums.length > 1 ? `${bedNums[0]}-${bedNums[bedNums.length - 1]} bd, ` : "";
   const unitWord = extraCount === 1 ? "unit" : "units";
   const bldgLabel = group.displayName;
   const prices = group.items
@@ -1991,10 +2002,13 @@ function formatSiblingToggleText(group, expanded) {
   if (prices.length > 0) {
     const minP = Math.min(...prices);
     const maxP = Math.max(...prices);
-    rangePart = minP === maxP ? ` (${fmtPrice(minP)})` : ` (${fmtPrice(minP)}-${fmtPrice(maxP)})`;
+    const priceStr = minP === maxP ? fmtPrice(minP) : `${fmtPrice(minP)}-${fmtPrice(maxP)}`;
+    rangePart = ` (${mixedBedPart}${priceStr})`;
+  } else if (mixedBedPart) {
+    rangePart = ` (${mixedBedPart.replace(/,\s*$/, "")})`;
   }
   const prefix = expanded ? "Hide" : "+";
-  return `${prefix} ${extraCount} more ${bedPart}${unitWord} at ${bldgLabel}${rangePart}`;
+  return `${prefix} ${extraCount} more ${sameBedPart}${unitWord} at ${bldgLabel}${rangePart}`;
 }
 
 function renderPrimaryCardHtml(item, cardIdx) {
@@ -2253,7 +2267,7 @@ function updateGroupElementInPlace(groupKey) {
   const groupEl = grid.querySelector(`.card-group[data-group-key="${CSS.escape(groupKey)}"]`);
   if (!groupEl) return false;
 
-  const singleCol = isSingleColumnFeed();
+  const feedVisible = isFeedPaneVisible();
   const expanded = isGroupExpanded(group);
   groupEl.dataset.expanded = String(expanded);
   const toggleBtn = groupEl.querySelector('button.sibling-toggle[data-action="toggle-group"]');
@@ -2284,7 +2298,7 @@ function updateGroupElementInPlace(groupKey) {
   if (state.activeId) {
     activeCardEl = grid.querySelector(`.card[data-id="${CSS.escape(state.activeId)}"]`);
   }
-  if (singleCol) {
+  if (feedVisible) {
     syncScrollSeenObserver(true);
   }
   return true;
@@ -2420,7 +2434,7 @@ function renderCards(forceRebuild = false) {
           }
         }
       }
-      if (!scrollSeenObserver && isSingleColumnFeed()) {
+      if (!scrollSeenObserver && isFeedPaneVisible()) {
         syncScrollSeenObserver();
       }
       return;
@@ -2432,12 +2446,12 @@ function renderCards(forceRebuild = false) {
     htmlParts[idx] = renderGroupHtml(groups[idx], idx);
   }
 
-  const singleCol = isSingleColumnFeed();
+  const feedVisible = isFeedPaneVisible();
   grid.innerHTML = htmlParts.join("");
   if (state.activeId) {
     activeCardEl = grid.querySelector(`.card[data-id="${CSS.escape(state.activeId)}"]`);
   }
-  syncScrollSeenObserver(singleCol);
+  syncScrollSeenObserver(feedVisible);
 }
 
 function renderMarkers(refit = false) {
@@ -2717,12 +2731,17 @@ function syncActivePin() {
   }
 }
 
-function isSingleColumnFeed() {
+function isFeedPaneVisible() {
   if (state.view === "map") return false;
   const feedPane = document.querySelector(".feed-pane");
   const grid = document.getElementById("cards-grid");
   if (!feedPane || !grid) return false;
-  if (feedPane.offsetWidth <= 0 || feedPane.offsetHeight <= 0 || grid.offsetWidth <= 0) return false;
+  return feedPane.offsetWidth > 0 && feedPane.offsetHeight > 0 && grid.offsetWidth > 0;
+}
+
+function isSingleColumnFeed() {
+  if (!isFeedPaneVisible()) return false;
+  const grid = document.getElementById("cards-grid");
   const cols = getComputedStyle(grid).gridTemplateColumns.trim();
   if (!cols || cols === "none") return false;
   const tracks = cols.replace(/\([^)]*\)/g, "x").split(/\s+/).filter(Boolean);
@@ -2748,8 +2767,34 @@ function suppressScrollSeenBriefly(ms = 400) {
   }, ms);
 }
 
+function markScrolledPastCardsInFeed() {
+  if (scrollSeenSuppressed || !isFeedPaneVisible()) return;
+  const feedPane = document.querySelector(".feed-pane");
+  const grid = document.getElementById("cards-grid");
+  if (!feedPane || !grid || feedPane.scrollTop <= 0) return;
+  const now = performance.now();
+  if (lastScrollDownAt <= 0 || now - lastScrollDownAt > 1500) return;
+  const rootTop = feedPane.getBoundingClientRect().top;
+  const cards = grid.querySelectorAll(".card[data-id]");
+  for (let i = 0; i < cards.length; i += 1) {
+    const card = cards[i];
+    const id = card.dataset.id;
+    if (!id) continue;
+    const rect = card.getBoundingClientRect();
+    if (!rect || rect.height <= 0 || rect.width <= 0) continue;
+    if (rect.bottom <= rootTop + 12) {
+      scrollSeenVisibleIds.delete(id);
+      const item = state.listingById.get(id);
+      if (item && !isSeenOrInteracted(item)) {
+        state.sessionScrollSeenIds.add(id);
+        markViewed(id);
+      }
+    }
+  }
+}
+
 function handleScrollSeenEntries(entries) {
-  if (scrollSeenSuppressed || !isSingleColumnFeed()) return;
+  if (scrollSeenSuppressed || !isFeedPaneVisible()) return;
   const feedPane = document.querySelector(".feed-pane");
   if (!feedPane) return;
   const curTop = feedPane.scrollTop;
@@ -2790,11 +2835,11 @@ function handleScrollSeenEntries(entries) {
   }
 }
 
-function syncScrollSeenObserver(precomputedSingleCol = null) {
+function syncScrollSeenObserver(precomputedVisible = null) {
   disconnectScrollSeenObserver();
   if (typeof IntersectionObserver === "undefined") return;
-  const singleCol = precomputedSingleCol === null ? isSingleColumnFeed() : Boolean(precomputedSingleCol);
-  if (!singleCol) return;
+  const feedVisible = precomputedVisible === null ? isFeedPaneVisible() : Boolean(precomputedVisible);
+  if (!feedVisible) return;
   const feedPane = document.querySelector(".feed-pane");
   const grid = document.getElementById("cards-grid");
   if (!feedPane || !grid) return;
@@ -2929,32 +2974,19 @@ function focusMarker(id) {
   const entry = markersById.get(id);
   if (!entry || !map || state.view === "list") return;
 
-  if (markersLayer && typeof markersLayer.getVisibleParent === "function" && typeof markersLayer.zoomToShowLayer === "function") {
-    const parent = markersLayer.getVisibleParent(entry.marker);
-    if (parent && parent !== entry.marker) {
-      runWithSuppressedMapFilter(() => {
-        markersLayer.zoomToShowLayer(entry.marker, () => {
-          if (state.view === "list" || !map || markersById.get(id) !== entry) {
-            clearTimeout(suppressMapTimer);
-            suppressMapFilter = false;
-            return;
-          }
-          syncActivePin();
-          clearTimeout(suppressMapTimer);
-          suppressMapTimer = setTimeout(() => {
-            suppressMapFilter = false;
-          }, 150);
-        });
-      }, 1200, "timer");
-      return;
-    }
-  }
-
   const targetLatLng = entry.marker.getLatLng();
+  const curZoom = typeof map.getZoom === "function" ? map.getZoom() : DEFAULT_FOCUS_ZOOM;
+  const needsZoomAdjust = curZoom < DEFAULT_FOCUS_ZOOM || curZoom > DEFAULT_FOCUS_ZOOM + 1.5;
+  const targetZoom = curZoom < DEFAULT_FOCUS_ZOOM ? DEFAULT_FOCUS_ZOOM : DEFAULT_FOCUS_ZOOM + 0.5;
   const centerPt = typeof map.latLngToContainerPoint === "function" ? map.latLngToContainerPoint(map.getCenter()) : null;
   const targetPt = typeof map.latLngToContainerPoint === "function" ? map.latLngToContainerPoint(targetLatLng) : null;
   const pixelDist = centerPt && targetPt ? centerPt.distanceTo(targetPt) : Infinity;
-  if (pixelDist >= 2) {
+
+  if (needsZoomAdjust) {
+    runWithSuppressedMapFilter(() => {
+      map.setView(targetLatLng, targetZoom, { animate: false });
+    }, 700, "once");
+  } else if (pixelDist >= 2) {
     runWithSuppressedMapFilter(() => {
       map.panTo(targetLatLng, { animate: false });
     }, 700, "once");
@@ -4454,6 +4486,12 @@ function bindEvents() {
         }
         if (curTop > scrollSeenLastTop) {
           lastScrollDownAt = performance.now();
+          if (!scrollSeenRaf) {
+            scrollSeenRaf = requestAnimationFrame(() => {
+              scrollSeenRaf = 0;
+              markScrolledPastCardsInFeed();
+            });
+          }
         } else if (curTop < scrollSeenLastTop) {
           lastScrollDownAt = 0;
         }
@@ -4502,13 +4540,67 @@ function bindEvents() {
   }, 20000);
 }
 
+function applySeenBaselineData(data) {
+  try {
+    if (!data || typeof data !== "object" || Array.isArray(data)) return;
+    const ver = typeof data.version === "string" ? data.version.trim() : "";
+    if (!ver) return;
+    let appliedVer = "";
+    try {
+      appliedVer = localStorage.getItem(STORAGE_SEEN_BASELINE) || "";
+    } catch {}
+    if (appliedVer === ver) return;
+
+    let viewedChanged = false;
+    if (Array.isArray(data.ids)) {
+      for (const rawId of data.ids) {
+        const id = typeof rawId === "string" ? rawId.trim() : "";
+        if (id && !state.viewed.has(id)) {
+          state.viewed.add(id);
+          viewedChanged = true;
+        }
+      }
+    }
+    let pricesChanged = false;
+    if (data.prices && typeof data.prices === "object" && !Array.isArray(data.prices)) {
+      for (const [rawK, rawP] of Object.entries(data.prices)) {
+        const k = typeof rawK === "string" ? rawK.trim() : "";
+        const p = Number(rawP);
+        if (k && Number.isFinite(p) && p > 0 && state.viewedPrices[k] !== p) {
+          state.viewedPrices[k] = p;
+          pricesChanged = true;
+        }
+      }
+    }
+    if (viewedChanged) saveSet(STORAGE_VIEWED, state.viewed);
+    if (pricesChanged) saveViewedPrices();
+    safeLocalStorageSet(STORAGE_SEEN_BASELINE, ver);
+  } catch {
+    // Optional baseline file: ignore cleanly if malformed
+  }
+}
+
+async function fetchSeenBaselineJson(cacheBust) {
+  try {
+    const res = await fetchWithTimeout(`data/seen_baseline.json?t=${cacheBust}`, { cache: "no-store" }, 5000);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
 async function boot() {
   setView(isMobileViewport() ? "list" : "split");
   initMap();
   bindEvents();
 
   try {
-    const res = await fetchWithTimeout(`data/listings.json?t=${Date.now()}`, {}, 10000);
+    const cacheBust = Date.now();
+    const [res, baselineData] = await Promise.all([
+      fetchWithTimeout(`data/listings.json?t=${cacheBust}`, {}, 10000),
+      fetchSeenBaselineJson(cacheBust),
+    ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const payload = await res.json();
     state.meta = payload;
@@ -4534,6 +4626,7 @@ async function boot() {
       return normalized;
     });
     rebuildUniqueUrlKeysIndex();
+    applySeenBaselineData(baselineData);
     reconcileViewedAliases();
     seedLegacyViewedPrices();
     populateFilterOptions();
