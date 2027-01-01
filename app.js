@@ -2767,6 +2767,28 @@ function suppressScrollSeenBriefly(ms = 400) {
   }, ms);
 }
 
+function markCardAndCollapsedSiblingsScrolledSeen(cardEl, id) {
+  const markOne = (targetId) => {
+    if (!targetId) return;
+    const item = state.listingById.get(targetId);
+    if (item && !isSeenOrInteracted(item)) {
+      state.sessionScrollSeenIds.add(targetId);
+      markViewed(targetId);
+    }
+  };
+  markOne(id);
+  const groupEl = cardEl && typeof cardEl.closest === "function" ? cardEl.closest(".card-group") : null;
+  if (groupEl && groupEl.dataset.expanded === "false") {
+    const gKey = groupEl.dataset.groupKey;
+    const group = gKey && state.groupsByKey ? state.groupsByKey.get(gKey) : null;
+    if (group && Array.isArray(group.items) && group.items.length > 1) {
+      for (let j = 1; j < group.items.length; j += 1) {
+        markOne(group.items[j].id);
+      }
+    }
+  }
+}
+
 function markScrolledPastCardsInFeed() {
   if (scrollSeenSuppressed || !isFeedPaneVisible()) return;
   const feedPane = document.querySelector(".feed-pane");
@@ -2784,11 +2806,7 @@ function markScrolledPastCardsInFeed() {
     if (!rect || rect.height <= 0 || rect.width <= 0) continue;
     if (rect.bottom <= rootTop + 12) {
       scrollSeenVisibleIds.delete(id);
-      const item = state.listingById.get(id);
-      if (item && !isSeenOrInteracted(item)) {
-        state.sessionScrollSeenIds.add(id);
-        markViewed(id);
-      }
+      markCardAndCollapsedSiblingsScrolledSeen(card, id);
     }
   }
 }
@@ -2826,11 +2844,7 @@ function handleScrollSeenEntries(entries) {
       rect.bottom <= rootTop + 12
     ) {
       scrollSeenVisibleIds.delete(id);
-      const item = state.listingById.get(id);
-      if (item && !isSeenOrInteracted(item)) {
-        state.sessionScrollSeenIds.add(id);
-        markViewed(id);
-      }
+      markCardAndCollapsedSiblingsScrolledSeen(card, id);
     }
   }
 }
@@ -3287,14 +3301,38 @@ function stepDrawerPhoto(delta) {
   return false;
 }
 
+function getDrawerNavItems() {
+  if (!Array.isArray(state.groups) || state.groups.length === 0) {
+    return state.filtered;
+  }
+  const nav = [];
+  for (let i = 0; i < state.groups.length; i += 1) {
+    const g = state.groups[i];
+    if (!g || !Array.isArray(g.items) || g.items.length === 0) continue;
+    nav.push(g.items[0]);
+    if (g.items.length > 1) {
+      const expanded = isGroupExpanded(g);
+      const drawerInSiblings =
+        Boolean(state.drawerId) && g.items.some((x, idx) => idx > 0 && x.id === state.drawerId);
+      if (expanded || drawerInSiblings) {
+        for (let j = 1; j < g.items.length; j += 1) {
+          nav.push(g.items[j]);
+        }
+      }
+    }
+  }
+  return nav;
+}
+
 function updateDrawerNav() {
   const posEl = document.getElementById("drawer-pos");
   const prevBtn = document.getElementById("drawer-prev");
   const nextBtn = document.getElementById("drawer-next");
   if (!posEl || !prevBtn || !nextBtn) return;
 
-  const total = state.filtered.length;
-  const idx = state.drawerId ? state.filtered.findIndex((item) => item.id === state.drawerId) : -1;
+  const navItems = getDrawerNavItems();
+  const total = navItems.length;
+  const idx = state.drawerId ? navItems.findIndex((item) => item.id === state.drawerId) : -1;
   if (idx >= 0) {
     state.drawerLastIdx = idx;
     posEl.textContent = `${idx + 1} / ${total}`;
@@ -3331,18 +3369,19 @@ function updateDrawerNav() {
 }
 
 function stepDrawerListing(delta) {
-  if (!state.drawerId || !state.filtered.length) return;
-  const idx = state.filtered.findIndex((item) => item.id === state.drawerId);
+  const navItems = getDrawerNavItems();
+  if (!state.drawerId || !navItems.length) return;
+  const idx = navItems.findIndex((item) => item.id === state.drawerId);
   if (idx < 0) {
-    const anchor = Math.min(Math.max(state.drawerLastIdx, 0), state.filtered.length);
+    const anchor = Math.min(Math.max(state.drawerLastIdx, 0), navItems.length);
     const targetIdx = delta >= 0 ? anchor : anchor - 1;
-    if (targetIdx < 0 || targetIdx >= state.filtered.length) return;
-    openDrawer(state.filtered[targetIdx].id);
+    if (targetIdx < 0 || targetIdx >= navItems.length) return;
+    openDrawer(navItems[targetIdx].id);
     return;
   }
   const nextIdx = idx + delta;
-  if (nextIdx < 0 || nextIdx >= state.filtered.length) return;
-  openDrawer(state.filtered[nextIdx].id);
+  if (nextIdx < 0 || nextIdx >= navItems.length) return;
+  openDrawer(navItems[nextIdx].id);
 }
 
 function openDrawer(id) {
@@ -3363,7 +3402,7 @@ function openDrawer(id) {
   }
   markViewed(id);
   state.drawerId = id;
-  const curIdx = state.filtered.findIndex((x) => x.id === id);
+  const curIdx = getDrawerNavItems().findIndex((x) => x.id === id);
   state.drawerLastIdx = curIdx >= 0 ? curIdx : 0;
   const preferred = state.photoIdx.get(id) || 0;
   const safeIdx = findNextWorkingPhotoIdx(item, preferred, 1);

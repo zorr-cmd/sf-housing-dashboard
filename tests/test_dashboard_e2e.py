@@ -6444,6 +6444,168 @@ class TestSFHousingDashboardE2E(unittest.TestCase):
         self.assertEqual(page.locator(".card-sibling[data-id='addr:900 folsom st #9-163']").count(), 1)
         self.assert_clean_runtime()
 
+    def test_21_05_drawer_next_skips_collapsed_building_siblings(self):
+        payload = {
+            "updated_date": "2027-01-01",
+            "listings": [
+                {
+                    "id": "addr:975 bryant st #227",
+                    "dedup_key": "addr:975 bryant st #227",
+                    "building_key": "addr:975 bryant st",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2027-01-01",
+                    "score": 80,
+                    "title": "975 Bryant St #227",
+                    "address": "975 Bryant St #227, San Francisco, CA",
+                    "neighborhood": "SoMa",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4519,
+                    "beds": 1,
+                    "baths": 1,
+                    "sqft": 720,
+                    "lat": 37.773,
+                    "lng": -122.406,
+                    "images": [],
+                    "urls": [{"source": "Trulia SF", "url": "https://example.test/975-227"}],
+                },
+                {
+                    "id": "addr:975 bryant st #427",
+                    "dedup_key": "addr:975 bryant st #427",
+                    "building_key": "addr:975 bryant st",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2027-01-01",
+                    "score": 78,
+                    "title": "975 Bryant St #427",
+                    "address": "975 Bryant St #427, San Francisco, CA",
+                    "neighborhood": "SoMa",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4636,
+                    "beds": 1,
+                    "baths": 1,
+                    "sqft": 720,
+                    "lat": 37.773,
+                    "lng": -122.406,
+                    "images": [],
+                    "urls": [{"source": "Trulia SF", "url": "https://example.test/975-427"}],
+                },
+                {
+                    "id": "addr:1121 bush st #12",
+                    "dedup_key": "addr:1121 bush st #12",
+                    "building_key": "addr:1121 bush st",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2027-01-01",
+                    "score": 75,
+                    "title": "1121 Bush St #12",
+                    "address": "1121 Bush St #12, San Francisco, CA",
+                    "neighborhood": "Nob Hill",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 3995,
+                    "beds": 1,
+                    "baths": 1,
+                    "sqft": 700,
+                    "lat": 37.789,
+                    "lng": -122.416,
+                    "images": [],
+                    "urls": [{"source": "Trulia SF", "url": "https://example.test/1121-12"}],
+                },
+            ],
+        }
+        page = self.new_page(listings_payload=payload)
+        page.locator(".card[data-id='addr:975 bryant st #227']").click()
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "1 / 2")
+        # Pressing Next skips collapsed sibling #427 and lands straight on 1121 Bush St #12
+        page.locator("#drawer-next").click()
+        self.assertEqual(page.evaluate("() => state.drawerId"), "addr:1121 bush st #12")
+        self.assertEqual(page.locator("#drawer-pos").text_content().strip(), "2 / 2")
+        self.assert_clean_runtime()
+
+    def test_21_06_scroll_past_collapsed_building_marks_all_siblings_seen(self):
+        listings = [
+            {
+                "id": "addr:975 bryant st #227",
+                "dedup_key": "addr:975 bryant st #227",
+                "building_key": "addr:975 bryant st",
+                "status": "NEW",
+                "is_new_today": True,
+                "first_seen": "2027-01-01",
+                "score": 95,
+                "title": "975 Bryant St #227",
+                "address": "975 Bryant St #227, San Francisco, CA",
+                "neighborhood": "SoMa",
+                "neighborhood_tier": "Tier 1",
+                "price": 4519,
+                "beds": 1,
+                "baths": 1,
+                "sqft": 720,
+                "lat": 37.773,
+                "lng": -122.406,
+                "images": [],
+                "urls": [{"source": "Trulia SF", "url": "https://example.test/975-227"}],
+            },
+            {
+                "id": "addr:975 bryant st #427",
+                "dedup_key": "addr:975 bryant st #427",
+                "building_key": "addr:975 bryant st",
+                "status": "NEW",
+                "is_new_today": True,
+                "first_seen": "2027-01-01",
+                "score": 94,
+                "title": "975 Bryant St #427",
+                "address": "975 Bryant St #427, San Francisco, CA",
+                "neighborhood": "SoMa",
+                "neighborhood_tier": "Tier 1",
+                "price": 4636,
+                "beds": 1,
+                "baths": 1,
+                "sqft": 720,
+                "lat": 37.773,
+                "lng": -122.406,
+                "images": [],
+                "urls": [{"source": "Trulia SF", "url": "https://example.test/975-427"}],
+            },
+        ]
+        for idx in range(1, 10):
+            listings.append(
+                {
+                    "id": f"addr:{100 + idx} pine st #1",
+                    "dedup_key": f"addr:{100 + idx} pine st #1",
+                    "building_key": f"addr:{100 + idx} pine st",
+                    "status": "NEW",
+                    "is_new_today": True,
+                    "first_seen": "2027-01-01",
+                    "score": 90 - idx,
+                    "title": f"{100 + idx} Pine St #1",
+                    "address": f"{100 + idx} Pine St #1, San Francisco, CA",
+                    "neighborhood": "Nob Hill",
+                    "neighborhood_tier": "Tier 1",
+                    "price": 4000,
+                    "beds": 1,
+                    "baths": 1,
+                    "sqft": 750,
+                    "lat": 37.79,
+                    "lng": -122.41,
+                    "images": [],
+                    "urls": [{"source": "Trulia SF", "url": f"https://example.test/pine-{idx}"}],
+                }
+            )
+        page = self.new_page(listings_payload={"updated_date": "2027-01-01", "listings": listings})
+        page.evaluate("() => { const fp = document.querySelector('.feed-pane'); fp.scrollTop = 900; fp.dispatchEvent(new Event('scroll')); }")
+        self.wait_until(
+            lambda: page.evaluate("() => state.viewed.has('addr:975 bryant st #227') && state.viewed.has('addr:975 bryant st #427')"),
+            timeout=3.0,
+        )
+        # Reload -> both collapsed units stay seen so 975 Bryant does NOT pop back up in Not seen
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_function("() => document.getElementById('result-summary').textContent !== 'Loading...'")
+        page.locator("#unseen-only-btn").click()
+        ids_unseen = set(self.card_ids(page))
+        self.assertNotIn("addr:975 bryant st #227", ids_unseen)
+        self.assertNotIn("addr:975 bryant st #427", ids_unseen)
+        self.assert_clean_runtime()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
