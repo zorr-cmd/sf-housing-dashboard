@@ -4,8 +4,8 @@
   "headline": "1 verified net-new apartment and 2 verified price drops from afternoon delta pass #2, led by 249 Oak St #152-4 (Hayes Valley 1915 Rent-Controlled 1BR) (Hayes Valley, $3,840/mo, score 85).",
   "sources_scanned": 242,
   "sources_with_hits": 104,
-  "new_today_count": 9,
-  "total_active_count": 713,
+  "new_today_count": 8,
+  "total_active_count": 712,
   "evicted_delisted_ids": [
     "179_dolores_st_4_san_francisco_ca_94103",
     "1805_10th_ave_san_francisco_ca_94122",
@@ -4333,7 +4333,9 @@
       "is_new_today": true,
       "image_url": "https://dam.getresi.co/i/full/1920/192641/249-Oak-Unit-152-4-Living-Room_1.jpg",
       "image": "https://dam.getresi.co/i/full/1920/192641/249-Oak-Unit-152-4-Living-Room_1.jpg",
-      "building_key": "addr:249 oak st"
+      "building_key": "addr:249 oak st",
+      "liveness_status": "ACTIVE",
+      "liveness_verified": true
     },
     {
       "dedup_key": "addr:3201 23rd st #302",
@@ -21349,7 +21351,7 @@
       "image_url": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/68dcf71264f3e0476f463fadcddb708af0992a98314466e67aee5fcfb899cf8e.webp",
       "image": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/68dcf71264f3e0476f463fadcddb708af0992a98314466e67aee5fcfb899cf8e.webp",
       "building_key": "addr:1532 harrison st",
-      "building_unit_count": 7
+      "building_unit_count": 6
     },
     {
       "dedup_key": "addr:1532 harrison st #201",
@@ -21453,7 +21455,7 @@
       "image_url": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/d68252b139a566698753a791fdd12f8c0c155e1b1c656b2588e9211a2256cca5.webp",
       "image": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/d68252b139a566698753a791fdd12f8c0c155e1b1c656b2588e9211a2256cca5.webp",
       "building_key": "addr:1532 harrison st",
-      "building_unit_count": 7
+      "building_unit_count": 6
     },
     {
       "dedup_key": "url:https://sfbay.craigslist.org/sfc/apa/d/san-francisco-modern-2br-2ba-soma-sf/8022221415.html",
@@ -26239,7 +26241,7 @@
       "light_and_character": "Modern 2022 West SoMa corner unit with private balcony, elevator, and outdoor terrace (post-1979 corporate building; verify 2nd-floor light on tour)",
       "why_ranked_here": "Net-new 865 sq ft 2BR/1BA in Tier 1 West SoMa (Caltrain corridor) at $4,693/mo verified 12-month rent ($5.43/sq ft) with in-unit laundry and private balcony, tempered by 2022 non-rent-controlled UDR corporate building.",
       "watchouts": "Post-1979 UDR corporate REIT building (non-rent-controlled; 12-month rent verified at $4,693/mo with $0 monthlyCharges in UDR rentsMatrix, confirm RUBS/utilities and garage fee); 1 bathroom for a 2BR; available Feb 4, 2027. | UDR corporate REIT (WARNING: teaser lowestRent quotes require 14-month leases while 12-month leases can jump +$1,400/mo; always verify 12-month rentsMatrix + monthlyCharges).",
-      "building_unit_count": 7,
+      "building_unit_count": 6,
       "score": 63,
       "match_score": 64,
       "score_breakdown": {
@@ -26277,7 +26279,9 @@
       "is_new_today": true,
       "image_url": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/94e0226695af00bf7ead6ec1323fbd54a4fc92c331cf1ab5510f9f8fcbbeb6ed.webp",
       "image": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/94e0226695af00bf7ead6ec1323fbd54a4fc92c331cf1ab5510f9f8fcbbeb6ed.webp",
-      "building_key": "addr:1532 harrison st"
+      "building_key": "addr:1532 harrison st",
+      "liveness_status": "ACTIVE",
+      "liveness_verified": true
     },
     {
       "dedup_key": "addr:8 10th st #320",
@@ -27844,7 +27848,7 @@
       "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/07eef389e59844368514ddbb81cd549e_1900w.webp",
       "building_key": "addr:1532 harrison st",
       "rank": 238,
-      "building_unit_count": 7,
+      "building_unit_count": 6,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE"
     },
@@ -30957,7 +30961,7 @@
       "image_url": "https://photos.zillowstatic.com/fp/7b63fc6eb8538f96719ee40c972c83aa-cc_ft_1536.jpg",
       "image": "https://photos.zillowstatic.com/fp/7b63fc6eb8538f96719ee40c972c83aa-cc_ft_1536.jpg",
       "building_key": "addr:1532 harrison st",
-      "building_unit_count": 7
+      "building_unit_count": 6
     },
     {
       "dedup_key": "addr:1160 mission st #2112",
@@ -32474,7 +32478,7 @@
       "url": "https://www.udr.com/san-francisco-bay-area-apartments/west-soma/hq-apartments/apartments-pricing/apartment/?number=b-410",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission",
-      "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
+      "liveness_verified": true,
       "liveness_status": "ACTIVE",
       "id": "addr:1532 harrison st #410",
       "first_seen": "2026-12-30",
@@ -32483,8 +32487,13 @@
       "image_url": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/7b558e512129066eb7eb08ec200233069d69623ea7957184e798ecd3e72c4c70.webp",
       "image": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/7b558e512129066eb7eb08ec200233069d69623ea7957184e798ecd3e72c4c70.webp",
       "building_key": "addr:1532 harrison st",
-      "building_unit_count": 7,
-      "status_updated": "2026-12-31"
+      "building_unit_count": 6,
+      "status_updated": "2026-12-31",
+      "previous_price": 4863,
+      "legacy_ids": [
+        "addr:1532 harrison st #b-410",
+        "url:https://udr.com/san-francisco-bay-area-apartments/west-soma/hq-apartments/apartments-pricing/apartment?number=b-410"
+      ]
     },
     {
       "dedup_key": "addr:33 8th st #718",
@@ -36799,114 +36808,6 @@
       "building_unit_count": 12
     },
     {
-      "dedup_key": "addr:1532 harrison st #b-410",
-      "address": "1532 Harrison St #B-410, San Francisco, CA 94103",
-      "raw_address": "1532 Harrison St #B-410, San Francisco, CA 94103",
-      "title": "1532 Harrison St #B-410 (HQ West SoMa 2BR/2BA, 744 sf)",
-      "price": 4819,
-      "beds": 2,
-      "baths": 2,
-      "sqft": 744,
-      "neighborhood": "Mission",
-      "neighborhood_tier": "Tier 1",
-      "snippet": "1532 Harrison St #b-410, San Francisco, CA 94103 | $4819/mo (12m all-in) | 2bd/2ba | ",
-      "sources": [
-        "Dwellsy SF"
-      ],
-      "urls": [
-        {
-          "source": "HQ Apartments (UDR Direct)",
-          "url": "https://www.udr.com/san-francisco-bay-area-apartments/west-soma/hq-apartments/apartments-pricing/apartment/?number=b-410"
-        },
-        {
-          "source": "Dwellsy SF",
-          "url": "https://www.dwellsy.com/details/21845267"
-        }
-      ],
-      "url": "https://www.udr.com/san-francisco-bay-area-apartments/west-soma/hq-apartments/apartments-pricing/apartment/?number=b-410",
-      "source": "HQ Apartments (UDR Direct)",
-      "source_id": "udr_hq_soma_sf",
-      "images": [
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/7b558e512129066eb7eb08ec200233069d69623ea7957184e798ecd3e72c4c70.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/b39512004bcbc1991425e1a2969863161babffef2d54af05b0afc329d2f9f807.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/b3fa016f9a165f6f7c7035eb808a125e05f870b84413218349b57c149481c3e4.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/1dfad05b726c02a1694b2bf40051cce34696bf1aaad1ec57c62c91536f8a47ba.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/d7c8cf212dd3fcbe38af1f65de74c00ca39cee9d18c0bdee55c4b66c226634b2.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/597a9cf060f2b593c0e8edd0f5d8aa7418788b18d3ede418b843f659d60ad621.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/a100df27b4fc93208d0bf9a659233fb268281923757831cba7bb15586d5f97fe.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/c0e07f783f0e90b3b026144c40e2012fb80c67a3bb8a0d081b14d354ecc74b37.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/c7470b0592f4f94c810db7892ebc3167672603d545b8f67ec1bb87d7166a3904.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/7cdf888daee5de5c3da567cca770bef61aa81a79ce1f8e2cd72249be5cd591d5.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/163bc98101bb293ddb2b21597ddb24d9ff84033628815c37a69f5235aa854ae5.webp",
-        "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/523369f0f8a420a9906d282cac15a1b167b53e34cd2a15ae176240e8b05d9274.webp",
-        "https://images.rentable.co/100191/115210053/large.jpeg",
-        "https://images.rentable.co/100191/115210042/large.jpeg",
-        "https://images.rentable.co/100191/73218212/large.jpeg",
-        "https://images.rentable.co/100191/73218218/large.jpeg",
-        "https://images.rentable.co/100191/74811677/large.jpeg",
-        "https://images.rentable.co/100191/73218221/large.jpeg",
-        "https://images.rentable.co/100191/73218215/large.jpeg",
-        "https://images.rentable.co/100191/73218204/large.jpeg"
-      ],
-      "move_in_date": "Mar 1, 2027",
-      "lat": 37.770615,
-      "lng": -122.41349,
-      "status": "PRICE_DROP",
-      "previous_price": 4863,
-      "price_drop_amount": 44,
-      "delta": 44,
-      "last_seen": "2026-12-31",
-      "all_in_note": "$4,819/mo verified 12-month all-in (dropped -$44 from $4,863; -$50 on UDR from $4,869), available Mar 1, 2027",
-      "year_built": 2022,
-      "rent_control": "No (built 2022 - post-1979 Costa-Hawkins)",
-      "laundry": "In-unit washer/dryer",
-      "parking": "Garage parking available (verify monthly fee)",
-      "wfh_fit": "Compact 2BR/2BA - 744 sq ft layout allowing a dedicated second bedroom or WFH office with two full baths",
-      "light_and_character": "Modern 2022 West SoMa 4th-floor unit (post-1979 corporate building; verify natural light and flooring on tour)",
-      "why_ranked_here": "Verified 12-month UDR price drop (-$44 vs dashboard / -$50 on UDR) to $4,819/mo for a 744 sq ft 2BR/2BA in Tier 1 West SoMa (Caltrain corridor), tempered by 2022 corporate non-rent-controlled building and Mar 1 move-in.",
-      "watchouts": "Move-in date 2027-03-01 is ~59 days out; post-1979 UDR corporate REIT building (non-rent-controlled; 12-month rent verified at $4,819/mo in UDR rentsMatrix, confirm RUBS/utilities and garage fee). | UDR corporate REIT (WARNING: teaser lowestRent quotes require 14-month leases while 12-month leases can jump +$1,400/mo; always verify 12-month rentsMatrix + monthlyCharges). | Move-in date 2027-03-01 is >=45 days out; confirm whether an earlier unit is open.",
-      "building_unit_count": 7,
-      "score": 57,
-      "match_score": 58,
-      "score_breakdown": {
-        "neighborhood": 36,
-        "neighborhood_base": 32,
-        "neighborhood_tier": "tier1b",
-        "spatial_bonus": 4,
-        "price": 17,
-        "character_era_light": -14.0,
-        "pre_1979": false,
-        "pre_1979_exempt_era": false,
-        "explicit_post_1979": true,
-        "boutique_loft": false,
-        "livability": 12.0,
-        "psf_bonus": 0.0,
-        "separate_dining": false,
-        "bonus_room": false,
-        "generous_storage": false,
-        "utilities_included": false,
-        "no_dishwasher": false,
-        "carpet": false,
-        "lvp_flooring": false,
-        "rubs_fee": true,
-        "is_2br_plus": true,
-        "provenance": 4,
-        "known_sqft_bonus": 2,
-        "photo_count": 20,
-        "raw_score": 57.0,
-        "final_score": 57
-      },
-      "rank": 322,
-      "eas_nhood": "Mission",
-      "id": "addr:1532 harrison st #b-410",
-      "first_seen": "2026-12-30",
-      "status_updated": "2026-12-31",
-      "is_new_today": true,
-      "image_url": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/7b558e512129066eb7eb08ec200233069d69623ea7957184e798ecd3e72c4c70.webp",
-      "image": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/7b558e512129066eb7eb08ec200233069d69623ea7957184e798ecd3e72c4c70.webp",
-      "building_key": "addr:1532 harrison st"
-    },
-    {
       "dedup_key": "addr:2656-2660 3rd st #317",
       "status": "ALREADY_SEEN",
       "price_drop_amount": null,
@@ -37010,7 +36911,7 @@
         "raw_score": 56.75,
         "final_score": 57
       },
-      "rank": 323,
+      "rank": 322,
       "url": "https://www.windsorcommunities.com/properties/windsor-at-dogpatch/",
       "source": "IRIS Rents (Windsor Communities)",
       "eas_nhood": "Potrero Hill",
@@ -37106,7 +37007,7 @@
         "raw_score": 57.0,
         "final_score": 57
       },
-      "rank": 324,
+      "rank": 323,
       "url": "https://www.trulia.com/building/mb360-1200-4th-st-san-francisco-ca-94158-1001482983#unit-2-404",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -37193,7 +37094,7 @@
         "raw_score": 57.25,
         "final_score": 57
       },
-      "rank": 325,
+      "rank": 324,
       "url": "https://www.trulia.com/building/mb360-1200-4th-st-san-francisco-ca-94158-1001482983#unit-2-305",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -37280,7 +37181,7 @@
       ],
       "source": "MyIntellirent",
       "score": 57,
-      "rank": 326,
+      "rank": 325,
       "url": "https://sfaa.myintellirent.com/listings/1616720",
       "eas_nhood": "Lone Mountain/USF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -37399,7 +37300,7 @@
       "lat": 37.763515,
       "lng": -122.40768,
       "score": 57,
-      "rank": 327,
+      "rank": 326,
       "url": "https://www.trulia.com/building/480-potrero-ave-480-potrero-ave-san-francisco-ca-94110-1063905415#unit-203",
       "eas_nhood": "Mission",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -37514,7 +37415,7 @@
         "raw_score": 57.0,
         "final_score": 57
       },
-      "rank": 328,
+      "rank": 327,
       "url": "https://www.trulia.com/building/mb360-1200-4th-st-san-francisco-ca-94158-1001482983#unit-1-335",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -37601,7 +37502,7 @@
         "raw_score": 57.0,
         "final_score": 57
       },
-      "rank": 329,
+      "rank": 328,
       "url": "https://www.trulia.com/building/mb360-1200-4th-st-san-francisco-ca-94158-1001482983#unit-2-301",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -37720,7 +37621,7 @@
       "image_url": "https://ssl.cdn-redfin.com/photo/rent/1491d156-2738-4bac-955e-d516c1f11544/bigphoto/0_2.jpg",
       "image": "https://ssl.cdn-redfin.com/photo/rent/1491d156-2738-4bac-955e-d516c1f11544/bigphoto/0_2.jpg",
       "building_key": "addr:750 van ness ave",
-      "rank": 330,
+      "rank": 329,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "UNKNOWN_WAF"
     },
@@ -37815,7 +37716,7 @@
         "raw_score": 57.0,
         "final_score": 57
       },
-      "rank": 331,
+      "rank": 330,
       "url": "https://www.trulia.com/home/750-presidio-ave-300-san-francisco-ca-94115-466966852",
       "legacy_ids": [
         "url:https://trulia.com/home/750-presidio-ave-300-san-francisco-ca-94115-466966852",
@@ -37878,7 +37779,7 @@
         }
       ],
       "score": 56,
-      "rank": 332,
+      "rank": 331,
       "url": "https://grm.appfolio.com/listings/detail/6db06045-ee50-4409-b730-e10f964875de",
       "source": "GRM Properties",
       "eas_nhood": "Twin Peaks",
@@ -38032,7 +37933,7 @@
       ],
       "eas_nhood": "South of Market",
       "year_built": 2014,
-      "rank": 333,
+      "rank": 332,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "status_updated": "2026-12-31",
@@ -38130,7 +38031,7 @@
         "final_score": 56
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 334,
+      "rank": 333,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:900 folsom st #4-325",
@@ -38228,7 +38129,7 @@
         "final_score": 56
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 335,
+      "rank": 334,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:900 folsom st #9-740",
@@ -38326,7 +38227,7 @@
         "final_score": 56
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 336,
+      "rank": 335,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:900 folsom st #9-940",
@@ -38424,7 +38325,7 @@
         "final_score": 56
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 337,
+      "rank": 336,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:900 folsom st #9-240",
@@ -38522,7 +38423,7 @@
         "final_score": 56
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 338,
+      "rank": 337,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:900 folsom st #9-644",
@@ -38599,7 +38500,7 @@
         "raw_score": 55.5,
         "final_score": 56
       },
-      "rank": 339,
+      "rank": 338,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-updated-1br-1ba-laundry/8013414648.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -38708,7 +38609,7 @@
         "raw_score": 56.25,
         "final_score": 56
       },
-      "rank": 340,
+      "rank": 339,
       "url": "https://lyvwellapartments.com/our-communities/mosso/",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -38809,7 +38710,7 @@
         "raw_score": 55.75,
         "final_score": 56
       },
-      "rank": 341,
+      "rank": 340,
       "url": "https://www.rentable.co/san-francisco-ca/2175-market#unit-104",
       "source": "Rentable SF",
       "eas_nhood": "Castro/Upper Market",
@@ -38904,7 +38805,7 @@
         "raw_score": 55.5,
         "final_score": 56
       },
-      "rank": 342,
+      "rank": 341,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-walk-to-fidi-muni-and/8020414839.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -38998,7 +38899,7 @@
         "raw_score": 56.0,
         "final_score": 56
       },
-      "rank": 343,
+      "rank": 342,
       "url": "https://www.trulia.com/home/88-arkansas-st-san-francisco-ca-94107-241586885",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -39102,7 +39003,7 @@
         "final_score": 56
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 344,
+      "rank": 343,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:1222 harrison st #6105",
@@ -39192,7 +39093,7 @@
         "raw_score": 56.0,
         "final_score": 56
       },
-      "rank": 345,
+      "rank": 344,
       "url": "https://www.rent.com/r/400-clementina-street-san-francisco-ca-lc5606428",
       "source": "Redfin",
       "eas_nhood": "South of Market",
@@ -39250,7 +39151,7 @@
           "url": "https://www.facebook.com/marketplace/item/1903694847645599/"
         }
       ],
-      "rank": 346,
+      "rank": 345,
       "score": 56,
       "url": "https://www.facebook.com/marketplace/item/1903694847645599/",
       "source": "Facebook Marketplace SF Rentals",
@@ -39383,7 +39284,7 @@
         "final_score": 56
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 347,
+      "rank": 346,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:1222 harrison st #6114",
@@ -39483,7 +39384,7 @@
         "raw_score": 56.0,
         "final_score": 56
       },
-      "rank": 348,
+      "rank": 347,
       "url": "https://www.trulia.com/building/nema-8-10th-st-san-francisco-ca-94103-2748743167#unit-0332",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -39570,7 +39471,7 @@
         "raw_score": 55.75,
         "final_score": 56
       },
-      "rank": 349,
+      "rank": 348,
       "url": "https://www.trulia.com/building/ansel-apartments-1699-market-st-san-francisco-ca-94103-2734516311#unit-813",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -39670,7 +39571,7 @@
         "raw_score": 56.0,
         "final_score": 56
       },
-      "rank": 350,
+      "rank": 349,
       "url": "https://www.rentable.co/san-francisco-ca/nema#unit-0633",
       "source": "Rentable SF",
       "eas_nhood": "South of Market",
@@ -39795,7 +39696,7 @@
         "raw_score": 56.0,
         "final_score": 56
       },
-      "rank": 351,
+      "rank": 350,
       "url": "https://www.irisrents.com/apartments/6732",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -39901,7 +39802,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 352,
+      "rank": 351,
       "url": "https://www.trulia.com/building/primo-segundo-nv-972-bush-st-san-francisco-ca-94109-2750774847#unit-34",
       "source": "IRIS Rents (Zillow)",
       "eas_nhood": "Nob Hill",
@@ -40003,7 +39904,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 353,
+      "rank": 352,
       "url": "https://www.rentable.co/san-francisco-ca/529-stevenson-st",
       "source": "Rentable SF",
       "eas_nhood": "South of Market",
@@ -40111,7 +40012,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 354,
+      "rank": 353,
       "url": "https://www.apartmentlist.com/ca/san-francisco/952-sutter-st--2",
       "source": "Apartment List SF",
       "eas_nhood": "Nob Hill",
@@ -40210,7 +40111,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 355,
+      "rank": 354,
       "url": "https://www.zillow.com/homedetails/465017130_zpid/",
       "source": "IRIS Rents (Zillow)",
       "eas_nhood": "Nob Hill",
@@ -40337,7 +40238,7 @@
       ],
       "eas_nhood": "South of Market",
       "year_built": 2014,
-      "rank": 356,
+      "rank": 355,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "status_updated": "2026-12-31",
@@ -40436,7 +40337,7 @@
         "final_score": 55
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 357,
+      "rank": 356,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
@@ -40570,7 +40471,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 358,
+      "rank": 357,
       "url": "https://sightmap.com/embed/d7p1m3x7pkx?unit=10384202",
       "source": "ApartmentAdvisor SF",
       "eas_nhood": "Potrero Hill",
@@ -40676,7 +40577,7 @@
         "final_score": 55
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 359,
+      "rank": 358,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:1222 harrison st #2429",
@@ -40773,7 +40674,7 @@
         "raw_score": 55.25,
         "final_score": 55
       },
-      "rank": 360,
+      "rank": 359,
       "url": "https://www.redfin.com/CA/San-Francisco/403-Main-St-94105/unit-208N/home/1024839",
       "source": "Redfin",
       "eas_nhood": "South Beach",
@@ -40859,7 +40760,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 361,
+      "rank": 360,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-1bd-1ba-675-sqft-rooftop/8018101626.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -40951,7 +40852,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 362,
+      "rank": 361,
       "url": "https://www.trulia.com/building/arc-light-21-clarence-pl-san-francisco-ca-94107-1001427194#unit-0415",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -41038,7 +40939,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 363,
+      "rank": 362,
       "url": "https://www.trulia.com/home/1288-howard-st-510-san-francisco-ca-94103-338979883",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -41131,7 +41032,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 364,
+      "rank": 363,
       "url": "https://www.rentable.co/san-francisco-ca/rincon-green#unit-644",
       "source": "Rentable SF",
       "eas_nhood": "South Beach",
@@ -41224,7 +41125,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 365,
+      "rank": 364,
       "url": "https://www.trulia.com/building/mission-bay-by-windsor-360-berry-st-san-francisco-ca-94158-2757888149#unit-409",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -41310,7 +41211,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 366,
+      "rank": 365,
       "url": "https://www.trulia.com/building/mission-bay-by-windsor-360-berry-st-san-francisco-ca-94158-2757888149#unit-410",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -41396,7 +41297,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 367,
+      "rank": 366,
       "url": "https://www.trulia.com/building/mb360-1200-4th-st-san-francisco-ca-94158-1001482983#unit-2-245",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -41483,7 +41384,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 368,
+      "rank": 367,
       "url": "https://www.trulia.com/building/mb360-1200-4th-st-san-francisco-ca-94158-1001482983#unit-2-231",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -41582,7 +41483,7 @@
       "rent_control": "Yes (built 1975 - pre-1979 SF Rent Ordinance)",
       "neighborhood_tier": "Tier 1",
       "score": 55,
-      "rank": 369,
+      "rank": 368,
       "watchouts": "Brick + Timber corporate management (verify tenant reviews, utility/RUBS pass-throughs, and SB 478 TMLP fees before touring). | Adjusted all-in rent est. $5,225/mo (base $5,100 + $125 mandatory fees/RUBS/12m uplift: Brick + Timber RUBS/water/trash/sewer add-on (~$125/mo est.)).",
       "adjusted_all_in_rent": 5225,
       "price_drop_amount": null,
@@ -41706,7 +41607,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 370,
+      "rank": 369,
       "url": "https://www.trulia.com/building/mb360-1200-4th-st-san-francisco-ca-94158-1001482983#unit-1-318",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -41824,7 +41725,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 371,
+      "rank": 370,
       "url": "https://homefinder.com/rentals/details/1201-4th-St_San-Francisco_CA_94158_M21807-13614",
       "source": "Homefinder SF (Realtor/Zillow/Avail Mirror)",
       "eas_nhood": "Mission Bay",
@@ -41919,7 +41820,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 372,
+      "rank": 371,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-updated-spacious-1br-1ba/8013706014.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -41973,7 +41874,7 @@
       "eas_nhood": "Hayes Valley",
       "lat": 37.771464,
       "lng": -122.424431,
-      "rank": 373,
+      "rank": 372,
       "score": 55,
       "adjusted_all_in_rent": 5426,
       "url": "https://sightmap.com/embed/m9pz41nmvk1?unit=10517400",
@@ -42098,7 +41999,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 374,
+      "rank": 373,
       "url": "https://www.dwellsy.com/details/2695803",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -42194,7 +42095,7 @@
         "raw_score": 55.0,
         "final_score": 55
       },
-      "rank": 375,
+      "rank": 374,
       "url": "https://www.dwellsy.com/details/7758099",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -42280,7 +42181,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 376,
+      "rank": 375,
       "url": "https://www.trulia.com/home/769-tehama-st-771c-san-francisco-ca-94103-347641847",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -42369,7 +42270,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 377,
+      "rank": 376,
       "url": "https://www.zumper.com/apartment-buildings/p877643/436-438-tehama-street-soma-san-francisco-ca",
       "source": "Zumper",
       "eas_nhood": "South of Market",
@@ -42466,7 +42367,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 378,
+      "rank": 377,
       "url": "https://www.craigslist.org/view/d/san-francisco-truly-exceptional-and/pGddkoM926G4dvnbV6cuHw",
       "source": "Craigslist SF",
       "eas_nhood": "Potrero Hill",
@@ -42565,7 +42466,7 @@
       "available_date": "Now",
       "first_seen": "2026-12-03",
       "score": 54,
-      "rank": 379,
+      "rank": 378,
       "neighborhood_tier": "Tier 2",
       "watchouts": "Van Ness West Edge corridor - verify immediate block feel.",
       "price_drop_amount": null,
@@ -42700,7 +42601,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 380,
+      "rank": 379,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-bedroom-with-loft-live/8009983101.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -42841,7 +42742,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 381,
+      "rank": 380,
       "url": "https://ajandco.appfolio.com/listings/detail/acde4165-d30b-43d9-ae78-4caadc1ee95b",
       "source": "Andersen, Jung & Co.",
       "eas_nhood": "Potrero Hill",
@@ -42954,7 +42855,7 @@
         "raw_score": 54.25,
         "final_score": 54
       },
-      "rank": 382,
+      "rank": 381,
       "url": "https://www.trulia.com/home/30-irving-st-1-san-francisco-ca-94122-466653770",
       "source": "Trulia SF",
       "eas_nhood": "Inner Sunset",
@@ -43067,7 +42968,7 @@
         "raw_score": 53.5,
         "final_score": 54
       },
-      "rank": 383,
+      "rank": 382,
       "adjusted_all_in_rent": 3953,
       "url": "https://homefinder.com/rentals/details/1177-Market-St_San-Francisco_CA_94103_M99277-83844",
       "source": "Trulia SF",
@@ -43183,7 +43084,7 @@
         "raw_score": 53.5,
         "final_score": 54
       },
-      "rank": 384,
+      "rank": 383,
       "adjusted_all_in_rent": 4074,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-1395-golden-gatesteiner/8019808494.html",
       "source": "Craigslist SF",
@@ -43337,7 +43238,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:55 9th st",
-      "rank": 385,
+      "rank": 384,
       "price_drop_amount": null,
       "legacy_ids": [
         "url:https://avaloncommunities.com/california/san-francisco-apartments/ava-55-ninth/apartment/CA100-CA100-001-1215"
@@ -43435,7 +43336,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 386,
+      "rank": 385,
       "url": "https://www.craigslist.org/view/d/san-francisco-newer-3rd-floor-view/xzGWijCRVAkjCfcWrn9vyT",
       "source": "Craigslist SF",
       "eas_nhood": "Bernal Heights",
@@ -43551,7 +43452,7 @@
         "final_score": 54
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 387,
+      "rank": 386,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:1222 harrison st #4226",
@@ -43651,7 +43552,7 @@
       "year_built": 1925,
       "score": 54,
       "image_url": "https://images.rentable.co/125304/129686854/large.jpeg",
-      "rank": 388,
+      "rank": 387,
       "building_key": "addr:251 parnassus ave"
     },
     {
@@ -43725,7 +43626,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 389,
+      "rank": 388,
       "url": "https://www.trulia.com/building/ansel-apartments-1699-market-st-san-francisco-ca-94103-2734516311#unit-617",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -43815,7 +43716,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 390,
+      "rank": 389,
       "url": "https://www.fairwayrent.ai/property/ca/san-francisco/hanover-soma-west-cmkx922bz00bpprc99b8ho3yd#unit-403",
       "source": "Fairway Rent SF (45 Target Neighborhoods)",
       "eas_nhood": "South of Market",
@@ -43943,7 +43844,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:255 king st",
-      "rank": 391,
+      "rank": 390,
       "eas_nhood": "Mission Bay",
       "year_built": 2003,
       "price_drop_amount": null,
@@ -44034,7 +43935,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 392,
+      "rank": 391,
       "url": "https://www.fairwayrent.ai/property/ca/san-francisco/hanover-soma-west-cmkx922bz00bpprc99b8ho3yd#unit-603",
       "source": "Fairway Rent SF (45 Target Neighborhoods)",
       "eas_nhood": "South of Market",
@@ -44134,7 +44035,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 393,
+      "rank": 392,
       "url": "https://www.rentable.co/san-francisco-ca/one-henry-adams#unit-528",
       "source": "Rentable SF",
       "eas_nhood": "Mission Bay",
@@ -44223,7 +44124,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 394,
+      "rank": 393,
       "url": "https://www.dwellsy.com/details/3452535",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -44327,7 +44228,7 @@
         "final_score": 54
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 395,
+      "rank": 394,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:1222 harrison st #6406",
@@ -44410,7 +44311,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 396,
+      "rank": 395,
       "url": "https://www.trulia.com/building/ansel-apartments-1699-market-st-san-francisco-ca-94103-2734516311#unit-417",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -44512,7 +44413,7 @@
         "final_score": 54
       },
       "neighborhood_tier": "Tier 1",
-      "rank": 397,
+      "rank": 396,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "id": "addr:1222 harrison st #2618",
@@ -44613,7 +44514,7 @@
         "raw_score": 53.75,
         "final_score": 54
       },
-      "rank": 398,
+      "rank": 397,
       "url": "https://www.trulia.com/building/towers-at-rincon-88-howard-st-san-francisco-ca-94105-1001466426#unit-1507",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -44701,7 +44602,7 @@
         "raw_score": 53.75,
         "final_score": 54
       },
-      "rank": 399,
+      "rank": 398,
       "url": "https://www.trulia.com/building/333-fremont-333-fremont-st-san-francisco-ca-94105-1041890691#unit-01-107",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -44801,7 +44702,7 @@
         "raw_score": 53.75,
         "final_score": 54
       },
-      "rank": 400,
+      "rank": 399,
       "url": "https://www.rentable.co/san-francisco-ca/333-fremont#unit-107",
       "source": "Rentable SF",
       "eas_nhood": "South Beach",
@@ -44913,7 +44814,7 @@
         "raw_score": 53.75,
         "final_score": 54
       },
-      "rank": 401,
+      "rank": 400,
       "url": "https://www.avaloncommunities.com/california/san-francisco-apartments/ava-55-ninth/apartment/CA100-CA100-001-515",
       "source": "AVA 55 Ninth - 55 9th St",
       "eas_nhood": "South of Market",
@@ -45016,7 +44917,7 @@
         "raw_score": 54.0,
         "final_score": 54
       },
-      "rank": 402,
+      "rank": 401,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-rare-bedroom-15-bath/8019043977.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -45139,7 +45040,7 @@
         "raw_score": 52.5,
         "final_score": 53
       },
-      "rank": 403,
+      "rank": 402,
       "url": "https://structureproperties.myintellirent.com/listings/1919172",
       "source": "Structure Properties (MyIntellirent)",
       "eas_nhood": "South of Market",
@@ -45245,7 +45146,7 @@
         "raw_score": 53.0,
         "final_score": 53
       },
-      "rank": 404,
+      "rank": 403,
       "url": "https://www.rentler.com/places-for-rent/ca/san-francisco/622-624-shrader-st/14042777",
       "source": "Rentler SF",
       "eas_nhood": "Haight Ashbury",
@@ -45346,7 +45247,7 @@
         "raw_score": 52.5,
         "final_score": 53
       },
-      "rank": 405,
+      "rank": 404,
       "url": "https://www.dwellsy.com/details/5236143",
       "source": "Dwellsy SF",
       "eas_nhood": "South of Market",
@@ -45422,7 +45323,7 @@
       "eas_nhood": "Western Addition",
       "lat": 37.78786,
       "lng": -122.42479,
-      "rank": 406,
+      "rank": 405,
       "score": 53,
       "url": "https://www.trulia.com/building/1677-bush-1677-bush-st-san-francisco-ca-94109-2748259393#unit-01",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -45541,7 +45442,7 @@
       "lat": 37.739408,
       "lng": -122.418084,
       "score": 53,
-      "rank": 407,
+      "rank": 406,
       "url": "https://www.corcoran.com/listing/for-rent/317-cortland-san-francisco-ca-94110/110286289/regionId/100",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
@@ -45666,7 +45567,7 @@
         "raw_score": 53.0,
         "final_score": 53
       },
-      "rank": 408,
+      "rank": 407,
       "url": "https://www.trulia.com/building/astella-975-bryant-st-san-francisco-ca-94103-2750772479#unit-227",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -45773,7 +45674,7 @@
         "raw_score": 53.0,
         "final_score": 53
       },
-      "rank": 409,
+      "rank": 408,
       "url": "https://www.trulia.com/building/arc-light-21-clarence-pl-san-francisco-ca-94107-1001427194#unit-0513",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -45852,7 +45753,7 @@
       "lat": 37.76676,
       "lng": -122.420495,
       "score": 53,
-      "rank": 410,
+      "rank": 409,
       "url": "https://www.greystar.com/vara-apartments-san-francisco-ca/p_14994?unit=319",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
@@ -45901,7 +45802,7 @@
       "building_key": "addr:1600 15th st"
     },
     {
-      "rank": 411,
+      "rank": 410,
       "score": 53,
       "status": "ALREADY_SEEN",
       "price_drop_amount": null,
@@ -46083,7 +45984,7 @@
         "raw_score": 53.0,
         "final_score": 53
       },
-      "rank": 412,
+      "rank": 411,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651584",
       "source": "IRIS Rents (Zillow)",
       "eas_nhood": "Potrero Hill",
@@ -46183,7 +46084,7 @@
         "raw_score": 52.5,
         "final_score": 53
       },
-      "rank": 413,
+      "rank": 412,
       "url": "https://www.rent.com/r/257-peralta-ave-san-francisco-ca-207476329",
       "source": "IRIS Rents (Zillow)",
       "eas_nhood": "Bernal Heights",
@@ -46302,7 +46203,7 @@
       "year_built": 2018,
       "score": 52,
       "image_url": "https://sanfranciscolife.co/wp-content/uploads/2018/05/3420_18th303_Bath1.jpg",
-      "rank": 414,
+      "rank": 413,
       "building_key": "addr:3420 18th st"
     },
     {
@@ -46375,7 +46276,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 415,
+      "rank": 414,
       "adjusted_all_in_rent": 4143,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-1124",
       "source": "Trulia SF",
@@ -46462,7 +46363,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 416,
+      "rank": 415,
       "adjusted_all_in_rent": 4201,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-1838",
       "source": "Trulia SF",
@@ -46549,7 +46450,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 417,
+      "rank": 416,
       "adjusted_all_in_rent": 4217,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-0612",
       "source": "Trulia SF",
@@ -46636,7 +46537,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 418,
+      "rank": 417,
       "adjusted_all_in_rent": 4267,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-1408",
       "source": "Trulia SF",
@@ -46723,7 +46624,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 419,
+      "rank": 418,
       "adjusted_all_in_rent": 4267,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-0811",
       "source": "Trulia SF",
@@ -46810,7 +46711,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 420,
+      "rank": 419,
       "adjusted_all_in_rent": 4317,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-1630",
       "source": "Trulia SF",
@@ -46917,7 +46818,7 @@
         "raw_score": 52.25,
         "final_score": 52
       },
-      "rank": 421,
+      "rank": 420,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-5-211",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -47022,7 +46923,7 @@
         "raw_score": 52.0,
         "final_score": 52
       },
-      "rank": 422,
+      "rank": 421,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-3-411",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -47127,7 +47028,7 @@
         "raw_score": 52.0,
         "final_score": 52
       },
-      "rank": 423,
+      "rank": 422,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-4-217",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -47227,7 +47128,7 @@
         "raw_score": 52.0,
         "final_score": 52
       },
-      "rank": 424,
+      "rank": 423,
       "url": "https://www.trulia.com/building/ansel-apartments-1699-market-st-san-francisco-ca-94103-2734516311#unit-819",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -47329,7 +47230,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 425,
+      "rank": 424,
       "adjusted_all_in_rent": 4990,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-1602",
       "source": "Trulia SF",
@@ -47432,7 +47333,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 426,
+      "rank": 425,
       "adjusted_all_in_rent": 5075,
       "url": "https://www.irisrents.com/apartments/6728",
       "source": "Trulia SF",
@@ -47541,7 +47442,7 @@
         "raw_score": 52.0,
         "final_score": 52
       },
-      "rank": 427,
+      "rank": 426,
       "url": "https://www.essexapartmenthomes.com/apartments/san-francisco/mb360/",
       "source": "IRIS Rents (Essex)",
       "eas_nhood": "Mission Bay",
@@ -47640,7 +47541,7 @@
         }
       ],
       "score": 52,
-      "rank": 428,
+      "rank": 427,
       "url": "https://www.myintellirent.com/listings/1571720",
       "source": "MyIntellirent (www Main Silo)",
       "eas_nhood": "Bernal Heights",
@@ -47797,7 +47698,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 429,
+      "rank": 428,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-tmlp-12-mo-luxury-living/8017152612.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -47912,7 +47813,7 @@
         "raw_score": 51.5,
         "final_score": 52
       },
-      "rank": 430,
+      "rank": 429,
       "url": "https://www.equityapartments.com/san-francisco/potrero-hill/potrero-1010-apartments",
       "source": "IRIS Rents (Equity Residential)",
       "eas_nhood": "Mission Bay",
@@ -48022,7 +47923,7 @@
         "raw_score": 52.0,
         "final_score": 52
       },
-      "rank": 431,
+      "rank": 430,
       "url": "https://www.dwellsy.com/details/4594771",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission",
@@ -48105,7 +48006,7 @@
         "raw_score": 50.5,
         "final_score": 51
       },
-      "rank": 432,
+      "rank": 431,
       "url": "https://www.rentable.co/san-francisco-ca/college-park-apartments",
       "source": "Rentable SF",
       "eas_nhood": "Mission",
@@ -48235,7 +48136,7 @@
       "lng": -122.40859,
       "score": 51,
       "why_ranked_here": "$3,195/mo 437 sq ft 1BR/1BA in Tier 1 Nob Hill with verified rent control and in-unit laundry, offset by compact footprint.",
-      "rank": 433,
+      "rank": 432,
       "url": "https://www.rentalsinc.com/listings/698-bush-st-104-san-francisco-59b541a0af",
       "eas_nhood": "Nob Hill",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -48349,7 +48250,7 @@
       ],
       "source": "Trulia SF",
       "score": 51,
-      "rank": 434,
+      "rank": 433,
       "url": "https://www.trulia.com/home/19-juri-st-san-francisco-ca-94110-446700425",
       "eas_nhood": "Mission",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -48444,7 +48345,7 @@
       "first_seen": "2026-12-03",
       "neighborhood_tier": "Tier 1",
       "score": 51,
-      "rank": 435,
+      "rank": 434,
       "price_drop_amount": null,
       "last_seen": "2026-12-31",
       "is_new_today": false,
@@ -48552,7 +48453,7 @@
       "lat": 37.765875,
       "lng": -122.459185,
       "score": 51,
-      "rank": 436,
+      "rank": 435,
       "url": "https://www.brownsf.com/listings/listing/1217-2nd-avenue-b-san-francisco-ca--426180370/",
       "eas_nhood": "Inner Sunset",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -48660,7 +48561,7 @@
       "why_ranked_here": "$3,900/mo 547 sq ft 1BR/1BA in Tier 3 Bernal Heights with verified rent control and in-unit laundry, offset by compact footprint and secondary neighborhood tier.",
       "year_built": 1900,
       "score": 51,
-      "rank": 437,
+      "rank": 436,
       "url": "https://www.trulia.com/home/3271-mission-st-1-san-francisco-ca-94110-2110054672",
       "eas_nhood": "Bernal Heights",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -48800,7 +48701,7 @@
         "raw_score": 50.5,
         "final_score": 51
       },
-      "rank": 438,
+      "rank": 437,
       "url": "https://www.dwellsy.com/details/3353386",
       "source": "Dwellsy SF",
       "eas_nhood": "South Beach",
@@ -48891,7 +48792,7 @@
         "raw_score": 51.0,
         "final_score": 51
       },
-      "rank": 439,
+      "rank": 438,
       "url": "https://www.dwellsy.com/details/2573134",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -48997,7 +48898,7 @@
         "raw_score": 51.0,
         "final_score": 51
       },
-      "rank": 440,
+      "rank": 439,
       "url": "https://www.trulia.com/building/towers-at-rincon-88-howard-st-san-francisco-ca-94105-1001466426#unit-1708",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -49084,7 +48985,7 @@
         "raw_score": 51.25,
         "final_score": 51
       },
-      "rank": 441,
+      "rank": 440,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-updated-1br-1ba-laundry/8013418725.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -49167,7 +49068,7 @@
         "raw_score": 50.75,
         "final_score": 51
       },
-      "rank": 442,
+      "rank": 441,
       "adjusted_all_in_rent": 4835,
       "url": "https://www.trulia.com/building/1177-market-at-trinity-place-1177-market-st-san-francisco-ca-94103-2738604635#unit-0942",
       "source": "Trulia SF",
@@ -49273,7 +49174,7 @@
         "raw_score": 50.75,
         "final_score": 51
       },
-      "rank": 443,
+      "rank": 442,
       "url": "https://www.trulia.com/building/towers-at-rincon-88-howard-st-san-francisco-ca-94105-1001466426#unit-2010",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -49362,7 +49263,7 @@
         "raw_score": 50.75,
         "final_score": 51
       },
-      "rank": 444,
+      "rank": 443,
       "url": "https://www.dwellsy.com/details/2393309",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -49465,7 +49366,7 @@
         "raw_score": 51.0,
         "final_score": 51
       },
-      "rank": 445,
+      "rank": 444,
       "url": "https://www.rentable.co/san-francisco-ca/2175-market#unit-403",
       "source": "Rentable SF",
       "eas_nhood": "Castro/Upper Market",
@@ -49553,7 +49454,7 @@
         "raw_score": 50.75,
         "final_score": 51
       },
-      "rank": 446,
+      "rank": 445,
       "adjusted_all_in_rent": 5080,
       "url": "https://www.trulia.com/building/1177-market-at-trinity-place-1177-market-st-san-francisco-ca-94103-2738604635#unit-0639",
       "source": "Trulia SF",
@@ -49692,7 +49593,7 @@
         "raw_score": 50.5,
         "final_score": 51
       },
-      "rank": 447,
+      "rank": 446,
       "url": "https://sfcityrents.appfolio.com/listings/detail/9e6c0df4-df03-4e67-8519-974ce3713630",
       "source": "Craigslist SF",
       "eas_nhood": "Western Addition",
@@ -49799,7 +49700,7 @@
         "raw_score": 50.5,
         "final_score": 51
       },
-      "rank": 448,
+      "rank": 447,
       "url": "https://www.renthop.com/listings/1010-16th-st/1-bedroom-c-with-balcony/77531990",
       "source": "RentHop SF",
       "eas_nhood": "Mission Bay",
@@ -49905,7 +49806,7 @@
         "raw_score": 51.25,
         "final_score": 51
       },
-      "rank": 449,
+      "rank": 448,
       "url": "https://www.trulia.com/home/9-3rd-ave-san-francisco-ca-94118-15089455",
       "source": "Trulia SF",
       "eas_nhood": "Inner Richmond",
@@ -49996,7 +49897,7 @@
         "raw_score": 50.0,
         "final_score": 50
       },
-      "rank": 450,
+      "rank": 449,
       "url": "https://www.trulia.com/building/sutter-house-apartments-1140-sutter-st-san-francisco-ca-94109-2754113055",
       "source": "Trulia SF",
       "eas_nhood": "Nob Hill",
@@ -50077,7 +49978,7 @@
         "raw_score": 50.0,
         "final_score": 50
       },
-      "rank": 451,
+      "rank": 450,
       "url": "https://www.apartmentlist.com/ca/san-francisco/2619-mission-apartments--1",
       "source": "Apartment List SF",
       "eas_nhood": "Mission",
@@ -50159,7 +50060,7 @@
         "raw_score": 50.0,
         "final_score": 50
       },
-      "rank": 452,
+      "rank": 451,
       "url": "https://www.trulia.com/building/minnesota-lofts-601-minnesota-st-san-francisco-ca-94107-2765399906",
       "source": "Trulia SF",
       "eas_nhood": "Potrero Hill",
@@ -50213,7 +50114,7 @@
       "is_new_today": false,
       "dedup_key": "addr:4425 california st",
       "id": "addr:4425 california st",
-      "rank": 453,
+      "rank": 452,
       "price_drop_amount": null,
       "eas_nhood": "Inner Richmond",
       "lat": 37.784661,
@@ -50332,7 +50233,7 @@
         "raw_score": 50.0,
         "final_score": 50
       },
-      "rank": 454,
+      "rank": 453,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-1bedroom-1bath-lower-nob/8009336766.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -50416,7 +50317,7 @@
       "eas_nhood": "Mission",
       "lat": 37.766799,
       "lng": -122.420308,
-      "rank": 455,
+      "rank": 454,
       "score": 50,
       "url": "https://www.greystar.com/vara-apartments-san-francisco-ca/p_14994?unit=3200151",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -50551,7 +50452,7 @@
         "raw_score": 50.0,
         "final_score": 50
       },
-      "rank": 456,
+      "rank": 455,
       "url": "https://www.trulia.com/building/towers-at-rincon-88-howard-st-san-francisco-ca-94105-1001466426#unit-1711",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -50638,7 +50539,7 @@
         "raw_score": 49.5,
         "final_score": 50
       },
-      "rank": 457,
+      "rank": 456,
       "url": "https://www.trulia.com/building/the-george-434-minna-st-san-francisco-ca-94103-2747921320#unit-0-0706",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -50739,7 +50640,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:255 king st",
-      "rank": 458,
+      "rank": 457,
       "eas_nhood": "Mission Bay",
       "year_built": 2003,
       "price_drop_amount": null,
@@ -50822,7 +50723,7 @@
         "raw_score": 50.0,
         "final_score": 50
       },
-      "rank": 459,
+      "rank": 458,
       "url": "https://www.trulia.com/building/sage-at-potrero-1301-16th-st-san-francisco-ca-94103-2749492974#unit-303",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -50907,7 +50808,7 @@
         "raw_score": 49.75,
         "final_score": 50
       },
-      "rank": 460,
+      "rank": 459,
       "adjusted_all_in_rent": 5137,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-1901",
       "source": "Trulia SF",
@@ -51010,7 +50911,7 @@
         "raw_score": 49.75,
         "final_score": 50
       },
-      "rank": 461,
+      "rank": 460,
       "url": "https://www.trulia.com/building/sage-at-potrero-1301-16th-st-san-francisco-ca-94103-2749492974#unit-618",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -51113,7 +51014,7 @@
       "id": "addr:4138 26th st #1",
       "is_new": true,
       "summary": "4138 26th Street #1, San Francisco, CA 94114 (Noe Valley) | $4200/mo (12m) | 2bd/1ba",
-      "rank": 462,
+      "rank": 461,
       "urls": [
         {
           "source": "Trulia SF",
@@ -51241,7 +51142,7 @@
         "raw_score": 49.0,
         "final_score": 49
       },
-      "rank": 463,
+      "rank": 462,
       "url": "https://www.craigslist.org/view/d/san-francisco-remodeled-one-of-kind/mrNrcUdgi1AZ3UMp3qd8V8",
       "source": "Craigslist SF",
       "eas_nhood": "South Beach",
@@ -51370,7 +51271,7 @@
         "raw_score": 49.25,
         "final_score": 49
       },
-      "rank": 464,
+      "rank": 463,
       "eas_nhood": "Inner Sunset",
       "id": "addr:236 ortega st",
       "first_seen": "2026-12-03",
@@ -51453,7 +51354,7 @@
       "watchouts": "",
       "score": 49,
       "why_ranked_here": "$3,995/mo 1BR/1BA in Tier 2 Noe Valley with outdoor space, offset by non-rent-controlled status.",
-      "rank": 465,
+      "rank": 464,
       "url": "https://www.myintellirent.com/listings/1889564",
       "eas_nhood": "Noe Valley",
       "lat": 37.742717,
@@ -51591,7 +51492,7 @@
         "raw_score": 48.5,
         "final_score": 49
       },
-      "rank": 466,
+      "rank": 465,
       "adjusted_all_in_rent": 4475,
       "url": "https://www.irisrents.com/apartments/11882",
       "source": "Trulia SF",
@@ -51708,7 +51609,7 @@
         "raw_score": 49.0,
         "final_score": 49
       },
-      "rank": 467,
+      "rank": 466,
       "url": "https://www.trulia.com/building/astella-975-bryant-st-san-francisco-ca-94103-2750772479#unit-117",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -51849,7 +51750,7 @@
         "raw_score": 48.75,
         "final_score": 49
       },
-      "rank": 468,
+      "rank": 467,
       "url": "https://homefinder.com/rentals/details/1-Henry-Adams-St_San-Francisco_CA_94103_M14600-20947",
       "source": "Craigslist SF",
       "eas_nhood": "Mission Bay",
@@ -51959,7 +51860,7 @@
         "raw_score": 49.0,
         "final_score": 49
       },
-      "rank": 469,
+      "rank": 468,
       "url": "https://www.trulia.com/building/astella-975-bryant-st-san-francisco-ca-94103-2750772479#unit-327",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -52058,7 +51959,7 @@
         "raw_score": 49.0,
         "final_score": 49
       },
-      "rank": 470,
+      "rank": 469,
       "url": "https://www.trulia.com/building/astella-975-bryant-st-san-francisco-ca-94103-2750772479#unit-427",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -52170,7 +52071,7 @@
         "raw_score": 48.75,
         "final_score": 49
       },
-      "rank": 471,
+      "rank": 470,
       "url": "https://www.irisrents.com/apartments/8000",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -52264,7 +52165,7 @@
         "raw_score": 49.25,
         "final_score": 49
       },
-      "rank": 472,
+      "rank": 471,
       "url": "https://www.trulia.com/building/ansel-apartments-1699-market-st-san-francisco-ca-94103-2734516311#unit-220",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -52414,7 +52315,7 @@
       ],
       "year_built": 2015,
       "building_key": "addr:690 long bridge st",
-      "rank": 473,
+      "rank": 472,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "status_updated": "2026-12-31",
@@ -52533,7 +52434,7 @@
       },
       "match_score": 56,
       "building_key": "addr:3479 mission st",
-      "rank": 474,
+      "rank": 473,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "status_updated": "2026-12-31",
@@ -52631,7 +52532,7 @@
         "raw_score": 48.5,
         "final_score": 49
       },
-      "rank": 475,
+      "rank": 474,
       "url": "https://www.avaloncommunities.com/california/san-francisco-apartments/avalon-dogpatch",
       "source": "IRIS Rents (AvalonBay Communities)",
       "eas_nhood": "Potrero Hill",
@@ -52722,7 +52623,7 @@
       "why_ranked_here": "Prime Noe Valley / Dolores corridor 1958 rent-controlled 1BR (640 sq ft) at $5,100/mo with floor-to-ceiling windows, 23-ft living room, private garden-view balcony, common roof deck, and in-unit W/D (25 verified photos).",
       "year_built": 1958,
       "score": 49,
-      "rank": 476,
+      "rank": 475,
       "url": "https://www.trulia.com/home/1040-dolores-st-107-san-francisco-ca-94110-2081297742",
       "eas_nhood": "Noe Valley",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -52858,7 +52759,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:255 king st",
-      "rank": 477,
+      "rank": 476,
       "eas_nhood": "Mission Bay",
       "year_built": 2003,
       "price_drop_amount": null,
@@ -52996,7 +52897,7 @@
       "year_built": 1900,
       "score": 48,
       "image_url": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/cef958bdf242469ca15988122ed1d9cb_864w.webp",
-      "rank": 478,
+      "rank": 477,
       "watchouts": "Tier 3 southern boundary (Noe Valley) is nice and quiet but further from NoPa/Hayes/Mission core | Compact 550 sq ft footprint; confirm bedroom and closet size | Noe Valley location; exact street address omitted in Craigslist post (verify address and pre-1979 rent control status); compact 550 sq ft; street parking only.",
       "building_key": "addr:743 elizabeth st"
     },
@@ -53090,7 +52991,7 @@
         "raw_score": 47.5,
         "final_score": 48
       },
-      "rank": 479,
+      "rank": 478,
       "url": "https://www.dwellsy.com/details/2579314",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -53194,7 +53095,7 @@
         "raw_score": 47.5,
         "final_score": 48
       },
-      "rank": 480,
+      "rank": 479,
       "url": "https://www.rentable.co/san-francisco-ca/azure#unit-0316",
       "source": "Rentable SF",
       "eas_nhood": "Mission Bay",
@@ -53290,7 +53191,7 @@
         "raw_score": 47.5,
         "final_score": 48
       },
-      "rank": 481,
+      "rank": 480,
       "url": "https://www.dwellsy.com/details/21491663",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -53375,7 +53276,7 @@
         "raw_score": 48.0,
         "final_score": 48
       },
-      "rank": 482,
+      "rank": 481,
       "url": "https://sightmap.com/embed/d7p1m3x7pkx?unit=10384318",
       "source": "Brick + Iron Lofts (Potrero Launch) - 2235 3rd St",
       "eas_nhood": "Potrero Hill",
@@ -53479,7 +53380,7 @@
         "raw_score": 47.5,
         "final_score": 48
       },
-      "rank": 483,
+      "rank": 482,
       "url": "https://www.fairwayrent.ai/property/ca/san-francisco/2br1ba-apartment-on-ellsworth-san-francisco-cmxp9ug9d000187s6a888mipa",
       "source": "Fairway Rent SF (45 Target Neighborhoods)",
       "eas_nhood": "Bernal Heights",
@@ -53569,7 +53470,7 @@
         "raw_score": 47.5,
         "final_score": 48
       },
-      "rank": 484,
+      "rank": 483,
       "url": "https://www.trulia.com/building/south-beach-marina-apartments-2-townsend-st-san-francisco-ca-94107-1001478655#unit-4-0226",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -53665,7 +53566,7 @@
         "raw_score": 48.0,
         "final_score": 48
       },
-      "rank": 485,
+      "rank": 484,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-645-stocktoncalifornia/8019844977.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -53768,7 +53669,7 @@
         "raw_score": 47.75,
         "final_score": 48
       },
-      "rank": 486,
+      "rank": 485,
       "url": "https://www.trulia.com/building/500-folsom-500-folsom-st-san-francisco-ca-94105-2737226309#unit-0211",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -53858,7 +53759,7 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "rank": 487,
+      "rank": 486,
       "url": "https://www.trulia.com/building/828-taylor-828-taylor-st-san-francisco-ca-94108-2742432249",
       "source": "Trulia SF",
       "eas_nhood": "Nob Hill",
@@ -53919,7 +53820,7 @@
         }
       ],
       "score": 47,
-      "rank": 488,
+      "rank": 487,
       "url": "https://www.craigslist.org/view/d/san-francisco-rent-controlled-1br-1ba/838ZedKLNoANuuZecQGnCD",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -54053,7 +53954,7 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "rank": 489,
+      "rank": 488,
       "url": "https://www.craigslist.org/view/d/san-francisco-rare-opportunity-to-rent/bMQC56zhztJNcBDTFuhcMu",
       "source": "Craigslist SF",
       "eas_nhood": "South of Market",
@@ -54176,7 +54077,7 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "rank": 490,
+      "rank": 489,
       "url": "https://lyvwellapartments.com/our-communities/mosso/",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -54257,7 +54158,7 @@
           "url": "https://www.fairwayrent.ai/property/ca/san-francisco/446-warren-dr-cmybfqzj5018b4ts6hi93xqfn"
         }
       ],
-      "rank": 491,
+      "rank": 490,
       "score": 47,
       "url": "https://www.trulia.com/home/446-warren-dr-6-san-francisco-ca-94131-2077840488",
       "source": "Trulia SF",
@@ -54415,7 +54316,7 @@
       "dedup_key": "addr:3400 fulton st #1",
       "source": "Gaetani Real Estate",
       "score": 47,
-      "rank": 492,
+      "rank": 491,
       "url": "https://gaetanirealestate.appfolio.com/listings/detail/fb9eee2d-2318-452d-a24f-6625ee33afb2",
       "eas_nhood": "Inner Richmond",
       "lat": 37.773473,
@@ -54578,7 +54479,7 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "rank": 493,
+      "rank": 492,
       "url": "https://lyvwellapartments.com/our-communities/mosso/",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -54629,7 +54530,7 @@
       "price_is_12mo_verified": true,
       "score": 47,
       "why_ranked_here": "$4,450/mo 671 sq ft 1BR/1BA in Tier 1 Hayes Valley with a $60 price drop and in-unit laundry, offset by non-rent-controlled status.",
-      "rank": 494,
+      "rank": 493,
       "adjusted_all_in_rent": 4485,
       "url": "https://sightmap.com/embed/m9pz41nmvk1?unit=10517308",
       "eas_nhood": "Hayes Valley",
@@ -54760,7 +54661,7 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "rank": 495,
+      "rank": 494,
       "url": "https://www.trulia.com/building/towers-at-rincon-88-howard-st-san-francisco-ca-94105-1001466426#unit-2214",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -54842,7 +54743,7 @@
       "lat": 37.766799,
       "lng": -122.420308,
       "score": 47,
-      "rank": 496,
+      "rank": 495,
       "adjusted_all_in_rent": 4512,
       "url": "https://www.greystar.com/vara-apartments-san-francisco-ca/p_14994?unit=3200242",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -54975,7 +54876,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:255 king st",
-      "rank": 497,
+      "rank": 496,
       "eas_nhood": "Mission Bay",
       "year_built": 2003,
       "price_drop_amount": null,
@@ -55071,7 +54972,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:255 king st",
-      "rank": 498,
+      "rank": 497,
       "eas_nhood": "Mission Bay",
       "year_built": 2003,
       "price_drop_amount": null,
@@ -55164,7 +55065,7 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "rank": 499,
+      "rank": 498,
       "url": "https://www.greystar.com/alchemy-san-francisco-ca/p_22535?unit=369715",
       "source": "Alchemy by Alta - 200 Buchanan St",
       "eas_nhood": "Hayes Valley",
@@ -55253,7 +55154,7 @@
         "raw_score": 46.5,
         "final_score": 47
       },
-      "rank": 500,
+      "rank": 499,
       "url": "https://www.trulia.com/building/the-george-434-minna-st-san-francisco-ca-94103-2747921320#unit-0-0906",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -55347,7 +55248,7 @@
         "raw_score": 46.5,
         "final_score": 47
       },
-      "rank": 501,
+      "rank": 500,
       "url": "https://www.dwellsy.com/details/18929021",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -55443,7 +55344,7 @@
         "raw_score": 46.5,
         "final_score": 47
       },
-      "rank": 502,
+      "rank": 501,
       "url": "https://www.dwellsy.com/details/9368863",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -55539,7 +55440,7 @@
         "raw_score": 46.5,
         "final_score": 47
       },
-      "rank": 503,
+      "rank": 502,
       "url": "https://www.dwellsy.com/details/3798105",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -55642,7 +55543,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:255 king st",
-      "rank": 504,
+      "rank": 503,
       "eas_nhood": "Mission Bay",
       "year_built": 2003,
       "price_drop_amount": null,
@@ -55745,7 +55646,7 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "rank": 505,
+      "rank": 504,
       "url": "https://www.mlslistings.com/property/sf426176925/425-1st-st-1004-san-francisco-ca-94105/18060621",
       "source": "MLSListings.com SF Rentals",
       "eas_nhood": "South Beach",
@@ -55871,7 +55772,7 @@
         "raw_score": 47.0,
         "final_score": 47
       },
-      "rank": 506,
+      "rank": 505,
       "url": "https://homefinder.com/rentals/details/642-Alvarado-St_San-Francisco_CA_94114_M19448-51565",
       "source": "Dwellsy SF",
       "eas_nhood": "Noe Valley",
@@ -55987,7 +55888,7 @@
         "raw_score": 45.5,
         "final_score": 46
       },
-      "rank": 507,
+      "rank": 506,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-pine-powell-sts-1bd-apt/8022614133.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -56129,7 +56030,7 @@
         "raw_score": 46.25,
         "final_score": 46
       },
-      "rank": 508,
+      "rank": 507,
       "eas_nhood": "South of Market",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
@@ -56212,7 +56113,7 @@
         "raw_score": 46.0,
         "final_score": 46
       },
-      "rank": 509,
+      "rank": 508,
       "url": "https://www.trulia.com/building/south-beach-marina-apartments-2-townsend-st-san-francisco-ca-94107-1001478655#unit-4-0215",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -56299,7 +56200,7 @@
         "raw_score": 45.5,
         "final_score": 46
       },
-      "rank": 510,
+      "rank": 509,
       "url": "https://www.trulia.com/building/south-beach-marina-apartments-2-townsend-st-san-francisco-ca-94107-1001478655#unit-4-0416",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -56386,7 +56287,7 @@
         "raw_score": 45.5,
         "final_score": 46
       },
-      "rank": 511,
+      "rank": 510,
       "url": "https://www.trulia.com/building/south-beach-marina-apartments-2-townsend-st-san-francisco-ca-94107-1001478655#unit-4-0422",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -56492,7 +56393,7 @@
         "raw_score": 46.0,
         "final_score": 46
       },
-      "rank": 512,
+      "rank": 511,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651468",
       "source": "IRIS Rents (Zillow)",
       "eas_nhood": "Potrero Hill",
@@ -56592,7 +56493,7 @@
         "raw_score": 46.0,
         "final_score": 46
       },
-      "rank": 513,
+      "rank": 512,
       "url": "https://homefinder.com/rentals/details/1023-3rd-St_San-Francisco_CA_94158_M96441-40612",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -56695,7 +56596,7 @@
         "raw_score": 45.75,
         "final_score": 46
       },
-      "rank": 514,
+      "rank": 513,
       "url": "https://www.rentable.co/san-francisco-ca/quincy#unit-0703",
       "source": "Rentable SF",
       "eas_nhood": "South of Market",
@@ -56773,7 +56674,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 515,
+      "rank": 514,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-ideal-for-professionals/8019970029.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -56855,7 +56756,7 @@
         "raw_score": 44.5,
         "final_score": 45
       },
-      "rank": 516,
+      "rank": 515,
       "adjusted_all_in_rent": 3660,
       "url": "https://www.trulia.com/building/1190-mission-at-trinity-place-1190-mission-st-san-francisco-ca-94103-1001488048#unit-0402",
       "source": "Trulia SF",
@@ -56922,7 +56823,7 @@
       "source": "Trulia",
       "lat": 37.741257,
       "lng": -122.42334,
-      "rank": 517,
+      "rank": 516,
       "why_ranked_here": "Bernal Heights (Tier 3) 1BR/1BA, 650 sq ft at $3,600/mo; 12 photos across 2 source(s); shared laundry in building.",
       "score": 45,
       "url": "https://www.trulia.com/home/865-san-jose-ave-1-san-francisco-ca-94110-466184808",
@@ -57091,7 +56992,7 @@
         "raw_score": 44.5,
         "final_score": 45
       },
-      "rank": 518,
+      "rank": 517,
       "url": "https://www.craigslist.org/view/d/san-francisco-spacious-one-bedroom-and/3f6hqJrjavFsuipvp54TcL",
       "legacy_ids": [
         "url:https://craigslist.org/view/d/san-francisco-spacious-one-bedroom-and/3f6hqJrjavFsuipvp54TcL",
@@ -57213,7 +57114,7 @@
         "raw_score": 44.5,
         "final_score": 45
       },
-      "rank": 519,
+      "rank": 518,
       "url": "https://www.renthop.com/listings/one-saint-francis-pl/1-bedroom-l/59767740",
       "source": "ApartmentAdvisor SF",
       "eas_nhood": "South Beach",
@@ -57331,7 +57232,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 520,
+      "rank": 519,
       "url": "https://www.rentable.co/san-francisco-ca/855-brannan#unit-234",
       "source": "Rentable SF",
       "eas_nhood": "South of Market",
@@ -57436,7 +57337,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 521,
+      "rank": 520,
       "url": "https://www.dwellsy.com/details/4079078",
       "source": "Dwellsy SF",
       "eas_nhood": "South of Market",
@@ -57580,7 +57481,7 @@
       "image_url": "https://photos.zillowstatic.com/fp/a1a2a91690ac43978f5431f626a5c564-cc_ft_1536.jpg",
       "image": "https://photos.zillowstatic.com/fp/a1a2a91690ac43978f5431f626a5c564-cc_ft_1536.jpg",
       "building_key": "addr:1201 sutter st",
-      "rank": 522,
+      "rank": 521,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE"
     },
@@ -57682,7 +57583,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 523,
+      "rank": 522,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-1-102",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -57800,7 +57701,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 524,
+      "rank": 523,
       "url": "https://lyvwellapartments.com/our-communities/bayside-village/",
       "source": "IRIS Rents (Brookfield Properties)",
       "eas_nhood": "South Beach",
@@ -57905,7 +57806,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 525,
+      "rank": 524,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-6-113",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -58010,7 +57911,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 526,
+      "rank": 525,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-8-314",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -58115,7 +58016,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 527,
+      "rank": 526,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-5-125",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -58224,7 +58125,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 528,
+      "rank": 527,
       "url": "https://lyvwellapartments.com/our-communities/bayside-village/",
       "source": "IRIS Rents (Brookfield Properties)",
       "eas_nhood": "South Beach",
@@ -58328,7 +58229,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 529,
+      "rank": 528,
       "url": "https://www.dwellsy.com/details/2280628",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -58437,7 +58338,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 530,
+      "rank": 529,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-1-203",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -58542,7 +58443,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 531,
+      "rank": 530,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-2-203",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -58647,7 +58548,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 532,
+      "rank": 531,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-5-321",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -58785,7 +58686,7 @@
         }
       ],
       "score": 45,
-      "rank": 533,
+      "rank": 532,
       "url": "https://azaripm.appfolio.com/listings/detail/c74cb2e0-821d-4e76-b06a-afa15039f8a8",
       "eas_nhood": "Glen Park",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -58951,7 +58852,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 534,
+      "rank": 533,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-8-306",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -59056,7 +58957,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 535,
+      "rank": 534,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-9-504",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -59161,7 +59062,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 536,
+      "rank": 535,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-9-102",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -59266,7 +59167,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 537,
+      "rank": 536,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-9-302",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -59371,7 +59272,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 538,
+      "rank": 537,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-8-407",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -59475,7 +59376,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 539,
+      "rank": 538,
       "url": "https://www.trulia.com/building/astella-975-bryant-st-san-francisco-ca-94103-2750772479#unit-236",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -59585,7 +59486,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 540,
+      "rank": 539,
       "url": "https://www.trulia.com/building/bayside-village-3-bayside-village-pl-san-francisco-ca-94107-1001548335#unit-7-416",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -59680,7 +59581,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 541,
+      "rank": 540,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-first-floor-br-private/8020949298.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -59800,7 +59701,7 @@
       "eas_nhood": "Twin Peaks",
       "lat": 37.74768,
       "lng": -122.44468,
-      "rank": 542,
+      "rank": 541,
       "score": 45,
       "url": "https://www.rentalsinc.com/listings/975-burnett-ave-12-san-francisco-4a3bee90dd",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -59965,7 +59866,7 @@
         "raw_score": 44.5,
         "final_score": 45
       },
-      "rank": 543,
+      "rank": 542,
       "url": "https://thesfpropertymanagement.managebuilding.com/Resident/public/rentals/57560",
       "legacy_ids": [
         "url:https://thesfpropertymanagement.managebuilding.com/Resident/public/rentals/57560",
@@ -60093,7 +59994,7 @@
       "image_url": "https://images1.apartments.com/i2/htvg7tKALWB4YG7YAWrOCvHo0eFiitNJ-9AjhSKFXNc/102/fifteen-fifty-san-francisco-ca-living-room.jpg?p=1",
       "image": "https://images1.apartments.com/i2/htvg7tKALWB4YG7YAWrOCvHo0eFiitNJ-9AjhSKFXNc/102/fifteen-fifty-san-francisco-ca-living-room.jpg?p=1",
       "building_key": "addr:1550 mission st",
-      "rank": 544,
+      "rank": 543,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE"
     },
@@ -60172,7 +60073,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 545,
+      "rank": 544,
       "url": "https://www.trulia.com/home/3930-24th-st-14-san-francisco-ca-94114-59779805",
       "source": "Trulia SF",
       "eas_nhood": "Noe Valley",
@@ -60226,7 +60127,7 @@
       "why_ranked_here": "Clean upper-level 964 sq ft rent-controlled 2BR with private patio and in-unit W/D, ranked lower for Glen Park / Sunnyside edge location and $5,000/mo rent",
       "watchouts": "Farther south on the Glen Park / Sunnyside edge (94127); utilities, parking, and pet policy omitted.",
       "score": 45,
-      "rank": 546,
+      "rank": 545,
       "url": "https://www.trulia.com/home/351-mangels-ave-349-san-francisco-ca-94127-466882324",
       "source": "Trulia SF",
       "eas_nhood": "West of Twin Peaks",
@@ -60358,7 +60259,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:255 king st",
-      "rank": 547,
+      "rank": 546,
       "eas_nhood": "Mission Bay",
       "year_built": 2003,
       "price_drop_amount": null,
@@ -60458,7 +60359,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 548,
+      "rank": 547,
       "url": "https://www.irisrents.com/apartments/7667",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -60570,7 +60471,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 549,
+      "rank": 548,
       "url": "https://www.dwellsy.com/details/6212431",
       "source": "Dwellsy SF",
       "eas_nhood": "Potrero Hill",
@@ -60659,7 +60560,7 @@
         "raw_score": 44.5,
         "final_score": 45
       },
-      "rank": 550,
+      "rank": 549,
       "adjusted_all_in_rent": 5332,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-1040",
       "source": "Trulia SF",
@@ -60766,7 +60667,7 @@
         "raw_score": 44.5,
         "final_score": 45
       },
-      "rank": 551,
+      "rank": 550,
       "url": "https://www.dwellsy.com/details/4295519",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -60897,7 +60798,7 @@
       "year_built": 2018,
       "score": 45,
       "image_url": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/f85f294db6db4e55a7ce6cf5456a8929_1280w.webp",
-      "rank": 552,
+      "rank": 551,
       "building_key": "addr:200 buchanan st"
     },
     {
@@ -60990,7 +60891,7 @@
         "raw_score": 45.25,
         "final_score": 45
       },
-      "rank": 553,
+      "rank": 552,
       "url": "https://www.zillow.com/apartments/san-francisco-ca/the-gantry/5Yy6L6/",
       "source": "Zillow",
       "eas_nhood": "Potrero Hill",
@@ -61082,7 +60983,7 @@
         "raw_score": 45.0,
         "final_score": 45
       },
-      "rank": 554,
+      "rank": 553,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-645-stocktoncalifornia-wd/8019811398.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -61184,7 +61085,7 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "rank": 555,
+      "rank": 554,
       "url": "https://www.dwellsy.com/details/2324298",
       "source": "Dwellsy SF",
       "eas_nhood": "South Beach",
@@ -61281,7 +61182,7 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "rank": 556,
+      "rank": 555,
       "url": "https://www.dwellsy.com/details/2859498",
       "source": "Dwellsy SF",
       "eas_nhood": "South Beach",
@@ -61388,7 +61289,7 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "rank": 557,
+      "rank": 556,
       "url": "https://www.dwellsy.com/details/7333518",
       "source": "Dwellsy SF",
       "eas_nhood": "South Beach",
@@ -61495,7 +61396,7 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "rank": 558,
+      "rank": 557,
       "url": "https://www.dwellsy.com/details/2579317",
       "source": "Dwellsy SF",
       "eas_nhood": "South Beach",
@@ -61602,7 +61503,7 @@
         "raw_score": 44.25,
         "final_score": 44
       },
-      "rank": 559,
+      "rank": 558,
       "url": "https://www.dwellsy.com/details/4509188",
       "source": "Dwellsy SF",
       "eas_nhood": "Mission Bay",
@@ -61692,7 +61593,7 @@
       "source": "Redfin",
       "lat": 37.783833,
       "lng": -122.431846,
-      "rank": 560,
+      "rank": 559,
       "why_ranked_here": "$4,150/mo 640 sq ft 2BR/1BA in Tier 2 Lower Fillmore with outdoor space and WFH space, offset by non-rent-controlled status.",
       "score": 44,
       "url": "https://www.apartmentguide.com/a/Webster-Tower-And-Terrace-San-Francisco-CA-5904805/",
@@ -61824,7 +61725,7 @@
       "lng": -122.460686,
       "score": 44,
       "why_ranked_here": "$4,250/mo 676 sq ft 1BR/1BA in Tier 3 Inner Sunset with verified rent control and WFH space, offset by secondary neighborhood tier.",
-      "rank": 561,
+      "rank": 560,
       "url": "https://www.trulia.com/home/250-irving-st-6-san-francisco-ca-94122-2083805580",
       "eas_nhood": "Inner Sunset",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -61967,7 +61868,7 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "rank": 562,
+      "rank": 561,
       "url": "https://www.dwellsy.com/details/3006272",
       "source": "Dwellsy SF",
       "eas_nhood": "South Beach",
@@ -62084,7 +61985,7 @@
         "raw_score": 43.75,
         "final_score": 44
       },
-      "rank": 563,
+      "rank": 562,
       "url": "https://homefinder.com/rentals/details/1010-16th-St_San-Francisco_CA_94107_M22535-98857",
       "source": "ApartmentAdvisor SF",
       "eas_nhood": "Mission Bay",
@@ -62185,7 +62086,7 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "rank": 564,
+      "rank": 563,
       "url": "https://www.equityapartments.com/san-francisco/design-district/one-henry-adams-apartments",
       "source": "IRIS Rents (Equity Residential)",
       "eas_nhood": "Mission Bay",
@@ -62291,7 +62192,7 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "rank": 565,
+      "rank": 564,
       "url": "https://sightmap.com/embed/8ywkln59vlx?unit=10622706",
       "source": "Quincy - 555 Bryant St",
       "eas_nhood": "South of Market",
@@ -62400,7 +62301,7 @@
       "legacy_ids": [
         "url:https://avaloncommunities.com/california/san-francisco-apartments/avalon-dogpatch/apartment/CA117-CA117-00A-209"
       ],
-      "rank": 566,
+      "rank": 565,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "status_updated": "2026-12-31",
@@ -62501,7 +62402,7 @@
         "raw_score": 44.0,
         "final_score": 44
       },
-      "rank": 567,
+      "rank": 566,
       "url": "https://www.trulia.com/building/towers-at-rincon-88-howard-st-san-francisco-ca-94105-1001466426#unit-2100",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -62587,7 +62488,7 @@
         "raw_score": 43.5,
         "final_score": 44
       },
-      "rank": 568,
+      "rank": 567,
       "adjusted_all_in_rent": 5130,
       "url": "https://www.trulia.com/building/1177-market-at-trinity-place-1177-market-st-san-francisco-ca-94103-2738604635#unit-1340",
       "source": "Trulia SF",
@@ -62694,7 +62595,7 @@
       "lng": -122.433387,
       "score": 44,
       "why_ranked_here": "$5,100/mo 850 sq ft 2BR/1BA in Tier 2 Noe Valley with verified rent control and parking, offset by higher monthly rent.",
-      "rank": 569,
+      "rank": 568,
       "url": "https://vestaassetmgmt.appfolio.com/listings/detail/8d7a9b42-b55f-41dd-9f88-3cf38ac63ef0",
       "eas_nhood": "Noe Valley",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -62803,7 +62704,7 @@
         }
       ],
       "score": 43,
-      "rank": 570,
+      "rank": 569,
       "url": "https://www.zumper.com/listings/30396688p/1-bedroom-western-addition-san-francisco-ca",
       "eas_nhood": "Western Addition",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -62902,7 +62803,7 @@
       "lat": 37.786755,
       "lng": -122.42249,
       "score": 43,
-      "rank": 571,
+      "rank": 570,
       "url": "https://www.trulia.com/home/1-daniel-burnham-ct-105-san-francisco-ca-94109-15076498",
       "eas_nhood": "Western Addition",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -63037,7 +62938,7 @@
         "raw_score": 42.5,
         "final_score": 43
       },
-      "rank": 572,
+      "rank": 571,
       "url": "https://www.equityapartments.com/san-francisco/design-district/one-henry-adams-apartments",
       "source": "IRIS Rents (Equity Residential)",
       "eas_nhood": "Mission Bay",
@@ -63123,7 +63024,7 @@
         "raw_score": 43.25,
         "final_score": 43
       },
-      "rank": 573,
+      "rank": 572,
       "url": "https://www.trulia.com/building/the-fitzgerald-2095-bryant-st-san-francisco-ca-94110-2701000781#unit-504",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -63210,7 +63111,7 @@
         "raw_score": 43.25,
         "final_score": 43
       },
-      "rank": 574,
+      "rank": 573,
       "url": "https://www.trulia.com/building/ansel-apartments-1699-market-st-san-francisco-ca-94103-2734516311#unit-605",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -63287,7 +63188,7 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "rank": 575,
+      "rank": 574,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651583",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -63367,7 +63268,7 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "rank": 576,
+      "rank": 575,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651590",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -63447,7 +63348,7 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "rank": 577,
+      "rank": 576,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651609",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -63536,7 +63437,7 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "rank": 578,
+      "rank": 577,
       "adjusted_all_in_rent": 5382,
       "url": "https://www.trulia.com/building/33-8th-at-trinity-place-33-8th-st-san-francisco-ca-94103-2737359573#unit-1102",
       "source": "Trulia SF",
@@ -63615,7 +63516,7 @@
           "url": "https://www.zillow.com/homedetails/2077490635_zpid/"
         }
       ],
-      "rank": 579,
+      "rank": 578,
       "score": 43,
       "url": "https://www.trulia.com/home/1270-7th-ave-1-san-francisco-ca-94122-2077490635",
       "source": "Trulia SF",
@@ -63740,7 +63641,7 @@
         "raw_score": 42.5,
         "final_score": 43
       },
-      "rank": 580,
+      "rank": 579,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-glen-park-sf-victorian/8022219981.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -63818,7 +63719,7 @@
         "raw_score": 43.0,
         "final_score": 43
       },
-      "rank": 581,
+      "rank": 580,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-updated-1br-1ba-laundry/8012876916.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -63876,7 +63777,7 @@
       "why_ranked_here": "$2,695/mo 650 sq ft 1BR/1BA in Tier 2 Lower Pacific Heights with verified rent control and WFH space.",
       "year_built": 1910,
       "score": 42,
-      "rank": 582,
+      "rank": 581,
       "url": "https://www.trulia.com/building/1350-sutter-1350-sutter-st-san-francisco-ca-94109-2750919547",
       "eas_nhood": "Western Addition",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -64009,7 +63910,7 @@
         "raw_score": 42.0,
         "final_score": 42
       },
-      "rank": 583,
+      "rank": 582,
       "url": "https://www.zumper.com/apartment-buildings/p89631/bennett-lofts-soma-san-francisco-ca",
       "source": "Zumper",
       "eas_nhood": "South of Market",
@@ -64134,7 +64035,7 @@
         "raw_score": 42.0,
         "final_score": 42
       },
-      "rank": 584,
+      "rank": 583,
       "id": "addr:1877 8th ave",
       "first_seen": "2026-12-03",
       "is_new_today": false,
@@ -64220,7 +64121,7 @@
         "raw_score": 42.0,
         "final_score": 42
       },
-      "rank": 585,
+      "rank": 584,
       "url": "https://www.renthop.com/listings/855-brannan-st/1b-curved-with-balcony/76136691",
       "source": "RentHop SF",
       "eas_nhood": "South of Market",
@@ -64315,7 +64216,7 @@
         "raw_score": 42.0,
         "final_score": 42
       },
-      "rank": 586,
+      "rank": 585,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-freshly-painted-clean-one/8010607317.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -64441,7 +64342,7 @@
         "raw_score": 42.25,
         "final_score": 42
       },
-      "rank": 587,
+      "rank": 586,
       "url": "https://homefinder.com/rentals/details/2095-Bryant-St_San-Francisco_CA_94110_M98889-90664",
       "legacy_ids": [
         "hash:1666bcc1ecbc5925",
@@ -64540,7 +64441,7 @@
         "raw_score": 42.0,
         "final_score": 42
       },
-      "rank": 588,
+      "rank": 587,
       "url": "https://www.trulia.com/building/potrero-1010-1010-16th-st-san-francisco-ca-94107-1150979642#unit-n-675",
       "source": "Trulia SF",
       "eas_nhood": "Mission Bay",
@@ -64642,7 +64543,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:800 indiana st",
-      "rank": 589,
+      "rank": 588,
       "eas_nhood": "Potrero Hill",
       "year_built": 2018,
       "price_drop_amount": null,
@@ -64724,7 +64625,7 @@
         "raw_score": 41.5,
         "final_score": 42
       },
-      "rank": 590,
+      "rank": 589,
       "url": "https://www.trulia.com/building/the-george-434-minna-st-san-francisco-ca-94103-2747921320#unit-0-1212",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -64821,7 +64722,7 @@
         "raw_score": 41.5,
         "final_score": 42
       },
-      "rank": 591,
+      "rank": 590,
       "url": "https://www.trulia.com/building/the-fitzgerald-2095-bryant-st-san-francisco-ca-94110-2701000781#unit-204",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -64905,7 +64806,7 @@
         "raw_score": 41.0,
         "final_score": 41
       },
-      "rank": 592,
+      "rank": 591,
       "url": "https://www.fairwayrent.ai/property/ca/san-francisco/potrero-1010-cmjcizdda26azc9aa5zd9do58#unit-N-640",
       "source": "Fairway Rent SF (45 Target Neighborhoods)",
       "eas_nhood": "Mission Bay",
@@ -64978,7 +64879,7 @@
       "lat": 37.745087,
       "lng": -122.420554,
       "score": 41,
-      "rank": 593,
+      "rank": 592,
       "url": "https://lingschrealty.myintellirent.com/listings/1621400",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
@@ -65101,7 +65002,7 @@
         "raw_score": 40.5,
         "final_score": 41
       },
-      "rank": 594,
+      "rank": 593,
       "url": "https://www.trulia.com/building/astella-975-bryant-st-san-francisco-ca-94103-2750772479#unit-336",
       "source": "Trulia SF",
       "eas_nhood": "South of Market",
@@ -65209,7 +65110,7 @@
         "raw_score": 41.0,
         "final_score": 41
       },
-      "rank": 595,
+      "rank": 594,
       "url": "https://www.trulia.com/building/konrad-on-the-park-971-eddy-st-san-francisco-ca-94109-2742080510#unit-403",
       "source": "Trulia SF",
       "eas_nhood": "Western Addition",
@@ -65314,7 +65215,7 @@
         "raw_score": 41.0,
         "final_score": 41
       },
-      "rank": 596,
+      "rank": 595,
       "url": "https://www.trulia.com/building/konrad-on-the-park-971-eddy-st-san-francisco-ca-94109-2742080510#unit-207",
       "source": "Trulia SF",
       "eas_nhood": "Western Addition",
@@ -65400,7 +65301,7 @@
         "raw_score": 40.5,
         "final_score": 41
       },
-      "rank": 597,
+      "rank": 596,
       "url": "https://www.trulia.com/building/the-fitzgerald-2095-bryant-st-san-francisco-ca-94110-2701000781#unit-404",
       "source": "Trulia SF",
       "eas_nhood": "Mission",
@@ -65498,7 +65399,7 @@
         "final_score": 40
       },
       "neighborhood_tier": "Tier 2",
-      "rank": 598,
+      "rank": 597,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
@@ -65603,7 +65504,7 @@
         "raw_score": 39.75,
         "final_score": 40
       },
-      "rank": 599,
+      "rank": 598,
       "url": "https://sightmap.com/embed/8ywkln59vlx?unit=10622742",
       "source": "Quincy - 555 Bryant St",
       "eas_nhood": "South of Market",
@@ -65710,7 +65611,7 @@
         "raw_score": 40.25,
         "final_score": 40
       },
-      "rank": 600,
+      "rank": 599,
       "url": "https://www.equityapartments.com/san-francisco/design-district/one-henry-adams-apartments",
       "source": "IRIS Rents (Equity Residential)",
       "eas_nhood": "Mission Bay",
@@ -65798,7 +65699,7 @@
         "raw_score": 40.0,
         "final_score": 40
       },
-      "rank": 601,
+      "rank": 600,
       "url": "https://www.trulia.com/building/konrad-on-the-park-971-eddy-st-san-francisco-ca-94109-2742080510#unit-604",
       "source": "Trulia SF",
       "eas_nhood": "Western Addition",
@@ -65887,7 +65788,7 @@
         "raw_score": 38.5,
         "final_score": 39
       },
-      "rank": 602,
+      "rank": 601,
       "adjusted_all_in_rent": 3327,
       "url": "https://www.trulia.com/building/1188-mission-at-trinity-place-1188-mission-st-san-francisco-ca-94103-1001471644#unit-1920",
       "source": "Trulia SF",
@@ -65995,7 +65896,7 @@
       "year_built": 1900,
       "score": 39,
       "image_url": "data/img/f90b0ffe5dcf/00_a99aba7138.jpg",
-      "rank": 603,
+      "rank": 602,
       "building_key": "addr:91 chattanooga st"
     },
     {
@@ -66054,7 +65955,7 @@
       "lng": -122.41447,
       "score": 39,
       "why_ranked_here": "$3,600/mo 2BR/1BA in Tier 3 Bernal Heights with WFH space, offset by secondary neighborhood tier.",
-      "rank": 604,
+      "rank": 603,
       "url": "https://www.trulia.com/home/301-ellsworth-st-san-francisco-ca-94110-2069815570",
       "eas_nhood": "Bernal Heights",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -66149,7 +66050,7 @@
           "url": "https://www.zillow.com/homedetails/369-28th-St-APT-5-San-Francisco-CA-94131/461917088_zpid/"
         }
       ],
-      "rank": 605,
+      "rank": 604,
       "score": 39,
       "url": "https://www.trulia.com/home/369-28th-st-5-san-francisco-ca-94131-461917088",
       "source": "Trulia SF",
@@ -66277,7 +66178,7 @@
         "raw_score": 38.75,
         "final_score": 39
       },
-      "rank": 606,
+      "rank": 605,
       "adjusted_all_in_rent": 4691,
       "url": "https://www.rent.com/apartment/the-brady-san-francisco-ca-lc6646929",
       "source": "Redfin",
@@ -66386,7 +66287,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:800 indiana st",
-      "rank": 607,
+      "rank": 606,
       "eas_nhood": "Potrero Hill",
       "year_built": 2018,
       "price_drop_amount": null,
@@ -66467,7 +66368,7 @@
       "dedup_key": "addr:291 30th st #a",
       "source": "Trulia SF",
       "score": 38,
-      "rank": 608,
+      "rank": 607,
       "url": "https://www.trulia.com/home/291-30th-st-a-san-francisco-ca-94131-2097897369",
       "eas_nhood": "Glen Park",
       "lat": 37.741866,
@@ -66626,7 +66527,7 @@
         "raw_score": 37.5,
         "final_score": 38
       },
-      "rank": 609,
+      "rank": 608,
       "adjusted_all_in_rent": 4125,
       "url": "https://www.irisrents.com/apartments/7793",
       "source": "Trulia SF",
@@ -66721,7 +66622,7 @@
         "raw_score": 38.0,
         "final_score": 38
       },
-      "rank": 610,
+      "rank": 609,
       "url": "https://www.fairwayrent.ai/property/ca/san-francisco/potrero-1010-cmjcizdda26azc9aa5zd9do58#unit-S1%20with%20Patio",
       "source": "Fairway Rent SF (45 Target Neighborhoods)",
       "eas_nhood": "Mission Bay",
@@ -66805,7 +66706,7 @@
         "raw_score": 38.0,
         "final_score": 38
       },
-      "rank": 611,
+      "rank": 610,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-2br-2ba-apartment-with/8016102207.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -66912,7 +66813,7 @@
         "raw_score": 38.0,
         "final_score": 38
       },
-      "rank": 612,
+      "rank": 611,
       "url": "https://sightmap.com/embed/8ywkln59vlx?unit=10622795",
       "source": "Quincy - 555 Bryant St",
       "eas_nhood": "South of Market",
@@ -67008,7 +66909,7 @@
         "raw_score": 38.25,
         "final_score": 38
       },
-      "rank": 613,
+      "rank": 612,
       "adjusted_all_in_rent": 5325,
       "url": "https://sightmap.com/embed/0n9w6r13w71?unit=3297221",
       "source": "Chorus SF",
@@ -67115,7 +67016,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:800 indiana st",
-      "rank": 614,
+      "rank": 613,
       "eas_nhood": "Potrero Hill",
       "year_built": 2018,
       "price_drop_amount": null,
@@ -67212,7 +67113,7 @@
       "liveness_status": "ACTIVE",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "building_key": "addr:800 indiana st",
-      "rank": 615,
+      "rank": 614,
       "eas_nhood": "Potrero Hill",
       "year_built": 2018,
       "price_drop_amount": null,
@@ -67267,7 +67168,7 @@
       "lng": -122.422779,
       "score": 37,
       "why_ranked_here": "$2,800/mo 1BR/1BA in Tier 2 Western Addition with verified rent control and a $200 price drop.",
-      "rank": 616,
+      "rank": 615,
       "url": "https://mmgprop.myintellirent.com/listings/1864696",
       "eas_nhood": "Western Addition",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -67439,7 +67340,7 @@
       "year_built": 1963,
       "image": "https://photos.zillowstatic.com/fp/624a5174630cbbeb9749811a0ee198b3-cc_ft_1536.jpg",
       "score": 37,
-      "rank": 617,
+      "rank": 616,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "first_seen": "2026-11-30",
@@ -67513,7 +67414,7 @@
         "raw_score": 36.75,
         "final_score": 37
       },
-      "rank": 618,
+      "rank": 617,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651684",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -67594,7 +67495,7 @@
         "raw_score": 36.5,
         "final_score": 37
       },
-      "rank": 619,
+      "rank": 618,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651636",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -67679,7 +67580,7 @@
         "raw_score": 37.0,
         "final_score": 37
       },
-      "rank": 620,
+      "rank": 619,
       "url": "https://sightmap.com/embed/d7p1m3x7pkx?unit=10384253",
       "source": "Brick + Iron Lofts (Potrero Launch) - 2235 3rd St",
       "eas_nhood": "Potrero Hill",
@@ -67799,7 +67700,7 @@
       },
       "image_url": "https://images.craigslist.org/00V0V_dfAtOCBc95T_0CI0t2_1200x900.jpg",
       "image": "https://images.craigslist.org/00V0V_dfAtOCBc95T_0CI0t2_1200x900.jpg",
-      "rank": 621,
+      "rank": 620,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
       "building_key": "addr:716 2nd ave"
@@ -67866,7 +67767,7 @@
         "raw_score": 35.5,
         "final_score": 36
       },
-      "rank": 622,
+      "rank": 621,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651514",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -67947,7 +67848,7 @@
         "raw_score": 36.25,
         "final_score": 36
       },
-      "rank": 623,
+      "rank": 622,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651709",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -68035,7 +67936,7 @@
         "raw_score": 36.0,
         "final_score": 36
       },
-      "rank": 624,
+      "rank": 623,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-twin-peaks-dream-1/8015760744.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -68109,7 +68010,7 @@
         "raw_score": 36.25,
         "final_score": 36
       },
-      "rank": 625,
+      "rank": 624,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651473",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -68221,7 +68122,7 @@
         "raw_score": 35.5,
         "final_score": 36
       },
-      "rank": 626,
+      "rank": 625,
       "adjusted_all_in_rent": 5491,
       "url": "https://sightmap.com/embed/yjp24qx5vxl?unit=3199969",
       "source": "Duboce Apartments",
@@ -68327,7 +68228,7 @@
         "raw_score": 36.0,
         "final_score": 36
       },
-      "rank": 627,
+      "rank": 626,
       "url": "https://homefinder.com/rentals/details/45-Lansing-St_San-Francisco_CA_94105_M13656-27538",
       "source": "Zillow",
       "eas_nhood": "South Beach",
@@ -68416,7 +68317,7 @@
         "raw_score": 27.0,
         "final_score": 35
       },
-      "rank": 628,
+      "rank": 627,
       "url": "https://www.realtor.com/rentals/details/1401-Eddy-St_San-Francisco_CA_94115_M27923-61454",
       "source": "Realtor.com",
       "eas_nhood": "Western Addition",
@@ -68514,7 +68415,7 @@
         "raw_score": 24.0,
         "final_score": 35
       },
-      "rank": 629,
+      "rank": 628,
       "url": "https://www.rentler.com/places-for-rent/ca/san-francisco/2020-ellis-st/14170102",
       "source": "Rentler SF",
       "eas_nhood": "Western Addition",
@@ -68576,7 +68477,7 @@
         "https://photos.zillowstatic.com/fp/b4e49e0bf585816b6e66b69209d24539-cc_ft_1536.jpg",
         "data/img/b36fcd7a3b37/09_14785af371.jpg"
       ],
-      "rank": 630,
+      "rank": 629,
       "price_drop_amount": null,
       "dedup_key": "addr:239 2nd ave #1",
       "id": "addr:239 2nd ave #1",
@@ -68711,7 +68612,7 @@
         "raw_score": 23.0,
         "final_score": 35
       },
-      "rank": 631,
+      "rank": 630,
       "url": "https://www.rent.com/r/170-blake-st-san-francisco-ca-1853056",
       "source": "Rent.com SF",
       "eas_nhood": "Lone Mountain/USF",
@@ -68815,7 +68716,7 @@
         "raw_score": 31.0,
         "final_score": 35
       },
-      "rank": 632,
+      "rank": 631,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-step-inside-this/8023231647.html",
       "source": "Craigslist SF",
       "eas_nhood": "Inner Richmond",
@@ -68923,7 +68824,7 @@
         "raw_score": 20.0,
         "final_score": 35
       },
-      "rank": 633,
+      "rank": 632,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-charming-bedroom-garden/8011054836.html",
       "source": "Craigslist SF",
       "eas_nhood": "Twin Peaks",
@@ -69022,7 +68923,7 @@
         "raw_score": 18.0,
         "final_score": 35
       },
-      "rank": 634,
+      "rank": 633,
       "url": "https://www.apartments.com/mt-sutro-apartments-san-francisco-ca/5kenhpm/",
       "legacy_ids": [
         "url:https://fairwayrent.ai/property/ca/san-francisco/mt-sutro-apartments-cmkx922l700eiprc9u1v39j9v",
@@ -69106,7 +69007,7 @@
         "raw_score": 33.0,
         "final_score": 35
       },
-      "rank": 635,
+      "rank": 634,
       "url": "https://www.trulia.com/home/501-beale-st-12b-san-francisco-ca-94105-69819299",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -69205,7 +69106,7 @@
         "raw_score": 34.5,
         "final_score": 35
       },
-      "rank": 636,
+      "rank": 635,
       "url": "https://www.apartmentadvisor.com/details/1045-msn-st-san-francisco-ca-94103",
       "source": "ApartmentAdvisor SF",
       "eas_nhood": "South of Market",
@@ -69383,7 +69284,7 @@
       "year_built": 1955,
       "score": 35,
       "image_url": "https://photos.zillowstatic.com/fp/c6abb4d6435f5de865959b979a36f1e1-cc_ft_1536.jpg",
-      "rank": 637,
+      "rank": 636,
       "building_key": "addr:172 los palmos dr"
     },
     {
@@ -69433,7 +69334,7 @@
         }
       ],
       "score": 35,
-      "rank": 638,
+      "rank": 637,
       "url": "https://www.craigslist.org/view/d/san-francisco-private-garden-apartment/pfPsMXw6gqQoMLUQHLubMr",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -69548,7 +69449,7 @@
         "raw_score": 27.5,
         "final_score": 35
       },
-      "rank": 639,
+      "rank": 638,
       "adjusted_all_in_rent": 3276,
       "url": "https://www.trulia.com/building/1188-mission-at-trinity-place-1188-mission-st-san-francisco-ca-94103-1001471644#unit-1617",
       "source": "Trulia SF",
@@ -69644,7 +69545,7 @@
       "year_built": 1963,
       "score": 35,
       "image_url": "data/img/525427ab6706/00_291a9d3298.jpg",
-      "rank": 640,
+      "rank": 639,
       "building_key": "addr:305 10th ave"
     },
     {
@@ -69717,7 +69618,7 @@
         "raw_score": 27.5,
         "final_score": 35
       },
-      "rank": 641,
+      "rank": 640,
       "adjusted_all_in_rent": 3309,
       "url": "https://www.trulia.com/building/1188-mission-at-trinity-place-1188-mission-st-san-francisco-ca-94103-1001471644#unit-1510",
       "source": "Trulia SF",
@@ -69804,7 +69705,7 @@
         "raw_score": 27.5,
         "final_score": 35
       },
-      "rank": 642,
+      "rank": 641,
       "adjusted_all_in_rent": 3309,
       "url": "https://www.trulia.com/building/1188-mission-at-trinity-place-1188-mission-st-san-francisco-ca-94103-1001471644#unit-1620",
       "source": "Trulia SF",
@@ -69891,7 +69792,7 @@
         "raw_score": 27.5,
         "final_score": 35
       },
-      "rank": 643,
+      "rank": 642,
       "adjusted_all_in_rent": 3309,
       "url": "https://www.trulia.com/building/1188-mission-at-trinity-place-1188-mission-st-san-francisco-ca-94103-1001471644#unit-2010",
       "source": "Trulia SF",
@@ -69978,7 +69879,7 @@
         "raw_score": 27.5,
         "final_score": 35
       },
-      "rank": 644,
+      "rank": 643,
       "adjusted_all_in_rent": 3309,
       "url": "https://www.trulia.com/building/1188-mission-at-trinity-place-1188-mission-st-san-francisco-ca-94103-1001471644#unit-2114",
       "source": "Trulia SF",
@@ -70065,7 +69966,7 @@
         "raw_score": 27.5,
         "final_score": 35
       },
-      "rank": 645,
+      "rank": 644,
       "adjusted_all_in_rent": 3309,
       "url": "https://www.trulia.com/building/1188-mission-at-trinity-place-1188-mission-st-san-francisco-ca-94103-1001471644#unit-0514",
       "source": "Trulia SF",
@@ -70152,7 +70053,7 @@
         "raw_score": 27.5,
         "final_score": 35
       },
-      "rank": 646,
+      "rank": 645,
       "adjusted_all_in_rent": 3309,
       "url": "https://www.trulia.com/building/1188-mission-at-trinity-place-1188-mission-st-san-francisco-ca-94103-1001471644#unit-0818",
       "source": "Trulia SF",
@@ -70240,7 +70141,7 @@
         "raw_score": 35.0,
         "final_score": 35
       },
-      "rank": 647,
+      "rank": 646,
       "url": "https://www.rent.com/apartment/1863-mission-street-san-francisco-ca-lc6160220",
       "source": "Rent.com SF",
       "eas_nhood": "Mission",
@@ -70336,7 +70237,7 @@
         "raw_score": 26.0,
         "final_score": 35
       },
-      "rank": 648,
+      "rank": 647,
       "url": "https://www.apartments.com/1534-11th-ave-san-francisco-ca/ec40jbm/",
       "source": "Apartments.com SF",
       "eas_nhood": "Inner Sunset",
@@ -70436,7 +70337,7 @@
           "url": "https://www.zumper.com/listings/30530125p/1-bedroom-west-of-twin-peaks-san-francisco-ca"
         }
       ],
-      "rank": 649,
+      "rank": 648,
       "score": 35,
       "url": "https://www.elliman.com/listing/282-monterey-blvd-b-san-francisco-ca-94131/37145871",
       "source": "MLSListings.com SF Rentals",
@@ -70552,7 +70453,7 @@
       ],
       "source": "Craigslist SF",
       "score": 35,
-      "rank": 650,
+      "rank": 649,
       "url": "https://www.craigslist.org/view/d/san-francisco-quiet-1br-with-dog/9E8Ka4RqABX536fYiEXCme",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
@@ -70644,7 +70545,7 @@
       "why_ranked_here": "$3,395/mo 1BR/1BA in Tier 3 Twin Peaks with outdoor space and parking, offset by non-rent-controlled status and secondary neighborhood tier.",
       "year_built": 1982,
       "score": 35,
-      "rank": 651,
+      "rank": 650,
       "url": "https://www.trulia.com/building/125-135-gardenside-125-135-gardenside-dr-san-francisco-ca-94131-2737385965",
       "eas_nhood": "Twin Peaks",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -70775,7 +70676,7 @@
         "raw_score": 31.5,
         "final_score": 35
       },
-      "rank": 652,
+      "rank": 651,
       "url": "https://www.apartments.com/kirkham-heights-apartments-san-francisco-ca/9shmql5/",
       "source": "Apartments.com SF",
       "eas_nhood": "Inner Sunset",
@@ -70874,7 +70775,7 @@
         "raw_score": 20.5,
         "final_score": 35
       },
-      "rank": 653,
+      "rank": 652,
       "url": "https://www.trulia.com/building/delphine-on-diamond-5285-diamond-heights-blvd-san-francisco-ca-94131-1001484897#unit-02-211",
       "source": "Trulia SF",
       "eas_nhood": "Noe Valley",
@@ -70934,7 +70835,7 @@
         }
       ],
       "score": 35,
-      "rank": 654,
+      "rank": 653,
       "url": "https://www.apartmentadvisor.com/details/270-10-ave-san-francisco-ca-94118",
       "source": "ApartmentAdvisor SF",
       "eas_nhood": "Inner Richmond",
@@ -71065,7 +70966,7 @@
         "raw_score": 35.0,
         "final_score": 35
       },
-      "rank": 655,
+      "rank": 654,
       "url": "https://www.trulia.com/building/delphine-on-diamond-5285-diamond-heights-blvd-san-francisco-ca-94131-1001484897#unit-02-103",
       "id": "addr:5285 diamond heights blvd #2-103",
       "first_seen": "2026-12-05",
@@ -71140,7 +71041,7 @@
       "lat": 37.73184,
       "lng": -122.443988,
       "score": 35,
-      "rank": 656,
+      "rank": 655,
       "url": "https://www.trulia.com/home/380-monterey-blvd-208-san-francisco-ca-94131-15138643",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
@@ -71271,7 +71172,7 @@
         "raw_score": 33.5,
         "final_score": 35
       },
-      "rank": 657,
+      "rank": 656,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-bedroom-bath-inner/8009949501.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -71360,7 +71261,7 @@
         }
       ],
       "score": 35,
-      "rank": 658,
+      "rank": 657,
       "url": "https://www.slrealty-sf.com/available-rentals/172-locksley-4",
       "source": "Trulia SF",
       "eas_nhood": "Inner Sunset",
@@ -71495,7 +71396,7 @@
       "lat": 37.759425,
       "lng": -122.462425,
       "score": 35,
-      "rank": 659,
+      "rank": 658,
       "url": "https://hampshire.appfolio.com/listings/detail/ed9adcfc-9fd1-4460-92a3-5287cd41becb",
       "eas_nhood": "Inner Sunset",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -71803,7 +71704,7 @@
       "year_built": 1961,
       "score": 35,
       "image_url": "https://images.cdn.appfolio.com/hampshire/leads_marketing_photos/a4570f2b-7b8c-40aa-a475-f15fb26093d8/original.png",
-      "rank": 660,
+      "rank": 659,
       "status_updated": "2026-12-27",
       "building_key": "addr:8 locksley ave",
       "building_unit_count": 11
@@ -71871,7 +71772,7 @@
       "lat": 37.782419,
       "lng": -122.423746,
       "score": 35,
-      "rank": 661,
+      "rank": 660,
       "url": "https://www.trulia.com/building/konrad-on-the-park-971-eddy-st-san-francisco-ca-94109-2742080510#unit-312",
       "eas_nhood": "Western Addition",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -72000,7 +71901,7 @@
         "raw_score": 14.0,
         "final_score": 35
       },
-      "rank": 662,
+      "rank": 661,
       "url": "https://www.dwellsy.com/details/21664484",
       "source": "Dwellsy SF",
       "eas_nhood": "Inner Sunset",
@@ -72092,7 +71993,7 @@
         "raw_score": 28.0,
         "final_score": 35
       },
-      "rank": 663,
+      "rank": 662,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-new-year-new-home-new-san/8018333703.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -72197,7 +72098,7 @@
         "raw_score": 16.5,
         "final_score": 35
       },
-      "rank": 664,
+      "rank": 663,
       "url": "https://hampshire.appfolio.com/listings/detail/45d468f7-8a9f-45b6-afba-0b57525876fe",
       "legacy_ids": [
         "url:https://hampshire.appfolio.com/listings/detail/45d468f7-8a9f-45b6-afba-0b57525876fe",
@@ -72304,7 +72205,7 @@
       "year_built": 1961,
       "score": 35,
       "image_url": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/c20a26f251b93a4dea1f779ce115721a324d42e07525f921be970d91bbc9243b.webp",
-      "rank": 665,
+      "rank": 664,
       "building_key": "addr:8 locksley ave",
       "building_unit_count": 11
     },
@@ -72405,7 +72306,7 @@
       "year_built": 1961,
       "score": 35,
       "image_url": "https://www.trulia.com/pictures/thumbs_5/zillowstatic/fp/c6055c26db8a58c0c592c4f13081f829-full.jpg",
-      "rank": 666,
+      "rank": 665,
       "laundry": "Shared / On-site",
       "building_key": "addr:8 locksley ave",
       "building_unit_count": 11
@@ -72496,7 +72397,7 @@
         "raw_score": 28.0,
         "final_score": 35
       },
-      "rank": 667,
+      "rank": 666,
       "url": "https://sfbay.craigslist.org/sfc/apa/d/san-francisco-1bd-1ba-650-sqft-sunset/8014796487.html",
       "source": "Craigslist SF",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -72590,7 +72491,7 @@
         "raw_score": 16.0,
         "final_score": 35
       },
-      "rank": 668,
+      "rank": 667,
       "url": "https://www.trulia.com/building/sunset-towers-8-locksley-ave-san-francisco-ca-94131-1001467483#unit-1-2e",
       "source": "Trulia SF",
       "eas_nhood": "Inner Sunset",
@@ -72711,7 +72612,7 @@
       "year_built": 1961,
       "score": 35,
       "image_url": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/c20a26f251b93a4dea1f779ce115721a324d42e07525f921be970d91bbc9243b.webp",
-      "rank": 669,
+      "rank": 668,
       "laundry": "Shared / on-site",
       "status_updated": "2026-12-20",
       "building_key": "addr:8 locksley ave",
@@ -72820,7 +72721,7 @@
       "year_built": 1961,
       "score": 35,
       "image_url": "https://s3-us-west-2.amazonaws.com/v2media.dwellsy.com/prod/c20a26f251b93a4dea1f779ce115721a324d42e07525f921be970d91bbc9243b.webp",
-      "rank": 670,
+      "rank": 669,
       "laundry": "Shared / on-site",
       "legacy_ids": [
         "url:https://dwellsy.com/details/21374787",
@@ -72946,7 +72847,7 @@
       "year_built": 1961,
       "score": 35,
       "image_url": "https://images.cdn.appfolio.com/hampshire/leads_marketing_photos/a4570f2b-7b8c-40aa-a475-f15fb26093d8/original.png",
-      "rank": 671,
+      "rank": 670,
       "status_updated": "2026-12-26",
       "building_key": "addr:8 locksley ave",
       "building_unit_count": 11
@@ -73064,7 +72965,7 @@
       "year_built": 1961,
       "score": 35,
       "image_url": "https://images.cdn.appfolio.com/hampshire/leads_marketing_photos/a4570f2b-7b8c-40aa-a475-f15fb26093d8/original.png",
-      "rank": 672,
+      "rank": 671,
       "building_key": "addr:8 locksley ave",
       "building_unit_count": 11
     },
@@ -73169,7 +73070,7 @@
       "lng": -122.421357,
       "score": 35,
       "why_ranked_here": "$4,750/mo 2BR/1BA in Tier 1 South Mission with in-unit laundry and parking, offset by non-rent-controlled status.",
-      "rank": 673,
+      "rank": 672,
       "url": "https://thehousingguild.appfolio.com/listings/detail/79fcc1ef-3b5b-4f69-a3ba-77aec4fed68b",
       "eas_nhood": "Bernal Heights",
       "liveness_status": "ACTIVE",
@@ -73330,7 +73231,7 @@
         "raw_score": 30.75,
         "final_score": 35
       },
-      "rank": 674,
+      "rank": 673,
       "url": "https://homefinder.com/rentals/details/2000-Post-St-411_San-Francisco_CA_94115_M15131-82483",
       "source": "Rentable SF",
       "eas_nhood": "Japantown",
@@ -73444,7 +73345,7 @@
         "raw_score": 34.0,
         "final_score": 35
       },
-      "rank": 675,
+      "rank": 674,
       "url": "https://www.trulia.com/building/konrad-on-the-park-971-eddy-st-san-francisco-ca-94109-2742080510#unit-519",
       "source": "Trulia SF",
       "eas_nhood": "Western Addition",
@@ -73530,7 +73431,7 @@
         "raw_score": 15.0,
         "final_score": 35
       },
-      "rank": 676,
+      "rank": 675,
       "url": "https://www.trulia.com/building/sunset-towers-8-locksley-ave-san-francisco-ca-94131-1001467483#unit-2-10d",
       "source": "Trulia SF",
       "eas_nhood": "Inner Sunset",
@@ -73636,7 +73537,7 @@
         "raw_score": 17.0,
         "final_score": 35
       },
-      "rank": 677,
+      "rank": 676,
       "url": "https://hampshire.appfolio.com/listings/detail/5fbcea14-d834-4c89-92b2-3e7de4a5590e",
       "source": "Hampshire Properties SF",
       "eas_nhood": "Inner Sunset",
@@ -73744,7 +73645,7 @@
       "year_built": 1993,
       "score": 35,
       "image_url": "https://property-photos.fairwayrent.ai/craigslist/7949120069/f8dea6ba8fb7a5e3f615c10b.jpg",
-      "rank": 678,
+      "rank": 677,
       "building_key": "addr:1475 fillmore st",
       "building_unit_count": 7
     },
@@ -73810,7 +73711,7 @@
         "raw_score": 34.0,
         "final_score": 35
       },
-      "rank": 679,
+      "rank": 678,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651513",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -73891,7 +73792,7 @@
         "raw_score": 34.0,
         "final_score": 35
       },
-      "rank": 680,
+      "rank": 679,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651484",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -73967,7 +73868,7 @@
       ],
       "source": "Zillow",
       "score": 35,
-      "rank": 681,
+      "rank": 680,
       "url": "https://www.trulia.com/home/1324-8th-ave-b-san-francisco-ca-94122-2080109167",
       "eas_nhood": "Inner Sunset",
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
@@ -74077,7 +73978,7 @@
         "raw_score": 29.0,
         "final_score": 35
       },
-      "rank": 682,
+      "rank": 681,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651530",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -74186,7 +74087,7 @@
         "raw_score": 33.0,
         "final_score": 35
       },
-      "rank": 683,
+      "rank": 682,
       "url": "https://sightmap.com/embed/8ywkln59vlx?unit=10622782",
       "source": "Quincy - 555 Bryant St",
       "eas_nhood": "South of Market",
@@ -74266,7 +74167,7 @@
         "raw_score": 29.5,
         "final_score": 35
       },
-      "rank": 684,
+      "rank": 683,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651637",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -74347,7 +74248,7 @@
         "raw_score": 29.75,
         "final_score": 35
       },
-      "rank": 685,
+      "rank": 684,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651653",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -74458,7 +74359,7 @@
         "raw_score": 18.5,
         "final_score": 35
       },
-      "rank": 686,
+      "rank": 685,
       "url": "https://hampshire.appfolio.com/listings/detail/b1e2f972-5151-4168-bdd5-f73576ab16f0",
       "legacy_ids": [
         "url:https://hampshire.appfolio.com/listings/detail/b1e2f972-5151-4168-bdd5-f73576ab16f0",
@@ -74564,7 +74465,7 @@
         "raw_score": 33.25,
         "final_score": 35
       },
-      "rank": 687,
+      "rank": 686,
       "url": "https://sightmap.com/embed/8ywkln59vlx?unit=10622750",
       "source": "Quincy - 555 Bryant St",
       "eas_nhood": "South of Market",
@@ -74657,7 +74558,7 @@
         "raw_score": 31.25,
         "final_score": 35
       },
-      "rank": 688,
+      "rank": 687,
       "adjusted_all_in_rent": 5352,
       "url": "https://sightmap.com/embed/0n9w6r13w71?unit=3297337",
       "source": "Chorus SF",
@@ -74748,7 +74649,7 @@
         "raw_score": 31.0,
         "final_score": 35
       },
-      "rank": 689,
+      "rank": 688,
       "url": "https://www.trulia.com/building/spera-39-tehama-st-san-francisco-ca-94105-2734040245#unit-1-08a",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -74826,7 +74727,7 @@
         "raw_score": 29.0,
         "final_score": 35
       },
-      "rank": 690,
+      "rank": 689,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651560",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -74907,7 +74808,7 @@
         "raw_score": 29.0,
         "final_score": 35
       },
-      "rank": 691,
+      "rank": 690,
       "url": "https://sightmap.com/embed/ryzvg8k1pln?unit=651566",
       "source": "The Landing - 1395 22nd St",
       "eas_nhood": "Potrero Hill",
@@ -74986,7 +74887,7 @@
         "raw_score": 27.0,
         "final_score": 35
       },
-      "rank": 692,
+      "rank": 691,
       "adjusted_all_in_rent": 5412,
       "url": "https://sightmap.com/embed/0n9w6r13w71?unit=3297406",
       "source": "Chorus SF",
@@ -75066,7 +74967,7 @@
         "raw_score": 26.5,
         "final_score": 35
       },
-      "rank": 693,
+      "rank": 692,
       "adjusted_all_in_rent": 5456,
       "url": "https://sightmap.com/embed/0n9w6r13w71?unit=3297308",
       "source": "Chorus SF",
@@ -75157,7 +75058,7 @@
         "raw_score": 29.0,
         "final_score": 35
       },
-      "rank": 694,
+      "rank": 693,
       "url": "https://www.trulia.com/building/spera-39-tehama-st-san-francisco-ca-94105-2734040245#unit-1-29e",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -75256,7 +75157,7 @@
         "raw_score": 32.0,
         "final_score": 35
       },
-      "rank": 695,
+      "rank": 694,
       "url": "https://www.trulia.com/home/135-willard-north-st-3-san-francisco-ca-94118-465520821",
       "source": "Trulia SF",
       "eas_nhood": "Lone Mountain/USF",
@@ -75348,7 +75249,7 @@
         "raw_score": 33.0,
         "final_score": 35
       },
-      "rank": 696,
+      "rank": 695,
       "url": "https://sightmap.com/embed/40vlg1xrple?unit=280089",
       "source": "Spera - 399 4th St",
       "eas_nhood": "South of Market",
@@ -75456,7 +75357,7 @@
         "raw_score": 24.0,
         "final_score": 35
       },
-      "rank": 697,
+      "rank": 696,
       "adjusted_all_in_rent": 5339,
       "url": "https://sightmap.com/embed/gow3ok11w2m?unit=11702385",
       "source": "The Fillmore Center",
@@ -75533,7 +75434,7 @@
         }
       ],
       "score": 35,
-      "rank": 698,
+      "rank": 697,
       "url": "https://www.fairwayrent.ai/property/ca/san-francisco/the-fillmore-center-cmkx923j000ocprc953d2zbp5#unit-T20301",
       "source": "Fairway Rent SF (16 Target Neighborhoods)",
       "eas_nhood": "Western Addition",
@@ -75640,7 +75541,7 @@
         "raw_score": 30.5,
         "final_score": 35
       },
-      "rank": 699,
+      "rank": 698,
       "adjusted_all_in_rent": 5297,
       "url": "https://sightmap.com/embed/9zw4n6y9v87?unit=10137759",
       "source": "Solaire - 299 Fremont St",
@@ -75731,7 +75632,7 @@
         "raw_score": 30.0,
         "final_score": 35
       },
-      "rank": 700,
+      "rank": 699,
       "url": "https://www.trulia.com/building/spera-39-tehama-st-san-francisco-ca-94105-2734040245#unit-1-23a",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -75808,7 +75709,7 @@
         "raw_score": 30.0,
         "final_score": 35
       },
-      "rank": 701,
+      "rank": 700,
       "url": "https://sightmap.com/embed/40vlg1xrple?unit=280355",
       "source": "Spera - 399 4th St",
       "eas_nhood": "South of Market",
@@ -75884,7 +75785,7 @@
         }
       ],
       "score": 35,
-      "rank": 702,
+      "rank": 701,
       "adjusted_all_in_rent": 5397,
       "url": "https://sightmap.com/embed/gow3ok11w2m?unit=11702348",
       "source": "The Fillmore Center",
@@ -76001,7 +75902,7 @@
         "raw_score": 28.0,
         "final_score": 35
       },
-      "rank": 703,
+      "rank": 702,
       "url": "https://www.trulia.com/building/spera-39-tehama-st-san-francisco-ca-94105-2734040245#unit-1-16e",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -76088,7 +75989,7 @@
         "raw_score": 28.0,
         "final_score": 35
       },
-      "rank": 704,
+      "rank": 703,
       "url": "https://www.trulia.com/building/spera-39-tehama-st-san-francisco-ca-94105-2734040245#unit-1-27e",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -76175,7 +76076,7 @@
         "raw_score": 28.0,
         "final_score": 35
       },
-      "rank": 705,
+      "rank": 704,
       "url": "https://www.trulia.com/building/spera-39-tehama-st-san-francisco-ca-94105-2734040245#unit-1-31e",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -76281,7 +76182,7 @@
         "raw_score": 32.0,
         "final_score": 35
       },
-      "rank": 706,
+      "rank": 705,
       "url": "https://sightmap.com/embed/8ywkln59vlx?unit=10622679",
       "source": "Quincy - 555 Bryant St",
       "eas_nhood": "South of Market",
@@ -76356,7 +76257,7 @@
         }
       ],
       "score": 35,
-      "rank": 707,
+      "rank": 706,
       "adjusted_all_in_rent": 5447,
       "url": "https://sightmap.com/embed/gow3ok11w2m?unit=11702541",
       "source": "The Fillmore Center",
@@ -76539,7 +76440,7 @@
       },
       "lease_terms": "12 Months",
       "building_key": "addr:1475 fillmore st",
-      "rank": 708,
+      "rank": 707,
       "adjusted_all_in_rent": 5479,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE",
@@ -76612,7 +76513,7 @@
         }
       ],
       "score": 35,
-      "rank": 709,
+      "rank": 708,
       "url": "https://sightmap.com/embed/gow3ok11w2m?unit=11702807",
       "source": "The Fillmore Center",
       "eas_nhood": "Western Addition",
@@ -76723,7 +76624,7 @@
         "raw_score": 32.0,
         "final_score": 35
       },
-      "rank": 710,
+      "rank": 709,
       "url": "https://sightmap.com/embed/40vlg1xrple?unit=280284",
       "source": "Spera - 399 4th St",
       "eas_nhood": "South of Market",
@@ -76837,7 +76738,7 @@
       "image_url": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/4d1d3929ce6a7c7c7f9eb3c22557d1eb_1200w.webp",
       "image": "https://xbvbhbjkxrlvejggqbop.supabase.co/storage/v1/object/public/images/4d1d3929ce6a7c7c7f9eb3c22557d1eb_1200w.webp",
       "building_key": "addr:2823 18th st",
-      "rank": 711,
+      "rank": 710,
       "liveness_verified": "2027-01-01T02:04:00.541481+00:00",
       "liveness_status": "ACTIVE"
     },
@@ -76912,7 +76813,7 @@
         "raw_score": 30.0,
         "final_score": 35
       },
-      "rank": 712,
+      "rank": 711,
       "url": "https://www.trulia.com/building/spera-39-tehama-st-san-francisco-ca-94105-2734040245#unit-1-17g",
       "source": "Trulia SF",
       "eas_nhood": "South Beach",
@@ -76994,7 +76895,7 @@
       "lat": 37.74405,
       "lng": -122.430084,
       "score": 35,
-      "rank": 713,
+      "rank": 712,
       "url": "https://www.rent.com/r/351-valley-st-san-francisco-ca-206620542",
       "liveness_status": "ACTIVE",
       "legacy_ids": [
